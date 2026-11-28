@@ -77,6 +77,20 @@ pub struct Steam {
     pub burn_frac: HashMap<Pos, f64>,
     /// Grinders' cooled state as last told to the rotational network.
     pub cooled: HashMap<Pos, bool>,
+    // ---- 0.5 (boilers spec) ----
+    /// Look for every firebox's chimney at the next tick.
+    pub chimney_check: bool,
+    /// The plant's rebuild count when the chimneys were last found.
+    pub chimney_rebuilds: u64,
+    /// Firebox holders whose own slot has nothing to burn: a member's fuel
+    /// moves in.
+    pub refuel: BTreeSet<Pos>,
+    /// Each firebox's menu data, by holder, for its other blocks' screens.
+    pub fire_data: HashMap<Pos, Vec<i32>>,
+    /// What each firebox burns, by holder, for its chimney's smoke.
+    pub fuel_look: HashMap<Pos, super::boiler_house::FuelLook>,
+    /// Ticks each smoking firebox has smoked, by holder (the cloud grows).
+    pub smoke: HashMap<Pos, u32>,
 }
 
 // ---- Explosion mode (spec 2, 7.5) -------------------------------------------------
@@ -346,6 +360,7 @@ pub fn tick_governors(dim: Dim) {
 
 /// After the rotational tick: every 4 ticks, the steam step and what follows.
 pub fn after_rot(host: &mut dyn ServerHost, level: LevelRef, dim: Dim, ticks: u64) {
+    super::boiler_house::tick(host, level, dim, ticks);
     if ticks.is_multiple_of(10) {
         scald(host, level, dim);
     }
@@ -400,6 +415,7 @@ pub fn after_rot(host: &mut dyn ServerHost, level: LevelRef, dim: Dim, ticks: u6
     for (pos, f) in formations {
         apply_formation(host, level, dim, pos, f.map(|f| f.cuboid));
     }
+    super::boiler_house::looks(host, level, dim);
     for event in events {
         apply_event(host, level, dim, event);
     }
@@ -539,6 +555,12 @@ fn apply_formation(
         Some(c) => {
             props.push(("formed".into(), "true".into()));
             props.push(("axis".into(), c.long_axis().name().into()));
+            // A flat boiler draws boxy (boilers spec 2.2).
+            let flat = block
+                .plant_kind()
+                .is_some_and(|k| matches!(k, crate::sim::plant::Kind::Shell(s) if s.is_boiler()))
+                && !c.is_round();
+            props.push(("flat".into(), flat.to_string()));
             for d in Dir::ALL {
                 let joined = c.contains(pos.offset(d));
                 props.push((format!("joined_{}", d.name()), joined.to_string()));
@@ -546,6 +568,7 @@ fn apply_formation(
         }
         None => {
             props.push(("formed".into(), "false".into()));
+            props.push(("flat".into(), "false".into()));
             for d in Dir::ALL {
                 props.push((format!("joined_{}", d.name()), "false".into()));
             }
@@ -1186,6 +1209,10 @@ pub fn forget(dim: Dim, pos: Pos) {
         l.steam.cooled.remove(&pos);
         l.steam.banked_known.remove(&pos);
         l.steam.rust_counts.remove(&pos);
+        l.steam.fire_data.remove(&pos);
+        l.steam.fuel_look.remove(&pos);
+        l.steam.smoke.remove(&pos);
+        l.steam.burn_frac.remove(&pos);
     });
 }
 

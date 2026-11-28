@@ -226,6 +226,15 @@ impl Works {
         self.firebox_at(pos).map_or(pos, |f| f.holder())
     }
 
+    /// The blocks of a firebox block's firebox that draw its door and glow
+    /// (itself when it is in no firebox).
+    pub fn firebox_doors(&self, pos: Pos) -> Vec<Pos> {
+        match self.firebox_at(pos) {
+            Some(f) => crate::sim::multi::firebox::door_blocks(&f.cuboid, f.door),
+            None => vec![pos],
+        }
+    }
+
     /// Every formed firebox: holder, cuboid and door face (the game finds
     /// their chimneys).
     pub fn fireboxes(&self) -> Vec<(Pos, Cuboid, crate::sim::geom::Dir)> {

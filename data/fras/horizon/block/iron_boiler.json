@@ -29,6 +29,9 @@
     "damaged": {
       "type": "boolean"
     },
+    "flat": {
+      "type": "boolean"
+    },
     "joined_down": {
       "type": "boolean"
     },
@@ -62,6 +65,7 @@
     "formed": "false",
     "axis": "y",
     "damaged": "false",
+    "flat": "false",
     "joined_down": "false",
     "joined_up": "false",
     "joined_north": "false",

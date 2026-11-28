@@ -206,6 +206,8 @@ impl BlockPart for BlockHooks {
             | Block::IronPipe => {}
             // A furnace's front faces the player.
             Block::Firebox => state = set(state, "facing", facing.opposite().name()),
+            // Upright, or a flue along the face it was placed against.
+            Block::Chimney => state = set(state, "axis", face.axis().name()),
             Block::ManualValve | Block::RedstoneValve => {
                 state = set(state, "axis", face.axis().name());
             }
@@ -340,6 +342,10 @@ impl BlockPart for BlockHooks {
             } else if !same_block {
                 super::steam::forget(dim, pos);
             }
+        }
+        // A chimney placed or broken: the fireboxes look for theirs again.
+        if self.0 == Block::Chimney && !same_block {
+            with_level(dim, |l| l.steam.chimney_check = true);
         }
         if matches!(self.0, Block::PressureGauge | Block::SightGlass) && !mine_new && !same_block {
             super::steam::forget(dim, pos);

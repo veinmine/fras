@@ -64,6 +64,82 @@ fn content_name(c: Option<Content>) -> Text {
     )
 }
 
+/// A firebox's lines (boilers spec 7): its size, which boiler it heats or
+/// why none, how its heat comes about, its chimney.
+fn firebox_lines(w: &crate::sim::plant::Works, pos: Pos, out: &mut Vec<Text>) {
+    use crate::sim::chimney::Chimney;
+    use crate::sim::multi::firebox::Idle;
+    let Some(f) = w.firebox_at(pos) else {
+        return;
+    };
+    let [x, y, z] = f.cuboid.size;
+    out.push(tr(
+        "fras.inspect.firebox",
+        vec![
+            x.to_string(),
+            y.to_string(),
+            z.to_string(),
+            f.blocks().to_string(),
+        ],
+    ));
+    match &f.boiler {
+        Ok(_) => out.push(tr("fras.inspect.heating", vec!["1".into()])),
+        Err(Idle::NoBoiler) => out.push(red(tr("fras.inspect.heating_nothing", vec![]))),
+        Err(Idle::TwoBoilers) => out.push(red(tr("fras.inspect.two_boilers", vec![]))),
+        Err(Idle::TooBig { blocks, takes }) => out.push(red(tr(
+            "fras.inspect.firebox_too_big",
+            vec![blocks.to_string(), takes.to_string()],
+        ))),
+        Err(Idle::Taken(q)) => out.push(red(tr(
+            "fras.inspect.boiler_taken",
+            vec![q.x.to_string(), q.y.to_string(), q.z.to_string()],
+        ))),
+    }
+    // "1000 kW × 2 × 2 blocks × 100% economy", then the bellows, the
+    // damper and the smoke, and what it comes to.
+    if let Some(fs) = w.fire(pos)
+        && fs.kw > 0.0
+    {
+        out.push(tr(
+            "fras.inspect.fire_blocks",
+            vec![
+                num(fs.kw),
+                num(crate::sim::steam::economy::PER_BLOCK),
+                f.blocks().to_string(),
+                num(fs.economy * 100.0),
+            ],
+        ));
+        if fs.boost > 0.0 {
+            out.push(tr("fras.inspect.fire_bellows", vec![num(1.0 + fs.boost)]));
+        }
+        if fs.damper < 1.0 {
+            out.push(tr("fras.inspect.fire_damper", vec![num(fs.damper * 100.0)]));
+        }
+        if fs.smoke {
+            out.push(red(tr("fras.inspect.fire_smoke", vec![])));
+        }
+        out.push(tr("fras.inspect.fire_total", vec![num(fs.heat())]));
+        if fs.damper <= 0.0 {
+            out.push(tr("fras.inspect.banked", vec![]));
+        } else if fs.damper < 1.0 {
+            out.push(tr("fras.inspect.burn_rate", vec![num(fs.damper * 100.0)]));
+        }
+    }
+    if !f.creative {
+        match w.chimney(pos) {
+            Some(Chimney::Open { height, .. }) => {
+                out.push(tr("fras.inspect.chimney", vec![height.to_string()]));
+            }
+            Some(Chimney::Blocked(q)) => out.push(red(tr(
+                "fras.inspect.chimney_blocked",
+                vec![q.x.to_string(), q.y.to_string(), q.z.to_string()],
+            ))),
+            Some(Chimney::None) => out.push(red(tr("fras.inspect.no_chimney", vec![]))),
+            None => {}
+        }
+    }
+}
+
 /// The steam overlay's lines for a plant block (or the part a gauge is on).
 pub fn lines(
     host: &dyn Host,
@@ -99,6 +175,16 @@ pub fn lines(
         // Why a group doesn't form.
         if let Some(r) = w.refusal(pos) {
             match r {
+                Refusal::TooBig(n) if block == Block::Firebox => {
+                    out.push(red(Text::translate(
+                        "fras.inspect.too_big",
+                        vec![
+                            Text::literal(n.to_string()),
+                            Text::translate("fras.inspect.holds.firebox", vec![]),
+                            Text::literal(crate::sim::multi::firebox::LIMIT.to_string()),
+                        ],
+                    )));
+                }
                 Refusal::TooBig(n) => {
                     let kind = block.plant_kind().and_then(|k| match k {
                         Kind::Shell(s) => Some(s),
@@ -135,6 +221,20 @@ pub fn lines(
                 ],
             ));
             if s.kind.is_boiler() {
+                // Round or flat (boilers spec 2.1).
+                let cube = crate::sim::multi::shape::Cuboid {
+                    min: pos,
+                    size: s.size,
+                };
+                let rated = s.kind.rating_of(&cube);
+                if cube.is_round() {
+                    out.push(tr("fras.inspect.round", vec![num(rated)]));
+                } else {
+                    out.push(tr(
+                        "fras.inspect.flat",
+                        vec![num(rated), num(s.kind.rating())],
+                    ));
+                }
                 let pct = s.water / s.water_capacity.max(1.0) * 100.0;
                 out.push(tr(
                     "fras.inspect.water",
@@ -230,33 +330,7 @@ pub fn lines(
                     out.push(red(tr("fras.inspect.dome_alone", vec![])));
                 }
             }
-            Block::Firebox => {
-                let n = w.firebox_boilers(pos);
-                if n == 0 {
-                    out.push(red(tr("fras.inspect.heating_nothing", vec![])));
-                } else {
-                    out.push(tr("fras.inspect.heating", vec![n.to_string()]));
-                }
-                // Heat with bellows and dampers (regulation spec 6).
-                if let Some(f) = w.fire(pos)
-                    && f.kw > 0.0
-                {
-                    out.push(tr(
-                        "fras.inspect.fire",
-                        vec![
-                            num(f.kw),
-                            num(1.0 + f.boost),
-                            num(f.damper * 100.0),
-                            num(f.heat()),
-                        ],
-                    ));
-                    if f.damper <= 0.0 {
-                        out.push(tr("fras.inspect.banked", vec![]));
-                    } else if f.damper < 1.0 {
-                        out.push(tr("fras.inspect.burn_rate", vec![num(f.damper * 100.0)]));
-                    }
-                }
-            }
+            Block::Firebox => firebox_lines(w, pos, out),
             Block::Pump => {
                 let rpm = l.mech.speed(pos).map_or(0.0, |s| s.0.abs());
                 let flow = w.pump_flow(pos);

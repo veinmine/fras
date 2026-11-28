@@ -5,6 +5,7 @@
 pub mod belt_draw;
 pub mod belts;
 pub mod blocks;
+pub mod boiler_house;
 pub mod creative;
 pub mod debug;
 pub mod draw;
@@ -64,6 +65,10 @@ pub struct Keys {
     pub ember: ParticleKey,
     pub wisp: ParticleKey,
     pub drip: ParticleKey,
+    // ---- 0.5 ----
+    pub large_smoke: ParticleKey,
+    pub cosy_smoke: ParticleKey,
+    pub darkness: mod_api::EffectKey,
 }
 
 pub static KEYS: OnceLock<Keys> = OnceLock::new();
@@ -288,6 +293,7 @@ mod tests {
             "steam_inspect.rs",
             "pipes.rs",
             "firebox.rs",
+            "boiler_house.rs",
             "governor.rs",
             "rust.rs",
             "creative.rs",

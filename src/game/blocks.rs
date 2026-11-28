@@ -64,6 +64,8 @@ pub enum Block {
     IronPulley,
     LargeIronPulley,
     InlineGrinder,
+    // ---- 0.5: the boiler house ----
+    Chimney,
     // ---- Creative (debugging) ----
     CreativeEngine,
     LoadBank,
@@ -74,7 +76,7 @@ pub enum Block {
 }
 
 impl Block {
-    pub const ALL: [Block; 53] = [
+    pub const ALL: [Block; 54] = [
         Block::ShaftWood,
         Block::ShaftIron,
         Block::Bearing,
@@ -122,6 +124,7 @@ impl Block {
         Block::IronPulley,
         Block::LargeIronPulley,
         Block::InlineGrinder,
+        Block::Chimney,
         Block::CreativeEngine,
         Block::LoadBank,
         Block::CreativeSteam,
@@ -186,6 +189,7 @@ impl Block {
             Block::CreativeWater => "creative_water_source",
             Block::CreativeDrain => "creative_drain",
             Block::CreativeFirebox => "creative_firebox",
+            Block::Chimney => "chimney",
         }
     }
 
@@ -507,7 +511,12 @@ impl Block {
                 spec.amount = get_f64(nbt, "c_rate").unwrap_or(super::creative::DEFAULT_STEAM_RATE);
                 spec.set = get_f64(nbt, "c_bar").unwrap_or(super::creative::DEFAULT_BAR);
             }
-            Block::CreativeFirebox => spec.free = get_bool(nbt, "c_free"),
+            Block::CreativeFirebox => {
+                spec.free = get_bool(nbt, "c_free");
+                spec.creative = true;
+            }
+            // Its facing picks the door of the firebox it is in (boilers spec 3.4).
+            Block::Firebox => spec.dir = dir("facing", Dir::North),
             Block::CreativeWater => {
                 spec.fluid = Some(if get_bool(nbt, "c_hot") {
                     Content::HotWater

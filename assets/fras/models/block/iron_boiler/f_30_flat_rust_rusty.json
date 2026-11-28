@@ -1,0 +1,7 @@
+{
+  "parent": "fras:block/iron_boiler/shell_rust_rusty",
+  "loader": "fras:shell",
+  "mask": 30,
+  "axis": "y",
+  "flat": 1
+}

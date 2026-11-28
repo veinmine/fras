@@ -1,0 +1,7 @@
+{
+  "parent": "fras:block/iron_boiler/shell_damaged_rust_painted",
+  "loader": "fras:shell",
+  "mask": 5,
+  "axis": "y",
+  "flat": 1
+}

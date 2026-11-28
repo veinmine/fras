@@ -1,0 +1,7 @@
+{
+  "parent": "fras:block/iron_boiler/shell_damaged",
+  "loader": "fras:shell",
+  "mask": 57,
+  "axis": "y",
+  "flat": 1
+}

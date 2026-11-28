@@ -1,0 +1,58 @@
+{
+  "template": "minecraft:bricks",
+  "properties": {
+    "hardness": 2.0,
+    "occludes": false,
+    "requires_tool": false
+  },
+  "state_properties": {
+    "axis": {
+      "type": "enum",
+      "values": [
+        "x",
+        "y",
+        "z"
+      ]
+    }
+  },
+  "default_state": {
+    "axis": "y"
+  },
+  "shapes": {
+    "properties": [
+      "axis"
+    ],
+    "values": {
+      "x": [
+        [
+          0.0,
+          0.1875,
+          0.1875,
+          1.0,
+          0.8125,
+          0.8125
+        ]
+      ],
+      "y": [
+        [
+          0.1875,
+          0.0,
+          0.1875,
+          0.8125,
+          1.0,
+          0.8125
+        ]
+      ],
+      "z": [
+        [
+          0.1875,
+          0.1875,
+          0.0,
+          0.8125,
+          0.8125,
+          1.0
+        ]
+      ]
+    }
+  }
+}

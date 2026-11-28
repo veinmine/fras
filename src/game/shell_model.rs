@@ -139,11 +139,11 @@ fn strips(
     }
 }
 
-/// Whether the block edge between faces `a` and `b` is rounded: both outer,
-/// and the edge runs along the long axis.
-fn rounded(mask: u8, long: Axis, a: Dir, b: Dir) -> bool {
+/// Whether the block edge between faces `a` and `b` is rounded: a round
+/// multiblock, both faces outer, and the edge runs along the long axis.
+fn rounded(mask: u8, long: Axis, round: bool, a: Dir, b: Dir) -> bool {
     let open = |d: Dir| mask & (1 << d.index()) == 0;
-    a.axis() != long && b.axis() != long && a.axis() != b.axis() && open(a) && open(b)
+    round && a.axis() != long && b.axis() != long && a.axis() != b.axis() && open(a) && open(b)
 }
 
 /// The arc round the edge between faces `a` and `b` at position `along` on
@@ -175,7 +175,9 @@ fn arc(long: Axis, a: Dir, b: Dir, along: f32) -> Vec<V3> {
 
 /// The quads of one block of a formed multiblock: `mask` has bit
 /// `Dir::index` set for each face joined to a block of the same multiblock.
-pub fn quads(mask: u8, long: Axis, side: &str, end: &str) -> Vec<ModelLoaderQuad> {
+/// A flat boiler (`round` false) draws as a boxy tank: no rounded edges
+/// (boilers spec 2.2).
+pub fn quads(mask: u8, long: Axis, round: bool, side: &str, end: &str) -> Vec<ModelLoaderQuad> {
     let mut out = Vec::new();
     let open = |d: Dir| mask & (1 << d.index()) == 0;
     for d in Dir::ALL {
@@ -208,7 +210,7 @@ pub fn quads(mask: u8, long: Axis, side: &str, end: &str) -> Vec<ModelLoaderQuad
             for (k, &(u, v)) in corners.iter().enumerate() {
                 let incoming = edge_face[(k + 3) % 4];
                 let outgoing = edge_face[k];
-                if rounded(mask, long, incoming, outgoing) {
+                if rounded(mask, long, round, incoming, outgoing) {
                     let mut pts = arc(long, incoming, outgoing, base);
                     // The arc runs from the incoming edge's face to the outgoing's.
                     let first = pts[0];
@@ -227,7 +229,13 @@ pub fn quads(mask: u8, long: Axis, side: &str, end: &str) -> Vec<ModelLoaderQuad
             strips(&mut out, &poly, ua, va, &point, d, end);
         } else {
             // A side: shrunk away from its rounded edges.
-            let cut = |f: Dir| if rounded(mask, long, d, f) { R } else { 0.0 };
+            let cut = |f: Dir| {
+                if rounded(mask, long, round, d, f) {
+                    R
+                } else {
+                    0.0
+                }
+            };
             let u0 = cut(axis_dir(ua, false));
             let u1 = 1.0 - cut(axis_dir(ua, true));
             let v0 = cut(axis_dir(va, false));
@@ -241,7 +249,7 @@ pub fn quads(mask: u8, long: Axis, side: &str, end: &str) -> Vec<ModelLoaderQuad
     let across: Vec<Dir> = Dir::ALL.into_iter().filter(|d| d.axis() != long).collect();
     for (i, &a) in across.iter().enumerate() {
         for &b in &across[i + 1..] {
-            if !rounded(mask, long, a, b) {
+            if !rounded(mask, long, round, a, b) {
                 continue;
             }
             let lo = arc(long, a, b, 0.0);
@@ -286,26 +294,29 @@ fn dot(a: V3, b: V3) -> f32 {
     a[0] * b[0] + a[1] * b[1] + a[2] * b[2]
 }
 
-/// Read a model's loader config: its joined-faces mask and long axis.
-pub fn config(tag: &Tag) -> Option<(u8, Axis)> {
+/// Read a model's loader config: its joined-faces mask, long axis and
+/// whether it is round (`"flat": 1` makes it boxy).
+pub fn config(tag: &Tag) -> Option<(u8, Axis, bool)> {
     let Tag::Compound(c) = tag else {
         return None;
     };
-    let mask = match c.get(&"mask".into())? {
-        Tag::Int(v) => *v,
-        Tag::Byte(v) => *v as i32,
-        Tag::Short(v) => *v as i32,
-        Tag::Long(v) => *v as i32,
-        Tag::Double(b) => f64::from_bits(*b) as i32,
-        Tag::Float(b) => f32::from_bits(*b) as i32,
-        _ => return None,
+    let int = |t: &Tag| match t {
+        Tag::Int(v) => Some(*v),
+        Tag::Byte(v) => Some(*v as i32),
+        Tag::Short(v) => Some(*v as i32),
+        Tag::Long(v) => Some(*v as i32),
+        Tag::Double(b) => Some(f64::from_bits(*b) as i32),
+        Tag::Float(b) => Some(f32::from_bits(*b) as i32),
+        _ => None,
     };
+    let mask = int(c.get(&"mask".into())?)?;
     let axis = match c.get(&"axis".into()) {
         Some(Tag::String(s)) => s.to_string().ok().as_deref().and_then(Axis::from_name),
         _ => None,
     }
     .unwrap_or(Axis::Y);
-    Some(((mask & 63) as u8, axis))
+    let flat = c.get(&"flat".into()).and_then(int).unwrap_or(0) != 0;
+    Some(((mask & 63) as u8, axis, !flat))
 }
 
 #[cfg(test)]
@@ -321,7 +332,7 @@ mod tests {
     fn every_vertex_and_uv_stays_in_the_block_and_sprite() {
         for axis in Axis::ALL {
             for mask in 0..64u8 {
-                for q in quads(mask, axis, "side", "end") {
+                for q in quads(mask, axis, true, "side", "end") {
                     for p in q.positions {
                         assert!(p.iter().all(|c| (-1e-5..=1.0 + 1e-5).contains(c)), "{p:?}");
                     }
@@ -340,7 +351,7 @@ mod tests {
     fn faces_point_outward() {
         // A lone block standing on Y: every quad faces away from the centre.
         for axis in Axis::ALL {
-            for q in quads(0, axis, "side", "end") {
+            for q in quads(0, axis, true, "side", "end") {
                 let n = normal(&q);
                 let c = q.positions.iter().fold([0.0; 3], |a, p| {
                     [a[0] + p[0] / 4.0, a[1] + p[1] / 4.0, a[2] + p[2] / 4.0]
@@ -355,11 +366,11 @@ mod tests {
     fn inner_faces_are_not_drawn() {
         // A middle block of a column along Y: no top or bottom.
         let mask = (1 << Dir::Up.index()) | (1 << Dir::Down.index());
-        for q in quads(mask, Axis::Y, "side", "end") {
+        for q in quads(mask, Axis::Y, true, "side", "end") {
             assert!(q.texture == "side");
         }
         // Fully enclosed: nothing.
-        assert!(quads(63, Axis::Y, "side", "end").is_empty());
+        assert!(quads(63, Axis::Y, true, "side", "end").is_empty());
     }
 
     #[test]
@@ -367,7 +378,7 @@ mod tests {
         // Every quad's centre is distinct (a cheap check for doubled faces).
         for axis in Axis::ALL {
             for mask in 0..64u8 {
-                let qs = quads(mask, axis, "side", "end");
+                let qs = quads(mask, axis, true, "side", "end");
                 let mut centres: Vec<[i64; 3]> = qs
                     .iter()
                     .map(|q| {
@@ -392,7 +403,7 @@ mod tests {
         // meeting in a point, as a fan from one corner gives).
         for axis in Axis::ALL {
             for mask in 0..64u8 {
-                for q in quads(mask, axis, "side", "end") {
+                for q in quads(mask, axis, true, "side", "end") {
                     let p = q.positions;
                     for i in 0..4 {
                         for j in i + 1..4 {
@@ -416,7 +427,7 @@ mod tests {
     fn end_caps_are_strips_not_wedges() {
         for axis in Axis::ALL {
             for mask in 0..64u8 {
-                for q in quads(mask, axis, "side", "end") {
+                for q in quads(mask, axis, true, "side", "end") {
                     if q.texture != "end" {
                         continue;
                     }
@@ -432,5 +443,19 @@ mod tests {
                 }
             }
         }
+    }
+
+    #[test]
+    fn a_flat_boiler_draws_boxy() {
+        // One block on its own: six full faces, all on the block's planes.
+        let qs = quads(0, Axis::Y, false, "side", "end");
+        assert_eq!(qs.len(), 6);
+        for q in &qs {
+            assert!(q.cull.is_some(), "a full face culls");
+        }
+        // Joined faces still aren't drawn.
+        assert_eq!(quads(0b11, Axis::Z, false, "side", "end").len(), 4);
+        // A round one has its rounded strips.
+        assert!(quads(0, Axis::Y, true, "side", "end").len() > 6);
     }
 }

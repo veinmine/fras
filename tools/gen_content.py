@@ -444,8 +444,9 @@ def pipe_shapes():
     return {"properties": list(DIRS), "values": values}
 
 
-SHELL_PROPS = dict({"formed": BOOL, "axis": AXIS_ENUM, "damaged": BOOL}, **{f"joined_{d}": BOOL for d in DIRS})
-SHELL_DEFAULT = dict({"formed": "false", "axis": "y", "damaged": "false"}, **{f"joined_{d}": "false" for d in DIRS})
+# 0.5: `flat` boilers draw as boxy tanks (boilers spec 2.2).
+SHELL_PROPS = dict({"formed": BOOL, "axis": AXIS_ENUM, "damaged": BOOL, "flat": BOOL}, **{f"joined_{d}": BOOL for d in DIRS})
+SHELL_DEFAULT = dict({"formed": "false", "axis": "y", "damaged": "false", "flat": "false"}, **{f"joined_{d}": "false" for d in DIRS})
 VENT_UP = [[5, 12, 5, 11, 16, 11], [4, 5, 4, 12, 12, 12], [5, 0, 5, 11, 5, 11]]
 GAUGE_UP = [[2, 0, 2, 14, 2, 14]]
 GLASS_UP = [[5, 0, 0, 11, 2.5, 16]]
@@ -609,6 +610,9 @@ def steam_models():
             for mask in range(64):
                 for suffix in ["", "_damaged"]:
                     m[f"block/{name}/f_{mask}_{axis}{suffix}"] = {"parent": f"{NS}:block/{name}/shell{suffix}", "loader": f"{NS}:shell", "mask": mask, "axis": axis}
+        for mask in range(64):
+            for suffix in ["", "_damaged"]:
+                m[f"block/{name}/f_{mask}_flat{suffix}"] = {"parent": f"{NS}:block/{name}/shell{suffix}", "loader": f"{NS}:shell", "mask": mask, "axis": "y", "flat": 1}
     # Pipes: a core and a flanged arm per connected face (drawn as north,
     # turned by the multipart).
     for name, (mat, flange, broken) in PIPES.items():
@@ -645,6 +649,7 @@ def steam_models():
             "parent": "minecraft:block/orientable",
             "textures": {"front": door, "side": "minecraft:block/bricks", "top": "minecraft:block/bricks"},
         }
+    m["block/firebox_brick"] = cube("minecraft:block/bricks")
     # Valves: a body on a pipe along y (turned by axis).
     iron, andesite, dark = "minecraft:block/iron_block", "minecraft:block/polished_andesite", "minecraft:block/anvil"
     for name, top in [("manual_valve", andesite), ("redstone_valve", "minecraft:block/redstone_block")]:
@@ -748,7 +753,9 @@ def steam_blockstate(name):
             for mask in range(64):
                 joined = ",".join(f"joined_{d}={'true' if mask >> i & 1 else 'false'}" for i, d in enumerate(DIRS))
                 for dmg, suffix in [("false", ""), ("true", "_damaged")]:
-                    v[f"formed=true,damaged={dmg},axis={axis},{joined}"] = {"model": f"{NS}:block/{name}/f_{mask}_{axis}{suffix}"}
+                    v[f"formed=true,damaged={dmg},axis={axis},flat=false,{joined}"] = {"model": f"{NS}:block/{name}/f_{mask}_{axis}{suffix}"}
+                    # A flat one has no long axis to round: one model per mask.
+                    v[f"formed=true,damaged={dmg},axis={axis},flat=true,{joined}"] = {"model": f"{NS}:block/{name}/f_{mask}_flat{suffix}"}
         return {"variants": v}
     if name in PIPES:
         # The arm model points north; turn it to each face.
@@ -761,8 +768,13 @@ def steam_blockstate(name):
             parts.append({"when": {d: "true"}, "apply": dict({"model": f"{NS}:block/{name}/arm"}, **turn[d])})
         return {"multipart": parts}
     if name == "firebox":
-        # Banked keeps the lit door; the light level is what dims.
-        return {"variants": {f"banked={b},facing={d},lit={l}": dict({"model": f"{NS}:block/firebox{'_lit' if l == 'true' else ''}"}, **r) for d, r in NORTH_Y.items() for l in ["false", "true"] for b in ["false", "true"]}}
+        # Banked keeps the lit door; the light level is what dims. Only the
+        # door blocks of a multiblock firebox draw the door (boilers spec 3.4).
+        def fire_model(door, lit):
+            if door == "false":
+                return f"{NS}:block/firebox_brick"
+            return f"{NS}:block/firebox{'_lit' if lit == 'true' else ''}"
+        return {"variants": {f"banked={b},door={o},facing={d},lit={l}": dict({"model": fire_model(o, l)}, **r) for d, r in NORTH_Y.items() for l in ["false", "true"] for b in ["false", "true"] for o in ["false", "true"]}}
     if name in ("manual_valve", "redstone_valve"):
         return {"variants": {f"axis={a},damaged={b}": dict({"model": f"{NS}:block/{name}{'_damaged' if b == 'true' else ''}"}, **r) for a, r in AXIS_ROT.items() for b in ["false", "true"]}}
     if name in ("steam_release", "emergency_valve", "steam_cylinder"):
@@ -809,7 +821,8 @@ def steam_recipes():
 
 def steam_data():
     # The firebox's menu: one fuel slot, data [burn, total, kW, boilers].
-    write(f"data/{NS}/horizon/menu/firebox.json", {"slots": 1, "data_slots": 6})
+    # 0.5 adds [heat kW, blocks, economy %, smoking].
+    write(f"data/{NS}/horizon/menu/firebox.json", {"slots": 1, "data_slots": 10})
     # Scalding (steam spec 8): heat, so fire resistance stops it; armour doesn't.
     write(f"data/{NS}/damage_type/scald.json", {"message_id": f"{NS}.scald", "exhaustion": 0.1, "scaling": "never", "effects": "burning"})
     write("data/minecraft/tags/damage_type/is_fire.json", {"replace": False, "values": [f"{NS}:scald"]})
@@ -926,6 +939,10 @@ BLOCKS["firebox"][0]["state_properties"]["banked"] = BOOL
 BLOCKS["firebox"][0]["default_state"]["banked"] = "false"
 BLOCKS["firebox"][0]["state_light"] = {"properties": ["lit", "banked"], "values": {
     "true,false": 13, "true,true": 7, "false,false": 0, "false,true": 0}}
+# 0.5: only a multiblock firebox's door blocks draw the door (the game keeps
+# the rest unlit, so they give no light).
+BLOCKS["firebox"][0]["state_properties"]["door"] = BOOL
+BLOCKS["firebox"][0]["default_state"]["door"] = "true"
 
 # ---- 0.4: the factory (logistics and machines specs) ------------------------------------
 
@@ -1630,6 +1647,47 @@ def factory_data():
     write(f"data/{NS}/damage_type/machine.json", {"message_id": f"{NS}.machine", "exhaustion": 0.1, "scaling": "when_caused_by_living_non_player"})
 
 
+# ---- 0.5: the boiler house (boilers spec) ----------------------------------------------
+
+# The chimney: a brick column, upright or lying as a flue (spec 5.1).
+BOILER_HOUSE_BLOCKS = {
+    "chimney": (
+        {
+            "template": BRICKS,
+            "properties": {"hardness": 2.0, "occludes": False},
+            "state_properties": {"axis": AXIS_ENUM},
+            "default_state": {"axis": "y"},
+            "shapes": by_axis(5),
+        },
+        "pickaxe",
+        "minecraft:block/bricks",
+    ),
+}
+# In the creative tab right after the firebox.
+_order = list(BLOCKS.items())
+_at = [n for n, _ in _order].index("firebox") + 1
+BLOCKS.clear()
+BLOCKS.update(_order[:_at] + list(BOILER_HOUSE_BLOCKS.items()) + _order[_at:])
+
+
+def boiler_house_models():
+    bricks = "minecraft:block/bricks"
+    m = {}
+    m["block/chimney"] = block_model({"side": bricks}, [element([3, 0, 3], [13, 16, 13], {"side": "#side"})], bricks)
+    m["item/chimney"] = {"parent": f"{NS}:block/chimney"}
+    return m
+
+
+def boiler_house_blockstate(name):
+    return {"variants": {f"axis={a}": dict({"model": f"{NS}:block/{name}"}, **r) for a, r in AXIS_ROT.items()}}
+
+
+def boiler_house_recipes():
+    return {
+        "chimney": shaped(["B B", "B B", "B B"], {"B": "minecraft:brick"}, f"{NS}:chimney", 4),
+    }
+
+
 def main():
     for name, recipe in grinding().items():
         write(f"data/{NS}/recipe/grinding/{name}.json", recipe)
@@ -1647,6 +1705,8 @@ def main():
             states[name] = steam_blockstate(name)
         elif name in FACTORY_BLOCKS:
             states[name] = factory_blockstate(name)
+        elif name in BOILER_HOUSE_BLOCKS:
+            states[name] = boiler_house_blockstate(name)
         else:
             states[name] = blockstate(name)
         write(f"assets/{NS}/items/{name}.json", {"model": {"type": "minecraft:model", "model": f"{NS}:item/{name}"}})
@@ -1689,7 +1749,7 @@ def main():
     write(f"data/{NS}/tags/item/crushed_ores.json", {"replace": False, "values": [f"{NS}:crushed_{m}" for m in ["iron", "copper", "gold"]]})
     steam_data()
     factory_data()
-    for name, recipe in list(recipes().items()) + list(steam_recipes().items()) + list(regulation_recipes().items()) + list(factory_recipes().items()):
+    for name, recipe in list(recipes().items()) + list(steam_recipes().items()) + list(regulation_recipes().items()) + list(factory_recipes().items()) + list(boiler_house_recipes().items()):
         write(f"data/{NS}/recipe/{name}.json", recipe)
     order = [n for n in BLOCKS if n not in CREATIVE_BLOCKS] + list(items)
     write(f"data/{NS}/horizon/creative_tab/main.json", {"title": "Fire, Rust and Steam", "icon": f"{NS}:gearbox", "items": [f"{NS}:{n}" for n in order]})
@@ -1697,7 +1757,7 @@ def main():
 
 
 def models_all():
-    return list(models().items()) + list(steam_models().items()) + list(regulation_models().items()) + list(creative_models().items()) + list(factory_models().items())
+    return list(models().items()) + list(steam_models().items()) + list(regulation_models().items()) + list(creative_models().items()) + list(factory_models().items()) + list(boiler_house_models().items())
 
 
 if __name__ == "__main__":

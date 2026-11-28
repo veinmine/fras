@@ -199,6 +199,9 @@ impl Hooks for Fras {
             ember: r.particle_key("minecraft:lava"),
             wisp: r.particle_key("minecraft:white_smoke"),
             drip: r.particle_key("minecraft:dripping_water"),
+            large_smoke: r.particle_key("minecraft:large_smoke"),
+            cosy_smoke: r.particle_key("minecraft:campfire_cosy_smoke"),
+            darkness: r.effect_key("minecraft:darkness"),
         });
     }
 
@@ -235,10 +238,10 @@ impl Hooks for Fras {
         if event.loader != game::shell_model::LOADER {
             return;
         }
-        if let Some((mask, axis)) = game::shell_model::config(event.config) {
+        if let Some((mask, axis, round)) = game::shell_model::config(event.config) {
             event
                 .quads
-                .extend(game::shell_model::quads(mask, axis, "side", "end"));
+                .extend(game::shell_model::quads(mask, axis, round, "side", "end"));
         }
     }
 
