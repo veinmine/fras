@@ -45,12 +45,23 @@ fn boiler(w: &mut Works, kind: ShellKind) {
     }
 }
 
+/// The heat of `n` coal fireboxes of 0.4 under the 2×2×2 boiler: since
+/// 0.5 one firebox block, fed a fuel that gives as much (the tests of 0.2 to
+/// 0.4 are about the boiler and the engines, not the fire).
 fn fireboxes(w: &mut Works, n: usize) {
-    let spots = [p(0, -1, 0), p(1, -1, 0), p(0, -1, 1), p(1, -1, 1)];
-    for q in spots.iter().take(n) {
-        w.insert(*q, Spec::new(Kind::Firebox), None);
-        w.set_heat(*q, COAL);
+    if n == 0 {
+        return;
     }
+    let q = p(0, -1, 0);
+    w.insert(q, Spec::new(Kind::Firebox), None);
+    w.set_heat(q, old_heat(n));
+}
+
+/// The fuel rate that makes one firebox block under the 2×2×2 boiler give
+/// `n` coal fireboxes of 0.4.
+fn old_heat(n: usize) -> f64 {
+    use crate::sim::steam::economy;
+    n as f64 * COAL / (economy::fire_factor(1) * economy::economy(8, 1))
 }
 
 fn pipe(w: &mut Works, at: Pos, faces: &[Dir]) {
@@ -752,3 +763,4 @@ fn fifty_plants_step_and_rebuild_quickly() {
 
 mod creative;
 mod v03;
+mod v05;

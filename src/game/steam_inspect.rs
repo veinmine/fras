@@ -120,6 +120,7 @@ pub fn lines(
                     )));
                 }
                 Refusal::NotCuboid { .. } => out.push(red(tr("fras.inspect.not_cuboid", vec![]))),
+                Refusal::NotBox => out.push(red(tr("fras.inspect.not_box", vec![]))),
             }
         }
         // A formed boiler or tank.

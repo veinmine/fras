@@ -209,9 +209,54 @@ impl Works {
         Some((engine::stall(p, e.fill[i]), engine::top(p)))
     }
 
-    /// A firebox's boilers.
+    /// The boilers a firebox block's firebox heats: 1 or 0.
     pub fn firebox_boilers(&self, pos: Pos) -> usize {
-        self.heats.get(&pos).map_or(0, |b| b.len())
+        self.firebox_at(pos)
+            .map_or(0, |f| usize::from(f.boiler.is_ok()))
+    }
+
+    /// The firebox a block belongs to.
+    pub fn firebox_at(&self, pos: Pos) -> Option<&Firebox> {
+        self.firebox_of.get(&pos).map(|&i| &self.fireboxes[i])
+    }
+
+    /// The block holding a firebox block's fuel and timer (itself when it
+    /// is in no firebox).
+    pub fn firebox_holder(&self, pos: Pos) -> Pos {
+        self.firebox_at(pos).map_or(pos, |f| f.holder())
+    }
+
+    /// Every formed firebox: holder, cuboid and door face (the game finds
+    /// their chimneys).
+    pub fn fireboxes(&self) -> Vec<(Pos, Cuboid, crate::sim::geom::Dir)> {
+        self.fireboxes
+            .iter()
+            .filter(|f| !f.creative)
+            .map(|f| (f.holder(), f.cuboid, f.door))
+            .collect()
+    }
+
+    /// The game found a firebox's chimney.
+    pub fn set_chimney(&mut self, fire: Cuboid, c: crate::sim::chimney::Chimney) {
+        self.chimneys.insert(fire, c);
+    }
+
+    /// A firebox's chimney as last found (None until the game looked).
+    pub fn chimney(&self, pos: Pos) -> Option<crate::sim::chimney::Chimney> {
+        let f = self.firebox_at(pos)?;
+        self.chimneys.get(&f.cuboid).copied()
+    }
+
+    /// Forget chimneys of fireboxes that no longer exist.
+    pub fn prune_chimneys(&mut self) {
+        let live: std::collections::HashSet<Cuboid> =
+            self.fireboxes.iter().map(|f| f.cuboid).collect();
+        self.chimneys.retain(|c, _| live.contains(c));
+    }
+
+    /// Firebox blocks whose door face or door changed: (block, face, draws the door).
+    pub fn take_fire_looks(&mut self) -> Vec<(Pos, crate::sim::geom::Dir, bool)> {
+        std::mem::take(&mut self.fire_looks)
     }
 
     /// A pump's flow last step, mB/s.
@@ -451,29 +496,34 @@ impl Works {
             bar: shell
                 .and_then(|s| s.pool)
                 .map(|i| self.steam[i].pool.pressure()),
-            red: shell.map(|s| s.kind.rating()),
+            red: shell.map(|s| s.rating()),
             boiler_opening: shell.map(|s| s.opening),
         })
     }
 
     /// A firebox's heat last step (None when it never burned in a step).
     pub fn fire(&self, pos: Pos) -> Option<FireState> {
-        self.fires.get(&pos).copied()
+        self.fires.get(&self.firebox_holder(pos)).copied()
     }
 
-    /// A firebox's burn-rate factor from its dampers: 1 with none, 0 when
-    /// they are all shut.
+    /// How fast a firebox's fuel burns, in burn ticks per tick: two per
+    /// block, times its damper (0 when shut).
     pub fn burn_factor(&self, pos: Pos) -> f64 {
-        self.fires.get(&pos).map_or(1.0, |f| f.damper)
+        match self.fires.get(&self.firebox_holder(pos)) {
+            Some(f) => f.burn_rate(),
+            None => self.firebox_at(pos).map_or(1.0, |f| {
+                if f.creative {
+                    1.0
+                } else {
+                    crate::sim::steam::economy::fire_factor(f.blocks())
+                }
+            }),
+        }
     }
 
-    /// The firebox a bellows blows, and whether it counts (the first by
-    /// position).
+    /// The firebox (its holder) a bellows blows, if it counts.
     pub fn bellows_target(&self, pos: Pos) -> Option<Pos> {
-        self.bellows_of
-            .iter()
-            .find(|(_, b)| **b == pos)
-            .map(|(f, _)| *f)
+        self.bellows_of.get(&pos).copied()
     }
 
     /// Each bellows' load now (a load only while it blows a burning fire).

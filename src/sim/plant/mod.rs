@@ -24,10 +24,12 @@ mod tests;
 
 use std::collections::{BTreeMap, BTreeSet, HashMap};
 
+use crate::sim::chimney::Chimney;
 use crate::sim::fluid::Content;
 use crate::sim::fluid::route::{Graph, Tree};
-use crate::sim::geom::{Chunk, Pos};
+use crate::sim::geom::{Chunk, Dir, Pos};
 use crate::sim::multi::ShellKind;
+use crate::sim::multi::firebox::Idle;
 use crate::sim::multi::shape::{Cuboid, Refusal};
 use crate::sim::rot::Drive;
 use crate::sim::steam::pool::Pool;
@@ -42,6 +44,9 @@ pub struct Part {
     pub saved: Saved,
     /// What clients were last told (shell warning level and glow).
     pub sent: (u8, bool),
+    /// Firebox blocks: the door face and whether it draws the door, as last
+    /// told to the block.
+    pub look: Option<(Dir, bool)>,
 }
 
 /// A formed boiler or tank.
@@ -85,6 +90,12 @@ impl Shell {
         self.cuboid.volume() as u32
     }
 
+    /// Rated pressure: a flat boiler has two thirds of its material's
+    /// (boilers spec 2.1).
+    pub fn rating(&self) -> f64 {
+        self.kind.rating_of(&self.cuboid)
+    }
+
     pub fn is_boiler(&self) -> bool {
         self.kind.is_boiler()
     }
@@ -123,6 +134,31 @@ impl Shell {
     /// Steam capacity of one of its blocks.
     pub fn block_steam_capacity(&self) -> f64 {
         self.steam_capacity() / self.n().max(1) as f64
+    }
+}
+
+/// A formed firebox (boilers spec 3): a box of firebox blocks burning as one.
+#[derive(Clone, Debug)]
+pub struct Firebox {
+    pub cuboid: Cuboid,
+    /// A creative firebox: always one block, its heat as set.
+    pub creative: bool,
+    /// The boiler it heats (a shell index), or why none.
+    pub boiler: Result<usize, Idle>,
+    /// The face its door is on.
+    pub door: Dir,
+    /// The bellows that count: one per two blocks, the first by position.
+    pub bellows: Vec<Pos>,
+}
+
+impl Firebox {
+    /// The block that holds its fuel and timer.
+    pub fn holder(&self) -> Pos {
+        self.cuboid.min
+    }
+
+    pub fn blocks(&self) -> usize {
+        self.cuboid.volume()
     }
 }
 
@@ -352,10 +388,16 @@ pub struct Works {
     /// The plant of parts in no shell, network or engine (fireboxes, domes,
     /// lone flywheels and pumps).
     pub(crate) part_plant: HashMap<Pos, usize>,
-    /// The boilers each firebox position heats.
-    pub(crate) heats: BTreeMap<Pos, Vec<usize>>,
-    /// The bellows blowing each firebox (the first by position counts).
+    /// The formed fireboxes, and the firebox of each block.
+    pub(crate) fireboxes: Vec<Firebox>,
+    pub(crate) firebox_of: HashMap<Pos, usize>,
+    /// The firebox (its holder) each counted bellows blows.
     pub(crate) bellows_of: BTreeMap<Pos, Pos>,
+    /// Each firebox's chimney as the game last found it (by its cuboid, so
+    /// it survives rebuilds that find the same firebox).
+    pub(crate) chimneys: HashMap<Cuboid, Chimney>,
+    /// Firebox blocks whose door face or door changed: the game sets them.
+    pub(crate) fire_looks: Vec<(Pos, Dir, bool)>,
     /// Each exchanger's inlet and outlet networks.
     pub(crate) ex_nets: HashMap<Pos, (Option<usize>, Option<usize>)>,
     // ---- Set by the game ----
@@ -408,20 +450,54 @@ pub struct GovState {
 }
 
 /// A firebox's heat last step.
-#[derive(Copy, Clone, Debug, Default, PartialEq)]
+#[derive(Copy, Clone, Debug, PartialEq)]
 pub struct FireState {
     /// Its fuel's rate, kW (0 when out).
     pub kw: f64,
+    /// Its blocks' multiplier: two 0.4 fireboxes per block (1 for creative).
+    pub factor: f64,
     /// The bellows' boost (0 to 0.5).
     pub boost: f64,
-    /// The mean damper opening of its boilers: its burn rate (1 heating nothing).
+    /// Its boiler's damper opening: its burn rate (1 heating nothing).
     pub damper: f64,
+    /// Its boiler's economy (boilers spec 4).
+    pub economy: f64,
+    /// No chimney: it smokes and gives half its heat (boilers spec 5.2).
+    pub smoke: bool,
+}
+
+impl Default for FireState {
+    fn default() -> Self {
+        FireState {
+            kw: 0.0,
+            factor: 1.0,
+            boost: 0.0,
+            damper: 1.0,
+            economy: 1.0,
+            smoke: false,
+        }
+    }
 }
 
 impl FireState {
-    /// What it gives in all, kW.
+    /// What it gives its boiler in all, kW.
     pub fn heat(&self) -> f64 {
-        self.kw * (1.0 + self.boost) * self.damper
+        let smoke = if self.smoke {
+            crate::sim::steam::economy::SMOKE_SHARE
+        } else {
+            1.0
+        };
+        self.kw * self.factor * (1.0 + self.boost) * self.damper * self.economy * smoke
+    }
+
+    /// How fast its fuel burns: its blocks' multiplier times the damper.
+    pub fn burn_rate(&self) -> f64 {
+        self.factor * self.damper
+    }
+
+    /// Smoking now: burning, not banked, no chimney.
+    pub fn smoking(&self) -> bool {
+        self.smoke && self.kw > 0.0 && self.damper > 0.0
     }
 }
 
@@ -485,6 +561,7 @@ impl Works {
                 spec,
                 saved,
                 sent: (0, false),
+                look: None,
             },
         );
         self.dirty = true;

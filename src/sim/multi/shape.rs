@@ -100,6 +100,19 @@ impl Cuboid {
         }
     }
 
+    /// Its sides, shortest first.
+    pub fn sides(&self) -> [i32; 3] {
+        let mut s = self.size;
+        s.sort();
+        s
+    }
+
+    /// Round: its two shortest sides are equal (boilers spec 2.1).
+    pub fn is_round(&self) -> bool {
+        let [a, b, _] = self.sides();
+        a == b
+    }
+
     /// The bounding box of some positions.
     pub fn bounding(blocks: &[Pos]) -> Option<Cuboid> {
         let first = blocks.first()?;
@@ -136,6 +149,8 @@ pub enum Refusal {
     TooBig(usize),
     /// Not a full box: the blocks outside the largest box and the holes, for particles.
     NotCuboid { outside: Vec<Pos>, holes: Vec<Pos> },
+    /// A firebox longer than twice its shortest side (boilers spec 3.1).
+    NotBox,
 }
 
 /// Whether a group forms one multiblock of at most `limit` blocks: if and
@@ -220,8 +235,16 @@ mod tests {
         for (a, b, c) in [(1, 1, 1), (1, 1, 2), (1, 1, 3), (1, 1, 4), (1, 2, 2)] {
             shapes.push(([a, b, c], 4));
         }
-        for (a, b, c) in [(1, 1, 5), (1, 1, 8), (1, 2, 3), (1, 2, 4), (2, 2, 2)] {
-            shapes.push(([a, b, c], 8));
+        for (a, b, c) in [
+            (1, 1, 5),
+            (1, 1, 8),
+            (1, 1, 16),
+            (1, 2, 3),
+            (1, 2, 4),
+            (2, 2, 2),
+            (2, 2, 4),
+        ] {
+            shapes.push(([a, b, c], 16));
         }
         for (size, limit) in shapes {
             let [a, b, c] = size;
@@ -264,6 +287,35 @@ mod tests {
         match form(&extra, 27) {
             Err(Refusal::NotCuboid { outside, .. }) => assert_eq!(outside, vec![Pos::new(2, 0, 0)]),
             other => panic!("{other:?}"),
+        }
+    }
+
+    #[test]
+    fn round_when_the_two_short_sides_are_equal_in_every_orientation() {
+        let o = Pos::new(0, 0, 0);
+        let round = [
+            [1, 1, 1],
+            [1, 1, 4],
+            [2, 2, 2],
+            [2, 2, 4],
+            [1, 1, 16],
+            [3, 3, 3],
+        ];
+        let flat = [[1, 2, 2], [2, 2, 1], [1, 2, 4], [1, 2, 3], [2, 3, 4]];
+        for (sizes, want) in [(&round[..], true), (&flat[..], false)] {
+            for &[a, b, c] in sizes {
+                for s in [
+                    [a, b, c],
+                    [a, c, b],
+                    [b, a, c],
+                    [b, c, a],
+                    [c, a, b],
+                    [c, b, a],
+                ] {
+                    let got = Cuboid { min: o, size: s }.is_round();
+                    assert_eq!(got, want, "{s:?}");
+                }
+            }
         }
     }
 

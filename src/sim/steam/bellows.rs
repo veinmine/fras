@@ -26,6 +26,19 @@ pub fn boost(rpm: f64) -> f64 {
     }
 }
 
+/// How many bellows count on a firebox of `blocks` blocks: one per two
+/// blocks, rounded up (boilers spec 6).
+pub fn slots(blocks: usize) -> usize {
+    blocks.div_ceil(2).max(1)
+}
+
+/// A firebox's boost from the boosts of its counted bellows: each blows its
+/// share of the fire.
+pub fn shared_boost(boosts: &[f64], blocks: usize) -> f64 {
+    let n = slots(blocks);
+    boosts.iter().take(n).sum::<f64>() / n as f64
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -48,5 +61,20 @@ mod tests {
         assert_eq!(boost(-100.0), 0.5);
         // A coal firebox at 64 RPM: 1500 kW from the same coal.
         assert_eq!(1000.0 * (1.0 + boost(64.0)), 1500.0);
+    }
+
+    #[test]
+    fn one_bellows_per_two_firebox_blocks() {
+        assert_eq!(slots(1), 1);
+        assert_eq!(slots(2), 1);
+        assert_eq!(slots(4), 2);
+        assert_eq!(slots(5), 3);
+        // A 4-block firebox with one bellows at full speed: a quarter extra.
+        assert_eq!(shared_boost(&[0.5], 4), 0.25);
+        assert_eq!(shared_boost(&[0.5, 0.5], 4), 0.5);
+        // A third bellows on a 4-block firebox doesn't count.
+        assert_eq!(shared_boost(&[0.5, 0.5, 0.5], 4), 0.5);
+        assert_eq!(shared_boost(&[0.5], 1), 0.5);
+        assert_eq!(shared_boost(&[], 2), 0.0);
     }
 }

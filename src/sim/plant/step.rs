@@ -159,12 +159,15 @@ impl Works {
             }
             // It works as hard as its fire burns: full load wide open, less
             // as the dampers close.
+            let blowing = self
+                .rot
+                .get(&b)
+                .is_some_and(|r| !r.jammed && !r.paused && bellows::boost(r.omega) > 0.0);
             let load = self
                 .bellows_of
-                .iter()
-                .find(|(_, x)| **x == b)
-                .and_then(|(f, _)| self.fires.get(f))
-                .filter(|f| f.kw > 0.0 && f.damper > 0.0 && f.boost > 0.0)
+                .get(&b)
+                .and_then(|f| self.fires.get(f))
+                .filter(|f| f.kw > 0.0 && f.damper > 0.0 && blowing)
                 .map_or(0.0, |f| bellows::load(f.damper));
             self.bellows_loads.insert(b, load);
         }
@@ -228,48 +231,61 @@ impl Works {
     // ---- Heat (spec 2, 4.1 steps 1 to 4) ----------------------------------------
 
     fn heat_boilers(&mut self) {
-        // Each firebox: its fuel's rate, the bellows' boost, its boilers' dampers.
+        use crate::sim::steam::economy;
+        // Each firebox: its fuel's rate times its blocks, the bellows' boost,
+        // its boiler's damper and economy, its chimney (boilers spec 3 to 6).
         let mut fires: BTreeMap<Pos, FireState> = BTreeMap::new();
-        for f in self.sorted_kind(Kind::Firebox) {
-            let kw = self.heat.get(&f).copied().unwrap_or(0.0);
-            let boost = self.bellows_of.get(&f).map_or(0.0, |b| {
-                let r = self.rot.get(b).copied().unwrap_or_default();
-                if r.jammed || r.paused {
-                    0.0
-                } else {
-                    bellows::boost(r.omega)
-                }
-            });
-            // A creative firebox may ignore the dampers.
-            let free = self.parts[&f].spec.free;
-            let openings: Vec<f64> = self
-                .heats
-                .get(&f)
-                .filter(|_| !free)
-                .map(|bs| bs.iter().map(|&b| self.shells[b].opening).collect())
-                .unwrap_or_default();
-            fires.insert(
-                f,
-                FireState {
-                    kw,
-                    boost,
-                    damper: damper::burn_factor(&openings),
-                },
-            );
-        }
         let mut heat_in: BTreeMap<usize, (f64, usize)> = BTreeMap::new();
-        for (spot, boilers) in &self.heats {
-            let Some(fire) = fires.get(spot) else {
-                continue;
+        for f in &self.fireboxes {
+            let h = f.holder();
+            let kw = self.heat.get(&h).copied().unwrap_or(0.0);
+            let boosts: Vec<f64> = f
+                .bellows
+                .iter()
+                .map(|b| {
+                    let r = self.rot.get(b).copied().unwrap_or_default();
+                    if r.jammed || r.paused {
+                        0.0
+                    } else {
+                        bellows::boost(r.omega)
+                    }
+                })
+                .collect();
+            let boost = bellows::shared_boost(&boosts, f.blocks());
+            // A creative firebox may ignore the damper.
+            let free = self.parts.get(&h).is_some_and(|p| p.spec.free);
+            let boiler = f.boiler.as_ref().ok().copied();
+            let opening = boiler.map(|b| self.shells[b].opening);
+            let damper = if free {
+                1.0
+            } else {
+                damper::burn_factor(&opening.into_iter().collect::<Vec<_>>())
             };
-            if fire.kw <= 0.0 || boilers.is_empty() {
-                continue;
-            }
-            let share = fire.kw * (1.0 + fire.boost) / boilers.len() as f64;
-            let free = self.parts.get(spot).is_some_and(|p| p.spec.free);
-            for &b in boilers {
+            let (factor, econ) = if f.creative {
+                (1.0, 1.0)
+            } else {
+                (
+                    economy::fire_factor(f.blocks()),
+                    boiler.map_or(1.0, |b| {
+                        economy::economy(self.shells[b].n() as usize, f.blocks())
+                    }),
+                )
+            };
+            let smoke = !f.creative && self.chimneys.get(&f.cuboid).is_some_and(|c| !c.open());
+            let state = FireState {
+                kw,
+                factor,
+                boost,
+                damper,
+                economy: econ,
+                smoke,
+            };
+            fires.insert(h, state);
+            if let Some(b) = boiler
+                && kw > 0.0
+            {
                 let e = heat_in.entry(b).or_default();
-                e.0 += share * if free { 1.0 } else { self.shells[b].opening };
+                e.0 += state.heat();
                 e.1 += 1;
             }
         }
@@ -1101,7 +1117,7 @@ impl Works {
                 if !s.works() || s.partial {
                     continue;
                 }
-                s.timer = fail::tick_timer(s.timer, p, s.kind.rating(), DT);
+                s.timer = fail::tick_timer(s.timer, p, s.rating(), DT);
                 let dry = s.is_boiler() && s.temp >= s.kind.dry_limit();
                 if ruptured.is_none() && (fail::failed(s.timer) || dry) {
                     let n = s.n();
@@ -1267,7 +1283,7 @@ impl Works {
             let s = &self.shells[si];
             let p = s.pool.map_or(0.0, |i| self.steam[i].pool.pressure());
             let level = if s.works() && s.pool.is_some() {
-                fail::warning_level(p, s.kind.rating(), s.timer)
+                fail::warning_level(p, s.rating(), s.timer)
             } else {
                 0
             };
