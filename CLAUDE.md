@@ -4,7 +4,8 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 FRAS (Fire, Rust and Steam, mod id `fras`) is a native [Horizon](https://github.com/horizon-rust/horizon)
 technology mod for Minecraft 26.3, written in Rust: shaft power (0.1), steam (0.2), regulation and rust
-(0.3), and the factory milestone 0.4 (belts, elevators, line machines). `develop` is the working branch:
+(0.3), the factory milestone 0.4 (belts, elevators, line machines) and the boiler house 0.5 (round boilers,
+multiblock fireboxes, chimneys). `develop` is the working branch:
 base work on it and target pull requests at it.
 
 ## Commands
@@ -33,7 +34,8 @@ CI runs fmt, clippy with `-D warnings` and the tests, so all three must pass.
   rotational network (parts, membership/rebuilds, per-tick solve, damage); `multi/`, `steam/`, `fluid/`
   and `plant/` are boilers and tanks, the thermal model, pipes, valves and pumps, tied together in
   `plant/` which steps every 4 ticks; `belt.rs` and `machine/` are 0.4's belt lines and machines;
-  `grind.rs`, `rust.rs`, `geom.rs` the rest. New mechanics go here first, tested without the game.
+  `chimney.rs` and `multi/firebox.rs` are 0.5's chimney search and firebox multiblock; `grind.rs`,
+  `rust.rs`, `geom.rs` the rest. New mechanics go here first, tested without the game.
 - **`src/game/`**: a thin layer that puts `sim` on Horizon through the mod API's hooks and parts only.
   **No mixins**: any mixin added must be listed with its reason in `docs/development.md`. Block hooks
   (`parts.rs`) only queue work; `server::level_tick` (from `level_tick_post`) drains the queues into the
@@ -67,6 +69,6 @@ Done on archmage with the Horizon launcher, in a separate instance (`fras-dev`);
 `/tick sprint` while waiting. `/fras` debug commands (`docs/debugging.md`) dump part/network/line/machine
 state as JSON to `fras-debug/<name>.json`, log events, measure perf and build rigs
 (`/fras scenario ore_line`, `test_engine`). Exit criteria per milestone: section 13 of
-`specs/rotational-network.md` (0.1), 11 of `specs/regulation.md` (0.3), 9 of `specs/progression.md` (0.4).
+`specs/rotational-network.md` (0.1), 11 of `specs/regulation.md` (0.3), 9 of `specs/progression.md` (0.4), 12 of `specs/boilers.md` (0.5).
 For rust: `/gamerule random_tick_speed 300` and rain. Feed test boilers from a big tank
 (`fill … fras:storage_tank{pv:1,water:4000d,content:"water"}`) or they run dry and burst.
