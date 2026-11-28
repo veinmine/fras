@@ -1,6 +1,6 @@
 # Boilers, fireboxes and chimneys: subsystem spec
 
-**Draft** (2026-11-28), not yet reviewed. Amends `specs/multiblocks.md` (spec 4, section 3), `specs/steam-and-heat.md`
+**Draft** (2026-11-28), scope: **milestone 0.5 (Boiler house)**, after 0.4. Questions Q1 to Q4 answered by Marcin (section 15); the rest are open. Amends `specs/multiblocks.md` (spec 4, section 3), `specs/steam-and-heat.md`
 (spec 2, sections 3 and 4) and `specs/regulation.md` (sections 4 and 5). Builds on `Fire, rust and steam - design.md`
 v2.1 (sections 4.1 and 4.4) and on what 0.2 to 0.4 shipped (`docs/development.md`). Where this spec and the specs it
 amends differ, this spec wins; section 13 lists the changes to them.
@@ -197,12 +197,15 @@ reaches the cap at about 6.3 bar.
 
 ## 9. Existing worlds
 
-- Old fireboxes load as 1×1×1 fireboxes. A boiler with several old fireboxes keeps the first by position; the
-  others heat nothing until rebuilt into one firebox. A world-load message lists boilers affected *(tune)*.
-- Flat boilers are derated on load. A flat iron boiler sitting above 4 bar starts its warning timer; to avoid
-  surprise ruptures, the first 60 s after load vent excess through any emergency valve or, with none, the boiler
-  vents to its new red line in one puff (no rupture).
-- Fireboxes with no chimney start smoking. *(See question Q2.)*
+**No migration** (decision Q3). Worlds from before 0.5 load under the new rules as they are:
+
+- Old fireboxes load as 1×1×1 fireboxes. On a boiler with several, the first by position heats it and the rest heat
+  nothing until they are rebuilt into one firebox. Each 1-block firebox now gives twice the heat it did.
+- Flat boilers load derated. One running above its new red line climbs the failure ladder (spec 2, 7) like any
+  over-pressure boiler; the 10 s warning still gives a player on the spot a chance.
+- Fireboxes without a chimney start smoking.
+- The 0.5 changelog warns in its first line: rebuild boiler houses (one firebox per boiler, round shapes,
+  chimneys) before loading an old world, or load it with the explosion mode set to Off (spec 2, 7.5).
 
 ## 10. On Horizon
 
@@ -230,8 +233,8 @@ reaches the cap at about 6.3 bar.
    a stack of coal).
 4. A firebox with its chimney capped smokes the room within 10 s and its boiler's boil rate halves; uncapping
    clears it.
-5. A world from before this spec loads without a rupture, and the wrench explains every firebox that stopped
-   heating.
+5. In a world from before 0.5, the wrench explains every firebox that stopped heating and every boiler whose
+   rating dropped.
 6. Performance: the 0.3 benchmark plant rebuilt with multiblock fireboxes and chimneys stays within its 0.6 ms.
 
 ## 13. Changes to other specs
@@ -248,25 +251,29 @@ reaches the cap at about 6.3 bar.
 
 Each with the assumption this draft makes.
 
-1. **Q1. When does it ship?** As part of 0.4 before release, or as its own milestone? *Draft: its own milestone
-   after 0.4 (0.5 "Boiler house"), so 0.4's exit criteria stay as tested.*
-2. **Q2. How hard is the chimney rule?** Smoke halves heat and dims vision (5.2)? Or harmless smoke only? Or no
-   fire at all without a chimney? *Draft: half heat and dimmed vision, no damage.*
-3. **Q3. Existing worlds:** migrate gently (9) or accept that old boiler houses need rebuilding? *Draft: gentle.*
-4. **Q4. Firebox contact:** below and beside the bottom layer (as today), or below only (a firebox under the boiler,
-   locomotive style)? *Draft: as today.*
-5. **Q5. Flat boilers:** derated to two thirds, or not allowed to form at all? *Draft: derated.*
-6. **Q6. One to one:** may one firebox heat two boilers (split, as today), or a boiler take two fireboxes?
+Q1 to Q4 are answered (section 15).
+
+1. **Q5. Flat boilers:** derated to two thirds, or not allowed to form at all? *Draft: derated.*
+2. **Q6. One to one:** may one firebox heat two boilers (split, as today), or a boiler take two fireboxes?
    *Draft: no to both.*
-7. **Q7. Economy above 100%:** keep "today = 100%, up to 150%", or rescale so the best economy is 100% and raise
+3. **Q7. Economy above 100%:** keep "today = 100%, up to 150%", or rescale so the best economy is 100% and raise
    heat rates to match? Only changes what the wrench shows. *Draft: keep, show "economy 120%".*
-8. **Q8. Firebox cost:** one block does two fireboxes' work for the same recipe. Make it dearer (two furnaces)?
+4. **Q8. Firebox cost:** one block does two fireboxes' work for the same recipe. Make it dearer (two furnaces)?
    *Draft: unchanged.*
-9. **Q9. Bellows:** one per 2 firebox blocks, or one per firebox with a boost that scales? *Draft: one per 2.*
-10. **Q10. Chimney material and look:** brick only, or also iron pipe chimneys (rust)? *Draft: brick only.*
-11. **Q11. Flue length:** 4 blocks sideways? Any minimum chimney height? *Draft: 4, no minimum.*
-12. **Q12. Shared chimneys** between several fireboxes in this spec or later? *Draft: later.*
-13. **Q13. Iron limit:** 16 (2×2×4), or 12 (2×2×3)? *Draft: 16.*
-14. **Q14. Firebox size limit and box ratio** (12 blocks, 2:1)? *Draft: as written.*
-15. **Q15. Inventory:** one slot per block, or a fixed 3 slots? *Draft: one per block.*
-16. **Q16. Smoke when a boiler runs dry or a firebox is overfired?** *Draft: no, smoke is only the chimney rule.*
+5. **Q9. Bellows:** one per 2 firebox blocks, or one per firebox with a boost that scales? *Draft: one per 2.*
+6. **Q10. Chimney material and look:** brick only, or also iron pipe chimneys (rust)? *Draft: brick only.*
+7. **Q11. Flue length:** 4 blocks sideways? Any minimum chimney height? *Draft: 4, no minimum.*
+8. **Q12. Shared chimneys** between several fireboxes in this spec or later? *Draft: later.*
+9. **Q13. Iron limit:** 16 (2×2×4), or 12 (2×2×3)? *Draft: 16.*
+10. **Q14. Firebox size limit and box ratio** (12 blocks, 2:1)? *Draft: as written.*
+11. **Q15. Inventory:** one slot per block, or a fixed 3 slots? *Draft: one per block.*
+12. **Q16. Smoke when a boiler runs dry or a firebox is overfired?** *Draft: no, smoke is only the chimney rule.*
+
+## 15. Decisions
+
+Answered by Marcin on 2026-11-28.
+
+1. **Q1. Its own milestone after 0.4** (0.5), so 0.4 ships as tested.
+2. **Q2. No chimney: half heat, smoke that dims vision,** no damage (5.2).
+3. **Q3. No migration:** old boiler houses need rebuilding (section 9).
+4. **Q4. Fireboxes touch below or beside the bottom layer,** as today (3.2).
