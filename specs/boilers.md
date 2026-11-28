@@ -1,12 +1,12 @@
 # Boilers, fireboxes and chimneys: subsystem spec
 
-**Draft** (2026-11-28), scope: **milestone 0.5 (Boiler house)**, after 0.4. Questions Q1 to Q4 answered by Marcin (section 15); the rest are open. Amends `specs/multiblocks.md` (spec 4, section 3), `specs/steam-and-heat.md`
+Version 1.0 (2026-11-28), scope: **milestone 0.5 (Boiler house)**, after 0.4. **Reviewed with Marcin** on 2026-11-28: Q1 to Q4 are his answers, the rest were taken as proposed (section 15). Amends `specs/multiblocks.md` (spec 4, section 3), `specs/steam-and-heat.md`
 (spec 2, sections 3 and 4) and `specs/regulation.md` (sections 4 and 5). Builds on `Fire, rust and steam - design.md`
 v2.1 (sections 4.1 and 4.4) and on what 0.2 to 0.4 shipped (`docs/development.md`). Where this spec and the specs it
 amends differ, this spec wins; section 13 lists the changes to them.
 
 Written from a design discussion with Marcin on 2026-11-28 (the "Round Boiler Balance" explainer page). Section 14
-lists the open questions with the assumption this draft makes for each.
+lists the questions that were asked, section 15 the decisions.
 
 Numbers marked *(tune)* are starting values for balancing, not commitments.
 
@@ -20,7 +20,7 @@ tall and spread out (an 8-block iron boiler takes 20 fireboxes as 1×2×4, 26 as
 boilers are round. Even the cube takes far more fire than one boiler should feed, and a bigger boiler gains nothing
 per block over two small ones.
 
-This spec makes four changes and adds one block:
+This spec makes four changes and adds one block (the chimney):
 
 1. **Round or flat:** round boilers get their full rated pressure, flat ones two thirds of it (section 2).
 2. **Bigger limits:** iron goes from 8 to 16 blocks so 2×2 barrels fit (section 2).
@@ -247,33 +247,27 @@ reaches the cap at about 6.3 bar.
 - **Regulation 4.3, 5.1:** one firebox per boiler; one bellows per 2 firebox blocks.
 - **Design doc 4.4:** iron boilers up to 16 blocks, round shapes rated higher, one firebox per boiler, chimneys.
 
-## 14. Open questions
+## 14. Questions asked
 
-Each with the assumption this draft makes.
-
-Q1 to Q4 are answered (section 15).
-
-1. **Q5. Flat boilers:** derated to two thirds, or not allowed to form at all? *Draft: derated.*
-2. **Q6. One to one:** may one firebox heat two boilers (split, as today), or a boiler take two fireboxes?
-   *Draft: no to both.*
-3. **Q7. Economy above 100%:** keep "today = 100%, up to 150%", or rescale so the best economy is 100% and raise
-   heat rates to match? Only changes what the wrench shows. *Draft: keep, show "economy 120%".*
-4. **Q8. Firebox cost:** one block does two fireboxes' work for the same recipe. Make it dearer (two furnaces)?
-   *Draft: unchanged.*
-5. **Q9. Bellows:** one per 2 firebox blocks, or one per firebox with a boost that scales? *Draft: one per 2.*
-6. **Q10. Chimney material and look:** brick only, or also iron pipe chimneys (rust)? *Draft: brick only.*
-7. **Q11. Flue length:** 4 blocks sideways? Any minimum chimney height? *Draft: 4, no minimum.*
-8. **Q12. Shared chimneys** between several fireboxes in this spec or later? *Draft: later.*
-9. **Q13. Iron limit:** 16 (2×2×4), or 12 (2×2×3)? *Draft: 16.*
-10. **Q14. Firebox size limit and box ratio** (12 blocks, 2:1)? *Draft: as written.*
-11. **Q15. Inventory:** one slot per block, or a fixed 3 slots? *Draft: one per block.*
-12. **Q16. Smoke when a boiler runs dry or a firebox is overfired?** *Draft: no, smoke is only the chimney rule.*
+Q1 to Q4 were put to Marcin; Q5 to Q16 were taken as drafted. Both are recorded in section 15.
 
 ## 15. Decisions
 
-Answered by Marcin on 2026-11-28.
+Reviewed with Marcin on 2026-11-28. Q1 to Q4 are his answers; Q5 to Q16 were taken as proposed.
 
 1. **Q1. Its own milestone after 0.4** (0.5), so 0.4 ships as tested.
 2. **Q2. No chimney: half heat, smoke that dims vision,** no damage (5.2).
 3. **Q3. No migration:** old boiler houses need rebuilding (section 9).
 4. **Q4. Fireboxes touch below or beside the bottom layer,** as today (3.2).
+5. **Q5. Flat boilers are derated** to two thirds, not refused (2.1).
+6. **Q6. One to one:** a firebox heats one boiler and a boiler takes one firebox (3.2).
+7. **Q7. Economy shows above 100%:** today's numbers are 100%, up to 150% (section 4).
+8. **Q8. The firebox recipe is unchanged,** though one block now does two fireboxes' work (section 8).
+9. **Q9. One bellows per 2 firebox blocks** (section 6).
+10. **Q10. Chimneys are brick only** (5.1).
+11. **Q11. Flues run up to 4 blocks sideways;** no minimum chimney height (5.1).
+12. **Q12. Shared chimneys come later** (5.3).
+13. **Q13. Iron boilers up to 16 blocks** (2.1).
+14. **Q14. Fireboxes up to 12 blocks,** no side more than twice the shortest (3.1).
+15. **Q15. One fuel slot per firebox block** (3.4).
+16. **Q16. Smoke comes only from a missing or blocked chimney,** not from dry or overfired boilers.
