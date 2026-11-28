@@ -7,6 +7,9 @@
 //!   under the trommel's three outlets.
 //! - `test_engine`: a single-cylinder steam engine on a creative steam
 //!   source at 4 bar, driving a load bank of 32 Nm through an iron shaft.
+//! - `boiler_house`: boilers spec 12, criterion 1: a 2×2×4 iron barrel on a
+//!   2×2×1 firebox full of coal with a chimney beside it, fed by a creative
+//!   water source, its dome piped to two twin engines on load banks.
 //!
 //! Blocks are set with commands (exact states, no placement rules), then
 //! the creative blocks get their settings.
@@ -17,7 +20,7 @@ use super::blocks;
 use super::server::{self, Dim};
 use crate::sim::geom::Pos;
 
-pub const NAMES: [&str; 2] = ["ore_line", "test_engine"];
+pub const NAMES: [&str; 3] = ["ore_line", "test_engine", "boiler_house"];
 
 const BELT: &str = "fras:conveyor_belt[facing=east]";
 const ENGINE: &str = "fras:creative_engine[facing=south]";
@@ -113,6 +116,7 @@ pub fn build(
     match name {
         "ore_line" => Ok(ore_line(host, level, dim, at)),
         "test_engine" => Ok(test_engine(host, level, dim, at)),
+        "boiler_house" => Ok(boiler_house(host, level, dim, at)),
         _ => Err(format!("scenarios: {}", NAMES.join(", "))),
     }
 }
@@ -245,6 +249,149 @@ fn test_engine(host: &mut dyn ServerHost, level: LevelRef, dim: Dim, at: Pos) ->
         o.y,
         o.z,
         o.x + 1,
+        o.y,
+        o.z
+    )
+}
+
+/// Boilers spec 12, criterion 1: a 2×2×4 iron barrel (along x) on a 2×2×1
+/// firebox of coal with a chimney, two twin engines on 64 Nm load banks.
+fn boiler_house(host: &mut dyn ServerHost, level: LevelRef, dim: Dim, at: Pos) -> String {
+    let o = Pos::new(at.x + 3, at.y, at.z);
+    clear(host, dim, o, [-2, 0, -5], [16, 9, 5]);
+    // The barrel: x 0..3, y 1..2, z 0..1; the dome on its east end.
+    run(
+        host,
+        dim,
+        &format!(
+            "fill {} {} {} {} {} {} fras:iron_boiler",
+            o.x,
+            o.y + 1,
+            o.z,
+            o.x + 3,
+            o.y + 2,
+            o.z + 1
+        ),
+    );
+    set(host, dim, o, 3, 3, 0, "fras:steam_dome");
+    // The firebox under its west half, its door west; coal in every block.
+    for (x, z) in [(0, 0), (1, 0), (0, 1), (1, 1)] {
+        set(host, dim, o, x, 0, z, "fras:firebox[facing=west]");
+        let p = Pos::new(o.x + x, o.y, o.z + z);
+        run(
+            host,
+            dim,
+            &format!(
+                "item replace block {} {} {} container.0 with minecraft:coal 64",
+                p.x, p.y, p.z
+            ),
+        );
+    }
+    // The chimney: a column from the firebox's south face up past the boiler.
+    for y in 0..6 {
+        set(host, dim, o, 0, y, 2, "fras:chimney[axis=y]");
+    }
+    // Water straight into the boiler's east face.
+    set(host, dim, o, 4, 1, 1, "fras:creative_water_source");
+    setting(host, level, o, [4, 1, 1], "c_rate", 500.0);
+    // Steam: up from the dome to y 6, then rails along z ±3 to the engines.
+    set(host, dim, o, 3, 4, 0, "fras:iron_pipe[down=true,up=true]");
+    set(host, dim, o, 3, 5, 0, "fras:iron_pipe[down=true,up=true]");
+    set(
+        host,
+        dim,
+        o,
+        3,
+        6,
+        0,
+        "fras:iron_pipe[down=true,north=true,south=true]",
+    );
+    for z in [1, 2, -1, -2] {
+        set(
+            host,
+            dim,
+            o,
+            3,
+            6,
+            z,
+            "fras:iron_pipe[north=true,south=true]",
+        );
+    }
+    set(
+        host,
+        dim,
+        o,
+        3,
+        6,
+        3,
+        "fras:iron_pipe[north=true,east=true]",
+    );
+    set(
+        host,
+        dim,
+        o,
+        3,
+        6,
+        -3,
+        "fras:iron_pipe[south=true,east=true]",
+    );
+    for x in 4..=12 {
+        let tee = x == 8 || x == 12;
+        let east = if x < 12 { ",east=true" } else { "" };
+        let to_cyl = |side: &str| {
+            if tee {
+                format!(",{side}=true")
+            } else {
+                String::new()
+            }
+        };
+        set(
+            host,
+            dim,
+            o,
+            x,
+            6,
+            3,
+            &format!("fras:iron_pipe[west=true{east}{}]", to_cyl("north")),
+        );
+        set(
+            host,
+            dim,
+            o,
+            x,
+            6,
+            -3,
+            &format!("fras:iron_pipe[west=true{east}{}]", to_cyl("south")),
+        );
+    }
+    // Two twin engines (hubs at x 8 and 12, turning about x), each on a
+    // 64 Nm load bank through an iron shaft.
+    for (hx, shaft, bank, facing) in [(8, 7, 6, "east"), (12, 13, 14, "west")] {
+        set(host, dim, o, hx, 6, 0, "fras:flywheel[axis=x]");
+        set(host, dim, o, hx, 6, 2, "fras:steam_cylinder[facing=north]");
+        set(host, dim, o, hx, 6, -2, "fras:steam_cylinder[facing=south]");
+        set(host, dim, o, shaft, 6, 0, "fras:iron_shaft[axis=x]");
+        set(
+            host,
+            dim,
+            o,
+            bank,
+            6,
+            0,
+            &format!("fras:load_bank[facing={facing}]"),
+        );
+        setting(host, level, o, [bank, 6, 0], "c_load", 64.0);
+    }
+    set(host, dim, o, 3, 1, 2, "fras:pressure_gauge[facing=south]");
+    format!(
+        "fras: boiler_house built: boiler at {} {} {}, firebox below its west half, chimney at {} {} {}.          Check: /fras dump {} {} {} part",
+        o.x,
+        o.y + 1,
+        o.z,
+        o.x,
+        o.y,
+        o.z + 2,
+        o.x,
         o.y,
         o.z
     )

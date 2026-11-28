@@ -32,6 +32,9 @@ it built and where:
   source) → belt → three-block trommel → chests under it for fines, mediums and oversize. Creative engines at
   64 RPM drive the belts (reversed, so the east-heading belts run east) and the machines' drives. Expect only
   dusts in the fines chest.
+- `boiler_house`: boilers spec 12, criterion 1: a 2×2×4 iron barrel on a 2×2×1 firebox full of coal, a
+  chimney column beside it, a creative water source on its east face and two twin engines on 64 Nm load
+  banks fed from its dome. Cap the chimney (a block on its top) to watch it smoke.
 - `test_engine`: one flywheel and steam cylinder on 4 bar creative steam, an iron shaft through a tachometer
   to a creative load bank at 32 Nm. Expect about 60 RPM (64 on the load alone, less about 2 Nm of drivetrain
   friction).
