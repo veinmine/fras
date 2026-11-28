@@ -87,7 +87,16 @@ pub fn tick(host: &mut dyn ServerHost, event: &mut BlockEntityTickEvent<'_>) {
     if event.entity.items.is_empty() {
         event.entity.items.resize(1, None);
     }
-    let holder = with_level(dim, |l| l.steam.works.firebox_holder(pos));
+    // Until the plant knows which firebox this block is in, it doesn't burn
+    // (blocks placed and filled in one tick would each take an item).
+    let (known, holder) = with_level(dim, |l| {
+        let w = &l.steam.works;
+        (w.contains(pos) && !w.pending(), w.firebox_holder(pos))
+    });
+    if !known {
+        *event.reply = BlockEntityTickReply::Unchanged;
+        return;
+    }
     if holder != pos {
         member_tick(dim, pos, holder, event);
         return;

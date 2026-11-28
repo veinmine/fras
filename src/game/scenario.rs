@@ -9,7 +9,8 @@
 //!   source at 4 bar, driving a load bank of 32 Nm through an iron shaft.
 //! - `boiler_house`: boilers spec 12, criterion 1: a 2×2×4 iron barrel on a
 //!   2×2×1 firebox full of coal with a chimney beside it, fed by a creative
-//!   water source, its dome piped to two twin engines on load banks.
+//!   water source, its dome piped to two twin engines on load banks, two
+//!   more domes with emergency valves at 5.5 bar.
 //!
 //! Blocks are set with commands (exact states, no placement rules), then
 //! the creative blocks get their settings.
@@ -274,6 +275,13 @@ fn boiler_house(host: &mut dyn ServerHost, level: LevelRef, dim: Dim, at: Pos) -
         ),
     );
     set(host, dim, o, 3, 3, 0, "fras:steam_dome");
+    // Two more domes with emergency valves at 5.5 bar: the engines on their
+    // loads don't take all 8000 kW's steam.
+    for x in [1, 2] {
+        set(host, dim, o, x, 3, 1, "fras:steam_dome");
+        set(host, dim, o, x, 4, 1, "fras:emergency_valve[facing=down]");
+        setting(host, level, o, [x, 4, 1], "set", 5.5);
+    }
     // The firebox under its west half, its door west; coal in every block.
     for (x, z) in [(0, 0), (1, 0), (0, 1), (1, 1)] {
         set(host, dim, o, x, 0, z, "fras:firebox[facing=west]");

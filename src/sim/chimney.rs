@@ -62,7 +62,10 @@ pub fn find(
         let Some(axis) = piece(p) else { continue };
         let column = axis == Axis::Y;
         if column {
-            if open(p) {
+            // Only the top of a column lets the smoke out (the game's
+            // heightmap may not count chimney blocks).
+            let top = piece(p.offset(Dir::Up)) != Some(Axis::Y);
+            if top && open(p) {
                 return Chimney::Open { height, top: p };
             }
             if highest.is_none_or(|h| (p.y, std::cmp::Reverse(p)) > (h.y, std::cmp::Reverse(h))) {
@@ -201,6 +204,25 @@ mod tests {
         assert_eq!(
             side.find(&one(), Dir::North),
             Chimney::Blocked(Pos::new(0, 2, 0))
+        );
+    }
+
+    /// The game's heightmap doesn't count chimney blocks: the column still
+    /// reports its full height and its real top.
+    #[test]
+    fn open_ignoring_chimney_blocks() {
+        let mut pieces = BTreeMap::new();
+        for y in 1..=6 {
+            pieces.insert(Pos::new(0, y, 0), Axis::Y);
+        }
+        let piece = |p: Pos| pieces.get(&p).copied();
+        let open = |_: Pos| true;
+        assert_eq!(
+            find(&one(), Dir::North, &piece, &open),
+            Chimney::Open {
+                height: 6,
+                top: Pos::new(0, 6, 0)
+            }
         );
     }
 
