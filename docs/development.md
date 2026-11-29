@@ -161,7 +161,6 @@ The spec is `specs/boilers.md`; its exit criteria are in section 12.
 | "Darkness-like" reduced vision in the smoke (5.2) | Vanilla Darkness, 3 s, refreshed every second for players within the cloud's radius | The closest vanilla effect, with no damage. |
 | Flat boilers: boxy, flat riveted panels, the same bands (2.2) | The shell loader draws them without rounded edges, with the same textures (a `flat` block state) | |
 | Creative firebox (not in the spec) | Always one block; its set heat goes in as it is (no ×2 per block, economy or chimney); may heat a boiler of any size | It is a testing tool: what you set is what the boiler gets. |
-| A firebox at most half its boiler (3.2) | As written, so a 1-block boiler takes no firebox (half of 1 rounds down to 0) | Follows the spec; flagged for review. |
 
 ## Testing in a game
 

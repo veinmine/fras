@@ -29,9 +29,10 @@ pub fn check(group: &Group) -> Result<Cuboid, Refusal> {
     }
 }
 
-/// The most firebox blocks a boiler of `n` blocks takes.
+/// The most firebox blocks a boiler of `n` blocks takes: half, but at least
+/// one, so a 1-block boiler takes a 1-block firebox.
 pub fn max_blocks(n: usize) -> usize {
-    (n as f64 * MAX_SHARE).floor() as usize
+    ((n as f64 * MAX_SHARE).floor() as usize).max(n.min(1))
 }
 
 /// Why a formed firebox heats nothing (spec 3.2).
@@ -192,7 +193,21 @@ mod tests {
         );
         assert_eq!(max_blocks(16), 8);
         assert_eq!(max_blocks(4), 2);
-        assert_eq!(max_blocks(1), 0);
+        assert_eq!(max_blocks(1), 1);
+        assert_eq!(max_blocks(3), 1);
+        assert_eq!(max_blocks(0), 0);
+        // A 1-block firebox heats a 1-block boiler; a 2-block one doesn't.
+        let tiny = cub(Pos::new(0, 1, 0), [1, 1, 1]);
+        let one = cub(Pos::new(0, 0, 0), [1, 1, 1]);
+        assert_eq!(pair(&[one], &[tiny]), vec![Ok(0)]);
+        let pair2 = cub(Pos::new(0, 0, 0), [1, 1, 2]);
+        assert_eq!(
+            pair(&[pair2], &[tiny]),
+            vec![Err(Idle::TooBig {
+                blocks: 2,
+                takes: 1
+            })]
+        );
     }
 
     #[test]

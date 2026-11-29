@@ -80,7 +80,8 @@ reaches the cap at about 6.3 bar.
   touching two boilers, or a second firebox on a boiler, heats nothing; the wrench says why ("Touches two boilers:
   a firebox heats one", "This boiler already has a firebox at 12 64 -30"). Which one wins on a boiler is decided by
   position (the lowest, then by X, then by Z), so the result doesn't depend on placement order.
-- **Size cap:** a firebox may be at most **half its boiler's block count** *(tune)*. A bigger one still forms but
+- **Size cap:** a firebox may be at most **half its boiler's block count** *(tune)*, rounded down but never
+  below one block, so a 1-block boiler takes a 1-block firebox. A bigger one still forms but
   heats nothing ("Too big for this boiler: 6 blocks, this boiler takes 4").
 
 ### 3.3 Heat and fuel

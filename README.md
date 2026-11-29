@@ -38,7 +38,7 @@ machines), each with a screen (shift-click the buttons for big steps):
 | Block | What it does |
 | --- | --- |
 | Boilers | Round when the two short sides are equal (1×1×n, 2×2×n): full rating (copper 4, iron 6 bar). Flat ones (1×2×4, 2×2×1) are rated two thirds (2.7 / 4 bar) and draw as boxy tanks. Iron boilers up to 16 blocks. |
-| Firebox | Firebox blocks touching in a box (no side longer than twice the shortest, up to 12 blocks) burn as one fire, under or beside one boiler's bottom layer. Each block gives twice a 0.4 firebox (2000 kW on coal) and burns twice as fast. At most half its boiler's block count; a second firebox on a boiler heats nothing. One fuel slot per block; hoppers fill any block. |
+| Firebox | Firebox blocks touching in a box (no side longer than twice the shortest, up to 12 blocks) burn as one fire, under or beside one boiler's bottom layer. Each block gives twice a 0.4 firebox (2000 kW on coal) and burns twice as fast. At most half its boiler's block count (but one block always fits); a second firebox on a boiler heats nothing. One fuel slot per block; hoppers fill any block. |
 | Economy | Boiler blocks per firebox block set the steam per fuel item: 75% at 2, 100% at 4, 120% at 8, up to 150%. |
 | Chimney | 6 bricks make 4. Upright as a column, on its side as a flue (up to 4 blocks sideways, with turns). From any face of a firebox but its door to a column top under open sky. Without one (or capped) the firebox smokes: half the heat, and a cloud that darkens players' sight. Smoke rises from the top: black for coal, grey for wood. |
 | Bellows | One counts per two firebox blocks. |
