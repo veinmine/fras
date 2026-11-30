@@ -80,9 +80,9 @@
      "res": "fras:block/brass/brass",
      "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/brass.png"
     },
-    "trim": {
-     "res": "fras:block/brass/trim",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/trim.png"
+    "brass_rivets": {
+     "res": "fras:block/brass/brass_rivets",
+     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/brass_rivets.png"
     }
    },
    "elements": [
@@ -120,11 +120,11 @@
       4.5
      ],
      "faces": {
-      "north": "trim",
-      "east": "trim",
-      "west": "trim",
-      "up": "trim",
-      "down": "trim"
+      "north": "brass_rivets",
+      "east": "brass_rivets",
+      "west": "brass_rivets",
+      "up": "brass_rivets",
+      "down": "brass_rivets"
      }
     }
    ],

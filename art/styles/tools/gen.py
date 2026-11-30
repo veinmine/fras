@@ -344,7 +344,7 @@ def brass():
     b["copper_pipe/arm"] = [E("tube", (6, 6, 0), (10, 10, 6), "copper", skip=("north", "south"))]
     b["copper_pipe/cap"] = [
         E("flange", (4.5, 4.5, 4.5), (11.5, 11.5, 6), "brass"),
-        E("plug", (6.25, 6.25, 3.75), (9.75, 9.75, 4.5), "trim", skip=("south",)),
+        E("plug", (6.25, 6.25, 3.75), (9.75, 9.75, 4.5), "brass_rivets", skip=("south",)),
     ]
     b["copper_pipe/collar"] = [
         E("flange", (4.5, 4.5, 0), (11.5, 11.5, 1.5), "brass"),
