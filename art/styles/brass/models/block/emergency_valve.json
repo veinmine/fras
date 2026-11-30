@@ -4,7 +4,6 @@
   "band": "fras:block/brass/trim_rivets",
   "brass": "fras:block/brass/brass",
   "brass_rivets": "fras:block/brass/brass_rivets",
-  "copper": "fras:block/brass/copper",
   "particle": "fras:block/brass/brass_rivets"
  },
  "elements": [
@@ -27,7 +26,7 @@
       10.5,
       4
      ],
-     "texture": "#copper"
+     "texture": "#brass"
     },
     "east": {
      "uv": [
@@ -36,7 +35,7 @@
       10.5,
       4
      ],
-     "texture": "#copper"
+     "texture": "#brass"
     },
     "south": {
      "uv": [
@@ -45,7 +44,7 @@
       10.5,
       4
      ],
-     "texture": "#copper"
+     "texture": "#brass"
     },
     "west": {
      "uv": [
@@ -54,7 +53,7 @@
       10.5,
       4
      ],
-     "texture": "#copper"
+     "texture": "#brass"
     },
     "up": {
      "uv": [
@@ -63,7 +62,7 @@
       10.5,
       10.5
      ],
-     "texture": "#copper"
+     "texture": "#brass"
     }
    }
   },

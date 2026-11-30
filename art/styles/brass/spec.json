@@ -1519,51 +1519,47 @@
     "brass": {
      "res": "fras:block/brass/brass",
      "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/brass.png"
-    },
-    "copper": {
-     "res": "fras:block/brass/copper",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/copper.png"
     }
    },
    "elements": [
     {
      "name": "pipe_low",
      "from": [
-      6,
+      5.5,
       0,
-      6
+      5.5
      ],
      "to": [
-      10,
+      10.5,
       3,
-      10
+      10.5
      ],
      "faces": {
-      "north": "copper",
-      "south": "copper",
-      "east": "copper",
-      "west": "copper",
-      "down": "copper"
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "down": "brass"
      }
     },
     {
      "name": "pipe_high",
      "from": [
-      6,
+      5.5,
       13,
-      6
+      5.5
      ],
      "to": [
-      10,
+      10.5,
       16,
-      10
+      10.5
      ],
      "faces": {
-      "north": "copper",
-      "south": "copper",
-      "east": "copper",
-      "west": "copper",
-      "up": "copper"
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass"
      }
     },
     {
@@ -2229,10 +2225,6 @@
     "brass_rivets": {
      "res": "fras:block/brass/brass_rivets",
      "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/brass_rivets.png"
-    },
-    "copper": {
-     "res": "fras:block/brass/copper",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/copper.png"
     }
    },
    "elements": [
@@ -2249,11 +2241,11 @@
       10.5
      ],
      "faces": {
-      "north": "copper",
-      "south": "copper",
-      "east": "copper",
-      "west": "copper",
-      "up": "copper"
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass"
      }
     },
     {
@@ -2399,10 +2391,6 @@
     "brass_rivets": {
      "res": "fras:block/brass/brass_rivets",
      "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/brass_rivets.png"
-    },
-    "copper": {
-     "res": "fras:block/brass/copper",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/copper.png"
     }
    },
    "elements": [
@@ -2419,11 +2407,11 @@
       10.5
      ],
      "faces": {
-      "north": "copper",
-      "south": "copper",
-      "east": "copper",
-      "west": "copper",
-      "up": "copper"
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass"
      }
     },
     {
@@ -2882,10 +2870,6 @@
      "res": "fras:block/brass/brass",
      "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/brass.png"
     },
-    "copper": {
-     "res": "fras:block/brass/copper",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/copper.png"
-    },
     "redstone": {
      "res": "minecraft:block/redstone_block",
      "file": "/home/zyla/.local/share/horizon-launcher/versions/nightly-2026-11-22-f1bb66f/.local/horizon-client/26.3/assets/minecraft/textures/block/redstone_block.png"
@@ -2895,41 +2879,41 @@
     {
      "name": "pipe_low",
      "from": [
-      6,
+      5.5,
       0,
-      6
+      5.5
      ],
      "to": [
-      10,
+      10.5,
       3,
-      10
+      10.5
      ],
      "faces": {
-      "north": "copper",
-      "south": "copper",
-      "east": "copper",
-      "west": "copper",
-      "down": "copper"
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "down": "brass"
      }
     },
     {
      "name": "pipe_high",
      "from": [
-      6,
+      5.5,
       13,
-      6
+      5.5
      ],
      "to": [
-      10,
+      10.5,
       16,
-      10
+      10.5
      ],
      "faces": {
-      "north": "copper",
-      "south": "copper",
-      "east": "copper",
-      "west": "copper",
-      "up": "copper"
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass"
      }
     },
     {

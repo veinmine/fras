@@ -199,7 +199,7 @@ def blocks(E):
     # a weighted lever below (emergency) or a plain cap (release).
     def valve(cap):
         return [
-            E("pipe", (5.5, 12, 5.5), (10.5, 16, 10.5), "copper", skip=("down",)),
+            E("pipe", (5.5, 12, 5.5), (10.5, 16, 10.5), "brass", skip=("down",)),
             E("flange", (4.5, 12, 4.5), (11.5, 13.5, 11.5), "brass"),
             E("body", (4, 5, 4), (12, 12, 12), "brass_rivets"),
             E("bonnet", (5, 2.5, 5), (11, 5, 11), cap, skip=("up",)),
@@ -234,8 +234,8 @@ def blocks(E):
     # Redstone valve and governor: the brass valve body on copper pipes; the
     # redstone valve's signal face east, the governor's spindle sockets east/west.
     b["redstone_valve"] = [
-        E("pipe_low", (6, 0, 6), (10, 3, 10), "copper", skip=("up",)),
-        E("pipe_high", (6, 13, 6), (10, 16, 10), "copper", skip=("down",)),
+        E("pipe_low", (5.5, 0, 5.5), (10.5, 3, 10.5), "brass", skip=("up",)),
+        E("pipe_high", (5.5, 13, 5.5), (10.5, 16, 10.5), "brass", skip=("down",)),
         E("flange_low", (4.5, 3, 4.5), (11.5, 4.5, 11.5), "brass"),
         E("flange_high", (4.5, 11.5, 4.5), (11.5, 13, 11.5), "brass"),
         E("body", (4.5, 4.5, 4.5), (11.5, 11.5, 11.5), "band", east="redstone", skip=("up", "down")),

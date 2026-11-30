@@ -418,8 +418,8 @@ def brass():
         E("output", (4, 4, 10.5), (12, 12, 16), "brass", skip=("north",)),
     ]
     b["manual_valve"] = [
-        E("pipe_low", (6, 0, 6), (10, 3, 10), "copper", skip=("up",)),
-        E("pipe_high", (6, 13, 6), (10, 16, 10), "copper", skip=("down",)),
+        E("pipe_low", (5.5, 0, 5.5), (10.5, 3, 10.5), "brass", skip=("up",)),
+        E("pipe_high", (5.5, 13, 5.5), (10.5, 16, 10.5), "brass", skip=("down",)),
         E("flange_low", (4.5, 3, 4.5), (11, 4.5, 11.5), "brass"),
         E("flange_high", (4.5, 11.5, 4.5), (11, 13, 11.5), "brass"),
         E("body", (5, 4.5, 5), (10.75, 11.5, 11), "brass", skip=("up", "down")),
