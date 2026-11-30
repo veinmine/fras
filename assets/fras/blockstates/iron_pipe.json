@@ -145,99 +145,22 @@
         "OR": [
           {
             "down": "true",
-            "up": "false",
-            "rust": "clean"
-          },
-          {
             "north": "true",
-            "south": "false",
-            "down": "true",
             "rust": "clean"
           },
           {
+            "down": "true",
             "south": "true",
-            "north": "false",
-            "down": "true",
             "rust": "clean"
           },
           {
+            "down": "true",
             "west": "true",
-            "east": "false",
-            "down": "true",
             "rust": "clean"
           },
           {
+            "down": "true",
             "east": "true",
-            "west": "false",
-            "down": "true",
-            "rust": "clean"
-          },
-          {
-            "north": "true",
-            "east": "true",
-            "down": "true",
-            "rust": "clean"
-          },
-          {
-            "north": "true",
-            "west": "true",
-            "down": "true",
-            "rust": "clean"
-          },
-          {
-            "south": "true",
-            "east": "true",
-            "down": "true",
-            "rust": "clean"
-          },
-          {
-            "south": "true",
-            "west": "true",
-            "down": "true",
-            "rust": "clean"
-          },
-          {
-            "north": "true",
-            "up": "true",
-            "down": "true",
-            "rust": "clean"
-          },
-          {
-            "north": "true",
-            "down": "true",
-            "rust": "clean"
-          },
-          {
-            "south": "true",
-            "up": "true",
-            "down": "true",
-            "rust": "clean"
-          },
-          {
-            "south": "true",
-            "down": "true",
-            "rust": "clean"
-          },
-          {
-            "east": "true",
-            "up": "true",
-            "down": "true",
-            "rust": "clean"
-          },
-          {
-            "east": "true",
-            "down": "true",
-            "rust": "clean"
-          },
-          {
-            "west": "true",
-            "up": "true",
-            "down": "true",
-            "rust": "clean"
-          },
-          {
-            "west": "true",
-            "down": "true",
             "rust": "clean"
           }
         ]
@@ -252,99 +175,22 @@
         "OR": [
           {
             "down": "true",
-            "up": "false",
-            "rust": "spotty"
-          },
-          {
             "north": "true",
-            "south": "false",
-            "down": "true",
             "rust": "spotty"
           },
           {
+            "down": "true",
             "south": "true",
-            "north": "false",
-            "down": "true",
             "rust": "spotty"
           },
           {
+            "down": "true",
             "west": "true",
-            "east": "false",
-            "down": "true",
             "rust": "spotty"
           },
           {
+            "down": "true",
             "east": "true",
-            "west": "false",
-            "down": "true",
-            "rust": "spotty"
-          },
-          {
-            "north": "true",
-            "east": "true",
-            "down": "true",
-            "rust": "spotty"
-          },
-          {
-            "north": "true",
-            "west": "true",
-            "down": "true",
-            "rust": "spotty"
-          },
-          {
-            "south": "true",
-            "east": "true",
-            "down": "true",
-            "rust": "spotty"
-          },
-          {
-            "south": "true",
-            "west": "true",
-            "down": "true",
-            "rust": "spotty"
-          },
-          {
-            "north": "true",
-            "up": "true",
-            "down": "true",
-            "rust": "spotty"
-          },
-          {
-            "north": "true",
-            "down": "true",
-            "rust": "spotty"
-          },
-          {
-            "south": "true",
-            "up": "true",
-            "down": "true",
-            "rust": "spotty"
-          },
-          {
-            "south": "true",
-            "down": "true",
-            "rust": "spotty"
-          },
-          {
-            "east": "true",
-            "up": "true",
-            "down": "true",
-            "rust": "spotty"
-          },
-          {
-            "east": "true",
-            "down": "true",
-            "rust": "spotty"
-          },
-          {
-            "west": "true",
-            "up": "true",
-            "down": "true",
-            "rust": "spotty"
-          },
-          {
-            "west": "true",
-            "down": "true",
             "rust": "spotty"
           }
         ]
@@ -359,99 +205,22 @@
         "OR": [
           {
             "down": "true",
-            "up": "false",
-            "rust": "rusty"
-          },
-          {
             "north": "true",
-            "south": "false",
-            "down": "true",
             "rust": "rusty"
           },
           {
+            "down": "true",
             "south": "true",
-            "north": "false",
-            "down": "true",
             "rust": "rusty"
           },
           {
+            "down": "true",
             "west": "true",
-            "east": "false",
-            "down": "true",
             "rust": "rusty"
           },
           {
+            "down": "true",
             "east": "true",
-            "west": "false",
-            "down": "true",
-            "rust": "rusty"
-          },
-          {
-            "north": "true",
-            "east": "true",
-            "down": "true",
-            "rust": "rusty"
-          },
-          {
-            "north": "true",
-            "west": "true",
-            "down": "true",
-            "rust": "rusty"
-          },
-          {
-            "south": "true",
-            "east": "true",
-            "down": "true",
-            "rust": "rusty"
-          },
-          {
-            "south": "true",
-            "west": "true",
-            "down": "true",
-            "rust": "rusty"
-          },
-          {
-            "north": "true",
-            "up": "true",
-            "down": "true",
-            "rust": "rusty"
-          },
-          {
-            "north": "true",
-            "down": "true",
-            "rust": "rusty"
-          },
-          {
-            "south": "true",
-            "up": "true",
-            "down": "true",
-            "rust": "rusty"
-          },
-          {
-            "south": "true",
-            "down": "true",
-            "rust": "rusty"
-          },
-          {
-            "east": "true",
-            "up": "true",
-            "down": "true",
-            "rust": "rusty"
-          },
-          {
-            "east": "true",
-            "down": "true",
-            "rust": "rusty"
-          },
-          {
-            "west": "true",
-            "up": "true",
-            "down": "true",
-            "rust": "rusty"
-          },
-          {
-            "west": "true",
-            "down": "true",
             "rust": "rusty"
           }
         ]
@@ -466,99 +235,22 @@
         "OR": [
           {
             "down": "true",
-            "up": "false",
-            "rust": "leaking"
-          },
-          {
             "north": "true",
-            "south": "false",
-            "down": "true",
             "rust": "leaking"
           },
           {
+            "down": "true",
             "south": "true",
-            "north": "false",
-            "down": "true",
             "rust": "leaking"
           },
           {
+            "down": "true",
             "west": "true",
-            "east": "false",
-            "down": "true",
             "rust": "leaking"
           },
           {
+            "down": "true",
             "east": "true",
-            "west": "false",
-            "down": "true",
-            "rust": "leaking"
-          },
-          {
-            "north": "true",
-            "east": "true",
-            "down": "true",
-            "rust": "leaking"
-          },
-          {
-            "north": "true",
-            "west": "true",
-            "down": "true",
-            "rust": "leaking"
-          },
-          {
-            "south": "true",
-            "east": "true",
-            "down": "true",
-            "rust": "leaking"
-          },
-          {
-            "south": "true",
-            "west": "true",
-            "down": "true",
-            "rust": "leaking"
-          },
-          {
-            "north": "true",
-            "up": "true",
-            "down": "true",
-            "rust": "leaking"
-          },
-          {
-            "north": "true",
-            "down": "true",
-            "rust": "leaking"
-          },
-          {
-            "south": "true",
-            "up": "true",
-            "down": "true",
-            "rust": "leaking"
-          },
-          {
-            "south": "true",
-            "down": "true",
-            "rust": "leaking"
-          },
-          {
-            "east": "true",
-            "up": "true",
-            "down": "true",
-            "rust": "leaking"
-          },
-          {
-            "east": "true",
-            "down": "true",
-            "rust": "leaking"
-          },
-          {
-            "west": "true",
-            "up": "true",
-            "down": "true",
-            "rust": "leaking"
-          },
-          {
-            "west": "true",
-            "down": "true",
             "rust": "leaking"
           }
         ]
@@ -573,105 +265,103 @@
         "OR": [
           {
             "down": "true",
-            "up": "false",
-            "rust": "painted"
-          },
-          {
             "north": "true",
-            "south": "false",
-            "down": "true",
             "rust": "painted"
           },
           {
+            "down": "true",
             "south": "true",
-            "north": "false",
-            "down": "true",
             "rust": "painted"
           },
           {
+            "down": "true",
             "west": "true",
-            "east": "false",
-            "down": "true",
             "rust": "painted"
           },
           {
+            "down": "true",
             "east": "true",
-            "west": "false",
-            "down": "true",
-            "rust": "painted"
-          },
-          {
-            "north": "true",
-            "east": "true",
-            "down": "true",
-            "rust": "painted"
-          },
-          {
-            "north": "true",
-            "west": "true",
-            "down": "true",
-            "rust": "painted"
-          },
-          {
-            "south": "true",
-            "east": "true",
-            "down": "true",
-            "rust": "painted"
-          },
-          {
-            "south": "true",
-            "west": "true",
-            "down": "true",
-            "rust": "painted"
-          },
-          {
-            "north": "true",
-            "up": "true",
-            "down": "true",
-            "rust": "painted"
-          },
-          {
-            "north": "true",
-            "down": "true",
-            "rust": "painted"
-          },
-          {
-            "south": "true",
-            "up": "true",
-            "down": "true",
-            "rust": "painted"
-          },
-          {
-            "south": "true",
-            "down": "true",
-            "rust": "painted"
-          },
-          {
-            "east": "true",
-            "up": "true",
-            "down": "true",
-            "rust": "painted"
-          },
-          {
-            "east": "true",
-            "down": "true",
-            "rust": "painted"
-          },
-          {
-            "west": "true",
-            "up": "true",
-            "down": "true",
-            "rust": "painted"
-          },
-          {
-            "west": "true",
-            "down": "true",
             "rust": "painted"
           }
         ]
       },
       "apply": {
         "model": "fras:block/iron_pipe/collar_rust_painted",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "down": "false",
+        "up": "true",
+        "north": "false",
+        "south": "false",
+        "west": "false",
+        "east": "false",
+        "rust": "clean"
+      },
+      "apply": {
+        "model": "fras:block/iron_pipe/cap",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "down": "false",
+        "up": "true",
+        "north": "false",
+        "south": "false",
+        "west": "false",
+        "east": "false",
+        "rust": "spotty"
+      },
+      "apply": {
+        "model": "fras:block/iron_pipe/cap_rust_spotty",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "down": "false",
+        "up": "true",
+        "north": "false",
+        "south": "false",
+        "west": "false",
+        "east": "false",
+        "rust": "rusty"
+      },
+      "apply": {
+        "model": "fras:block/iron_pipe/cap_rust_rusty",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "down": "false",
+        "up": "true",
+        "north": "false",
+        "south": "false",
+        "west": "false",
+        "east": "false",
+        "rust": "leaking"
+      },
+      "apply": {
+        "model": "fras:block/iron_pipe/cap_rust_leaking",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "down": "false",
+        "up": "true",
+        "north": "false",
+        "south": "false",
+        "west": "false",
+        "east": "false",
+        "rust": "painted"
+      },
+      "apply": {
+        "model": "fras:block/iron_pipe/cap_rust_painted",
         "x": 90
       }
     },
@@ -730,99 +420,22 @@
         "OR": [
           {
             "up": "true",
-            "down": "false",
-            "rust": "clean"
-          },
-          {
             "north": "true",
-            "south": "false",
-            "up": "true",
             "rust": "clean"
           },
           {
+            "up": "true",
             "south": "true",
-            "north": "false",
-            "up": "true",
             "rust": "clean"
           },
           {
+            "up": "true",
             "west": "true",
-            "east": "false",
-            "up": "true",
             "rust": "clean"
           },
           {
+            "up": "true",
             "east": "true",
-            "west": "false",
-            "up": "true",
-            "rust": "clean"
-          },
-          {
-            "north": "true",
-            "east": "true",
-            "up": "true",
-            "rust": "clean"
-          },
-          {
-            "north": "true",
-            "west": "true",
-            "up": "true",
-            "rust": "clean"
-          },
-          {
-            "south": "true",
-            "east": "true",
-            "up": "true",
-            "rust": "clean"
-          },
-          {
-            "south": "true",
-            "west": "true",
-            "up": "true",
-            "rust": "clean"
-          },
-          {
-            "north": "true",
-            "up": "true",
-            "rust": "clean"
-          },
-          {
-            "north": "true",
-            "down": "true",
-            "up": "true",
-            "rust": "clean"
-          },
-          {
-            "south": "true",
-            "up": "true",
-            "rust": "clean"
-          },
-          {
-            "south": "true",
-            "down": "true",
-            "up": "true",
-            "rust": "clean"
-          },
-          {
-            "east": "true",
-            "up": "true",
-            "rust": "clean"
-          },
-          {
-            "east": "true",
-            "down": "true",
-            "up": "true",
-            "rust": "clean"
-          },
-          {
-            "west": "true",
-            "up": "true",
-            "rust": "clean"
-          },
-          {
-            "west": "true",
-            "down": "true",
-            "up": "true",
             "rust": "clean"
           }
         ]
@@ -837,99 +450,22 @@
         "OR": [
           {
             "up": "true",
-            "down": "false",
-            "rust": "spotty"
-          },
-          {
             "north": "true",
-            "south": "false",
-            "up": "true",
             "rust": "spotty"
           },
           {
+            "up": "true",
             "south": "true",
-            "north": "false",
-            "up": "true",
             "rust": "spotty"
           },
           {
+            "up": "true",
             "west": "true",
-            "east": "false",
-            "up": "true",
             "rust": "spotty"
           },
           {
+            "up": "true",
             "east": "true",
-            "west": "false",
-            "up": "true",
-            "rust": "spotty"
-          },
-          {
-            "north": "true",
-            "east": "true",
-            "up": "true",
-            "rust": "spotty"
-          },
-          {
-            "north": "true",
-            "west": "true",
-            "up": "true",
-            "rust": "spotty"
-          },
-          {
-            "south": "true",
-            "east": "true",
-            "up": "true",
-            "rust": "spotty"
-          },
-          {
-            "south": "true",
-            "west": "true",
-            "up": "true",
-            "rust": "spotty"
-          },
-          {
-            "north": "true",
-            "up": "true",
-            "rust": "spotty"
-          },
-          {
-            "north": "true",
-            "down": "true",
-            "up": "true",
-            "rust": "spotty"
-          },
-          {
-            "south": "true",
-            "up": "true",
-            "rust": "spotty"
-          },
-          {
-            "south": "true",
-            "down": "true",
-            "up": "true",
-            "rust": "spotty"
-          },
-          {
-            "east": "true",
-            "up": "true",
-            "rust": "spotty"
-          },
-          {
-            "east": "true",
-            "down": "true",
-            "up": "true",
-            "rust": "spotty"
-          },
-          {
-            "west": "true",
-            "up": "true",
-            "rust": "spotty"
-          },
-          {
-            "west": "true",
-            "down": "true",
-            "up": "true",
             "rust": "spotty"
           }
         ]
@@ -944,99 +480,22 @@
         "OR": [
           {
             "up": "true",
-            "down": "false",
-            "rust": "rusty"
-          },
-          {
             "north": "true",
-            "south": "false",
-            "up": "true",
             "rust": "rusty"
           },
           {
+            "up": "true",
             "south": "true",
-            "north": "false",
-            "up": "true",
             "rust": "rusty"
           },
           {
+            "up": "true",
             "west": "true",
-            "east": "false",
-            "up": "true",
             "rust": "rusty"
           },
           {
+            "up": "true",
             "east": "true",
-            "west": "false",
-            "up": "true",
-            "rust": "rusty"
-          },
-          {
-            "north": "true",
-            "east": "true",
-            "up": "true",
-            "rust": "rusty"
-          },
-          {
-            "north": "true",
-            "west": "true",
-            "up": "true",
-            "rust": "rusty"
-          },
-          {
-            "south": "true",
-            "east": "true",
-            "up": "true",
-            "rust": "rusty"
-          },
-          {
-            "south": "true",
-            "west": "true",
-            "up": "true",
-            "rust": "rusty"
-          },
-          {
-            "north": "true",
-            "up": "true",
-            "rust": "rusty"
-          },
-          {
-            "north": "true",
-            "down": "true",
-            "up": "true",
-            "rust": "rusty"
-          },
-          {
-            "south": "true",
-            "up": "true",
-            "rust": "rusty"
-          },
-          {
-            "south": "true",
-            "down": "true",
-            "up": "true",
-            "rust": "rusty"
-          },
-          {
-            "east": "true",
-            "up": "true",
-            "rust": "rusty"
-          },
-          {
-            "east": "true",
-            "down": "true",
-            "up": "true",
-            "rust": "rusty"
-          },
-          {
-            "west": "true",
-            "up": "true",
-            "rust": "rusty"
-          },
-          {
-            "west": "true",
-            "down": "true",
-            "up": "true",
             "rust": "rusty"
           }
         ]
@@ -1051,99 +510,22 @@
         "OR": [
           {
             "up": "true",
-            "down": "false",
-            "rust": "leaking"
-          },
-          {
             "north": "true",
-            "south": "false",
-            "up": "true",
             "rust": "leaking"
           },
           {
+            "up": "true",
             "south": "true",
-            "north": "false",
-            "up": "true",
             "rust": "leaking"
           },
           {
+            "up": "true",
             "west": "true",
-            "east": "false",
-            "up": "true",
             "rust": "leaking"
           },
           {
+            "up": "true",
             "east": "true",
-            "west": "false",
-            "up": "true",
-            "rust": "leaking"
-          },
-          {
-            "north": "true",
-            "east": "true",
-            "up": "true",
-            "rust": "leaking"
-          },
-          {
-            "north": "true",
-            "west": "true",
-            "up": "true",
-            "rust": "leaking"
-          },
-          {
-            "south": "true",
-            "east": "true",
-            "up": "true",
-            "rust": "leaking"
-          },
-          {
-            "south": "true",
-            "west": "true",
-            "up": "true",
-            "rust": "leaking"
-          },
-          {
-            "north": "true",
-            "up": "true",
-            "rust": "leaking"
-          },
-          {
-            "north": "true",
-            "down": "true",
-            "up": "true",
-            "rust": "leaking"
-          },
-          {
-            "south": "true",
-            "up": "true",
-            "rust": "leaking"
-          },
-          {
-            "south": "true",
-            "down": "true",
-            "up": "true",
-            "rust": "leaking"
-          },
-          {
-            "east": "true",
-            "up": "true",
-            "rust": "leaking"
-          },
-          {
-            "east": "true",
-            "down": "true",
-            "up": "true",
-            "rust": "leaking"
-          },
-          {
-            "west": "true",
-            "up": "true",
-            "rust": "leaking"
-          },
-          {
-            "west": "true",
-            "down": "true",
-            "up": "true",
             "rust": "leaking"
           }
         ]
@@ -1158,105 +540,103 @@
         "OR": [
           {
             "up": "true",
-            "down": "false",
-            "rust": "painted"
-          },
-          {
             "north": "true",
-            "south": "false",
-            "up": "true",
             "rust": "painted"
           },
           {
+            "up": "true",
             "south": "true",
-            "north": "false",
-            "up": "true",
             "rust": "painted"
           },
           {
+            "up": "true",
             "west": "true",
-            "east": "false",
-            "up": "true",
             "rust": "painted"
           },
           {
+            "up": "true",
             "east": "true",
-            "west": "false",
-            "up": "true",
-            "rust": "painted"
-          },
-          {
-            "north": "true",
-            "east": "true",
-            "up": "true",
-            "rust": "painted"
-          },
-          {
-            "north": "true",
-            "west": "true",
-            "up": "true",
-            "rust": "painted"
-          },
-          {
-            "south": "true",
-            "east": "true",
-            "up": "true",
-            "rust": "painted"
-          },
-          {
-            "south": "true",
-            "west": "true",
-            "up": "true",
-            "rust": "painted"
-          },
-          {
-            "north": "true",
-            "up": "true",
-            "rust": "painted"
-          },
-          {
-            "north": "true",
-            "down": "true",
-            "up": "true",
-            "rust": "painted"
-          },
-          {
-            "south": "true",
-            "up": "true",
-            "rust": "painted"
-          },
-          {
-            "south": "true",
-            "down": "true",
-            "up": "true",
-            "rust": "painted"
-          },
-          {
-            "east": "true",
-            "up": "true",
-            "rust": "painted"
-          },
-          {
-            "east": "true",
-            "down": "true",
-            "up": "true",
-            "rust": "painted"
-          },
-          {
-            "west": "true",
-            "up": "true",
-            "rust": "painted"
-          },
-          {
-            "west": "true",
-            "down": "true",
-            "up": "true",
             "rust": "painted"
           }
         ]
       },
       "apply": {
         "model": "fras:block/iron_pipe/collar_rust_painted",
+        "x": 270
+      }
+    },
+    {
+      "when": {
+        "up": "false",
+        "down": "true",
+        "north": "false",
+        "south": "false",
+        "west": "false",
+        "east": "false",
+        "rust": "clean"
+      },
+      "apply": {
+        "model": "fras:block/iron_pipe/cap",
+        "x": 270
+      }
+    },
+    {
+      "when": {
+        "up": "false",
+        "down": "true",
+        "north": "false",
+        "south": "false",
+        "west": "false",
+        "east": "false",
+        "rust": "spotty"
+      },
+      "apply": {
+        "model": "fras:block/iron_pipe/cap_rust_spotty",
+        "x": 270
+      }
+    },
+    {
+      "when": {
+        "up": "false",
+        "down": "true",
+        "north": "false",
+        "south": "false",
+        "west": "false",
+        "east": "false",
+        "rust": "rusty"
+      },
+      "apply": {
+        "model": "fras:block/iron_pipe/cap_rust_rusty",
+        "x": 270
+      }
+    },
+    {
+      "when": {
+        "up": "false",
+        "down": "true",
+        "north": "false",
+        "south": "false",
+        "west": "false",
+        "east": "false",
+        "rust": "leaking"
+      },
+      "apply": {
+        "model": "fras:block/iron_pipe/cap_rust_leaking",
+        "x": 270
+      }
+    },
+    {
+      "when": {
+        "up": "false",
+        "down": "true",
+        "north": "false",
+        "south": "false",
+        "west": "false",
+        "east": "false",
+        "rust": "painted"
+      },
+      "apply": {
+        "model": "fras:block/iron_pipe/cap_rust_painted",
         "x": 270
       }
     },
@@ -1309,54 +689,8 @@
       "when": {
         "OR": [
           {
+            "north": "true",
             "down": "true",
-            "up": "false",
-            "north": "true",
-            "rust": "clean"
-          },
-          {
-            "up": "true",
-            "down": "false",
-            "north": "true",
-            "rust": "clean"
-          },
-          {
-            "north": "true",
-            "south": "false",
-            "rust": "clean"
-          },
-          {
-            "west": "true",
-            "east": "false",
-            "north": "true",
-            "rust": "clean"
-          },
-          {
-            "east": "true",
-            "west": "false",
-            "north": "true",
-            "rust": "clean"
-          },
-          {
-            "north": "true",
-            "east": "true",
-            "rust": "clean"
-          },
-          {
-            "north": "true",
-            "west": "true",
-            "rust": "clean"
-          },
-          {
-            "south": "true",
-            "east": "true",
-            "north": "true",
-            "rust": "clean"
-          },
-          {
-            "south": "true",
-            "west": "true",
-            "north": "true",
             "rust": "clean"
           },
           {
@@ -1366,43 +700,12 @@
           },
           {
             "north": "true",
-            "down": "true",
-            "rust": "clean"
-          },
-          {
-            "south": "true",
-            "up": "true",
-            "north": "true",
-            "rust": "clean"
-          },
-          {
-            "south": "true",
-            "down": "true",
-            "north": "true",
-            "rust": "clean"
-          },
-          {
-            "east": "true",
-            "up": "true",
-            "north": "true",
-            "rust": "clean"
-          },
-          {
-            "east": "true",
-            "down": "true",
-            "north": "true",
-            "rust": "clean"
-          },
-          {
             "west": "true",
-            "up": "true",
-            "north": "true",
             "rust": "clean"
           },
           {
-            "west": "true",
-            "down": "true",
             "north": "true",
+            "east": "true",
             "rust": "clean"
           }
         ]
@@ -1415,54 +718,8 @@
       "when": {
         "OR": [
           {
+            "north": "true",
             "down": "true",
-            "up": "false",
-            "north": "true",
-            "rust": "spotty"
-          },
-          {
-            "up": "true",
-            "down": "false",
-            "north": "true",
-            "rust": "spotty"
-          },
-          {
-            "north": "true",
-            "south": "false",
-            "rust": "spotty"
-          },
-          {
-            "west": "true",
-            "east": "false",
-            "north": "true",
-            "rust": "spotty"
-          },
-          {
-            "east": "true",
-            "west": "false",
-            "north": "true",
-            "rust": "spotty"
-          },
-          {
-            "north": "true",
-            "east": "true",
-            "rust": "spotty"
-          },
-          {
-            "north": "true",
-            "west": "true",
-            "rust": "spotty"
-          },
-          {
-            "south": "true",
-            "east": "true",
-            "north": "true",
-            "rust": "spotty"
-          },
-          {
-            "south": "true",
-            "west": "true",
-            "north": "true",
             "rust": "spotty"
           },
           {
@@ -1472,43 +729,12 @@
           },
           {
             "north": "true",
-            "down": "true",
-            "rust": "spotty"
-          },
-          {
-            "south": "true",
-            "up": "true",
-            "north": "true",
-            "rust": "spotty"
-          },
-          {
-            "south": "true",
-            "down": "true",
-            "north": "true",
-            "rust": "spotty"
-          },
-          {
-            "east": "true",
-            "up": "true",
-            "north": "true",
-            "rust": "spotty"
-          },
-          {
-            "east": "true",
-            "down": "true",
-            "north": "true",
-            "rust": "spotty"
-          },
-          {
             "west": "true",
-            "up": "true",
-            "north": "true",
             "rust": "spotty"
           },
           {
-            "west": "true",
-            "down": "true",
             "north": "true",
+            "east": "true",
             "rust": "spotty"
           }
         ]
@@ -1521,54 +747,8 @@
       "when": {
         "OR": [
           {
+            "north": "true",
             "down": "true",
-            "up": "false",
-            "north": "true",
-            "rust": "rusty"
-          },
-          {
-            "up": "true",
-            "down": "false",
-            "north": "true",
-            "rust": "rusty"
-          },
-          {
-            "north": "true",
-            "south": "false",
-            "rust": "rusty"
-          },
-          {
-            "west": "true",
-            "east": "false",
-            "north": "true",
-            "rust": "rusty"
-          },
-          {
-            "east": "true",
-            "west": "false",
-            "north": "true",
-            "rust": "rusty"
-          },
-          {
-            "north": "true",
-            "east": "true",
-            "rust": "rusty"
-          },
-          {
-            "north": "true",
-            "west": "true",
-            "rust": "rusty"
-          },
-          {
-            "south": "true",
-            "east": "true",
-            "north": "true",
-            "rust": "rusty"
-          },
-          {
-            "south": "true",
-            "west": "true",
-            "north": "true",
             "rust": "rusty"
           },
           {
@@ -1578,43 +758,12 @@
           },
           {
             "north": "true",
-            "down": "true",
-            "rust": "rusty"
-          },
-          {
-            "south": "true",
-            "up": "true",
-            "north": "true",
-            "rust": "rusty"
-          },
-          {
-            "south": "true",
-            "down": "true",
-            "north": "true",
-            "rust": "rusty"
-          },
-          {
-            "east": "true",
-            "up": "true",
-            "north": "true",
-            "rust": "rusty"
-          },
-          {
-            "east": "true",
-            "down": "true",
-            "north": "true",
-            "rust": "rusty"
-          },
-          {
             "west": "true",
-            "up": "true",
-            "north": "true",
             "rust": "rusty"
           },
           {
-            "west": "true",
-            "down": "true",
             "north": "true",
+            "east": "true",
             "rust": "rusty"
           }
         ]
@@ -1627,54 +776,8 @@
       "when": {
         "OR": [
           {
+            "north": "true",
             "down": "true",
-            "up": "false",
-            "north": "true",
-            "rust": "leaking"
-          },
-          {
-            "up": "true",
-            "down": "false",
-            "north": "true",
-            "rust": "leaking"
-          },
-          {
-            "north": "true",
-            "south": "false",
-            "rust": "leaking"
-          },
-          {
-            "west": "true",
-            "east": "false",
-            "north": "true",
-            "rust": "leaking"
-          },
-          {
-            "east": "true",
-            "west": "false",
-            "north": "true",
-            "rust": "leaking"
-          },
-          {
-            "north": "true",
-            "east": "true",
-            "rust": "leaking"
-          },
-          {
-            "north": "true",
-            "west": "true",
-            "rust": "leaking"
-          },
-          {
-            "south": "true",
-            "east": "true",
-            "north": "true",
-            "rust": "leaking"
-          },
-          {
-            "south": "true",
-            "west": "true",
-            "north": "true",
             "rust": "leaking"
           },
           {
@@ -1684,43 +787,12 @@
           },
           {
             "north": "true",
-            "down": "true",
-            "rust": "leaking"
-          },
-          {
-            "south": "true",
-            "up": "true",
-            "north": "true",
-            "rust": "leaking"
-          },
-          {
-            "south": "true",
-            "down": "true",
-            "north": "true",
-            "rust": "leaking"
-          },
-          {
-            "east": "true",
-            "up": "true",
-            "north": "true",
-            "rust": "leaking"
-          },
-          {
-            "east": "true",
-            "down": "true",
-            "north": "true",
-            "rust": "leaking"
-          },
-          {
             "west": "true",
-            "up": "true",
-            "north": "true",
             "rust": "leaking"
           },
           {
-            "west": "true",
-            "down": "true",
             "north": "true",
+            "east": "true",
             "rust": "leaking"
           }
         ]
@@ -1733,54 +805,8 @@
       "when": {
         "OR": [
           {
+            "north": "true",
             "down": "true",
-            "up": "false",
-            "north": "true",
-            "rust": "painted"
-          },
-          {
-            "up": "true",
-            "down": "false",
-            "north": "true",
-            "rust": "painted"
-          },
-          {
-            "north": "true",
-            "south": "false",
-            "rust": "painted"
-          },
-          {
-            "west": "true",
-            "east": "false",
-            "north": "true",
-            "rust": "painted"
-          },
-          {
-            "east": "true",
-            "west": "false",
-            "north": "true",
-            "rust": "painted"
-          },
-          {
-            "north": "true",
-            "east": "true",
-            "rust": "painted"
-          },
-          {
-            "north": "true",
-            "west": "true",
-            "rust": "painted"
-          },
-          {
-            "south": "true",
-            "east": "true",
-            "north": "true",
-            "rust": "painted"
-          },
-          {
-            "south": "true",
-            "west": "true",
-            "north": "true",
             "rust": "painted"
           },
           {
@@ -1790,43 +816,12 @@
           },
           {
             "north": "true",
-            "down": "true",
-            "rust": "painted"
-          },
-          {
-            "south": "true",
-            "up": "true",
-            "north": "true",
-            "rust": "painted"
-          },
-          {
-            "south": "true",
-            "down": "true",
-            "north": "true",
-            "rust": "painted"
-          },
-          {
-            "east": "true",
-            "up": "true",
-            "north": "true",
-            "rust": "painted"
-          },
-          {
-            "east": "true",
-            "down": "true",
-            "north": "true",
-            "rust": "painted"
-          },
-          {
             "west": "true",
-            "up": "true",
-            "north": "true",
             "rust": "painted"
           },
           {
-            "west": "true",
-            "down": "true",
             "north": "true",
+            "east": "true",
             "rust": "painted"
           }
         ]
@@ -1837,6 +832,76 @@
     },
     {
       "when": {
+        "north": "false",
+        "south": "true",
+        "down": "false",
+        "up": "false",
+        "west": "false",
+        "east": "false",
+        "rust": "clean"
+      },
+      "apply": {
+        "model": "fras:block/iron_pipe/cap"
+      }
+    },
+    {
+      "when": {
+        "north": "false",
+        "south": "true",
+        "down": "false",
+        "up": "false",
+        "west": "false",
+        "east": "false",
+        "rust": "spotty"
+      },
+      "apply": {
+        "model": "fras:block/iron_pipe/cap_rust_spotty"
+      }
+    },
+    {
+      "when": {
+        "north": "false",
+        "south": "true",
+        "down": "false",
+        "up": "false",
+        "west": "false",
+        "east": "false",
+        "rust": "rusty"
+      },
+      "apply": {
+        "model": "fras:block/iron_pipe/cap_rust_rusty"
+      }
+    },
+    {
+      "when": {
+        "north": "false",
+        "south": "true",
+        "down": "false",
+        "up": "false",
+        "west": "false",
+        "east": "false",
+        "rust": "leaking"
+      },
+      "apply": {
+        "model": "fras:block/iron_pipe/cap_rust_leaking"
+      }
+    },
+    {
+      "when": {
+        "north": "false",
+        "south": "true",
+        "down": "false",
+        "up": "false",
+        "west": "false",
+        "east": "false",
+        "rust": "painted"
+      },
+      "apply": {
+        "model": "fras:block/iron_pipe/cap_rust_painted"
+      }
+    },
+    {
+      "when": {
         "south": "true",
         "rust": "clean"
       },
@@ -1889,66 +954,8 @@
       "when": {
         "OR": [
           {
+            "south": "true",
             "down": "true",
-            "up": "false",
-            "south": "true",
-            "rust": "clean"
-          },
-          {
-            "up": "true",
-            "down": "false",
-            "south": "true",
-            "rust": "clean"
-          },
-          {
-            "south": "true",
-            "north": "false",
-            "rust": "clean"
-          },
-          {
-            "west": "true",
-            "east": "false",
-            "south": "true",
-            "rust": "clean"
-          },
-          {
-            "east": "true",
-            "west": "false",
-            "south": "true",
-            "rust": "clean"
-          },
-          {
-            "north": "true",
-            "east": "true",
-            "south": "true",
-            "rust": "clean"
-          },
-          {
-            "north": "true",
-            "west": "true",
-            "south": "true",
-            "rust": "clean"
-          },
-          {
-            "south": "true",
-            "east": "true",
-            "rust": "clean"
-          },
-          {
-            "south": "true",
-            "west": "true",
-            "rust": "clean"
-          },
-          {
-            "north": "true",
-            "up": "true",
-            "south": "true",
-            "rust": "clean"
-          },
-          {
-            "north": "true",
-            "down": "true",
-            "south": "true",
             "rust": "clean"
           },
           {
@@ -1958,31 +965,12 @@
           },
           {
             "south": "true",
-            "down": "true",
-            "rust": "clean"
-          },
-          {
-            "east": "true",
-            "up": "true",
-            "south": "true",
-            "rust": "clean"
-          },
-          {
-            "east": "true",
-            "down": "true",
-            "south": "true",
-            "rust": "clean"
-          },
-          {
             "west": "true",
-            "up": "true",
-            "south": "true",
             "rust": "clean"
           },
           {
-            "west": "true",
-            "down": "true",
             "south": "true",
+            "east": "true",
             "rust": "clean"
           }
         ]
@@ -1996,66 +984,8 @@
       "when": {
         "OR": [
           {
+            "south": "true",
             "down": "true",
-            "up": "false",
-            "south": "true",
-            "rust": "spotty"
-          },
-          {
-            "up": "true",
-            "down": "false",
-            "south": "true",
-            "rust": "spotty"
-          },
-          {
-            "south": "true",
-            "north": "false",
-            "rust": "spotty"
-          },
-          {
-            "west": "true",
-            "east": "false",
-            "south": "true",
-            "rust": "spotty"
-          },
-          {
-            "east": "true",
-            "west": "false",
-            "south": "true",
-            "rust": "spotty"
-          },
-          {
-            "north": "true",
-            "east": "true",
-            "south": "true",
-            "rust": "spotty"
-          },
-          {
-            "north": "true",
-            "west": "true",
-            "south": "true",
-            "rust": "spotty"
-          },
-          {
-            "south": "true",
-            "east": "true",
-            "rust": "spotty"
-          },
-          {
-            "south": "true",
-            "west": "true",
-            "rust": "spotty"
-          },
-          {
-            "north": "true",
-            "up": "true",
-            "south": "true",
-            "rust": "spotty"
-          },
-          {
-            "north": "true",
-            "down": "true",
-            "south": "true",
             "rust": "spotty"
           },
           {
@@ -2065,31 +995,12 @@
           },
           {
             "south": "true",
-            "down": "true",
-            "rust": "spotty"
-          },
-          {
-            "east": "true",
-            "up": "true",
-            "south": "true",
-            "rust": "spotty"
-          },
-          {
-            "east": "true",
-            "down": "true",
-            "south": "true",
-            "rust": "spotty"
-          },
-          {
             "west": "true",
-            "up": "true",
-            "south": "true",
             "rust": "spotty"
           },
           {
-            "west": "true",
-            "down": "true",
             "south": "true",
+            "east": "true",
             "rust": "spotty"
           }
         ]
@@ -2103,66 +1014,8 @@
       "when": {
         "OR": [
           {
+            "south": "true",
             "down": "true",
-            "up": "false",
-            "south": "true",
-            "rust": "rusty"
-          },
-          {
-            "up": "true",
-            "down": "false",
-            "south": "true",
-            "rust": "rusty"
-          },
-          {
-            "south": "true",
-            "north": "false",
-            "rust": "rusty"
-          },
-          {
-            "west": "true",
-            "east": "false",
-            "south": "true",
-            "rust": "rusty"
-          },
-          {
-            "east": "true",
-            "west": "false",
-            "south": "true",
-            "rust": "rusty"
-          },
-          {
-            "north": "true",
-            "east": "true",
-            "south": "true",
-            "rust": "rusty"
-          },
-          {
-            "north": "true",
-            "west": "true",
-            "south": "true",
-            "rust": "rusty"
-          },
-          {
-            "south": "true",
-            "east": "true",
-            "rust": "rusty"
-          },
-          {
-            "south": "true",
-            "west": "true",
-            "rust": "rusty"
-          },
-          {
-            "north": "true",
-            "up": "true",
-            "south": "true",
-            "rust": "rusty"
-          },
-          {
-            "north": "true",
-            "down": "true",
-            "south": "true",
             "rust": "rusty"
           },
           {
@@ -2172,31 +1025,12 @@
           },
           {
             "south": "true",
-            "down": "true",
-            "rust": "rusty"
-          },
-          {
-            "east": "true",
-            "up": "true",
-            "south": "true",
-            "rust": "rusty"
-          },
-          {
-            "east": "true",
-            "down": "true",
-            "south": "true",
-            "rust": "rusty"
-          },
-          {
             "west": "true",
-            "up": "true",
-            "south": "true",
             "rust": "rusty"
           },
           {
-            "west": "true",
-            "down": "true",
             "south": "true",
+            "east": "true",
             "rust": "rusty"
           }
         ]
@@ -2210,66 +1044,8 @@
       "when": {
         "OR": [
           {
+            "south": "true",
             "down": "true",
-            "up": "false",
-            "south": "true",
-            "rust": "leaking"
-          },
-          {
-            "up": "true",
-            "down": "false",
-            "south": "true",
-            "rust": "leaking"
-          },
-          {
-            "south": "true",
-            "north": "false",
-            "rust": "leaking"
-          },
-          {
-            "west": "true",
-            "east": "false",
-            "south": "true",
-            "rust": "leaking"
-          },
-          {
-            "east": "true",
-            "west": "false",
-            "south": "true",
-            "rust": "leaking"
-          },
-          {
-            "north": "true",
-            "east": "true",
-            "south": "true",
-            "rust": "leaking"
-          },
-          {
-            "north": "true",
-            "west": "true",
-            "south": "true",
-            "rust": "leaking"
-          },
-          {
-            "south": "true",
-            "east": "true",
-            "rust": "leaking"
-          },
-          {
-            "south": "true",
-            "west": "true",
-            "rust": "leaking"
-          },
-          {
-            "north": "true",
-            "up": "true",
-            "south": "true",
-            "rust": "leaking"
-          },
-          {
-            "north": "true",
-            "down": "true",
-            "south": "true",
             "rust": "leaking"
           },
           {
@@ -2279,31 +1055,12 @@
           },
           {
             "south": "true",
-            "down": "true",
-            "rust": "leaking"
-          },
-          {
-            "east": "true",
-            "up": "true",
-            "south": "true",
-            "rust": "leaking"
-          },
-          {
-            "east": "true",
-            "down": "true",
-            "south": "true",
-            "rust": "leaking"
-          },
-          {
             "west": "true",
-            "up": "true",
-            "south": "true",
             "rust": "leaking"
           },
           {
-            "west": "true",
-            "down": "true",
             "south": "true",
+            "east": "true",
             "rust": "leaking"
           }
         ]
@@ -2317,66 +1074,8 @@
       "when": {
         "OR": [
           {
+            "south": "true",
             "down": "true",
-            "up": "false",
-            "south": "true",
-            "rust": "painted"
-          },
-          {
-            "up": "true",
-            "down": "false",
-            "south": "true",
-            "rust": "painted"
-          },
-          {
-            "south": "true",
-            "north": "false",
-            "rust": "painted"
-          },
-          {
-            "west": "true",
-            "east": "false",
-            "south": "true",
-            "rust": "painted"
-          },
-          {
-            "east": "true",
-            "west": "false",
-            "south": "true",
-            "rust": "painted"
-          },
-          {
-            "north": "true",
-            "east": "true",
-            "south": "true",
-            "rust": "painted"
-          },
-          {
-            "north": "true",
-            "west": "true",
-            "south": "true",
-            "rust": "painted"
-          },
-          {
-            "south": "true",
-            "east": "true",
-            "rust": "painted"
-          },
-          {
-            "south": "true",
-            "west": "true",
-            "rust": "painted"
-          },
-          {
-            "north": "true",
-            "up": "true",
-            "south": "true",
-            "rust": "painted"
-          },
-          {
-            "north": "true",
-            "down": "true",
-            "south": "true",
             "rust": "painted"
           },
           {
@@ -2386,37 +1085,93 @@
           },
           {
             "south": "true",
-            "down": "true",
-            "rust": "painted"
-          },
-          {
-            "east": "true",
-            "up": "true",
-            "south": "true",
-            "rust": "painted"
-          },
-          {
-            "east": "true",
-            "down": "true",
-            "south": "true",
-            "rust": "painted"
-          },
-          {
             "west": "true",
-            "up": "true",
-            "south": "true",
             "rust": "painted"
           },
           {
-            "west": "true",
-            "down": "true",
             "south": "true",
+            "east": "true",
             "rust": "painted"
           }
         ]
       },
       "apply": {
         "model": "fras:block/iron_pipe/collar_rust_painted",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "south": "false",
+        "north": "true",
+        "down": "false",
+        "up": "false",
+        "west": "false",
+        "east": "false",
+        "rust": "clean"
+      },
+      "apply": {
+        "model": "fras:block/iron_pipe/cap",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "south": "false",
+        "north": "true",
+        "down": "false",
+        "up": "false",
+        "west": "false",
+        "east": "false",
+        "rust": "spotty"
+      },
+      "apply": {
+        "model": "fras:block/iron_pipe/cap_rust_spotty",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "south": "false",
+        "north": "true",
+        "down": "false",
+        "up": "false",
+        "west": "false",
+        "east": "false",
+        "rust": "rusty"
+      },
+      "apply": {
+        "model": "fras:block/iron_pipe/cap_rust_rusty",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "south": "false",
+        "north": "true",
+        "down": "false",
+        "up": "false",
+        "west": "false",
+        "east": "false",
+        "rust": "leaking"
+      },
+      "apply": {
+        "model": "fras:block/iron_pipe/cap_rust_leaking",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "south": "false",
+        "north": "true",
+        "down": "false",
+        "up": "false",
+        "west": "false",
+        "east": "false",
+        "rust": "painted"
+      },
+      "apply": {
+        "model": "fras:block/iron_pipe/cap_rust_painted",
         "y": 180
       }
     },
@@ -2474,90 +1229,8 @@
       "when": {
         "OR": [
           {
+            "west": "true",
             "down": "true",
-            "up": "false",
-            "west": "true",
-            "rust": "clean"
-          },
-          {
-            "up": "true",
-            "down": "false",
-            "west": "true",
-            "rust": "clean"
-          },
-          {
-            "north": "true",
-            "south": "false",
-            "west": "true",
-            "rust": "clean"
-          },
-          {
-            "south": "true",
-            "north": "false",
-            "west": "true",
-            "rust": "clean"
-          },
-          {
-            "west": "true",
-            "east": "false",
-            "rust": "clean"
-          },
-          {
-            "north": "true",
-            "east": "true",
-            "west": "true",
-            "rust": "clean"
-          },
-          {
-            "north": "true",
-            "west": "true",
-            "rust": "clean"
-          },
-          {
-            "south": "true",
-            "east": "true",
-            "west": "true",
-            "rust": "clean"
-          },
-          {
-            "south": "true",
-            "west": "true",
-            "rust": "clean"
-          },
-          {
-            "north": "true",
-            "up": "true",
-            "west": "true",
-            "rust": "clean"
-          },
-          {
-            "north": "true",
-            "down": "true",
-            "west": "true",
-            "rust": "clean"
-          },
-          {
-            "south": "true",
-            "up": "true",
-            "west": "true",
-            "rust": "clean"
-          },
-          {
-            "south": "true",
-            "down": "true",
-            "west": "true",
-            "rust": "clean"
-          },
-          {
-            "east": "true",
-            "up": "true",
-            "west": "true",
-            "rust": "clean"
-          },
-          {
-            "east": "true",
-            "down": "true",
-            "west": "true",
             "rust": "clean"
           },
           {
@@ -2567,7 +1240,12 @@
           },
           {
             "west": "true",
-            "down": "true",
+            "north": "true",
+            "rust": "clean"
+          },
+          {
+            "west": "true",
+            "south": "true",
             "rust": "clean"
           }
         ]
@@ -2581,90 +1259,8 @@
       "when": {
         "OR": [
           {
+            "west": "true",
             "down": "true",
-            "up": "false",
-            "west": "true",
-            "rust": "spotty"
-          },
-          {
-            "up": "true",
-            "down": "false",
-            "west": "true",
-            "rust": "spotty"
-          },
-          {
-            "north": "true",
-            "south": "false",
-            "west": "true",
-            "rust": "spotty"
-          },
-          {
-            "south": "true",
-            "north": "false",
-            "west": "true",
-            "rust": "spotty"
-          },
-          {
-            "west": "true",
-            "east": "false",
-            "rust": "spotty"
-          },
-          {
-            "north": "true",
-            "east": "true",
-            "west": "true",
-            "rust": "spotty"
-          },
-          {
-            "north": "true",
-            "west": "true",
-            "rust": "spotty"
-          },
-          {
-            "south": "true",
-            "east": "true",
-            "west": "true",
-            "rust": "spotty"
-          },
-          {
-            "south": "true",
-            "west": "true",
-            "rust": "spotty"
-          },
-          {
-            "north": "true",
-            "up": "true",
-            "west": "true",
-            "rust": "spotty"
-          },
-          {
-            "north": "true",
-            "down": "true",
-            "west": "true",
-            "rust": "spotty"
-          },
-          {
-            "south": "true",
-            "up": "true",
-            "west": "true",
-            "rust": "spotty"
-          },
-          {
-            "south": "true",
-            "down": "true",
-            "west": "true",
-            "rust": "spotty"
-          },
-          {
-            "east": "true",
-            "up": "true",
-            "west": "true",
-            "rust": "spotty"
-          },
-          {
-            "east": "true",
-            "down": "true",
-            "west": "true",
             "rust": "spotty"
           },
           {
@@ -2674,7 +1270,12 @@
           },
           {
             "west": "true",
-            "down": "true",
+            "north": "true",
+            "rust": "spotty"
+          },
+          {
+            "west": "true",
+            "south": "true",
             "rust": "spotty"
           }
         ]
@@ -2688,90 +1289,8 @@
       "when": {
         "OR": [
           {
+            "west": "true",
             "down": "true",
-            "up": "false",
-            "west": "true",
-            "rust": "rusty"
-          },
-          {
-            "up": "true",
-            "down": "false",
-            "west": "true",
-            "rust": "rusty"
-          },
-          {
-            "north": "true",
-            "south": "false",
-            "west": "true",
-            "rust": "rusty"
-          },
-          {
-            "south": "true",
-            "north": "false",
-            "west": "true",
-            "rust": "rusty"
-          },
-          {
-            "west": "true",
-            "east": "false",
-            "rust": "rusty"
-          },
-          {
-            "north": "true",
-            "east": "true",
-            "west": "true",
-            "rust": "rusty"
-          },
-          {
-            "north": "true",
-            "west": "true",
-            "rust": "rusty"
-          },
-          {
-            "south": "true",
-            "east": "true",
-            "west": "true",
-            "rust": "rusty"
-          },
-          {
-            "south": "true",
-            "west": "true",
-            "rust": "rusty"
-          },
-          {
-            "north": "true",
-            "up": "true",
-            "west": "true",
-            "rust": "rusty"
-          },
-          {
-            "north": "true",
-            "down": "true",
-            "west": "true",
-            "rust": "rusty"
-          },
-          {
-            "south": "true",
-            "up": "true",
-            "west": "true",
-            "rust": "rusty"
-          },
-          {
-            "south": "true",
-            "down": "true",
-            "west": "true",
-            "rust": "rusty"
-          },
-          {
-            "east": "true",
-            "up": "true",
-            "west": "true",
-            "rust": "rusty"
-          },
-          {
-            "east": "true",
-            "down": "true",
-            "west": "true",
             "rust": "rusty"
           },
           {
@@ -2781,7 +1300,12 @@
           },
           {
             "west": "true",
-            "down": "true",
+            "north": "true",
+            "rust": "rusty"
+          },
+          {
+            "west": "true",
+            "south": "true",
             "rust": "rusty"
           }
         ]
@@ -2795,90 +1319,8 @@
       "when": {
         "OR": [
           {
+            "west": "true",
             "down": "true",
-            "up": "false",
-            "west": "true",
-            "rust": "leaking"
-          },
-          {
-            "up": "true",
-            "down": "false",
-            "west": "true",
-            "rust": "leaking"
-          },
-          {
-            "north": "true",
-            "south": "false",
-            "west": "true",
-            "rust": "leaking"
-          },
-          {
-            "south": "true",
-            "north": "false",
-            "west": "true",
-            "rust": "leaking"
-          },
-          {
-            "west": "true",
-            "east": "false",
-            "rust": "leaking"
-          },
-          {
-            "north": "true",
-            "east": "true",
-            "west": "true",
-            "rust": "leaking"
-          },
-          {
-            "north": "true",
-            "west": "true",
-            "rust": "leaking"
-          },
-          {
-            "south": "true",
-            "east": "true",
-            "west": "true",
-            "rust": "leaking"
-          },
-          {
-            "south": "true",
-            "west": "true",
-            "rust": "leaking"
-          },
-          {
-            "north": "true",
-            "up": "true",
-            "west": "true",
-            "rust": "leaking"
-          },
-          {
-            "north": "true",
-            "down": "true",
-            "west": "true",
-            "rust": "leaking"
-          },
-          {
-            "south": "true",
-            "up": "true",
-            "west": "true",
-            "rust": "leaking"
-          },
-          {
-            "south": "true",
-            "down": "true",
-            "west": "true",
-            "rust": "leaking"
-          },
-          {
-            "east": "true",
-            "up": "true",
-            "west": "true",
-            "rust": "leaking"
-          },
-          {
-            "east": "true",
-            "down": "true",
-            "west": "true",
             "rust": "leaking"
           },
           {
@@ -2888,7 +1330,12 @@
           },
           {
             "west": "true",
-            "down": "true",
+            "north": "true",
+            "rust": "leaking"
+          },
+          {
+            "west": "true",
+            "south": "true",
             "rust": "leaking"
           }
         ]
@@ -2902,90 +1349,8 @@
       "when": {
         "OR": [
           {
+            "west": "true",
             "down": "true",
-            "up": "false",
-            "west": "true",
-            "rust": "painted"
-          },
-          {
-            "up": "true",
-            "down": "false",
-            "west": "true",
-            "rust": "painted"
-          },
-          {
-            "north": "true",
-            "south": "false",
-            "west": "true",
-            "rust": "painted"
-          },
-          {
-            "south": "true",
-            "north": "false",
-            "west": "true",
-            "rust": "painted"
-          },
-          {
-            "west": "true",
-            "east": "false",
-            "rust": "painted"
-          },
-          {
-            "north": "true",
-            "east": "true",
-            "west": "true",
-            "rust": "painted"
-          },
-          {
-            "north": "true",
-            "west": "true",
-            "rust": "painted"
-          },
-          {
-            "south": "true",
-            "east": "true",
-            "west": "true",
-            "rust": "painted"
-          },
-          {
-            "south": "true",
-            "west": "true",
-            "rust": "painted"
-          },
-          {
-            "north": "true",
-            "up": "true",
-            "west": "true",
-            "rust": "painted"
-          },
-          {
-            "north": "true",
-            "down": "true",
-            "west": "true",
-            "rust": "painted"
-          },
-          {
-            "south": "true",
-            "up": "true",
-            "west": "true",
-            "rust": "painted"
-          },
-          {
-            "south": "true",
-            "down": "true",
-            "west": "true",
-            "rust": "painted"
-          },
-          {
-            "east": "true",
-            "up": "true",
-            "west": "true",
-            "rust": "painted"
-          },
-          {
-            "east": "true",
-            "down": "true",
-            "west": "true",
             "rust": "painted"
           },
           {
@@ -2995,13 +1360,93 @@
           },
           {
             "west": "true",
-            "down": "true",
+            "north": "true",
+            "rust": "painted"
+          },
+          {
+            "west": "true",
+            "south": "true",
             "rust": "painted"
           }
         ]
       },
       "apply": {
         "model": "fras:block/iron_pipe/collar_rust_painted",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "west": "false",
+        "east": "true",
+        "down": "false",
+        "up": "false",
+        "north": "false",
+        "south": "false",
+        "rust": "clean"
+      },
+      "apply": {
+        "model": "fras:block/iron_pipe/cap",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "west": "false",
+        "east": "true",
+        "down": "false",
+        "up": "false",
+        "north": "false",
+        "south": "false",
+        "rust": "spotty"
+      },
+      "apply": {
+        "model": "fras:block/iron_pipe/cap_rust_spotty",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "west": "false",
+        "east": "true",
+        "down": "false",
+        "up": "false",
+        "north": "false",
+        "south": "false",
+        "rust": "rusty"
+      },
+      "apply": {
+        "model": "fras:block/iron_pipe/cap_rust_rusty",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "west": "false",
+        "east": "true",
+        "down": "false",
+        "up": "false",
+        "north": "false",
+        "south": "false",
+        "rust": "leaking"
+      },
+      "apply": {
+        "model": "fras:block/iron_pipe/cap_rust_leaking",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "west": "false",
+        "east": "true",
+        "down": "false",
+        "up": "false",
+        "north": "false",
+        "south": "false",
+        "rust": "painted"
+      },
+      "apply": {
+        "model": "fras:block/iron_pipe/cap_rust_painted",
         "y": 270
       }
     },
@@ -3059,78 +1504,8 @@
       "when": {
         "OR": [
           {
+            "east": "true",
             "down": "true",
-            "up": "false",
-            "east": "true",
-            "rust": "clean"
-          },
-          {
-            "up": "true",
-            "down": "false",
-            "east": "true",
-            "rust": "clean"
-          },
-          {
-            "north": "true",
-            "south": "false",
-            "east": "true",
-            "rust": "clean"
-          },
-          {
-            "south": "true",
-            "north": "false",
-            "east": "true",
-            "rust": "clean"
-          },
-          {
-            "east": "true",
-            "west": "false",
-            "rust": "clean"
-          },
-          {
-            "north": "true",
-            "east": "true",
-            "rust": "clean"
-          },
-          {
-            "north": "true",
-            "west": "true",
-            "east": "true",
-            "rust": "clean"
-          },
-          {
-            "south": "true",
-            "east": "true",
-            "rust": "clean"
-          },
-          {
-            "south": "true",
-            "west": "true",
-            "east": "true",
-            "rust": "clean"
-          },
-          {
-            "north": "true",
-            "up": "true",
-            "east": "true",
-            "rust": "clean"
-          },
-          {
-            "north": "true",
-            "down": "true",
-            "east": "true",
-            "rust": "clean"
-          },
-          {
-            "south": "true",
-            "up": "true",
-            "east": "true",
-            "rust": "clean"
-          },
-          {
-            "south": "true",
-            "down": "true",
-            "east": "true",
             "rust": "clean"
           },
           {
@@ -3140,19 +1515,12 @@
           },
           {
             "east": "true",
-            "down": "true",
+            "north": "true",
             "rust": "clean"
           },
           {
-            "west": "true",
-            "up": "true",
             "east": "true",
-            "rust": "clean"
-          },
-          {
-            "west": "true",
-            "down": "true",
-            "east": "true",
+            "south": "true",
             "rust": "clean"
           }
         ]
@@ -3166,78 +1534,8 @@
       "when": {
         "OR": [
           {
+            "east": "true",
             "down": "true",
-            "up": "false",
-            "east": "true",
-            "rust": "spotty"
-          },
-          {
-            "up": "true",
-            "down": "false",
-            "east": "true",
-            "rust": "spotty"
-          },
-          {
-            "north": "true",
-            "south": "false",
-            "east": "true",
-            "rust": "spotty"
-          },
-          {
-            "south": "true",
-            "north": "false",
-            "east": "true",
-            "rust": "spotty"
-          },
-          {
-            "east": "true",
-            "west": "false",
-            "rust": "spotty"
-          },
-          {
-            "north": "true",
-            "east": "true",
-            "rust": "spotty"
-          },
-          {
-            "north": "true",
-            "west": "true",
-            "east": "true",
-            "rust": "spotty"
-          },
-          {
-            "south": "true",
-            "east": "true",
-            "rust": "spotty"
-          },
-          {
-            "south": "true",
-            "west": "true",
-            "east": "true",
-            "rust": "spotty"
-          },
-          {
-            "north": "true",
-            "up": "true",
-            "east": "true",
-            "rust": "spotty"
-          },
-          {
-            "north": "true",
-            "down": "true",
-            "east": "true",
-            "rust": "spotty"
-          },
-          {
-            "south": "true",
-            "up": "true",
-            "east": "true",
-            "rust": "spotty"
-          },
-          {
-            "south": "true",
-            "down": "true",
-            "east": "true",
             "rust": "spotty"
           },
           {
@@ -3247,19 +1545,12 @@
           },
           {
             "east": "true",
-            "down": "true",
+            "north": "true",
             "rust": "spotty"
           },
           {
-            "west": "true",
-            "up": "true",
             "east": "true",
-            "rust": "spotty"
-          },
-          {
-            "west": "true",
-            "down": "true",
-            "east": "true",
+            "south": "true",
             "rust": "spotty"
           }
         ]
@@ -3273,78 +1564,8 @@
       "when": {
         "OR": [
           {
+            "east": "true",
             "down": "true",
-            "up": "false",
-            "east": "true",
-            "rust": "rusty"
-          },
-          {
-            "up": "true",
-            "down": "false",
-            "east": "true",
-            "rust": "rusty"
-          },
-          {
-            "north": "true",
-            "south": "false",
-            "east": "true",
-            "rust": "rusty"
-          },
-          {
-            "south": "true",
-            "north": "false",
-            "east": "true",
-            "rust": "rusty"
-          },
-          {
-            "east": "true",
-            "west": "false",
-            "rust": "rusty"
-          },
-          {
-            "north": "true",
-            "east": "true",
-            "rust": "rusty"
-          },
-          {
-            "north": "true",
-            "west": "true",
-            "east": "true",
-            "rust": "rusty"
-          },
-          {
-            "south": "true",
-            "east": "true",
-            "rust": "rusty"
-          },
-          {
-            "south": "true",
-            "west": "true",
-            "east": "true",
-            "rust": "rusty"
-          },
-          {
-            "north": "true",
-            "up": "true",
-            "east": "true",
-            "rust": "rusty"
-          },
-          {
-            "north": "true",
-            "down": "true",
-            "east": "true",
-            "rust": "rusty"
-          },
-          {
-            "south": "true",
-            "up": "true",
-            "east": "true",
-            "rust": "rusty"
-          },
-          {
-            "south": "true",
-            "down": "true",
-            "east": "true",
             "rust": "rusty"
           },
           {
@@ -3354,19 +1575,12 @@
           },
           {
             "east": "true",
-            "down": "true",
+            "north": "true",
             "rust": "rusty"
           },
           {
-            "west": "true",
-            "up": "true",
             "east": "true",
-            "rust": "rusty"
-          },
-          {
-            "west": "true",
-            "down": "true",
-            "east": "true",
+            "south": "true",
             "rust": "rusty"
           }
         ]
@@ -3380,78 +1594,8 @@
       "when": {
         "OR": [
           {
+            "east": "true",
             "down": "true",
-            "up": "false",
-            "east": "true",
-            "rust": "leaking"
-          },
-          {
-            "up": "true",
-            "down": "false",
-            "east": "true",
-            "rust": "leaking"
-          },
-          {
-            "north": "true",
-            "south": "false",
-            "east": "true",
-            "rust": "leaking"
-          },
-          {
-            "south": "true",
-            "north": "false",
-            "east": "true",
-            "rust": "leaking"
-          },
-          {
-            "east": "true",
-            "west": "false",
-            "rust": "leaking"
-          },
-          {
-            "north": "true",
-            "east": "true",
-            "rust": "leaking"
-          },
-          {
-            "north": "true",
-            "west": "true",
-            "east": "true",
-            "rust": "leaking"
-          },
-          {
-            "south": "true",
-            "east": "true",
-            "rust": "leaking"
-          },
-          {
-            "south": "true",
-            "west": "true",
-            "east": "true",
-            "rust": "leaking"
-          },
-          {
-            "north": "true",
-            "up": "true",
-            "east": "true",
-            "rust": "leaking"
-          },
-          {
-            "north": "true",
-            "down": "true",
-            "east": "true",
-            "rust": "leaking"
-          },
-          {
-            "south": "true",
-            "up": "true",
-            "east": "true",
-            "rust": "leaking"
-          },
-          {
-            "south": "true",
-            "down": "true",
-            "east": "true",
             "rust": "leaking"
           },
           {
@@ -3461,19 +1605,12 @@
           },
           {
             "east": "true",
-            "down": "true",
+            "north": "true",
             "rust": "leaking"
           },
           {
-            "west": "true",
-            "up": "true",
             "east": "true",
-            "rust": "leaking"
-          },
-          {
-            "west": "true",
-            "down": "true",
-            "east": "true",
+            "south": "true",
             "rust": "leaking"
           }
         ]
@@ -3487,78 +1624,8 @@
       "when": {
         "OR": [
           {
+            "east": "true",
             "down": "true",
-            "up": "false",
-            "east": "true",
-            "rust": "painted"
-          },
-          {
-            "up": "true",
-            "down": "false",
-            "east": "true",
-            "rust": "painted"
-          },
-          {
-            "north": "true",
-            "south": "false",
-            "east": "true",
-            "rust": "painted"
-          },
-          {
-            "south": "true",
-            "north": "false",
-            "east": "true",
-            "rust": "painted"
-          },
-          {
-            "east": "true",
-            "west": "false",
-            "rust": "painted"
-          },
-          {
-            "north": "true",
-            "east": "true",
-            "rust": "painted"
-          },
-          {
-            "north": "true",
-            "west": "true",
-            "east": "true",
-            "rust": "painted"
-          },
-          {
-            "south": "true",
-            "east": "true",
-            "rust": "painted"
-          },
-          {
-            "south": "true",
-            "west": "true",
-            "east": "true",
-            "rust": "painted"
-          },
-          {
-            "north": "true",
-            "up": "true",
-            "east": "true",
-            "rust": "painted"
-          },
-          {
-            "north": "true",
-            "down": "true",
-            "east": "true",
-            "rust": "painted"
-          },
-          {
-            "south": "true",
-            "up": "true",
-            "east": "true",
-            "rust": "painted"
-          },
-          {
-            "south": "true",
-            "down": "true",
-            "east": "true",
             "rust": "painted"
           },
           {
@@ -3568,25 +1635,93 @@
           },
           {
             "east": "true",
-            "down": "true",
+            "north": "true",
             "rust": "painted"
           },
           {
-            "west": "true",
-            "up": "true",
             "east": "true",
-            "rust": "painted"
-          },
-          {
-            "west": "true",
-            "down": "true",
-            "east": "true",
+            "south": "true",
             "rust": "painted"
           }
         ]
       },
       "apply": {
         "model": "fras:block/iron_pipe/collar_rust_painted",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "west": "true",
+        "down": "false",
+        "up": "false",
+        "north": "false",
+        "south": "false",
+        "rust": "clean"
+      },
+      "apply": {
+        "model": "fras:block/iron_pipe/cap",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "west": "true",
+        "down": "false",
+        "up": "false",
+        "north": "false",
+        "south": "false",
+        "rust": "spotty"
+      },
+      "apply": {
+        "model": "fras:block/iron_pipe/cap_rust_spotty",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "west": "true",
+        "down": "false",
+        "up": "false",
+        "north": "false",
+        "south": "false",
+        "rust": "rusty"
+      },
+      "apply": {
+        "model": "fras:block/iron_pipe/cap_rust_rusty",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "west": "true",
+        "down": "false",
+        "up": "false",
+        "north": "false",
+        "south": "false",
+        "rust": "leaking"
+      },
+      "apply": {
+        "model": "fras:block/iron_pipe/cap_rust_leaking",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "west": "true",
+        "down": "false",
+        "up": "false",
+        "north": "false",
+        "south": "false",
+        "rust": "painted"
+      },
+      "apply": {
+        "model": "fras:block/iron_pipe/cap_rust_painted",
         "y": 90
       }
     }

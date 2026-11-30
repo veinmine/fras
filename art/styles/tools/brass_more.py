@@ -213,6 +213,10 @@ def blocks(E):
     b["steam_release"] = valve("band")
     b["iron_pipe/core"] = [E("core", (6, 6, 6), (10, 10, 10), "band")]
     b["iron_pipe/arm"] = [E("tube", (6, 6, 0), (10, 10, 6), "band", skip=("north", "south"))]
+    b["iron_pipe/cap"] = [
+        E("flange", (4.5, 4.5, 4.5), (11.5, 11.5, 6), "brass_rivets"),
+        E("plug", (6.25, 6.25, 3.75), (9.75, 9.75, 4.5), "brass", skip=("south",)),
+    ]
     b["iron_pipe/collar"] = [
         E("flange", (4.5, 4.5, 0), (11.5, 11.5, 1.5), "brass_rivets"),
         E("ring", (5.75, 5.75, 3), (10.25, 10.25, 3.75), "brass", skip=("north", "south")),
@@ -454,7 +458,7 @@ def blocks(E):
     particle = {
         "steam_dome": "brass", "iron_steam_dome": "band", "steam_cylinder": "lagging",
         "emergency_valve": "brass_rivets", "steam_release": "brass_rivets",
-        "iron_pipe/core": "band", "iron_pipe/arm": "band", "iron_pipe/collar": "brass_rivets", "copper_pipe/collar": "brass", "chimney": "trim", "pump": "copper",
+        "iron_pipe/core": "band", "iron_pipe/arm": "band", "iron_pipe/collar": "brass_rivets", "iron_pipe/cap": "brass_rivets", "copper_pipe/cap": "brass", "copper_pipe/collar": "brass", "chimney": "trim", "pump": "copper",
         "redstone_valve": "band", "governor": "band", "tachometer": "band",
         "iron_bevel_gear": "band", "wooden_bevel_gear": "planks",
         "part/wooden_shaft": "wood_axle", "part/iron_shaft": "iron_dark", "part/bearing_housing": "band",

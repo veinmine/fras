@@ -636,6 +636,7 @@ def steam_models():
         m[f"block/{name}/core"] = {"textures": dict(t), "elements": [el([5, 5, 5], [11, 11, 11], "#pipe")]}
         m[f"block/{name}/core_damaged"] = {"textures": dict(t, broken=broken), "elements": [el([5, 5, 5], [11, 11, 11], "#broken")]}
         m[f"block/{name}/collar"] = {"textures": dict(t), "elements": [el([4, 4, 0], [12, 12, 2], "#flange")]}
+        m[f"block/{name}/cap"] = {"textures": dict(t), "elements": [el([4.5, 4.5, 4.5], [11.5, 11.5, 6], "#flange")]}
         m[f"block/{name}/arm"] = {
             "textures": dict(t),
             "elements": [el([5, 5, 0], [11, 11, 5], "#pipe", skip=("north", "south"))],
@@ -786,24 +787,22 @@ def steam_blockstate(name):
     if name in PIPES:
         # The arm model points north; turn it to each face.
         turn = {"north": {}, "south": {"y": 180}, "east": {"y": 90}, "west": {"y": 270}, "up": {"x": 270}, "down": {"x": 90}}
-        # A straight run (two opposite arms, nothing else) is plain tube; any
-        # other pipe (a bend, tee, cross or end) has a collar on each arm where
-        # it meets the next block, so couplings show only where a run turns,
-        # branches or stops.
+        # A straight run (two opposite arms, nothing else) is plain tube. At a
+        # bend, tee or cross every arm has a collar where it meets the next
+        # block; an end (one arm) has a cap on its open side. So couplings show
+        # only where a run turns, branches or stops.
         opposite = {"north": "south", "south": "north", "east": "west", "west": "east", "up": "down", "down": "up"}
-        axes = [("north", "south"), ("east", "west"), ("up", "down")]
-        fitted = [{d: "true", opposite[d]: "false"} for d in DIRS]
-        for i, (a0, a1) in enumerate(axes):
-            for b0, b1 in axes[i + 1:]:
-                fitted += [{a: "true", b: "true"} for a in (a0, a1) for b in (b0, b1)]
+        across = {d: [p for p in DIRS if p not in (d, opposite[d])] for d in DIRS}
         parts = [
             {"when": {"damaged": "false"}, "apply": {"model": f"{NS}:block/{name}/core"}},
             {"when": {"damaged": "true"}, "apply": {"model": f"{NS}:block/{name}/core_damaged"}},
         ]
         for d in DIRS:
             parts.append({"when": {d: "true"}, "apply": dict({"model": f"{NS}:block/{name}/arm"}, **turn[d])})
-            collared = [dict(c, **{d: "true"}) for c in fitted if c.get(d, "true") == "true"]
+            collared = [{d: "true", p: "true"} for p in across[d]]
             parts.append({"when": {"OR": collared}, "apply": dict({"model": f"{NS}:block/{name}/collar"}, **turn[d])})
+            capped = dict({d: "false", opposite[d]: "true"}, **{p: "false" for p in across[d]})
+            parts.append({"when": capped, "apply": dict({"model": f"{NS}:block/{name}/cap"}, **turn[d])})
         return {"multipart": parts}
     if name == "firebox":
         # Banked keeps the lit door; the light level is what dims. Only the

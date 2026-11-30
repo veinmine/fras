@@ -342,6 +342,10 @@ def brass():
     b["copper_pipe/core"] = [E("core", (6, 6, 6), (10, 10, 10), "copper")]
     # A straight run is plain tube; off straight runs each arm gets a collar.
     b["copper_pipe/arm"] = [E("tube", (6, 6, 0), (10, 10, 6), "copper", skip=("north", "south"))]
+    b["copper_pipe/cap"] = [
+        E("flange", (4.5, 4.5, 4.5), (11.5, 11.5, 6), "brass"),
+        E("plug", (6.25, 6.25, 3.75), (9.75, 9.75, 4.5), "trim", skip=("south",)),
+    ]
     b["copper_pipe/collar"] = [
         E("flange", (4.5, 4.5, 0), (11.5, 11.5, 1.5), "brass"),
         E("ring", (5.75, 5.75, 3), (10.25, 10.25, 3.75), "trim", skip=("north", "south")),

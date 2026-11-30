@@ -72,6 +72,66 @@
    "model": "/home/zyla/git/fras-styles/art/styles/tools/../brass/models/block/copper_pipe/arm.json"
   },
   {
+   "out": "copper_pipe/cap",
+   "parent": null,
+   "particle": "brass",
+   "textures": {
+    "brass": {
+     "res": "fras:block/brass/brass",
+     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/brass.png"
+    },
+    "trim": {
+     "res": "fras:block/brass/trim",
+     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/trim.png"
+    }
+   },
+   "elements": [
+    {
+     "name": "flange",
+     "from": [
+      4.5,
+      4.5,
+      4.5
+     ],
+     "to": [
+      11.5,
+      11.5,
+      6
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     }
+    },
+    {
+     "name": "plug",
+     "from": [
+      6.25,
+      6.25,
+      3.75
+     ],
+     "to": [
+      9.75,
+      9.75,
+      4.5
+     ],
+     "faces": {
+      "north": "trim",
+      "east": "trim",
+      "west": "trim",
+      "up": "trim",
+      "down": "trim"
+     }
+    }
+   ],
+   "bbmodel": "/home/zyla/git/fras-styles/art/styles/tools/../brass/bbmodel/copper_pipe_cap.bbmodel",
+   "model": "/home/zyla/git/fras-styles/art/styles/tools/../brass/models/block/copper_pipe/cap.json"
+  },
+  {
    "out": "copper_pipe/collar",
    "parent": null,
    "particle": "brass",
@@ -2521,6 +2581,66 @@
    ],
    "bbmodel": "/home/zyla/git/fras-styles/art/styles/tools/../brass/bbmodel/iron_pipe_arm.bbmodel",
    "model": "/home/zyla/git/fras-styles/art/styles/tools/../brass/models/block/iron_pipe/arm.json"
+  },
+  {
+   "out": "iron_pipe/cap",
+   "parent": "minecraft:block/block",
+   "particle": "brass_rivets",
+   "textures": {
+    "brass": {
+     "res": "fras:block/brass/brass",
+     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/brass.png"
+    },
+    "brass_rivets": {
+     "res": "fras:block/brass/brass_rivets",
+     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/brass_rivets.png"
+    }
+   },
+   "elements": [
+    {
+     "name": "flange",
+     "from": [
+      4.5,
+      4.5,
+      4.5
+     ],
+     "to": [
+      11.5,
+      11.5,
+      6
+     ],
+     "faces": {
+      "north": "brass_rivets",
+      "south": "brass_rivets",
+      "east": "brass_rivets",
+      "west": "brass_rivets",
+      "up": "brass_rivets",
+      "down": "brass_rivets"
+     }
+    },
+    {
+     "name": "plug",
+     "from": [
+      6.25,
+      6.25,
+      3.75
+     ],
+     "to": [
+      9.75,
+      9.75,
+      4.5
+     ],
+     "faces": {
+      "north": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     }
+    }
+   ],
+   "bbmodel": "/home/zyla/git/fras-styles/art/styles/tools/../brass/bbmodel/iron_pipe_cap.bbmodel",
+   "model": "/home/zyla/git/fras-styles/art/styles/tools/../brass/models/block/iron_pipe/cap.json"
   },
   {
    "out": "iron_pipe/collar",
