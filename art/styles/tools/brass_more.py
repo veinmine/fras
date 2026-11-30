@@ -240,13 +240,14 @@ def blocks(E):
         E("flange_high", (4.5, 11.5, 4.5), (11.5, 13, 11.5), "brass"),
         E("body", (4.5, 4.5, 4.5), (11.5, 11.5, 11.5), "band", east="redstone", skip=("up", "down")),
     ]
+    # The governor: one solid brass casing from face to face along its pipe
+    # axis (sockets meet the pipe arms directly, no copper stub or seam to
+    # read as a gap), riveted, a raised brass belt round the middle.
     b["governor"] = [
-        E("pipe_low", (6, 0, 6), (10, 3, 10), "copper", skip=("up",)),
-        E("pipe_high", (6, 13, 6), (10, 16, 10), "copper", skip=("down",)),
-        E("flange_low", (4.5, 3, 4.5), (11.5, 4.5, 11.5), "brass"),
-        E("flange_high", (4.5, 11.5, 4.5), (11.5, 13, 11.5), "brass"),
-        E("body", (4, 4.5, 4), (12, 11.5, 12), "brass_rivets", east="brass", west="brass", skip=("up", "down")),
-        E("band", (3.75, 7.25, 3.75), (12.25, 8.75, 12.25), "band", skip=("up", "down")),
+        E("socket_low", (5, 0, 5), (11, 3.5, 11), "brass", skip=("up",)),
+        E("socket_high", (5, 12.5, 5), (11, 16, 11), "brass", skip=("down",)),
+        E("body", (4, 3, 4), (12, 13, 12), "brass_rivets", east="brass", west="brass"),
+        E("belt", (3.75, 7, 3.75), (12.25, 9, 12.25), "brass", skip=("up", "down")),
     ]
     # Tachometer: the gauge's brass bezel round a dial at y 1..2 (needle above).
     b["tachometer"] = [

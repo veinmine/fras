@@ -3013,131 +3013,87 @@
     "brass_rivets": {
      "res": "fras:block/brass/brass_rivets",
      "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/brass_rivets.png"
-    },
-    "copper": {
-     "res": "fras:block/brass/copper",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/copper.png"
     }
    },
    "elements": [
     {
-     "name": "pipe_low",
+     "name": "socket_low",
      "from": [
-      6,
+      5,
       0,
-      6
+      5
      ],
      "to": [
-      10,
-      3,
-      10
+      11,
+      3.5,
+      11
      ],
      "faces": {
-      "north": "copper",
-      "south": "copper",
-      "east": "copper",
-      "west": "copper",
-      "down": "copper"
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "down": "brass"
      }
     },
     {
-     "name": "pipe_high",
+     "name": "socket_high",
      "from": [
-      6,
-      13,
-      6
+      5,
+      12.5,
+      5
      ],
      "to": [
-      10,
+      11,
       16,
-      10
-     ],
-     "faces": {
-      "north": "copper",
-      "south": "copper",
-      "east": "copper",
-      "west": "copper",
-      "up": "copper"
-     }
-    },
-    {
-     "name": "flange_low",
-     "from": [
-      4.5,
-      3,
-      4.5
-     ],
-     "to": [
-      11.5,
-      4.5,
-      11.5
+      11
      ],
      "faces": {
       "north": "brass",
       "south": "brass",
       "east": "brass",
       "west": "brass",
-      "up": "brass",
-      "down": "brass"
-     }
-    },
-    {
-     "name": "flange_high",
-     "from": [
-      4.5,
-      11.5,
-      4.5
-     ],
-     "to": [
-      11.5,
-      13,
-      11.5
-     ],
-     "faces": {
-      "north": "brass",
-      "south": "brass",
-      "east": "brass",
-      "west": "brass",
-      "up": "brass",
-      "down": "brass"
+      "up": "brass"
      }
     },
     {
      "name": "body",
      "from": [
       4,
-      4.5,
+      3,
       4
      ],
      "to": [
       12,
-      11.5,
+      13,
       12
      ],
      "faces": {
       "north": "brass_rivets",
       "south": "brass_rivets",
       "east": "brass",
-      "west": "brass"
+      "west": "brass",
+      "up": "brass_rivets",
+      "down": "brass_rivets"
      }
     },
     {
-     "name": "band",
+     "name": "belt",
      "from": [
       3.75,
-      7.25,
+      7,
       3.75
      ],
      "to": [
       12.25,
-      8.75,
+      9,
       12.25
      ],
      "faces": {
-      "north": "band",
-      "south": "band",
-      "east": "band",
-      "west": "band"
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass"
      }
     }
    ],
