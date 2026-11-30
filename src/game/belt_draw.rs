@@ -16,8 +16,13 @@ use super::draw::{CENTER, axle, boxed, faces, prop, span, spin};
 use crate::sim::belt;
 use crate::sim::geom::{Axis, Dir, Pos};
 
-const LOG: &str = "block/stripped_oak_log";
-const LOG_END: &str = "block/stripped_oak_log_top";
+fn log() -> &'static str {
+    super::skin::get("wood_axle.side")
+}
+
+fn log_end() -> &'static str {
+    super::skin::get("wood_axle.end")
+}
 const IRON: &str = "block/iron_block";
 const DARK: &str = "block/dark_oak_planks";
 const WATER: &str = "block/blue_concrete";
@@ -64,7 +69,7 @@ pub fn submit(block: Block, host: &dyn ClientHost, event: &mut BlockEntitySubmit
                     to[facing.axis() as usize] = c + 1.5;
                     from[across as usize] = 1.0;
                     to[across as usize] = 15.0;
-                    boxed(draw, (from, to), faces(across, LOG, LOG_END));
+                    boxed(draw, (from, to), faces(across, log(), log_end()));
                     draw.still();
                 }
             }
@@ -180,7 +185,7 @@ pub fn submit(block: Block, host: &dyn ClientHost, event: &mut BlockEntitySubmit
             boxed(
                 draw,
                 span(axis, [1.0, 15.0], [13.0, 15.0], [7.0, 9.0]),
-                faces(axis, LOG, LOG_END),
+                faces(axis, log(), log_end()),
             );
             draw.still();
             moving |= station_items(draw, host, &nbt, facing);

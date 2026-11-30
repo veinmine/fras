@@ -1,0 +1,10 @@
+{
+ "iron": "fras:block/style_brass/iron_dark",
+ "housing": "fras:block/style_brass/brass_rivets",
+ "wood_axle.side": "fras:block/style_brass/wood_axle",
+ "wood_axle.end": "fras:block/style_brass/wood_axle_end",
+ "steel": "fras:block/style_brass/steel",
+ "flywheel.rim": "fras:block/style_brass/flywheel",
+ "handwheel": "fras:block/style_brass/brass",
+ "brass": "fras:block/style_brass/brass"
+}

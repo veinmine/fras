@@ -15,8 +15,14 @@ use super::blocks::{self, Block};
 use crate::sim::geom::{Axis, Dir, Pos};
 use crate::sim::rot::{Shape, Spec};
 
-const LOG: &str = "block/stripped_oak_log";
-const LOG_END: &str = "block/stripped_oak_log_top";
+/// Wooden axles, from the resource-pack skin (`skin.rs`).
+fn log() -> &'static str {
+    super::skin::get("wood_axle.side")
+}
+
+fn log_end() -> &'static str {
+    super::skin::get("wood_axle.end")
+}
 const PLANKS: &str = "block/spruce_planks";
 const OAK: &str = "block/oak_planks";
 const BELT: &str = "block/brown_wool";
@@ -40,7 +46,8 @@ pub fn set_rust(host: &dyn ClientHost, state: BlockState) {
 
 /// Iron, as rusted as the part being drawn.
 pub fn iron() -> &'static str {
-    RUST.with(|r| r.get()).unwrap_or("block/iron_block")
+    RUST.with(|r| r.get())
+        .unwrap_or_else(|| super::skin::get("iron"))
 }
 
 /// `default`, or the part's rust sprite once it has rusted or been painted.
@@ -49,7 +56,8 @@ pub fn rusted_or(default: &'static str) -> &'static str {
 }
 
 fn housing() -> &'static str {
-    RUST.with(|r| r.get()).unwrap_or("block/polished_andesite")
+    RUST.with(|r| r.get())
+        .unwrap_or_else(|| super::skin::get("housing"))
 }
 
 pub fn prop(host: &dyn ClientHost, state: BlockState, key: &str) -> Option<String> {
@@ -200,7 +208,7 @@ fn stubs(draw: &mut dyn BlockEntityDrawContext, pos: Pos, spec: &Spec, rpm: f64,
         let axis = face.axis();
         let w = if Some(face) == big { 3.0 } else { 2.0 };
         spin(draw, pos, 10 + i as u8, axis, CENTER, rpm * gain, 0.0);
-        axle(draw, axis, stub_range(face, 2.5), w, LOG, LOG_END);
+        axle(draw, axis, stub_range(face, 2.5), w, log(), log_end());
         draw.still();
     }
 }
@@ -234,7 +242,7 @@ pub fn submit(block: Block, host: &dyn ClientHost, event: &mut BlockEntitySubmit
             let (w, side, end) = if block == Block::ShaftIron {
                 (1.5, iron(), iron())
             } else {
-                (2.0, LOG, LOG_END)
+                (2.0, log(), log_end())
             };
             draw.push();
             if sag {
@@ -283,7 +291,7 @@ pub fn submit(block: Block, host: &dyn ClientHost, event: &mut BlockEntitySubmit
         }
         Block::Clutch => {
             spin(draw, pos, 0, axis, CENTER, rpm, 0.0);
-            axle(draw, axis, [0.0, 16.0], 2.0, LOG, LOG_END);
+            axle(draw, axis, [0.0, 16.0], 2.0, log(), log_end());
             draw.still();
             let collar = if get("powered").as_deref() == Some("true") {
                 "block/redstone_block"
@@ -301,7 +309,7 @@ pub fn submit(block: Block, host: &dyn ClientHost, event: &mut BlockEntitySubmit
             let (wood, end) = if matches!(b, Block::IronPulley | Block::LargeIronPulley) {
                 (iron(), iron())
             } else {
-                (LOG, LOG_END)
+                (log(), log_end())
             };
             let r = pulley_radius(large);
             spin(draw, pos, 0, axis, CENTER, rpm, 0.0);
@@ -351,8 +359,8 @@ pub fn submit(block: Block, host: &dyn ClientHost, event: &mut BlockEntitySubmit
                 axis,
                 if p { [6.0, 16.0] } else { [0.0, 10.0] },
                 1.5,
-                LOG,
-                LOG_END,
+                log(),
+                log_end(),
             );
             boxed(
                 draw,
@@ -372,18 +380,18 @@ pub fn submit(block: Block, host: &dyn ClientHost, event: &mut BlockEntitySubmit
                     [12.0, 15.0],
                     [6.5, 9.5],
                 ),
-                faces(axis, LOG, LOG_END),
+                faces(axis, log(), log_end()),
             );
             draw.still();
         }
         Block::WaterWheel => {
             spin(draw, pos, 0, axis, CENTER, rpm, 0.0);
-            axle(draw, axis, [0.0, 16.0], 2.0, LOG, LOG_END);
+            axle(draw, axis, [0.0, 16.0], 2.0, log(), log_end());
             // The hub, a little wider than the spokes so their ends hide in it.
             boxed(
                 draw,
                 span(axis, [4.5, 11.5], [3.5, 12.5], [3.5, 12.5]),
-                faces(axis, LOG, LOG_END),
+                faces(axis, log(), log_end()),
             );
             wheel_arms(draw, axis, 0.0);
             draw.still();
@@ -590,7 +598,7 @@ fn wheel_arms(draw: &mut dyn BlockEntityDrawContext, axis: Axis, t: f32) {
         boxed(
             draw,
             span(axis, [6.5 + t, 9.5 - t], u, v),
-            faces(axis, LOG, LOG),
+            faces(axis, log(), log()),
         );
     }
     for (u, v) in [

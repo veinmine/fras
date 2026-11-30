@@ -25,6 +25,7 @@ pub mod scenario;
 pub mod server;
 pub mod setpoint;
 pub mod shell_model;
+pub mod skin;
 pub mod steam;
 pub mod steam_draw;
 pub mod steam_inspect;

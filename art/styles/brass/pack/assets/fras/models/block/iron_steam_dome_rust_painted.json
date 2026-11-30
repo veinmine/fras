@@ -1,0 +1,6 @@
+{
+ "parent": "fras:block/iron_steam_dome",
+ "textures": {
+  "band": "fras:block/rust_painted"
+ }
+}

@@ -1,0 +1,6 @@
+{
+ "parent": "fras:block/steam_cylinder_damaged",
+ "textures": {
+  "band": "fras:block/rust_leaking"
+ }
+}

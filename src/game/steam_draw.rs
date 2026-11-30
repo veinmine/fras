@@ -10,8 +10,10 @@ use super::blocks::{self, Block};
 use super::draw::{CENTER, angle, axle, boxed, faces, iron, prop, span, spin};
 use crate::sim::geom::{Axis, Dir, Pos};
 
-const DARK: &str = "block/anvil";
-const STEEL: &str = "block/smooth_stone";
+/// Polished steel, from the resource-pack skin (`skin.rs`).
+fn steel() -> &'static str {
+    super::skin::get("steel")
+}
 const BRASS: &str = "block/gold_block";
 const WHITE: &str = "block/white_concrete";
 
@@ -291,8 +293,8 @@ pub fn submit(block: Block, host: &dyn ClientHost, event: &mut BlockEntitySubmit
                 axis,
                 range,
                 2.0,
-                "block/stripped_oak_log",
-                "block/stripped_oak_log_top",
+                super::skin::get("wood_axle.side"),
+                super::skin::get("wood_axle.end"),
             );
             draw.keep();
         }
@@ -313,7 +315,7 @@ fn flyballs(draw: &mut dyn BlockEntityDrawContext, pos: Pos, socket: Dir, rpm: f
     };
     spin(draw, pos, 1, axis, CENTER, rpm, 0.0);
     // Spindle from the body to the socket face.
-    axle(draw, axis, out(11.0, 16.0), 1.0, STEEL, STEEL);
+    axle(draw, axis, out(11.0, 16.0), 1.0, steel(), steel());
     // Balls: out from the spindle by 1.5 to 5 texels, near the socket end.
     let r = 1.5 + step as f32 * 0.5;
     let along = out(12.0, 14.5);
@@ -329,7 +331,7 @@ fn flyballs(draw: &mut dyn BlockEntityDrawContext, pos: Pos, socket: Dir, rpm: f
         boxed(
             draw,
             span(axis, along, [c - 1.25, c + 1.25], [6.75, 9.25]),
-            faces(axis, BRASS, BRASS),
+            faces(axis, super::skin::get("brass"), super::skin::get("brass")),
         );
     }
     draw.still();
@@ -344,7 +346,7 @@ fn flywheel(draw: &mut dyn BlockEntityDrawContext, pos: Pos, axis: Axis, rpm: f6
     axle(draw, axis, [0.0, 16.0], 2.0, iron(), iron());
     // The rim: 24 texels out, 4 deep, 3 thick across.
     // Dark iron, rusted or painted with the part (rust spec 7.3).
-    let dark = super::draw::rusted_or(DARK);
+    let dark = super::draw::rusted_or(super::skin::get("flywheel.rim"));
     ring(
         draw,
         dark,
@@ -381,7 +383,7 @@ fn flywheel(draw: &mut dyn BlockEntityDrawContext, pos: Pos, axis: Axis, rpm: f6
     let pin = add(CENTER, scale(e1, PIN_R));
     beam(
         draw,
-        STEEL,
+        steel(),
         add(pin, scale(a, 1.5 / 16.0)),
         add(pin, scale(a, ROD_W - 0.5 + 1.5 / 16.0)),
         e2,
@@ -438,7 +440,7 @@ fn rod(draw: &mut dyn BlockEntityDrawContext, pos: Pos, f: Dir) {
     let cross_head = sub(add(hub_c, plane), scale(toward, x));
     let front = add(add(CENTER, plane), scale(toward, 0.5));
     // Piston rod from the cylinder's front gland to the crosshead.
-    beam(draw, STEEL, front, cross_head, [0.0, 1.0, 0.0], 1.5, 1.5);
+    beam(draw, steel(), front, cross_head, [0.0, 1.0, 0.0], 1.5, 1.5);
     // The crosshead block.
     let up = [0.0, 1.0, 0.0];
     beam(
@@ -464,7 +466,7 @@ fn handwheel(draw: &mut dyn BlockEntityDrawContext, axis: Axis, opening: i32) {
     draw.rotate_about(s, opening as f32 * 27.0, CENTER);
     beam(
         draw,
-        STEEL,
+        steel(),
         add(CENTER, scale(s, 3.0 / 16.0)),
         top,
         unit(axis),
@@ -473,7 +475,7 @@ fn handwheel(draw: &mut dyn BlockEntityDrawContext, axis: Axis, opening: i32) {
     );
     ring(
         draw,
-        "block/red_concrete",
+        super::skin::get("handwheel"),
         top,
         stem,
         4.5,
@@ -489,7 +491,7 @@ fn handwheel(draw: &mut dyn BlockEntityDrawContext, axis: Axis, opening: i32) {
         let side = add(scale(e1, -t.sin()), scale(e2, t.cos()));
         beam(
             draw,
-            "block/red_concrete",
+            super::skin::get("handwheel"),
             top,
             add(top, scale(dir, 5.0 / 16.0)),
             side,

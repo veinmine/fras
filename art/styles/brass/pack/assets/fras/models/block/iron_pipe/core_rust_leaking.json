@@ -1,0 +1,6 @@
+{
+ "parent": "fras:block/iron_pipe/core",
+ "textures": {
+  "band": "fras:block/rust_leaking"
+ }
+}

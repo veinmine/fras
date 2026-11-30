@@ -1,0 +1,6 @@
+{
+ "parent": "fras:block/steam_cylinder",
+ "textures": {
+  "band": "fras:block/rust_spotty"
+ }
+}

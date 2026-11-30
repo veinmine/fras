@@ -79,20 +79,65 @@ nameplate. The gauge is a round-stepped black bezel, the gearbox has a bevelled 
 brass collar. The textures are low-noise, though the green still has a light speckle that could be
 calmer. Adopting it means 9 textures. It is the most "designed" look and the least like vanilla.
 
+## Brass and Rivets, part two: a working boiler house
+
+The Brass pack now covers the steam plant as well: the copper and iron boiler shells and the storage
+tank (the `fras:shell` loader's geometry is unchanged; only its `side` and `end` textures and the
+unformed cube change: riveted plates, a brass-rimmed end with a manhole boss), both steam domes (riveted
+base, brass bell, collar and crown), the steam cylinder (riveted flanges, a mahogany-lagged barrel with
+brass bands, a gland where the rod comes out), the emergency valve (a weighted lever below) and steam
+release, the iron pipe, the chimney and the pump, with their damaged and rust variants. 17 models,
+104 cubes, 19 textures in all (`tools/brass_more.py`).
+
+| Shot | |
+|---|---|
+| Current look (no pack) | ![](screenshots/brass_rig_nopack_overview.png) |
+| Brass overview | ![](screenshots/brass_rig_overview.png) |
+| Boiler | ![](screenshots/brass_rig_boiler.png) |
+| Engines (cylinders, flywheels, rods) | ![](screenshots/brass_rig_engine.png) |
+| Flywheel and crank, three frames 3 ticks apart | ![](screenshots/brass_rig_motion.gif) |
+
+The rig is `/fras scenario boiler_house` (boilers spec 12, criterion 1) built in the `fras-styles` world:
+a 2×2×4 iron boiler on a 2×2 coal firebox with a chimney, a creative water source, three domes, two
+emergency valves at 5.5 bar, and two twin-cylinder engines on 64 Nm load banks. After 3000 sprinted ticks
+it was running steadily: both flywheels at **52.0 RPM**, the boiler gauge at **5.3–5.4 bar** (the safety
+valves venting, which is the steam in the shots).
+
+### The Rust change: pack-skinnable code-drawn parts
+
+The flywheel, the cylinder's piston rod, crosshead and connecting rod, shafts, bearings, stubs, the
+governor's flyballs and the valve handwheel are drawn in code. They used vanilla sprite names, so no pack
+could change them. `src/game/skin.rs` gives each of those sprites a key. A resource pack may name another
+block sprite for any key in `assets/<namespace>/fras_skin/*.json`, which is read by a client reload
+listener (`add_client_reload_listeners`) on every resource reload:
+
+| Key | Default | Drawn on |
+|---|---|---|
+| `iron` | `block/iron_block` | iron shafts, axles, flywheel hub and crank web, crosshead, connecting rod |
+| `housing` | `block/polished_andesite` | bearing housings |
+| `wood_axle.side`, `wood_axle.end` | `block/stripped_oak_log(_top)` | wooden shafts, stubs, clutch, belt drums |
+| `steel` | `block/smooth_stone` | piston rod, crank pin, spindles, valve stem |
+| `flywheel.rim` | `block/anvil` | flywheel rim and spokes |
+| `handwheel` | `block/red_concrete` | manual valve handwheel |
+| `brass` | `block/gold_block` | governor flyballs |
+
+With no pack nothing changes: a key no file names keeps its vanilla sprite, and rusted parts still show
+their rust sprite first. Geometry stays in code. The Brass pack's `fras_skin/parts.json` maps them to
+blued iron, polished steel, a brass-edged rim, varnished wood and brass. The sprites a skin names must be
+in the block atlas, so the pack also uses them as the particles of the empty `flywheel`, `wooden_shaft`,
+`iron_shaft` and `bearing` models. `cargo fmt`, `clippy -D warnings` and `cargo test` pass (two new tests
+in `skin.rs`).
+
 ## What adopting a style would mean
 
 - Block models move from `tools/gen_content.py`'s generated JSON to the style's models (or the script
   writes them). Texture files go in `assets/fras/textures/block/`. The rust variants keep working
   unchanged if each model keeps a `band` texture key.
 - Only these 8 blocks have been restyled so far. Every other FRAS block would need the same treatment.
-- **Code-drawn parts can't be restyled by a pack.** The wooden and iron shafts, the bearing, clutch,
-  pulleys, gearbox stubs, the valve handwheel and the gauge needle are drawn in `src/game/draw.rs` and
-  `steam_draw.rs` as cubes with vanilla sprite names (`block/stripped_oak_log`, `block/iron_block`,
-  `block/red_concrete`, ...). The empty `wooden_shaft.json`, `iron_shaft.json` and `bearing.json` exist
-  only for particles. That is why the shafts look the same in every shot. Two ways to fix this, both
-  small Rust changes: (a) draw these parts from FRAS's own sprite names (`fras:block/shaft_wood`, ...) so
-  a pack or a style can retexture them, or (b) draw standalone models
-  (`BlockEntityDrawContext::terrain_model`), so the geometry can be restyled as well.
+- **Code-drawn parts**: the shafts in the first set of shots look the same in every style because they
+  are drawn in code with vanilla sprite names. The skin change above (option: FRAS-owned sprite keys)
+  makes their textures pack-restylable; the gauge needle keeps its signal colours. Restyling their
+  geometry too would need standalone models (`BlockEntityDrawContext::terrain_model`).
 - The scene blocks keep their current behaviour: the gauge dial stays face up with its top at y=2 (the
   needle is drawn at y 2.05–2.8 within radius 4.5), and the valve's east side stays clear for the handwheel.
 

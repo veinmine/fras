@@ -20,6 +20,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import brass_more
 from tex import Rng, dial, dot, frame, grid, hx, noise, png, rect, rivet
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
@@ -110,6 +111,7 @@ def tex_brass(d):
         rect(px, 5, 1, 11, 3, BR[0])
         frame(px, 5, 1, 11, 3, HI, DK)
         png(f"{d}/door{'_lit' if lit else ''}.png", px)
+    brass_more.tex(d)
 
 
 def tex_cast(d):
@@ -414,6 +416,10 @@ def brass():
     }
     particle = {k: "copper" for k in b}
     particle.update({"firebox": "band", "firebox_brick": "band", "gearbox": "band", "manual_valve": "brass", "pressure_gauge": "brass"})
+    tex.update(own("brass", ["lagging"]))
+    more, more_particle = brass_more.blocks(E)
+    b.update(more)
+    particle.update(more_particle)
     return tex, b, derived, particle
 
 
@@ -680,6 +686,10 @@ def main():
         for base in ("heat_exchanger", "heat_exchanger_damaged", "gearbox", "manual_valve", "manual_valve_damaged"):
             for s in RUST:
                 write(f"{models}/{base}_rust_{s}.json", {"parent": p(base), "textures": {"band": f"fras:block/rust_{s}"}})
+        if style == "brass":
+            for path, obj in brass_more.derived(p):
+                write(f"{models}/{path}.json", obj)
+            write(f"{pack}/assets/fras/fras_skin/parts.json", brass_more.SKIN)
         write(f"{pack}/pack.mcmeta", {"pack": {
             "description": f"{title} (FRAS visual style proposal)",
             "pack_format": 97, "min_format": 84, "max_format": 100}})

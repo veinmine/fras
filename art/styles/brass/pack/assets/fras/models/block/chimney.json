@@ -1,0 +1,128 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "brass_rivets": "fras:block/style_brass/brass_rivets",
+  "trim": "fras:block/style_brass/trim",
+  "particle": "fras:block/style_brass/trim"
+ },
+ "elements": [
+  {
+   "from": [
+    3,
+    0,
+    3
+   ],
+   "to": [
+    13,
+    16,
+    13
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      3,
+      0,
+      13,
+      16
+     ],
+     "texture": "#trim"
+    },
+    "east": {
+     "uv": [
+      3,
+      0,
+      13,
+      16
+     ],
+     "texture": "#trim"
+    },
+    "south": {
+     "uv": [
+      3,
+      0,
+      13,
+      16
+     ],
+     "texture": "#trim"
+    },
+    "west": {
+     "uv": [
+      3,
+      0,
+      13,
+      16
+     ],
+     "texture": "#trim"
+    },
+    "up": {
+     "uv": [
+      3,
+      3,
+      13,
+      13
+     ],
+     "texture": "#trim"
+    },
+    "down": {
+     "uv": [
+      3,
+      3,
+      13,
+      13
+     ],
+     "texture": "#trim"
+    }
+   }
+  },
+  {
+   "from": [
+    2.5,
+    12.5,
+    2.5
+   ],
+   "to": [
+    13.5,
+    14.5,
+    13.5
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      2.5,
+      1.5,
+      13.5,
+      3.5
+     ],
+     "texture": "#brass_rivets"
+    },
+    "east": {
+     "uv": [
+      2.5,
+      1.5,
+      13.5,
+      3.5
+     ],
+     "texture": "#brass_rivets"
+    },
+    "south": {
+     "uv": [
+      2.5,
+      1.5,
+      13.5,
+      3.5
+     ],
+     "texture": "#brass_rivets"
+    },
+    "west": {
+     "uv": [
+      2.5,
+      1.5,
+      13.5,
+      3.5
+     ],
+     "texture": "#brass_rivets"
+    }
+   }
+  }
+ ]
+}

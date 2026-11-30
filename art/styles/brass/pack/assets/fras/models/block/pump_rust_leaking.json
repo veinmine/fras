@@ -1,0 +1,6 @@
+{
+ "parent": "fras:block/pump",
+ "textures": {
+  "band": "fras:block/rust_leaking"
+ }
+}

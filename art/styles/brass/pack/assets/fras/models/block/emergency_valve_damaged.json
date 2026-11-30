@@ -1,0 +1,6 @@
+{
+ "parent": "fras:block/emergency_valve",
+ "textures": {
+  "brass_rivets": "minecraft:block/cracked_deepslate_tiles"
+ }
+}

@@ -1,0 +1,6 @@
+{
+ "parent": "fras:block/steam_release",
+ "textures": {
+  "band": "fras:block/rust_rusty"
+ }
+}
