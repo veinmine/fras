@@ -3,7 +3,7 @@
   "textures": {
     "pipe": "minecraft:block/cracked_deepslate_tiles",
     "grate": "minecraft:block/iron_trapdoor",
-    "particle": "minecraft:block/copper_block"
+    "particle": "fras:block/brass/copper"
   },
   "elements": [
     {

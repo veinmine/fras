@@ -1,11 +1,11 @@
 {
   "parent": "minecraft:block/block",
   "textures": {
-    "belt": "minecraft:block/brown_wool",
-    "hinge": "minecraft:block/iron_block",
-    "particle": "minecraft:block/brown_wool",
-    "t0": "minecraft:block/stripped_spruce_log",
-    "t1": "minecraft:block/red_terracotta"
+    "belt": "fras:block/brass/leather",
+    "hinge": "fras:block/brass/trim",
+    "particle": "fras:block/brass/leather",
+    "t0": "fras:block/brass/wood_axle",
+    "t1": "fras:block/brass/brass_rivets"
   },
   "elements": [
     {

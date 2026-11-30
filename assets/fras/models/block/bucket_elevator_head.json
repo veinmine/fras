@@ -1,9 +1,9 @@
 {
   "parent": "minecraft:block/block",
   "textures": {
-    "particle": "minecraft:block/spruce_planks",
+    "particle": "fras:block/brass/planks",
     "t0": "minecraft:block/iron_chain",
-    "t1": "minecraft:block/iron_block"
+    "t1": "fras:block/brass/trim"
   },
   "elements": [
     {

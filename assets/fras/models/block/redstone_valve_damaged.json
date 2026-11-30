@@ -1,10 +1,10 @@
 {
   "parent": "minecraft:block/block",
   "textures": {
-    "pipe": "minecraft:block/copper_block",
+    "pipe": "fras:block/brass/copper",
     "body": "minecraft:block/cracked_deepslate_tiles",
     "top": "minecraft:block/redstone_block",
-    "particle": "minecraft:block/iron_block"
+    "particle": "fras:block/brass/trim"
   },
   "elements": [
     {

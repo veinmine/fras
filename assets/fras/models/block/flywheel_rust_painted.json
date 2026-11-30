@@ -1,6 +1,6 @@
 {
   "textures": {
-    "particle": "fras:block/rust_painted"
+    "particle": "fras:block/brass/flywheel"
   },
   "elements": []
 }

@@ -1,9 +1,9 @@
 {
   "parent": "minecraft:block/block",
   "textures": {
-    "pipe": "minecraft:block/copper_block",
+    "pipe": "fras:block/brass/copper",
     "grate": "minecraft:block/iron_trapdoor",
-    "particle": "minecraft:block/copper_block"
+    "particle": "fras:block/brass/copper"
   },
   "elements": [
     {

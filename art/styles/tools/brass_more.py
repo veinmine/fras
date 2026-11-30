@@ -8,7 +8,7 @@ BR = [hx("#c9973c"), hx("#d6a646"), hx("#b5852f")]
 HI, DK = hx("#f3d27a"), hx("#7a5320")
 TR = [hx("#2b2523"), hx("#352d29"), hx("#221d1b")]
 CU = [hx("#c8693f"), hx("#d57a4c"), hx("#b35a34")]
-RES = "fras:block/style_brass/"
+RES = "fras:block/brass/"
 
 
 def tex(d):
@@ -104,6 +104,43 @@ def tex(d):
             rr = math.hypot(x - 7.5, y - 7.5)
             px[y][x] = BR[0] if rr > 6.8 else (hx("#6b4224") if int(rr) % 2 else W[1])
     png(f"{d}/wood_axle_end.png", px)
+    tex_materials(d)
+
+
+def tex_materials(d):
+    """Textures standing in for the placeholder vanilla sprites everywhere else."""
+    r = Rng(70)
+    # Planks: varnished mahogany boards with brass pins.
+    M = [hx("#7a3a22"), hx("#84422a"), hx("#6c321d")]
+    px = noise([(M[0], 6), (M[1], 3), (M[2], 2)], 71)
+    for y in (3, 7, 11, 15):
+        px[y] = [hx("#3e180c")] * 16
+    for y in (1, 9):
+        px[y][2] = px[y][13] = HI
+    for y in (5, 13):
+        px[y][7] = px[y][8] = BR[2]
+    png(f"{d}/planks.png", px)
+    # Leather belting: oxblood with stitched edges.
+    px = noise([(hx("#5a2a1a"), 6), (hx("#643020"), 3), (hx("#4c2314"), 2)], 72)
+    for x in range(16):
+        px[0][x] = hx("#7a4630")
+        px[15][x] = hx("#2c140b")
+        if x % 3 == 1:
+            px[2][x] = px[13][x] = hx("#c8a070")
+    png(f"{d}/leather.png", px)
+    # Firebrick: buff-red brick, dark mortar, a brass-free furnace lining.
+    px = noise([(hx("#9a4a30"), 6), (hx("#a65538"), 3), (hx("#86402a"), 2), (hx("#c07a50"), 1)], 73)
+    for y in (3, 7, 11, 15):
+        px[y] = [hx("#3a2a24")] * 16
+    for y in range(16):
+        row = y // 4
+        for x in ((3, 11) if row % 2 else (7, 15)):
+            px[y][x] = hx("#3a2a24")
+    png(f"{d}/firebrick.png", px)
+    # Cream enamel (backing plates).
+    px = noise([(hx("#efe3c2"), 10), (hx("#f6ecd2"), 1), (hx("#dccfa8"), 1)], 74)
+    frame(px, 0, 0, 16, 16, BR[1], DK)
+    png(f"{d}/cream.png", px)
 
 
 def blocks(E):
@@ -183,25 +220,14 @@ def derived(p):
     for block, (side, end) in shells.items():
         out.append((f"{block}/shell", {"textures": {"side": RES + side, "end": RES + end, "particle": RES + side}}))
         out.append((f"{block}/unformed", {"parent": "minecraft:block/cube_all", "textures": {"all": RES + side}}))
-    # The code-drawn parts' empty models carry the skin's sprites as particles.
-    for block, sprite in (("flywheel", "flywheel"), ("wooden_shaft", "wood_axle"),
-                          ("iron_shaft", "iron_dark"), ("bearing", "steel")):
-        out.append((block, {"textures": {"particle": RES + sprite}, "elements": []}))
+    # The flywheel is drawn in code with the skin's sprite: its empty model
+    # names it too, so the sprite is surely in the block atlas.
+    out.append(("flywheel", {"textures": {"particle": RES + "flywheel"}, "elements": []}))
     crack = "minecraft:block/cracked_deepslate_tiles"
     for block, key in (("steam_cylinder", "lagging"), ("emergency_valve", "brass_rivets"),
                        ("steam_release", "brass_rivets")):
         out.append((f"{block}_damaged", {"parent": p(block), "textures": {key: crack}}))
     out.append(("iron_pipe/core_damaged", {"parent": p("iron_pipe/core"), "textures": {"band": crack}}))
-    rust = ("spotty", "rusty", "leaking", "painted")
-    for base in ("steam_cylinder", "steam_cylinder_damaged", "emergency_valve", "emergency_valve_damaged",
-                 "steam_release", "steam_release_damaged", "iron_steam_dome", "pump",
-                 "iron_pipe/core", "iron_pipe/arm", "iron_pipe/core_damaged"):
-        for s in rust:
-            out.append((f"{base}_rust_{s}", {"parent": p(base), "textures": {"band": f"fras:block/rust_{s}"}}))
-    for block in ("iron_boiler", "storage_tank"):
-        for s in rust:
-            # The shells' rust stages stay the built-in ones (texture-only already).
-            pass
     return out
 
 

@@ -1,10 +1,10 @@
 {
   "parent": "minecraft:block/block",
   "textures": {
-    "side": "minecraft:block/stripped_oak_log",
-    "end": "minecraft:block/stripped_oak_log_top",
-    "arm": "minecraft:block/oak_planks",
-    "particle": "minecraft:block/oak_planks"
+    "side": "fras:block/brass/wood_axle",
+    "end": "fras:block/brass/wood_axle_end",
+    "arm": "fras:block/brass/planks",
+    "particle": "fras:block/brass/planks"
   },
   "elements": [
     {

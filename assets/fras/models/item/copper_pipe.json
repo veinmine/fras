@@ -1,9 +1,9 @@
 {
   "parent": "minecraft:block/block",
   "textures": {
-    "pipe": "minecraft:block/copper_block",
-    "flange": "minecraft:block/cut_copper",
-    "particle": "minecraft:block/copper_block"
+    "pipe": "fras:block/brass/copper",
+    "flange": "fras:block/brass/brass",
+    "particle": "fras:block/brass/copper"
   },
   "elements": [
     {

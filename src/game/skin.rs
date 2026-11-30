@@ -2,8 +2,8 @@
 //! flywheel, the cylinder's rods, the handwheel): each sprite they draw with
 //! has a key, and a resource pack may name another block sprite for it in
 //! `assets/<namespace>/fras_skin/*.json` (`{"iron": "mymod:block/dark_iron"}`).
-//! Keys no pack names keep the built-in vanilla sprite, so with no pack
-//! nothing changes. The files are read on each client resource reload.
+//! Keys no pack names keep the built-in Brass and Rivets sprite. The files
+//! are read on each client resource reload.
 
 use std::collections::{HashMap, HashSet};
 use std::sync::{Arc, LazyLock, RwLock};
@@ -11,22 +11,29 @@ use std::sync::{Arc, LazyLock, RwLock};
 use mod_api::{ClientReloadContext, ClientReloadListener, ReloadApply, ReloadResourceError};
 
 /// The keys a skin may set, with the sprite each draws with by default.
-pub const KEYS: [(&str, &str); 8] = [
+pub const KEYS: [(&str, &str); 12] = [
     // Iron parts: iron shafts, axles, hubs, cranks, crossheads, rods.
-    ("iron", "block/iron_block"),
+    ("iron", "fras:block/brass/iron_dark"),
     // Bearing and housing blocks round a turning axle.
-    ("housing", "block/polished_andesite"),
-    // Wooden shafts and the stubs of cased parts.
-    ("wood_axle.side", "block/stripped_oak_log"),
-    ("wood_axle.end", "block/stripped_oak_log_top"),
+    ("housing", "fras:block/brass/trim_rivets"),
+    // Wooden shafts, belt drums and the stubs of cased parts.
+    ("wood_axle.side", "fras:block/brass/wood_axle"),
+    ("wood_axle.end", "fras:block/brass/wood_axle_end"),
     // Polished steel: the piston rod, crank pin, spindles, valve stems.
-    ("steel", "block/smooth_stone"),
+    ("steel", "fras:block/brass/steel"),
     // The flywheel's rim and spokes.
-    ("flywheel.rim", "block/anvil"),
+    ("flywheel.rim", "fras:block/brass/flywheel"),
     // The manual valve's handwheel.
-    ("handwheel", "block/red_concrete"),
+    ("handwheel", "fras:block/brass/brass"),
     // Brass trim: the governor's flyballs.
-    ("brass", "block/gold_block"),
+    ("brass", "fras:block/brass/brass"),
+    // Leather belts.
+    ("belt", "fras:block/brass/leather"),
+    // Wooden pulleys, the crank and the water wheel.
+    ("planks", "fras:block/brass/planks"),
+    ("oak", "fras:block/brass/planks"),
+    // Dark wood: belt drums' cheeks.
+    ("dark_wood", "fras:block/brass/lagging"),
 ];
 
 static SKIN: LazyLock<RwLock<HashMap<String, &'static str>>> =
@@ -64,7 +71,7 @@ pub fn get(key: &str) -> &'static str {
         .iter()
         .find(|(k, _)| *k == key)
         .map(|(_, d)| *d)
-        .unwrap_or("block/iron_block");
+        .unwrap_or("fras:block/brass/iron_dark");
     sprite(key, default)
 }
 
@@ -123,8 +130,8 @@ mod tests {
     }
 
     #[test]
-    fn unset_keys_keep_the_vanilla_sprite() {
-        assert_eq!(get("flywheel.rim"), "block/anvil");
+    fn unset_keys_keep_the_built_in_sprite() {
+        assert_eq!(get("flywheel.rim"), "fras:block/brass/flywheel");
         assert_eq!(sprite("unknown", "block/stone"), "block/stone");
     }
 }

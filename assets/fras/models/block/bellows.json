@@ -1,10 +1,10 @@
 {
   "parent": "minecraft:block/block",
   "textures": {
-    "wood": "minecraft:block/oak_planks",
-    "leather": "minecraft:block/brown_terracotta",
-    "nozzle": "minecraft:block/iron_block",
-    "particle": "minecraft:block/oak_planks"
+    "wood": "fras:block/brass/planks",
+    "leather": "fras:block/brass/leather",
+    "nozzle": "fras:block/brass/trim",
+    "particle": "fras:block/brass/planks"
   },
   "elements": [
     {

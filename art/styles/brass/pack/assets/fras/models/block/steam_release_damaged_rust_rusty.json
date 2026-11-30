@@ -1,6 +1,0 @@
-{
- "parent": "fras:block/steam_release_damaged",
- "textures": {
-  "band": "fras:block/rust_rusty"
- }
-}

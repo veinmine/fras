@@ -1,9 +1,9 @@
 {
   "parent": "minecraft:block/block",
   "textures": {
-    "box": "minecraft:block/iron_block",
-    "flap": "minecraft:block/anvil",
-    "particle": "minecraft:block/iron_block"
+    "box": "fras:block/brass/trim",
+    "flap": "fras:block/brass/iron_dark",
+    "particle": "fras:block/brass/trim"
   },
   "elements": [
     {

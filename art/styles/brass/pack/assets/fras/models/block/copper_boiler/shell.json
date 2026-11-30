@@ -1,7 +1,0 @@
-{
- "textures": {
-  "side": "fras:block/style_brass/boiler_copper",
-  "end": "fras:block/style_brass/boiler_copper_end",
-  "particle": "fras:block/style_brass/boiler_copper"
- }
-}

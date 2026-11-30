@@ -23,9 +23,6 @@ fn log() -> &'static str {
 fn log_end() -> &'static str {
     super::skin::get("wood_axle.end")
 }
-const PLANKS: &str = "block/spruce_planks";
-const OAK: &str = "block/oak_planks";
-const BELT: &str = "block/brown_wool";
 
 thread_local! {
     /// The iron sprite of the part being drawn: its rust stage (rust spec 7).
@@ -370,7 +367,7 @@ pub fn submit(block: Block, host: &dyn ClientHost, event: &mut BlockEntitySubmit
                     [6.5, 15.0],
                     [6.5, 9.5],
                 ),
-                faces(axis, OAK, OAK),
+                faces(axis, super::skin::get("oak"), super::skin::get("oak")),
             );
             boxed(
                 draw,
@@ -437,7 +434,7 @@ pub fn submit(block: Block, host: &dyn ClientHost, event: &mut BlockEntitySubmit
                     Axis::X => ([3.0, lo[1], lo[0]], [13.0, hi[1], hi[0]]),
                     _ => ([lo[0], lo[1], 3.0], [hi[0], hi[1], 13.0]),
                 };
-                boxed(draw, b, faces(axis, iron(), "block/smooth_stone"));
+                boxed(draw, b, faces(axis, iron(), super::skin::get("steel")));
                 draw.still();
             }
         }
@@ -542,7 +539,7 @@ fn disc(
         let (a, b, c) = (ring[k], ring[(k + 1) % sides], ring[(k + 2) % sides]);
         let w = along[1];
         draw.quad(
-            PLANKS,
+            super::skin::get("planks"),
             [
                 point(0.0, 0.0, w),
                 point(a.0, a.1, w),
@@ -554,7 +551,7 @@ fn disc(
         );
         let w = along[0];
         draw.quad(
-            PLANKS,
+            super::skin::get("planks"),
             [
                 point(0.0, 0.0, w),
                 point(c.0, c.1, w),
@@ -569,7 +566,7 @@ fn disc(
     for k in 0..sides {
         let (a, b) = (ring[k], ring[(k + 1) % sides]);
         draw.quad(
-            PLANKS,
+            super::skin::get("planks"),
             [
                 point(a.0, a.1, along[1]),
                 point(a.0, a.1, along[0]),
@@ -612,7 +609,7 @@ fn wheel_arms(draw: &mut dyn BlockEntityDrawContext, axis: Axis, t: f32) {
         boxed(
             draw,
             span(axis, [2.0 + t, 14.0 - t], u, v),
-            faces(axis, OAK, OAK),
+            faces(axis, super::skin::get("oak"), super::skin::get("oak")),
         );
     }
 }
@@ -670,7 +667,7 @@ fn draw_belt(
             let (q1, q2) = (lerp(f0), lerp(f1));
             let uv = [0.0, 0.0, 5.0, (16.0 * length / pieces as f32).min(16.0)];
             draw.quad(
-                BELT,
+                super::skin::get("belt"),
                 [edge(q1, 1.0), edge(q1, -1.0), edge(q2, -1.0), edge(q2, 1.0)],
                 uv,
                 0xFFFFFF,

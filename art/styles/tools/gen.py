@@ -330,7 +330,8 @@ def vanilla():
 
 
 def own(style, names):
-    return {n: {"res": f"fras:block/style_{style}/{n}", "file": f"{ROOT}/{style}/textures/{n}.png"} for n in names}
+    ns = "brass" if style == "brass" else f"style_{style}"
+    return {n: {"res": f"fras:block/{ns}/{n}", "file": f"{ROOT}/{style}/textures/{n}.png"} for n in names}
 
 
 def brass():
@@ -410,7 +411,7 @@ def brass():
     ]
     derived = {
         "core_damaged": {"copper": "minecraft:block/weathered_copper"},
-        "firebox_lit": {"door": "fras:block/style_brass/door_lit"},
+        "firebox_lit": {"door": "fras:block/brass/door_lit"},
         "hx_damaged": {"copper": "minecraft:block/cracked_deepslate_tiles"},
         "valve_damaged": {"brass": "minecraft:block/cracked_deepslate_tiles"},
     }
@@ -653,11 +654,14 @@ def main():
     for style, (title, build, texgen) in STYLES.items():
         sd = f"{ROOT}/{style}"
         pack = f"{sd}/pack"
-        models = f"{pack}/assets/fras/models/block"
+        built_in = style == "brass"
+        # Brass is the mod's own look: its models are an overlay tools/gen_content.py
+        # reads (art/styles/brass/models), its textures live in the mod's assets.
+        models = f"{sd}/models/block" if built_in else f"{pack}/assets/fras/models/block"
         if texgen:
             os.makedirs(f"{sd}/textures", exist_ok=True)
             texgen(f"{sd}/textures")
-            tdir = f"{pack}/assets/fras/textures/block/style_{style}"
+            tdir = f"{ROOT}/../../assets/fras/textures/block/brass" if built_in else f"{pack}/assets/fras/textures/block/style_{style}"
             os.makedirs(tdir, exist_ok=True)
             for n in os.listdir(f"{sd}/textures"):
                 with open(f"{sd}/textures/{n}", "rb") as a, open(f"{tdir}/{n}", "wb") as b_:
@@ -683,13 +687,14 @@ def main():
         write(f"{models}/firebox_lit.json", {"parent": p("firebox"), "textures": derived["firebox_lit"]})
         write(f"{models}/heat_exchanger_damaged.json", {"parent": p("heat_exchanger"), "textures": derived["hx_damaged"]})
         write(f"{models}/manual_valve_damaged.json", {"parent": p("manual_valve"), "textures": derived["valve_damaged"]})
-        for base in ("heat_exchanger", "heat_exchanger_damaged", "gearbox", "manual_valve", "manual_valve_damaged"):
+        for base in () if built_in else ("heat_exchanger", "heat_exchanger_damaged", "gearbox", "manual_valve", "manual_valve_damaged"):
             for s in RUST:
                 write(f"{models}/{base}_rust_{s}.json", {"parent": p(base), "textures": {"band": f"fras:block/rust_{s}"}})
-        if style == "brass":
+        if built_in:
             for path, obj in brass_more.derived(p):
                 write(f"{models}/{path}.json", obj)
-            write(f"{pack}/assets/fras/fras_skin/parts.json", brass_more.SKIN)
+            print(style, len(specs), "models,", sum(len(s["elements"]) for s in specs), "cubes (built in)")
+            continue
         write(f"{pack}/pack.mcmeta", {"pack": {
             "description": f"{title} (FRAS visual style proposal)",
             "pack_format": 97, "min_format": 84, "max_format": 100}})

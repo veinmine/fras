@@ -1,65 +1,177 @@
 {
+  "parent": "minecraft:block/block",
   "textures": {
-    "pipe": "fras:block/rust_spotty",
-    "flange": "fras:block/rust_spotty",
+    "band": "fras:block/rust_spotty",
+    "brass": "fras:block/brass/brass",
+    "brass_rivets": "fras:block/brass/brass_rivets",
     "particle": "fras:block/rust_spotty"
   },
   "elements": [
     {
       "from": [
-        5,
-        5,
-        2
+        6,
+        6,
+        1.5
       ],
       "to": [
-        11,
-        11,
-        5
+        10,
+        10,
+        6
       ],
       "faces": {
         "east": {
-          "texture": "#pipe"
+          "uv": [
+            10,
+            6,
+            14.5,
+            10
+          ],
+          "texture": "#band"
         },
         "west": {
-          "texture": "#pipe"
+          "uv": [
+            1.5,
+            6,
+            6,
+            10
+          ],
+          "texture": "#band"
         },
         "up": {
-          "texture": "#pipe"
+          "uv": [
+            6,
+            1.5,
+            10,
+            6
+          ],
+          "texture": "#band"
         },
         "down": {
-          "texture": "#pipe"
+          "uv": [
+            6,
+            10,
+            10,
+            14.5
+          ],
+          "texture": "#band"
         }
       }
     },
     {
       "from": [
-        4,
-        4,
+        4.5,
+        4.5,
         0
       ],
       "to": [
-        12,
-        12,
-        2
+        11.5,
+        11.5,
+        1.5
       ],
       "faces": {
         "north": {
-          "texture": "#flange"
-        },
-        "south": {
-          "texture": "#flange"
+          "uv": [
+            4.5,
+            4.5,
+            11.5,
+            11.5
+          ],
+          "texture": "#brass_rivets"
         },
         "east": {
-          "texture": "#flange"
+          "uv": [
+            14.5,
+            4.5,
+            16,
+            11.5
+          ],
+          "texture": "#brass_rivets"
+        },
+        "south": {
+          "uv": [
+            4.5,
+            4.5,
+            11.5,
+            11.5
+          ],
+          "texture": "#brass_rivets"
         },
         "west": {
-          "texture": "#flange"
+          "uv": [
+            0,
+            4.5,
+            1.5,
+            11.5
+          ],
+          "texture": "#brass_rivets"
         },
         "up": {
-          "texture": "#flange"
+          "uv": [
+            4.5,
+            0,
+            11.5,
+            1.5
+          ],
+          "texture": "#brass_rivets"
         },
         "down": {
-          "texture": "#flange"
+          "uv": [
+            4.5,
+            14.5,
+            11.5,
+            16
+          ],
+          "texture": "#brass_rivets"
+        }
+      }
+    },
+    {
+      "from": [
+        5.75,
+        5.75,
+        3
+      ],
+      "to": [
+        10.25,
+        10.25,
+        3.75
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            12.25,
+            5.75,
+            13,
+            10.25
+          ],
+          "texture": "#brass"
+        },
+        "west": {
+          "uv": [
+            3,
+            5.75,
+            3.75,
+            10.25
+          ],
+          "texture": "#brass"
+        },
+        "up": {
+          "uv": [
+            5.75,
+            3,
+            10.25,
+            3.75
+          ],
+          "texture": "#brass"
+        },
+        "down": {
+          "uv": [
+            5.75,
+            12.25,
+            10.25,
+            13
+          ],
+          "texture": "#brass"
         }
       }
     }

@@ -1,42 +1,6 @@
 {
+  "parent": "fras:block/iron_pipe/core_rust_rusty",
   "textures": {
-    "pipe": "fras:block/rust_rusty",
-    "flange": "fras:block/rust_rusty",
-    "particle": "fras:block/rust_rusty",
-    "broken": "minecraft:block/cracked_deepslate_tiles"
-  },
-  "elements": [
-    {
-      "from": [
-        5,
-        5,
-        5
-      ],
-      "to": [
-        11,
-        11,
-        11
-      ],
-      "faces": {
-        "north": {
-          "texture": "#broken"
-        },
-        "south": {
-          "texture": "#broken"
-        },
-        "east": {
-          "texture": "#broken"
-        },
-        "west": {
-          "texture": "#broken"
-        },
-        "up": {
-          "texture": "#broken"
-        },
-        "down": {
-          "texture": "#broken"
-        }
-      }
-    }
-  ]
+    "band": "minecraft:block/cracked_deepslate_tiles"
+  }
 }

@@ -1,11 +1,11 @@
 {
   "parent": "minecraft:block/block",
   "textures": {
-    "body": "fras:block/rust_leaking",
     "band": "fras:block/rust_leaking",
-    "socket": "fras:block/rust_leaking",
-    "outlet": "minecraft:block/copper_block",
-    "particle": "fras:block/rust_leaking"
+    "brass": "fras:block/brass/brass",
+    "copper": "fras:block/brass/copper",
+    "trim": "fras:block/rust_leaking",
+    "particle": "fras:block/brass/copper"
   },
   "elements": [
     {
@@ -21,22 +21,58 @@
       ],
       "faces": {
         "north": {
-          "texture": "#body"
-        },
-        "south": {
-          "texture": "#body"
+          "uv": [
+            3,
+            2,
+            13,
+            14
+          ],
+          "texture": "#copper"
         },
         "east": {
-          "texture": "#body"
+          "uv": [
+            3,
+            2,
+            13,
+            14
+          ],
+          "texture": "#copper"
+        },
+        "south": {
+          "uv": [
+            3,
+            2,
+            13,
+            14
+          ],
+          "texture": "#copper"
         },
         "west": {
-          "texture": "#body"
+          "uv": [
+            3,
+            2,
+            13,
+            14
+          ],
+          "texture": "#copper"
         },
         "up": {
-          "texture": "#band"
+          "uv": [
+            3,
+            3,
+            13,
+            13
+          ],
+          "texture": "#trim"
         },
         "down": {
-          "texture": "#band"
+          "uv": [
+            3,
+            3,
+            13,
+            13
+          ],
+          "texture": "#trim"
         }
       }
     },
@@ -53,21 +89,57 @@
       ],
       "faces": {
         "north": {
-          "texture": "#band"
-        },
-        "south": {
+          "uv": [
+            2,
+            7,
+            14,
+            10
+          ],
           "texture": "#band"
         },
         "east": {
+          "uv": [
+            2,
+            7,
+            14,
+            10
+          ],
+          "texture": "#band"
+        },
+        "south": {
+          "uv": [
+            2,
+            7,
+            14,
+            10
+          ],
           "texture": "#band"
         },
         "west": {
+          "uv": [
+            2,
+            7,
+            14,
+            10
+          ],
           "texture": "#band"
         },
         "up": {
+          "uv": [
+            2,
+            2,
+            14,
+            14
+          ],
           "texture": "#band"
         },
         "down": {
+          "uv": [
+            2,
+            2,
+            14,
+            14
+          ],
           "texture": "#band"
         }
       }
@@ -85,19 +157,49 @@
       ],
       "faces": {
         "north": {
-          "texture": "#socket"
-        },
-        "south": {
-          "texture": "#socket"
+          "uv": [
+            5,
+            0,
+            11,
+            2
+          ],
+          "texture": "#trim"
         },
         "east": {
-          "texture": "#socket"
+          "uv": [
+            5,
+            0,
+            11,
+            2
+          ],
+          "texture": "#trim"
+        },
+        "south": {
+          "uv": [
+            5,
+            0,
+            11,
+            2
+          ],
+          "texture": "#trim"
         },
         "west": {
-          "texture": "#socket"
+          "uv": [
+            5,
+            0,
+            11,
+            2
+          ],
+          "texture": "#trim"
         },
         "up": {
-          "texture": "#socket"
+          "uv": [
+            5,
+            5,
+            11,
+            11
+          ],
+          "texture": "#trim"
         }
       }
     },
@@ -114,19 +216,49 @@
       ],
       "faces": {
         "north": {
-          "texture": "#outlet"
-        },
-        "south": {
-          "texture": "#outlet"
+          "uv": [
+            5,
+            14,
+            11,
+            16
+          ],
+          "texture": "#brass"
         },
         "east": {
-          "texture": "#outlet"
+          "uv": [
+            5,
+            14,
+            11,
+            16
+          ],
+          "texture": "#brass"
+        },
+        "south": {
+          "uv": [
+            5,
+            14,
+            11,
+            16
+          ],
+          "texture": "#brass"
         },
         "west": {
-          "texture": "#outlet"
+          "uv": [
+            5,
+            14,
+            11,
+            16
+          ],
+          "texture": "#brass"
         },
         "down": {
-          "texture": "#outlet"
+          "uv": [
+            5,
+            5,
+            11,
+            11
+          ],
+          "texture": "#brass"
         }
       }
     }

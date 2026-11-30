@@ -864,7 +864,61 @@ RUSTING = [
 IRONISH = {
     "minecraft:block/iron_block", "minecraft:block/polished_andesite", "minecraft:block/anvil",
     "minecraft:block/polished_basalt_top",
+    # The Brass and Rivets look's iron (brass_look below).
+    "fras:block/brass/trim", "fras:block/brass/trim_rivets", "fras:block/brass/iron_dark",
+    "fras:block/brass/boiler_iron", "fras:block/brass/boiler_iron_end", "fras:block/brass/tank",
 }
+
+# The Brass and Rivets look (art/styles/README.md): the models above are drawn
+# with placeholder vanilla sprites; each is shown with its brass counterpart.
+# Signals (redstone, damage cracks, rust) and see-through sprites keep theirs.
+BRASS_LOOK = {
+    "minecraft:block/copper_block": "copper",
+    "minecraft:block/cut_copper": "brass",
+    "minecraft:block/iron_block": "trim",
+    "minecraft:block/polished_andesite": "trim_rivets",
+    "minecraft:block/anvil": "iron_dark",
+    "minecraft:block/polished_basalt_top": "boiler_iron_end",
+    "minecraft:block/gold_block": "brass",
+    "minecraft:block/smooth_stone": "steel",
+    "minecraft:block/stripped_spruce_log": "wood_axle",
+    "minecraft:block/stripped_oak_log": "wood_axle",
+    "minecraft:block/stripped_oak_log_top": "wood_axle_end",
+    "minecraft:block/spruce_planks": "planks",
+    "minecraft:block/oak_planks": "planks",
+    "minecraft:block/dark_oak_planks": "lagging",
+    "minecraft:block/dark_oak_log": "lagging",
+    "minecraft:block/brown_wool": "leather",
+    "minecraft:block/brown_terracotta": "leather",
+    "minecraft:block/red_terracotta": "brass_rivets",
+    "minecraft:block/bricks": "firebrick",
+    "minecraft:block/quartz_block_top": "dial",
+    "minecraft:block/white_concrete": "cream",
+}
+# Hand-made models (Blockbench, art/styles/brass) replacing generated ones.
+ART_MODELS = os.path.join(ROOT, "art", "styles", "brass", "models")
+
+
+def brass_look(models):
+    """Every model's placeholder sprites swapped for the brass textures."""
+    for model in models.values():
+        tex = model.get("textures", {})
+        for k, v in list(tex.items()):
+            if v in BRASS_LOOK:
+                tex[k] = f"{NS}:block/brass/{BRASS_LOOK[v]}"
+
+
+def art_models():
+    """The hand-made models by path (`block/...`), read from ART_MODELS."""
+    out = {}
+    for base, _, files in os.walk(ART_MODELS):
+        for f in sorted(files):
+            if f.endswith(".json"):
+                full = os.path.join(base, f)
+                path = os.path.relpath(full, ART_MODELS)[:-5].replace(os.sep, "/")
+                with open(full) as fh:
+                    out[path] = json.load(fh)
+    return out
 
 REGULATION_BLOCKS = {
     "governor": (
@@ -1773,6 +1827,8 @@ def main():
     models = {}
     for path, model in list(models_all()):
         models[path] = model
+    brass_look(models)
+    models.update(art_models())
     rust_everything(models, states)
     for name, bs in states.items():
         write(f"assets/{NS}/blockstates/{name}.json", bs)

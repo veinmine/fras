@@ -1,0 +1,6 @@
+{
+ "parent": "fras:block/firebox",
+ "textures": {
+  "door": "fras:block/brass/door_lit"
+ }
+}

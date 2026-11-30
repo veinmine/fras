@@ -1,6 +1,0 @@
-{
- "parent": "fras:block/iron_pipe/arm",
- "textures": {
-  "band": "fras:block/rust_spotty"
- }
-}

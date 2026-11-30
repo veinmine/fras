@@ -1,9 +1,9 @@
 {
   "parent": "minecraft:block/block",
   "textures": {
-    "pipe": "minecraft:block/copper_block",
+    "pipe": "fras:block/brass/copper",
     "body": "minecraft:block/cracked_deepslate_tiles",
-    "top": "minecraft:block/gold_block",
+    "top": "fras:block/brass/brass",
     "particle": "fras:block/rust_rusty"
   },
   "elements": [

@@ -2,7 +2,7 @@
   "parent": "minecraft:block/block",
   "textures": {
     "particle": "minecraft:block/iron_bars",
-    "t0": "minecraft:block/stripped_spruce_log"
+    "t0": "fras:block/brass/wood_axle"
   },
   "elements": [
     {

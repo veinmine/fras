@@ -1,9 +1,9 @@
 {
   "parent": "minecraft:block/block",
   "textures": {
-    "belt": "minecraft:block/brown_wool",
-    "particle": "minecraft:block/brown_wool",
-    "t0": "minecraft:block/stripped_spruce_log"
+    "belt": "fras:block/brass/leather",
+    "particle": "fras:block/brass/leather",
+    "t0": "fras:block/brass/wood_axle"
   },
   "elements": [
     {

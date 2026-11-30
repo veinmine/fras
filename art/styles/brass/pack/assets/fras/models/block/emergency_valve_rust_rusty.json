@@ -1,6 +1,0 @@
-{
- "parent": "fras:block/emergency_valve",
- "textures": {
-  "band": "fras:block/rust_rusty"
- }
-}

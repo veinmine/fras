@@ -23,8 +23,6 @@ fn log() -> &'static str {
 fn log_end() -> &'static str {
     super::skin::get("wood_axle.end")
 }
-const IRON: &str = "block/iron_block";
-const DARK: &str = "block/dark_oak_planks";
 const WATER: &str = "block/blue_concrete";
 
 pub fn handles(block: Block) -> bool {
@@ -91,7 +89,7 @@ pub fn submit(block: Block, host: &dyn ClientHost, event: &mut BlockEntitySubmit
                 };
                 from[side.axis() as usize] = lo;
                 to[side.axis() as usize] = hi;
-                let n = Some(CubeFace::new(IRON));
+                let n = Some(CubeFace::new(super::skin::get("iron")));
                 boxed(draw, (from, to), [n, n, n, n, n, n]);
             }
             if blocks::get_bool(&nbt, "bl_ctl") {
@@ -106,8 +104,8 @@ pub fn submit(block: Block, host: &dyn ClientHost, event: &mut BlockEntitySubmit
                     facing.clockwise().axis(),
                     [1.0, 15.0],
                     3.0,
-                    IRON,
-                    IRON,
+                    super::skin::get("iron"),
+                    super::skin::get("iron"),
                 );
                 draw.still();
             }
@@ -128,7 +126,14 @@ pub fn submit(block: Block, host: &dyn ClientHost, event: &mut BlockEntitySubmit
                 [0.0, 8.0]
             };
             spin(draw, pos, 0, axis, CENTER, rpm, 0.0);
-            axle(draw, axis, range, 2.0, IRON, IRON);
+            axle(
+                draw,
+                axis,
+                range,
+                2.0,
+                super::skin::get("iron"),
+                super::skin::get("iron"),
+            );
             draw.still();
         }
         Block::Washer => {
@@ -138,12 +143,20 @@ pub fn submit(block: Block, host: &dyn ClientHost, event: &mut BlockEntitySubmit
             boxed(
                 draw,
                 span(axis, [2.0, 14.0], [10.0, 12.0], [7.0, 16.0]),
-                faces(axis, DARK, DARK),
+                faces(
+                    axis,
+                    super::skin::get("dark_wood"),
+                    super::skin::get("dark_wood"),
+                ),
             );
             boxed(
                 draw,
                 span(axis, [2.0, 14.0], [7.0, 15.0], [10.0, 12.0]),
-                faces(axis, DARK, DARK),
+                faces(
+                    axis,
+                    super::skin::get("dark_wood"),
+                    super::skin::get("dark_wood"),
+                ),
             );
             draw.still();
             let tank = blocks::get_f64(&nbt, "tank").unwrap_or(0.0);
@@ -173,7 +186,7 @@ pub fn submit(block: Block, host: &dyn ClientHost, event: &mut BlockEntitySubmit
             };
             draw.push();
             draw.translate([0.0, lift, 0.0]);
-            let n = Some(CubeFace::new(IRON));
+            let n = Some(CubeFace::new(super::skin::get("iron")));
             boxed(
                 draw,
                 ([5.0, 6.5, 5.0], [11.0, 11.5, 11.0]),
@@ -197,7 +210,7 @@ pub fn submit(block: Block, host: &dyn ClientHost, event: &mut BlockEntitySubmit
             boxed(
                 draw,
                 span(axis, [4.0, 7.0], [9.0, 13.0], [6.0, 10.0]),
-                faces(axis, IRON, IRON),
+                faces(axis, super::skin::get("iron"), super::skin::get("iron")),
             );
             draw.still();
             moving |= station_items(draw, host, &nbt, facing);
@@ -206,7 +219,7 @@ pub fn submit(block: Block, host: &dyn ClientHost, event: &mut BlockEntitySubmit
             // The blade stands over the belt, in line with it.
             let axis = facing.clockwise().axis();
             spin(draw, pos, 0, axis, [0.5, 12.0 / 16.0, 0.5], rpm * 3.0, 0.0);
-            let n = Some(CubeFace::new(IRON));
+            let n = Some(CubeFace::new(super::skin::get("iron")));
             boxed(
                 draw,
                 span(axis, [7.75, 8.25], [6.5, 17.5], [2.0, 14.0]),
@@ -218,7 +231,7 @@ pub fn submit(block: Block, host: &dyn ClientHost, event: &mut BlockEntitySubmit
         Block::InlineGrinder => {
             // The millstone over the work point.
             spin(draw, pos, 0, Axis::Y, [0.5, 0.5, 0.5], rpm, 0.0);
-            let n = Some(CubeFace::new("block/smooth_stone"));
+            let n = Some(CubeFace::new(super::skin::get("steel")));
             boxed(
                 draw,
                 ([3.0, 8.0, 3.0], [13.0, 11.5, 13.0]),
@@ -235,7 +248,7 @@ pub fn submit(block: Block, host: &dyn ClientHost, event: &mut BlockEntitySubmit
                 Axis::X
             };
             spin(draw, pos, 0, axis, [0.5, 8.5 / 16.0, 0.5], rpm, 0.0);
-            let bars = faces(axis, "block/iron_bars", IRON);
+            let bars = faces(axis, "block/iron_bars", super::skin::get("iron"));
             for (u, v) in [
                 ([3.5, 4.0], [3.5, 13.5]),
                 ([12.5, 13.0], [3.5, 13.5]),

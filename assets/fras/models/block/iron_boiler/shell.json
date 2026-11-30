@@ -1,7 +1,7 @@
 {
   "textures": {
-    "side": "minecraft:block/iron_block",
-    "end": "minecraft:block/polished_basalt_top",
-    "particle": "minecraft:block/iron_block"
+    "side": "fras:block/brass/boiler_iron",
+    "end": "fras:block/brass/boiler_iron_end",
+    "particle": "fras:block/brass/boiler_iron"
   }
 }

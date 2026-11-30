@@ -1,9 +1,9 @@
 {
   "parent": "minecraft:block/block",
   "textures": {
-    "rod": "minecraft:block/copper_block",
-    "back": "minecraft:block/white_concrete",
-    "particle": "minecraft:block/copper_block"
+    "rod": "fras:block/brass/copper",
+    "back": "fras:block/brass/cream",
+    "particle": "fras:block/brass/copper"
   },
   "elements": [
     {
