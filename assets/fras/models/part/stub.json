@@ -1,0 +1,119 @@
+{
+  "textures": {
+    "brass": "fras:block/brass/brass",
+    "wood_axle": "fras:block/brass/wood_axle",
+    "wood_axle_end": "fras:block/brass/wood_axle_end",
+    "particle": "fras:block/brass/wood_axle"
+  },
+  "elements": [
+    {
+      "from": [
+        6,
+        13.5,
+        6
+      ],
+      "to": [
+        10,
+        16,
+        10
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6,
+            0,
+            10,
+            2.5
+          ],
+          "texture": "#wood_axle"
+        },
+        "east": {
+          "uv": [
+            6,
+            0,
+            10,
+            2.5
+          ],
+          "texture": "#wood_axle"
+        },
+        "south": {
+          "uv": [
+            6,
+            0,
+            10,
+            2.5
+          ],
+          "texture": "#wood_axle"
+        },
+        "west": {
+          "uv": [
+            6,
+            0,
+            10,
+            2.5
+          ],
+          "texture": "#wood_axle"
+        },
+        "up": {
+          "uv": [
+            6,
+            6,
+            10,
+            10
+          ],
+          "texture": "#wood_axle_end"
+        }
+      }
+    },
+    {
+      "from": [
+        5.5,
+        14,
+        5.5
+      ],
+      "to": [
+        10.5,
+        15,
+        10.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            5.5,
+            1,
+            10.5,
+            2
+          ],
+          "texture": "#brass"
+        },
+        "east": {
+          "uv": [
+            5.5,
+            1,
+            10.5,
+            2
+          ],
+          "texture": "#brass"
+        },
+        "south": {
+          "uv": [
+            5.5,
+            1,
+            10.5,
+            2
+          ],
+          "texture": "#brass"
+        },
+        "west": {
+          "uv": [
+            5.5,
+            1,
+            10.5,
+            2
+          ],
+          "texture": "#brass"
+        }
+      }
+    }
+  ]
+}

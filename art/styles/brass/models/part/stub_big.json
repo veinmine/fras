@@ -1,0 +1,119 @@
+{
+ "textures": {
+  "brass": "fras:block/brass/brass",
+  "wood_axle": "fras:block/brass/wood_axle",
+  "wood_axle_end": "fras:block/brass/wood_axle_end",
+  "particle": "fras:block/brass/wood_axle"
+ },
+ "elements": [
+  {
+   "from": [
+    5,
+    13.5,
+    5
+   ],
+   "to": [
+    11,
+    16,
+    11
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      5,
+      0,
+      11,
+      2.5
+     ],
+     "texture": "#wood_axle"
+    },
+    "east": {
+     "uv": [
+      5,
+      0,
+      11,
+      2.5
+     ],
+     "texture": "#wood_axle"
+    },
+    "south": {
+     "uv": [
+      5,
+      0,
+      11,
+      2.5
+     ],
+     "texture": "#wood_axle"
+    },
+    "west": {
+     "uv": [
+      5,
+      0,
+      11,
+      2.5
+     ],
+     "texture": "#wood_axle"
+    },
+    "up": {
+     "uv": [
+      5,
+      5,
+      11,
+      11
+     ],
+     "texture": "#wood_axle_end"
+    }
+   }
+  },
+  {
+   "from": [
+    4.5,
+    14,
+    4.5
+   ],
+   "to": [
+    11.5,
+    15,
+    11.5
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      4.5,
+      1,
+      11.5,
+      2
+     ],
+     "texture": "#brass"
+    },
+    "east": {
+     "uv": [
+      4.5,
+      1,
+      11.5,
+      2
+     ],
+     "texture": "#brass"
+    },
+    "south": {
+     "uv": [
+      4.5,
+      1,
+      11.5,
+      2
+     ],
+     "texture": "#brass"
+    },
+    "west": {
+     "uv": [
+      4.5,
+      1,
+      11.5,
+      2
+     ],
+     "texture": "#brass"
+    }
+   }
+  }
+ ]
+}

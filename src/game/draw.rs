@@ -12,6 +12,7 @@ use mod_api::{
 };
 
 use super::blocks::{self, Block};
+use super::part_models;
 use crate::sim::geom::{Axis, Dir, Pos};
 use crate::sim::rot::{Shape, Spec};
 
@@ -27,6 +28,13 @@ fn log_end() -> &'static str {
 thread_local! {
     /// The iron sprite of the part being drawn: its rust stage (rust spec 7).
     static RUST: std::cell::Cell<Option<&'static str>> = const { std::cell::Cell::new(None) };
+    /// The same stage's name, for the parts drawn from models.
+    static STAGE: std::cell::Cell<Option<&'static str>> = const { std::cell::Cell::new(None) };
+}
+
+/// The rust stage of the part being drawn (`None` when clean).
+pub fn stage() -> Option<&'static str> {
+    STAGE.with(|s| s.get())
 }
 
 /// Set the rust look for the part about to be drawn, from its `rust` state.
@@ -39,6 +47,7 @@ pub fn set_rust(host: &dyn ClientHost, state: BlockState) {
         _ => None,
     };
     RUST.with(|r| r.set(sprite));
+    STAGE.with(|s| s.set(sprite.and_then(|p| p.strip_prefix("fras:block/rust_"))));
 }
 
 /// Iron, as rusted as the part being drawn.
@@ -212,7 +221,10 @@ fn stubs(draw: &mut dyn BlockEntityDrawContext, pos: Pos, spec: &Spec, rpm: f64,
         let axis = face.axis();
         let w = if Some(face) == big { 3.0 } else { 2.0 };
         spin(draw, pos, 10 + i as u8, axis, CENTER, rpm * gain, 0.0);
-        axle(draw, axis, stub_range(face, 2.5), w, log(), log_end());
+        let name = if w > 2.0 { "stub_big" } else { "stub" };
+        if !part_models::draw(draw, name, None, axis, face.is_positive()) {
+            axle(draw, axis, stub_range(face, 2.5), w, log(), log_end());
+        }
         draw.still();
     }
 }
@@ -258,19 +270,30 @@ pub fn submit(block: Block, host: &dyn ClientHost, event: &mut BlockEntitySubmit
                 }
             }
             spin(draw, pos, 0, axis, CENTER, rpm, 0.0);
-            axle(draw, axis, [0.0, 16.0], w, side, end);
+            let name = if block == Block::ShaftIron {
+                "iron_shaft"
+            } else {
+                "wooden_shaft"
+            };
+            if !part_models::draw(draw, name, stage(), axis, true) {
+                axle(draw, axis, [0.0, 16.0], w, side, end);
+            }
             draw.still();
             draw.pop();
         }
         Block::Bearing => {
             spin(draw, pos, 0, axis, CENTER, rpm, 0.0);
-            axle(draw, axis, [0.0, 16.0], 1.5, iron(), iron());
+            if !part_models::draw(draw, "iron_shaft", stage(), axis, true) {
+                axle(draw, axis, [0.0, 16.0], 1.5, iron(), iron());
+            }
             draw.still();
-            boxed(
-                draw,
-                span(axis, [4.0, 12.0], [3.0, 13.0], [3.0, 13.0]),
-                faces(axis, housing(), housing()),
-            );
+            if !part_models::draw(draw, "bearing_housing", stage(), axis, true) {
+                boxed(
+                    draw,
+                    span(axis, [4.0, 12.0], [3.0, 13.0], [3.0, 13.0]),
+                    faces(axis, housing(), housing()),
+                );
+            }
             if let Some(mount) = get("mount").as_deref().and_then(Dir::from_name) {
                 let range = |c: Axis| -> [f32; 2] {
                     if c == axis {
@@ -295,32 +318,57 @@ pub fn submit(block: Block, host: &dyn ClientHost, event: &mut BlockEntitySubmit
         }
         Block::Clutch => {
             spin(draw, pos, 0, axis, CENTER, rpm, 0.0);
-            axle(draw, axis, [0.0, 16.0], 2.0, log(), log_end());
+            if !part_models::draw(draw, "wooden_shaft", None, axis, true) {
+                axle(draw, axis, [0.0, 16.0], 2.0, log(), log_end());
+            }
             draw.still();
-            let collar = if get("powered").as_deref() == Some("true") {
-                "block/redstone_block"
+            let powered = get("powered").as_deref() == Some("true");
+            let name = if powered {
+                "clutch_collar_on"
             } else {
-                iron()
+                "clutch_collar"
             };
-            boxed(
-                draw,
-                span(axis, [6.0, 10.0], [4.0, 12.0], [4.0, 12.0]),
-                faces(axis, collar, collar),
-            );
+            if !part_models::draw(draw, name, stage(), axis, true) {
+                let collar = if powered {
+                    "block/redstone_block"
+                } else {
+                    iron()
+                };
+                boxed(
+                    draw,
+                    span(axis, [6.0, 10.0], [4.0, 12.0], [4.0, 12.0]),
+                    faces(axis, collar, collar),
+                );
+            }
         }
         b if b.is_pulley() => {
             let large = b.is_large_pulley();
-            let (wood, end) = if matches!(b, Block::IronPulley | Block::LargeIronPulley) {
+            let is_iron = matches!(b, Block::IronPulley | Block::LargeIronPulley);
+            let (wood, end) = if is_iron {
                 (iron(), iron())
             } else {
                 (log(), log_end())
             };
             let r = pulley_radius(large);
             spin(draw, pos, 0, axis, CENTER, rpm, 0.0);
-            axle(draw, axis, [0.0, 16.0], 2.0, wood, end);
+            let (shaft, st) = if is_iron {
+                ("iron_shaft", stage())
+            } else {
+                ("wooden_shaft", None)
+            };
+            if part_models::draw(draw, shaft, st, axis, true) {
+                part_models::draw(draw, "pulley_hub", None, axis, true);
+            } else {
+                axle(draw, axis, [0.0, 16.0], 2.0, wood, end);
+            }
             draw.still();
             let sides = pulley_sides(large);
-            disc(draw, pos, axis, rpm, r, sides, [5.0, 11.0]);
+            let face = if is_iron {
+                iron()
+            } else {
+                super::skin::get("planks")
+            };
+            disc(draw, pos, axis, rpm, r, sides, face);
             if let Some(belt) = blocks::belt(nbt)
                 && (belt.partner.x, belt.partner.y, belt.partner.z) > (pos.x, pos.y, pos.z)
             {
@@ -358,34 +406,36 @@ pub fn submit(block: Block, host: &dyn ClientHost, event: &mut BlockEntitySubmit
             let p = face.is_positive();
             super::golem::note(pos, face, nbt);
             spin(draw, pos, 0, axis, CENTER, rpm, 0.0);
-            axle(
-                draw,
-                axis,
-                if p { [6.0, 16.0] } else { [0.0, 10.0] },
-                1.5,
-                log(),
-                log_end(),
-            );
-            boxed(
-                draw,
-                span(
+            if !part_models::draw(draw, "crank", None, axis, p) {
+                axle(
+                    draw,
                     axis,
-                    if p { [3.0, 6.0] } else { [10.0, 13.0] },
-                    [6.5, 15.0],
-                    [6.5, 9.5],
-                ),
-                faces(axis, super::skin::get("oak"), super::skin::get("oak")),
-            );
-            boxed(
-                draw,
-                span(
-                    axis,
-                    if p { [0.0, 3.0] } else { [13.0, 16.0] },
-                    [12.0, 15.0],
-                    [6.5, 9.5],
-                ),
-                faces(axis, log(), log_end()),
-            );
+                    if p { [6.0, 16.0] } else { [0.0, 10.0] },
+                    1.5,
+                    log(),
+                    log_end(),
+                );
+                boxed(
+                    draw,
+                    span(
+                        axis,
+                        if p { [3.0, 6.0] } else { [10.0, 13.0] },
+                        [6.5, 15.0],
+                        [6.5, 9.5],
+                    ),
+                    faces(axis, super::skin::get("oak"), super::skin::get("oak")),
+                );
+                boxed(
+                    draw,
+                    span(
+                        axis,
+                        if p { [0.0, 3.0] } else { [13.0, 16.0] },
+                        [12.0, 15.0],
+                        [6.5, 9.5],
+                    ),
+                    faces(axis, log(), log_end()),
+                );
+            }
             draw.still();
         }
         Block::WaterWheel => {
@@ -504,7 +554,7 @@ fn pulley_corner(large: bool) -> f32 {
 }
 
 /// A pulley's disc: a regular polygon (`sides`) whose flat sides sit at
-/// radius `r` texels, `along` the axle, drawn as quads so its rim is a true
+/// radius `r` texels, 5 to 11 texels along the axle, drawn as quads so its rim is a true
 /// polygon rather than overlapping squares.
 fn disc(
     draw: &mut dyn BlockEntityDrawContext,
@@ -513,8 +563,10 @@ fn disc(
     rpm: f64,
     r: f32,
     sides: usize,
-    along: [f32; 2],
+    face: &str,
 ) {
+    // Along the axle, texels.
+    let along = [5.0f32, 11.0];
     // The two axes across the axle, ordered so e1 × e2 = the axle.
     let (e1, e2) = match axis {
         Axis::X => (Axis::Y, Axis::Z),
@@ -546,7 +598,7 @@ fn disc(
         let (a, b, c) = (ring[k], ring[(k + 1) % sides], ring[(k + 2) % sides]);
         let w = along[1];
         draw.quad(
-            super::skin::get("planks"),
+            face,
             [
                 point(0.0, 0.0, w),
                 point(a.0, a.1, w),
@@ -558,7 +610,7 @@ fn disc(
         );
         let w = along[0];
         draw.quad(
-            super::skin::get("planks"),
+            face,
             [
                 point(0.0, 0.0, w),
                 point(c.0, c.1, w),
@@ -573,7 +625,7 @@ fn disc(
     for k in 0..sides {
         let (a, b) = (ring[k], ring[(k + 1) % sides]);
         draw.quad(
-            super::skin::get("planks"),
+            super::skin::get("brass"),
             [
                 point(a.0, a.1, along[1]),
                 point(a.0, a.1, along[0]),

@@ -16,6 +16,7 @@ pub mod golem;
 pub mod governor;
 pub mod grinder;
 pub mod machines;
+pub mod part_models;
 pub mod parts;
 pub mod pipes;
 pub mod readout;

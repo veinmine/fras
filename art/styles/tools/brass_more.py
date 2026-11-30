@@ -243,12 +243,85 @@ def blocks(E):
         E("strap_low", (1.75, 4, 1.75), (14.25, 5.25, 14.25), "band", skip=("up", "down")),
         E("strap_high", (1.75, 10.75, 1.75), (14.25, 12, 14.25), "band", skip=("up", "down")),
     ]
+    # The shaft line's turning parts (standalone models, part_models.rs):
+    # the axle along +Y through x = z = 8; a face part on +Y, its arm along +X.
+    def shaft(w, tex, ring):
+        lo, hi = 8 - w, 8 + w
+        return [
+            E("axle", (lo, 0, lo), (hi, 16, hi), tex, up=tex + "_end", down=tex + "_end"),
+            E("ferrule_low", (lo - 0.25, 0, lo - 0.25), (hi + 0.25, ring, hi + 0.25), "brass", skip=("down",)),
+            E("ferrule_high", (lo - 0.25, 16 - ring, lo - 0.25), (hi + 0.25, 16, hi + 0.25), "brass", skip=("up",)),
+        ]
+
+    b["part/wooden_shaft"] = shaft(2, "wood_axle", 0.75)
+    b["part/iron_shaft"] = shaft(1.5, "band", 1.0)
+    b["part/iron_shaft"][0] = E("axle", (6.5, 0, 6.5), (9.5, 16, 9.5), "iron_dark")
+    b["part/bearing_housing"] = [
+        E("block", (3, 4, 3), (13, 12, 13), "band"),
+        E("boss_low", (4.5, 3.25, 4.5), (11.5, 4, 11.5), "brass", skip=("up",)),
+        E("boss_high", (4.5, 12, 4.5), (11.5, 12.75, 11.5), "brass", skip=("down",)),
+        E("cap", (2.75, 7.25, 2.75), (13.25, 8.75, 13.25), "brass_rivets", skip=("up", "down")),
+    ]
+    for name, body in (("part/clutch_collar", "band"), ("part/clutch_collar_on", "redstone")):
+        b[name] = [
+            E("collar", (4, 6, 4), (12, 10, 12), body),
+            E("ring_low", (3.75, 6.25, 3.75), (12.25, 7, 12.25), "brass", skip=("up", "down")),
+            E("ring_high", (3.75, 9, 3.75), (12.25, 9.75, 12.25), "brass", skip=("up", "down")),
+        ]
+    b["part/pulley_hub"] = [
+        E("hub", (5, 3.5, 5), (11, 12.5, 11), "brass"),
+        E("cap_low", (5.5, 3, 5.5), (10.5, 3.5, 10.5), "brass_rivets", skip=("up",)),
+        E("cap_high", (5.5, 12.5, 5.5), (10.5, 13, 10.5), "brass_rivets", skip=("down",)),
+    ]
+    b["part/crank"] = [
+        E("axle", (6.5, 6, 6.5), (9.5, 16, 9.5), "wood_axle", up="wood_axle_end", down="wood_axle_end"),
+        E("boss", (5.5, 3, 5.5), (10.5, 6.5, 10.5), "brass"),
+        E("arm", (6.5, 3.5, 6.5), (15, 5.5, 9.5), "planks"),
+        E("pin", (12.5, 1.5, 7), (14.5, 3.5, 9), "brass", skip=("up",)),
+        E("grip", (12, 0, 6.5), (15, 1.5, 9.5), "lagging"),
+    ]
+    for name, w in (("part/stub", 2), ("part/stub_big", 3)):
+        lo, hi = 8 - w, 8 + w
+        b[name] = [
+            E("axle", (lo, 13.5, lo), (hi, 16, hi), "wood_axle", up="wood_axle_end", skip=("down",)),
+            E("collar", (lo - 0.5, 14, lo - 0.5), (hi + 0.5, 15, hi + 0.5), "brass", skip=("up", "down")),
+        ]
+    # The furnace damper: a riveted box with a brass rim, its flap at each
+    # of the four openings (the flap's place and turn as before).
+    flaps = {
+        0: ((3, 6, 3), (13, 7, 13), None),
+        1: ((3, 6, 7.5), (13, 15, 8.5), ("x", -22.5, (8, 6, 8))),
+        2: ((3, 6, 7.5), (13, 15, 8.5), None),
+        3: ((3, 6, 7.5), (13, 15, 8.5), None),
+    }
+    for n, (f, t, rot) in flaps.items():
+        b[f"furnace_damper_{n}"] = [
+            E("box", (2, 0, 2), (14, 5.25, 14), "band"),
+            E("rim", (1.75, 5.25, 1.75), (14.25, 6, 14.25), "brass", skip=("down",)),
+            E("throat", (3.5, 5.5, 3.5), (12.5, 6.05, 12.5), "iron_dark", only=("up",)),
+            E("flap", f, t, "iron_dark", rot=rot),
+        ]
+    # The sight glass, on the boiler's face (north): brass caps and rods, a
+    # cream scale behind the water the code draws between the rods.
+    b["sight_glass"] = [
+        E("cap_low", (5, 0, 13), (11, 1, 16), "brass_rivets"),
+        E("cap_high", (5, 15, 13), (11, 16, 16), "brass_rivets"),
+        E("rod_w", (5.5, 1, 14), (6.5, 15, 15), "brass"),
+        E("rod_e", (9.5, 1, 14), (10.5, 15, 15), "brass"),
+        E("scale", (6.5, 1, 15), (9.5, 15, 15.75), "cream", only=("north",)),
+        E("plate", (4.5, 1, 15.75), (11.5, 15, 16), "band", skip=("up", "down")),
+    ]
     particle = {
         "steam_dome": "brass", "iron_steam_dome": "band", "steam_cylinder": "lagging",
         "emergency_valve": "brass_rivets", "steam_release": "brass_rivets",
         "iron_pipe/core": "band", "iron_pipe/arm": "band", "chimney": "trim", "pump": "copper",
         "redstone_valve": "band", "governor": "band", "tachometer": "band",
         "iron_bevel_gear": "band", "wooden_bevel_gear": "planks",
+        "part/wooden_shaft": "wood_axle", "part/iron_shaft": "iron_dark", "part/bearing_housing": "band",
+        "part/clutch_collar": "band", "part/clutch_collar_on": "redstone", "part/pulley_hub": "brass",
+        "part/crank": "planks", "part/stub": "wood_axle", "part/stub_big": "wood_axle",
+        "furnace_damper_0": "band", "furnace_damper_1": "band", "furnace_damper_2": "band",
+        "furnace_damper_3": "band", "sight_glass": "brass",
     }
     return b, particle
 

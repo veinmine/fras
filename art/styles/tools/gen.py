@@ -417,7 +417,7 @@ def brass():
     }
     particle = {k: "copper" for k in b}
     particle.update({"firebox": "band", "firebox_brick": "band", "gearbox": "band", "manual_valve": "brass", "pressure_gauge": "brass"})
-    tex.update(own("brass", ["lagging", "planks"]))
+    tex.update(own("brass", ["lagging", "planks", "wood_axle", "wood_axle_end", "iron_dark", "cream"]))
     tex["redstone"] = {"res": "minecraft:block/redstone_block", "file": f"{VANILLA}/redstone_block.png"}
     more, more_particle = brass_more.blocks(E)
     b.update(more)
@@ -674,12 +674,12 @@ def main():
             used = sorted({k for e in elements for k in e["faces"].values()} | {particle[out]})
             specs.append({
                 "out": out,
-                "parent": None if out.startswith("copper_pipe/") else "minecraft:block/block",
+                "parent": None if out.startswith(("copper_pipe/", "part/")) else "minecraft:block/block",
                 "particle": particle[out],
                 "textures": {k: tex[k] for k in used},
                 "elements": elements,
                 "bbmodel": f"{sd}/bbmodel/{out.replace('/', '_')}.bbmodel",
-                "model": f"{models}/{out}.json",
+                "model": f"{sd}/models/{out}.json" if out.startswith("part/") else f"{models}/{out}.json",
             })
         write(f"{sd}/spec.json", {"style": style, "specs": specs})
         # derived models: a parent and a texture swap

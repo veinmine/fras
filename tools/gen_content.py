@@ -1865,6 +1865,11 @@ def main():
         models[path] = model
     brass_look(models)
     models.update(art_models())
+    # The shaft line's iron parts drawn from standalone models rust with
+    # their blocks: one model per stage (game/part_models.rs).
+    for part in ["part/iron_shaft", "part/bearing_housing", "part/clutch_collar"]:
+        for st in RUST_STAGES[1:]:
+            models[f"{part}_rust_{st}"] = rusted_model(models[part], st, models)
     rust_everything(models, states)
     for name, bs in states.items():
         write(f"assets/{NS}/blockstates/{name}.json", bs)
