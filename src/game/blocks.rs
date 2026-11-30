@@ -66,6 +66,8 @@ pub enum Block {
     InlineGrinder,
     // ---- 0.5: the boiler house ----
     Chimney,
+    // ---- 0.6: waterworks ----
+    IronSteamDome,
     // ---- Creative (debugging) ----
     CreativeEngine,
     LoadBank,
@@ -76,7 +78,7 @@ pub enum Block {
 }
 
 impl Block {
-    pub const ALL: [Block; 54] = [
+    pub const ALL: [Block; 55] = [
         Block::ShaftWood,
         Block::ShaftIron,
         Block::Bearing,
@@ -125,6 +127,7 @@ impl Block {
         Block::LargeIronPulley,
         Block::InlineGrinder,
         Block::Chimney,
+        Block::IronSteamDome,
         Block::CreativeEngine,
         Block::LoadBank,
         Block::CreativeSteam,
@@ -190,6 +193,7 @@ impl Block {
             Block::CreativeDrain => "creative_drain",
             Block::CreativeFirebox => "creative_firebox",
             Block::Chimney => "chimney",
+            Block::IronSteamDome => "iron_steam_dome",
         }
     }
 
@@ -345,7 +349,8 @@ impl Block {
             Block::CopperBoiler => PlantKind::Shell(ShellKind::CopperBoiler),
             Block::IronBoiler => PlantKind::Shell(ShellKind::IronBoiler),
             Block::StorageTank => PlantKind::Shell(ShellKind::Tank),
-            Block::SteamDome => PlantKind::Dome,
+            Block::SteamDome => PlantKind::Dome { iron: false },
+            Block::IronSteamDome => PlantKind::Dome { iron: true },
             Block::Firebox => PlantKind::Firebox,
             Block::CopperPipe => PlantKind::Pipe(PipeMat::Copper),
             Block::IronPipe => PlantKind::Pipe(PipeMat::Iron),
@@ -397,6 +402,7 @@ impl Block {
                 | Block::FurnaceDamper
                 | Block::IronPulley
                 | Block::LargeIronPulley
+                | Block::IronSteamDome
         )
     }
 
@@ -502,9 +508,12 @@ impl Block {
                 spec.dir = dir("facing", Dir::Up);
                 spec.wet = flag("waterlogged");
             }
-            Block::Bellows | Block::CopperRadiator | Block::IronRadiator | Block::Drain => {
+            // A radiator cools by its own waterlogging (waterworks spec 4.1).
+            Block::CopperRadiator | Block::IronRadiator => {
                 spec.dir = dir("facing", Dir::North);
+                spec.wet = flag("waterlogged");
             }
+            Block::Bellows | Block::Drain => spec.dir = dir("facing", Dir::North),
             Block::Grinder | Block::Washer => spec.dir = dir("facing", Dir::North),
             Block::CreativeSteam => {
                 spec.fluid = Some(Content::Steam);

@@ -202,6 +202,7 @@ impl BlockPart for BlockHooks {
             | Block::IronBoiler
             | Block::StorageTank
             | Block::SteamDome
+            | Block::IronSteamDome
             | Block::CopperPipe
             | Block::IronPipe => {}
             // A furnace's front faces the player.

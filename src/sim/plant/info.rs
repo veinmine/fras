@@ -64,6 +64,9 @@ pub struct ShellInfo {
     pub timer: f64,
     pub content: Option<Content>,
     pub domes: usize,
+    /// How many of its domes are iron, and what they let out together, mB/s.
+    pub iron_domes: usize,
+    pub dome_flow: f64,
     pub damaged: bool,
     pub paused: bool,
 }
@@ -90,7 +93,7 @@ impl Works {
         if self
             .parts
             .get(&pos)
-            .is_some_and(|p| p.spec.kind == Kind::Dome)
+            .is_some_and(|p| matches!(p.spec.kind, Kind::Dome { .. }))
         {
             return self.shell_at(pos.offset(crate::sim::geom::Dir::Down))?.pool;
         }
@@ -176,6 +179,21 @@ impl Works {
             timer: s.timer,
             content: s.content,
             domes: s.domes.len(),
+            iron_domes: s
+                .domes
+                .iter()
+                .filter(|d| {
+                    self.parts
+                        .get(d)
+                        .is_some_and(|p| p.spec.kind == Kind::Dome { iron: true })
+                })
+                .count(),
+            dome_flow: s
+                .domes
+                .iter()
+                .filter_map(|d| self.parts.get(d))
+                .map(|p| p.spec.kind.throughput())
+                .sum(),
             damaged: s.damaged,
             paused: self.plants.get(s.plant).is_none_or(|p| p.paused),
         })
@@ -540,9 +558,10 @@ impl Works {
         self.bellows_loads.iter().map(|(q, l)| (*q, *l)).collect()
     }
 
-    /// A heat exchanger last step.
+    /// The bank a heat exchanger is in, last step (waterworks spec 3).
     pub fn exchanger_info(&self, pos: Pos) -> Option<ExState> {
-        self.exchangers.get(&pos).copied()
+        let head = self.bank(pos)?[0];
+        self.exchangers.get(&head).copied()
     }
 
     /// A cooled machine last step.
@@ -612,6 +631,7 @@ impl Works {
             }
             for &si in &n.shells {
                 members.extend(self.shells[si].blocks.iter().copied());
+                members.extend(self.shells[si].domes.iter().copied());
             }
         } else if let Some(&ni) = self.net_of.get(&pos) {
             members.extend(self.nets[ni].pipes.iter().copied());

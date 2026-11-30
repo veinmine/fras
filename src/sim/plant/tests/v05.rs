@@ -53,7 +53,11 @@ fn round_boilers_get_the_full_rating_and_flat_ones_two_thirds() {
     ] {
         let mut w = Works::new();
         shell(&mut w, kind, p(0, 0, 0), size, 1.0);
-        w.insert(p(0, size[1], 0), Spec::new(Kind::Dome), None);
+        w.insert(
+            p(0, size[1], 0),
+            Spec::new(Kind::Dome { iron: false }),
+            None,
+        );
         w.step(&world);
         assert_eq!(w.shells.len(), 1, "{size:?} forms");
         assert!((w.shells[0].rating() - red).abs() < 1e-9, "{size:?}");
@@ -78,7 +82,7 @@ fn a_flat_boiler_over_its_new_red_line_climbs_the_failure_ladder() {
     let world = World::default();
     let mut w = Works::new();
     shell(&mut w, ShellKind::IronBoiler, p(0, 0, 0), [1, 2, 4], 5.0);
-    w.insert(p(0, 2, 0), Spec::new(Kind::Dome), None);
+    w.insert(p(0, 2, 0), Spec::new(Kind::Dome { iron: false }), None);
     w.step(&world);
     assert!(w.gauge(p(0, 0, 0)).bar > 4.5);
     assert!(w.shells[0].timer > 0.0, "the warning timer runs");
@@ -140,7 +144,7 @@ fn a_damper_and_bellows_on_a_four_block_firebox() {
     let world = World::default();
     let mut w = Works::new();
     shell(&mut w, ShellKind::IronBoiler, p(0, 0, 0), [2, 4, 2], 0.0);
-    w.insert(p(0, 4, 0), Spec::new(Kind::Dome), None);
+    w.insert(p(0, 4, 0), Spec::new(Kind::Dome { iron: false }), None);
     fire(&mut w, p(0, -1, 0), [2, 1, 2]);
     // Three bellows on its west and north faces: two count.
     let bs = [p(-1, -1, 0), p(-1, -1, 1), p(0, -1, -1)];
@@ -228,7 +232,7 @@ fn without_a_chimney_a_firebox_smokes_and_gives_half_its_heat() {
     run(&mut w, &world, 1);
     assert!(!w.fire(p(0, -1, 0)).unwrap().smoking());
     // The chimney survives a rebuild that finds the same firebox.
-    w.insert(p(5, 5, 5), Spec::new(Kind::Dome), None);
+    w.insert(p(5, 5, 5), Spec::new(Kind::Dome { iron: false }), None);
     run(&mut w, &world, 1);
     assert_eq!(w.chimney(p(0, -1, 0)), Some(Chimney::None));
 }
@@ -336,7 +340,7 @@ fn a_firebox_between_two_boilers_and_its_door() {
         ]
     );
     // Nothing changed: nothing to tell.
-    w.insert(p(9, 9, 9), Spec::new(Kind::Dome), None);
+    w.insert(p(9, 9, 9), Spec::new(Kind::Dome { iron: false }), None);
     run(&mut w, &world, 1);
     assert!(w.take_fire_looks().is_empty());
 }

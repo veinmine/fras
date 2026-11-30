@@ -17,6 +17,12 @@ pub fn source_cap(sources: u32) -> f64 {
     PER_SOURCE * sources.min(MAX_SOURCES) as f64
 }
 
+/// The source blocks a pump counts: those on its four intake faces, plus
+/// itself when waterlogged (fluids spec 7.2, waterworks spec 2.3).
+pub fn sources(around: u32, waterlogged: bool) -> u32 {
+    (around + u32::from(waterlogged)).min(MAX_SOURCES)
+}
+
 /// Its flow at `rpm` with `sources` source blocks, mB/s: nothing below its
 /// working range, no more than at its top.
 pub fn flow(rpm: f64, sources: u32) -> f64 {
@@ -30,6 +36,15 @@ pub fn flow(rpm: f64, sources: u32) -> f64 {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_waterlogged_pump_counts_itself() {
+        assert_eq!(sources(0, true), 1);
+        assert_eq!(flow(100.0, sources(0, true)), 25.0);
+        assert_eq!(sources(4, false), 4);
+        assert_eq!(sources(4, true), 5);
+        assert_eq!(sources(9, true), MAX_SOURCES);
+    }
 
     #[test]
     fn flow_from_speed_and_sources() {

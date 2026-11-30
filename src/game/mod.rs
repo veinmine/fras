@@ -68,6 +68,9 @@ pub struct Keys {
     // ---- 0.5 ----
     pub large_smoke: ParticleKey,
     pub cosy_smoke: ParticleKey,
+    /// 0.6: bubbles from waterlogged vents and drains.
+    pub bubble: ParticleKey,
+    pub bubble_up: ParticleKey,
     pub darkness: mod_api::EffectKey,
 }
 

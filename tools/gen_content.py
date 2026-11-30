@@ -460,6 +460,12 @@ STEAM_BLOCKS = {
         "pickaxe",
         "minecraft:block/copper_block",
     ),
+    # 0.6: the iron dome, 200 mB/s, rusts (waterworks spec 5).
+    "iron_steam_dome": (
+        {"template": IRON, "properties": {"hardness": 4.0, "occludes": False}, "shapes": {"default": [box([2, 0, 2], [14, 16, 14])]}},
+        "pickaxe",
+        "minecraft:block/iron_block",
+    ),
     "firebox": (
         {
             "template": BRICKS,
@@ -577,7 +583,7 @@ for _name, (_mat, _end, _broken) in PIPES.items():
     )
 # Keep the creative tab in a sensible order.
 STEAM_ORDER = [
-    "firebox", "copper_boiler", "iron_boiler", "steam_dome", "storage_tank", "copper_pipe", "iron_pipe",
+    "firebox", "copper_boiler", "iron_boiler", "steam_dome", "iron_steam_dome", "storage_tank", "copper_pipe", "iron_pipe",
     "manual_valve", "redstone_valve", "steam_release", "emergency_valve", "pump", "steam_cylinder", "flywheel",
     "pressure_gauge", "sight_glass",
 ]
@@ -643,6 +649,18 @@ def steam_models():
             el([6, 12, 6], [10, 16, 10], {"side": "#side", "up": "#top"}, skip=("down",)),
         ],
         copper,
+    )
+    # The iron dome: the same cap in riveted iron.
+    iron, andesite = "minecraft:block/iron_block", "minecraft:block/polished_andesite"
+    m["block/iron_steam_dome"] = block_model(
+        {"side": iron, "top": andesite},
+        [
+            el([2, 0, 2], [14, 3, 14], {"side": "#side", "up": "#top", "down": "#top"}),
+            el([3, 3, 3], [13, 10, 13], {"side": "#side", "up": "#top"}, skip=("down",)),
+            el([4.5, 10, 4.5], [11.5, 12, 11.5], {"side": "#side", "up": "#top"}, skip=("down",)),
+            el([6, 12, 6], [10, 16, 10], {"side": "#side", "up": "#top"}, skip=("down",)),
+        ],
+        iron,
     )
     # The firebox: brick body, an iron door that glows while lit.
     for lit, door in [("", "minecraft:block/blast_furnace_front"), ("_lit", "minecraft:block/blast_furnace_front_on")]:
@@ -739,7 +757,7 @@ def steam_models():
     )
     for name in ["copper_boiler", "iron_boiler", "storage_tank"]:
         m[f"item/{name}"] = {"parent": f"{NS}:block/{name}/unformed"}
-    for name in ["steam_dome", "firebox", "manual_valve", "redstone_valve", "steam_release", "emergency_valve", "pump", "steam_cylinder", "pressure_gauge", "sight_glass"]:
+    for name in ["steam_dome", "iron_steam_dome", "firebox", "manual_valve", "redstone_valve", "steam_release", "emergency_valve", "pump", "steam_cylinder", "pressure_gauge", "sight_glass"]:
         m[f"item/{name}"] = {"parent": f"{NS}:block/{name}"}
     return m
 
@@ -840,7 +858,7 @@ RUST_ENUM = {"type": "enum", "values": RUST_STAGES}
 RUSTING = [
     "iron_shaft", "bearing", "clutch", "iron_bevel_gear", "gearbox", "iron_pipe", "manual_valve", "redstone_valve",
     "steam_release", "emergency_valve", "governor", "iron_boiler", "storage_tank", "steam_cylinder", "flywheel", "pump",
-    "heat_exchanger", "iron_radiator", "furnace_damper", "iron_pulley", "large_iron_pulley",
+    "heat_exchanger", "iron_radiator", "furnace_damper", "iron_pulley", "large_iron_pulley", "iron_steam_dome",
 ]
 # Vanilla sprites standing for bare iron in the placeholder art: a rusted
 # part shows the stage's sprite in their place.
@@ -1586,6 +1604,8 @@ def factory_recipes():
         "furnace_damper": shaped(["PTP", "PDP"], {"P": p, "T": t, "D": d}, f"{NS}:furnace_damper"),
         "iron_boiler": shaped(["PTP", "P P", "PTP"], {"P": p, "T": t}, f"{NS}:iron_boiler"),
         "storage_tank": shaped(["PTP", "I I", "PTP"], {"P": p, "T": t, "I": i}, f"{NS}:storage_tank", 2),
+        # Waterworks spec 5: the machine parts layer, like the iron boiler.
+        "iron_steam_dome": shaped(["PTP", "P P"], {"P": p, "T": t}, f"{NS}:iron_steam_dome"),
         "heat_exchanger": shaped(["PTP", "C C", "PTP"], {"P": p, "T": t, "C": c}, f"{NS}:heat_exchanger"),
         "tachometer": shaped(["NAN", "NGN", " D "], {"N": "minecraft:iron_nugget", "A": "minecraft:glass_pane", "G": g, "D": d}, f"{NS}:tachometer"),
         # Logistics 13.2.

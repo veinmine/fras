@@ -19,7 +19,11 @@ pub enum PipeMat {
 pub enum Kind {
     /// A boiler block (copper or iron) or a storage tank block.
     Shell(ShellKind),
-    Dome,
+    /// A steam dome: copper (100 mB/s) or iron (200 mB/s, rusts; waterworks
+    /// spec 5).
+    Dome {
+        iron: bool,
+    },
     Pipe(PipeMat),
     /// Manual valve, or redstone valve (open while powered).
     Valve {
@@ -88,6 +92,7 @@ impl Kind {
             | Kind::Governor
             | Kind::Exchanger
             | Kind::Cylinder
+            | Kind::Dome { iron: true }
             | Kind::Shell(ShellKind::IronBoiler | ShellKind::Tank) => Leak::Steam,
             Kind::Pump | Kind::Flywheel => Leak::Jam,
             Kind::Radiator { copper: false } => Leak::NoCooling,
@@ -102,7 +107,8 @@ impl Kind {
             Kind::Pipe(PipeMat::Copper) => fluid::COPPER_PIPE,
             Kind::Pipe(PipeMat::Iron) => fluid::IRON_PIPE,
             Kind::Valve { .. } | Kind::Vent { .. } | Kind::Governor => fluid::VALVE,
-            Kind::Dome => fluid::DOME,
+            Kind::Dome { iron: false } => fluid::DOME,
+            Kind::Dome { iron: true } => fluid::IRON_DOME,
             _ => 0.0,
         }
     }
@@ -142,7 +148,7 @@ pub struct Spec {
     pub sens: u8,
     /// Damper: powered by redstone (shut).
     pub powered: bool,
-    /// Heat exchanger: waterlogged.
+    /// Heat exchanger and radiator: waterlogged.
     pub wet: bool,
     /// Its rust stage (rust spec 5).
     pub rust: Stage,

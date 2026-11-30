@@ -175,7 +175,7 @@ fn a_creative_firebox_may_ignore_a_shut_damper() {
     for free in [false, true] {
         let mut w = Works::new();
         boiler(&mut w, ShellKind::IronBoiler);
-        w.insert(p(0, 2, 0), Spec::new(Kind::Dome), None);
+        w.insert(p(0, 2, 0), Spec::new(Kind::Dome { iron: false }), None);
         let mut f = Spec::new(Kind::Firebox);
         f.free = free;
         f.creative = true;

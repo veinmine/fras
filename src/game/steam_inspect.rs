@@ -38,7 +38,8 @@ fn kind_name(kind: Kind) -> Text {
         Kind::Vent { emergency: false } => "steam_release",
         Kind::Vent { emergency: true } => "emergency_valve",
         Kind::Cylinder => "steam_cylinder",
-        Kind::Dome => "steam_dome",
+        Kind::Dome { iron: false } => "steam_dome",
+        Kind::Dome { iron: true } => "iron_steam_dome",
         Kind::Firebox => "firebox",
         Kind::Pump => "pump",
         Kind::Flywheel => "flywheel",
@@ -253,7 +254,14 @@ pub fn lines(
                 if s.domes == 0 {
                     out.push(red(tr("fras.inspect.no_dome", vec![])));
                 } else {
-                    out.push(tr("fras.inspect.domes", vec![s.domes.to_string()]));
+                    out.push(tr(
+                        "fras.inspect.domes",
+                        vec![
+                            s.iron_domes.to_string(),
+                            (s.domes - s.iron_domes).to_string(),
+                            num(s.dome_flow),
+                        ],
+                    ));
                 }
             } else {
                 out.push(Text::translate(
@@ -324,7 +332,7 @@ pub fn lines(
                     out.push(tr("fras.inspect.set_pressure", vec![num(p.spec.set)]));
                 }
             }
-            Block::SteamDome => {
+            Block::SteamDome | Block::IronSteamDome => {
                 let below = pos.offset(Dir::Down);
                 if w.shell_at(below).is_none_or(|s| !s.is_boiler()) {
                     out.push(red(tr("fras.inspect.dome_alone", vec![])));
@@ -485,16 +493,44 @@ pub fn lines(
                     },
                 }
             }
-            Block::HeatExchanger => {
-                if let Some(e) = w.exchanger_info(pos) {
+            Block::HeatExchanger => match w.exchanger_info(pos) {
+                Some(crate::sim::plant::ExState {
+                    blocked: Some(crate::sim::plant::ExBlock::TooLong(n)),
+                    ..
+                }) => out.push(red(tr(
+                    "fras.inspect.bank_too_long",
+                    vec![
+                        n.to_string(),
+                        crate::sim::fluid::exchange::MAX_BANK.to_string(),
+                    ],
+                ))),
+                Some(e) => {
+                    use crate::sim::fluid::exchange;
+                    if e.blocks > 1 {
+                        out.push(tr(
+                            "fras.inspect.bank",
+                            vec![e.blocks.to_string(), e.wet_blocks.to_string()],
+                        ));
+                    } else if e.wet_blocks > 0 {
+                        out.push(tr("fras.inspect.exchanger_wet", vec![]));
+                    }
+                    let rads = e.radiators.0 + e.radiators.1;
                     out.push(tr(
                         "fras.inspect.exchanger",
                         vec![
                             num(e.power),
                             e.radiators.0.to_string(),
                             e.radiators.1.to_string(),
+                            e.wet_radiators.to_string(),
+                            (rads - e.wet_radiators).to_string(),
                         ],
                     ));
+                    if e.inlet.is_some() && e.capacity >= exchange::THROUGHPUT - 1e-6 {
+                        out.push(tr(
+                            "fras.inspect.bank_capped",
+                            vec![num(exchange::THROUGHPUT)],
+                        ));
+                    }
                     match e.inlet {
                         Some(c) => out.push(Text::translate(
                             "fras.inspect.exchanger_flow",
@@ -526,7 +562,32 @@ pub fn lines(
                                 vec![content_name(Some(c))],
                             )))
                         }
-                        None => {}
+                        Some(crate::sim::plant::ExBlock::TooLong(_)) | None => {}
+                    }
+                }
+                None => {}
+            },
+            // What it gives, by its own waterlogging (waterworks spec 6).
+            Block::CopperRadiator | Block::IronRadiator => {
+                if let Some(p) = w.part(pos) {
+                    use crate::sim::fluid::exchange::Radiator;
+                    let copper = block == Block::CopperRadiator;
+                    let r = |wet| {
+                        if p.spec.leaking() {
+                            Radiator::Leaking
+                        } else if copper {
+                            Radiator::Copper { wet }
+                        } else {
+                            Radiator::Iron { wet }
+                        }
+                    };
+                    if p.spec.wet {
+                        out.push(tr("fras.inspect.radiator_wet", vec![num(r(true).kw())]));
+                    } else {
+                        out.push(tr(
+                            "fras.inspect.radiator_dry",
+                            vec![num(r(false).kw()), num(r(true).kw())],
+                        ));
                     }
                 }
             }
