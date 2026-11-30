@@ -274,24 +274,28 @@ as exact polygons for the belts). The shafts', pulleys' and crank's item icons k
 | Heat exchanger (Blockbench) | ![](screenshots/brass_v2_heat_exchanger_bb.png) |
 | Heat exchangers on hot water, facing east and up | ![](screenshots/brass_v2_heat_exchanger_east.png) ![](screenshots/brass_v2_heat_exchanger_up.png) |
 
-## Pipes: plain runs, fittings where they turn
+## Pipes: plain runs, collars where they turn, caps where they stop
 
-A straight run (two opposite connections and nothing else) is now one plain tube: the arms lost their
-flanges. Every other pipe (a bend, tee, cross, open end or lone pipe) draws a brass fitting at its
-middle (an iron one on iron pipe), so couplings show only where a run turns, branches or stops, and a
-pipe with a single connection into a tank or machine gets one at its end. The blockstates pick
-`core` or `fitting` with multipart `OR` conditions over the six connection properties, so no block
-state changed; rust and paint stages carry into each condition (`rust_everything`). Valves, gauges and
-the heat exchanger keep their own flanges.
+A straight run (two opposite connections and nothing else) is one plain tube. At a bend, tee or cross
+every arm has its collar (a flange where it meets the next block and a ring); a pipe with a single
+connection has a cap on its open side. The blockstates pick these with multipart conditions over the six
+connection properties, so no block state changed; rust and paint carry into each condition.
 
-Not covered: a pipe that runs straight through between two machines (for example tank, pipe, valve) shows
-no fitting at those joints, since the blockstate doesn't know whether a neighbour is a pipe; the
-machines' own flanges stand in there.
+Breaking a pipe used to leave its neighbours' face flags set, so the remaining pipe kept an arm reaching
+into the empty block with its end open. Now a pipe whose neighbour changes drops every connected face
+whose neighbour no longer takes a pipe (`pipes::drop_loose`, queued from the pipe's `neighbor_changed`),
+so a broken run ends capped.
+
+The governor is one brass casing from face to face along its pipe axis (no copper stub or dark seam
+between it and the pipe). The steam cylinder has an exhaust port on the side every horizontal facing
+turns up, so the exhaust pipe meets it.
 
 | | |
 |---|---|
-| Copper and iron: straight runs, bends, a tee, crosses, open ends, into a tank, past a valve and a gauge, a rusty stretch | ![](screenshots/brass_v3_pipes_overview.png) |
-| Close-up | ![](screenshots/brass_v3_pipes_closeup.png) |
+| Overview: runs, bends, tees, crosses, caps, broken runs, governors, cylinders | ![](screenshots/brass_v4_overview.png) |
+| A run with its middle piece broken: both ends capped | ![](screenshots/brass_v4_broken_run.png) |
+| Governor on an iron line | ![](screenshots/brass_v4_governor.png) |
+| Cylinders with exhaust pipes; a vertical governor | ![](screenshots/brass_v4_cylinders_governor_y.png) |
 
 ## What adopting a style would mean
 
