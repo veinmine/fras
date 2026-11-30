@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "fras:block/chimney"
+    },
+    "axis=z": {
+      "model": "fras:block/chimney",
+      "x": 90
+    },
+    "axis=x": {
+      "model": "fras:block/chimney",
+      "x": 90,
+      "y": 90
+    }
+  }
+}

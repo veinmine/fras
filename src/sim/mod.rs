@@ -2,6 +2,7 @@
 //! unit-tested. The game layer (`crate::game`) feeds it and draws it.
 
 pub mod belt;
+pub mod chimney;
 pub mod fluid;
 pub mod geom;
 pub mod golem;

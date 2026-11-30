@@ -148,6 +148,20 @@ are there to make that quick.
 | Hoppers can't feed a machine through its socket | They can, as in 0.1 | `ModContainer` faces are the same for every side. Belt ends check the face themselves. |
 | Steam dome `CCC` / `C C`; flywheel `III` / `ISI` / `III` (`specs/multiblocks.md` 8) | Steam dome `CCC` / `CPC` (a copper pipe in the gap); flywheel `IBI` / `ISI` / `IBI` (2 iron blocks) | The dome's grid is vanilla's copper helmet and the flywheel's is the large iron pulley's, so neither could be made (Marcin, 2026-11-27). `recipe_tree.rs` now fails on any such clash. |
 
+## Where 0.5 differs from the spec
+
+The spec is `specs/boilers.md`; its exit criteria are in section 12.
+
+| Spec | 0.5 | Why |
+| --- | --- | --- |
+| One shared fuel inventory, one slot per block; one screen with every slot (3.4) | Each firebox block keeps its own slot; the holder (the lowest corner) burns from its own and swaps in a member's fuel when its slot has nothing to burn (an empty bucket goes back). Every block's screen shows its own slot and the whole fire's data; a comparator reads its own block's slot | A `ModContainer` can't forward to another block entity. Hoppers fill any block as the spec wants. |
+| Door on the first placed block's facing, or away from the boiler (3.4) | The holder's facing, or away from the boiler when it faces into it; every door block is turned to it | Placement order isn't saved. |
+| Door scaled to the face, connected brick model (3.4) | The bottom row of the door face draws the door (the middle one of three); the other blocks are plain brick. Light only on the door blocks | A connected firebox model is left for later; the look already reads as one firebox. |
+| Chimney found on block changes on or above its path and on heightmap updates (5.5) | Found when a chimney block is placed or broken, after every plant rebuild, and every 2 s (`boiler_house::chimneys`) | No hook for arbitrary block changes or heightmap updates without a mixin. A firebox the game hasn't checked yet doesn't smoke. |
+| "Darkness-like" reduced vision in the smoke (5.2) | Vanilla Darkness, 3 s, refreshed every second for players within the cloud's radius | The closest vanilla effect, with no damage. |
+| Flat boilers: boxy, flat riveted panels, the same bands (2.2) | The shell loader draws them without rounded edges, with the same textures (a `flat` block state) | |
+| Creative firebox (not in the spec) | Always one block; its set heat goes in as it is (no ×2 per block, economy or chimney); may heat a boiler of any size | It is a testing tool: what you set is what the boiler gets. |
+
 ## Testing in a game
 
 Use a separate instance (`fras-dev`). Speed things up: `/tp` to the test site instead of walking, and

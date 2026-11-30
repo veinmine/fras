@@ -226,8 +226,12 @@ fn bellows_boost_the_heat_and_load_the_shaft() {
         assert!((f.boost - boost).abs() < 1e-9, "{rpm} RPM: {}", f.boost);
         assert!((f.boost - bellows::boost(rpm)).abs() < 1e-9);
         assert!((w.shells[0].heat - COAL * (1.0 + boost)).abs() < 1e-6);
-        // The burn rate is the damper's alone: bellows never shorten it.
-        assert_eq!(w.burn_factor(p(0, -1, 0)), 1.0);
+        // The burn rate is the block's and the damper's: bellows never
+        // shorten it.
+        assert_eq!(
+            w.burn_factor(p(0, -1, 0)),
+            crate::sim::steam::economy::fire_factor(1)
+        );
         let load = w
             .bellows_loads()
             .into_iter()
@@ -297,7 +301,7 @@ fn bellows_load_follows_the_burn_rate() {
             },
         );
         w.step(&world);
-        let burn = w.burn_factor(fire);
+        let burn = w.fire(fire).unwrap().damper;
         assert!(
             (load(&w) - bellows::LOAD * burn).abs() < 1e-9,
             "burn {burn}"

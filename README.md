@@ -3,7 +3,11 @@
 A native [Horizon](https://github.com/horizon-rust/horizon) technology mod for Minecraft 26.3: shaft power
 first, steam later. Mod id `fras`. Licence: GPL-3.0-or-later.
 
-**0.3 — Regulation and cooling** (this version): a flyball governor holds an engine's speed, a furnace
+**0.5 — Boiler house** (this version): boilers are round or flat, and round ones are rated higher;
+iron boilers go up to 16 blocks. A firebox is now a box of firebox blocks that burns as one fire under one
+boiler; a bigger boiler on a smaller fire gets more steam from each fuel item. Every firebox needs a
+chimney, or it smokes the room and gives half its heat. **Worlds from before 0.5 need their boiler houses
+rebuilt** (see [CHANGELOG.md](CHANGELOG.md)). **0.3 — Regulation and cooling**: a flyball governor holds an engine's speed, a furnace
 damper holds a boiler's pressure and bellows blow a firebox hotter; heat exchangers turn exhaust back into
 hot feed water and cool the grinder; and iron rusts in water, rain and steam until it leaks, unless it is
 scraped and painted. **0.2 — Steam**: fire a boiler, pipe its steam to an engine and drive the shaft network of
@@ -27,7 +31,20 @@ machines), each with a screen (shift-click the buttons for big steps):
 | Creative steam source | Steam on every face, up to a set pressure (0 to 16 bar) at a set rate. |
 | Creative water source | Water or hot water on every face at a set rate. |
 | Creative drain | Takes any water, hot water or exhaust on every face, without limit. |
-| Creative firebox | Heats its boilers at a set rate (0 to 10 000 kW) with no fuel; bellows work on it, and dampers too unless set to be ignored. |
+| Creative firebox | Heats its boiler at a set rate (0 to 10 000 kW) with no fuel; bellows work on it, and dampers too unless set to be ignored. Always one block, needs no chimney and heats a boiler of any size. |
+
+## What's in 0.5
+
+| Block | What it does |
+| --- | --- |
+| Boilers | Round when the two short sides are equal (1×1×n, 2×2×n): full rating (copper 4, iron 6 bar). Flat ones (1×2×4, 2×2×1) are rated two thirds (2.7 / 4 bar) and draw as boxy tanks. Iron boilers up to 16 blocks. |
+| Firebox | Firebox blocks touching in a box (no side longer than twice the shortest, up to 12 blocks) burn as one fire, under or beside one boiler's bottom layer. Each block gives twice a 0.4 firebox (2000 kW on coal) and burns twice as fast. At most half its boiler's block count (but one block always fits); a second firebox on a boiler heats nothing. One fuel slot per block; hoppers fill any block. |
+| Economy | Boiler blocks per firebox block set the steam per fuel item: 75% at 2, 100% at 4, 120% at 8, up to 150%. |
+| Chimney | 6 bricks make 4. Upright as a column, on its side as a flue (up to 4 blocks sideways, with turns). From any face of a firebox but its door to a column top under open sky. Without one (or capped) the firebox smokes: half the heat, and a cloud that darkens players' sight. Smoke rises from the top: black for coal, grey for wood. |
+| Bellows | One counts per two firebox blocks. |
+
+The wrench says why a firebox heats nothing, how its heat comes about ("2000 kW × 2 × 2 blocks × 100%
+economy") and whether its chimney is open; on a boiler it says round or flat and the rating.
 
 ## What's in 0.3
 

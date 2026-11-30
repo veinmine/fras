@@ -152,6 +152,8 @@ pub struct Spec {
     pub amount: f64,
     /// Creative firebox: burns at full rate whatever its boilers' dampers say.
     pub free: bool,
+    /// A creative block (a creative firebox never joins others).
+    pub creative: bool,
 }
 
 impl Spec {
@@ -172,6 +174,7 @@ impl Spec {
             fluid: None,
             amount: 0.0,
             free: false,
+            creative: false,
         }
     }
 
@@ -233,6 +236,11 @@ impl Spec {
         b.free = false;
         (a.target, a.sens, a.powered, a.wet, a.rust) = (0.0, 0, false, false, Stage::Clean);
         (b.target, b.sens, b.powered, b.wet, b.rust) = (0.0, 0, false, false, Stage::Clean);
+        // A firebox's facing only picks its door, which the game sets.
+        if a.kind == Kind::Firebox && b.kind == Kind::Firebox {
+            a.dir = Dir::North;
+            b.dir = Dir::North;
+        }
         if matches!(a.kind, Kind::Vent { .. }) {
             a.opening = 0.0;
             b.opening = 0.0;

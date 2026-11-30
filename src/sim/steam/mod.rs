@@ -5,13 +5,15 @@
 //! - `engine`: the cylinder's curve, steam demand and fill (9.1, 9.2);
 //! - `fail`: rated pressures, warning timers, rupture power, the steam cloud (6, 7);
 //! - `fuel`: the firebox's heat-rate table (3.1);
-//! - `govern`, `damper`, `bellows`: regulation (regulation spec 3 to 5).
+//! - `govern`, `damper`, `bellows`: regulation (regulation spec 3 to 5);
+//! - `economy`: firebox heat per block and the boiler's economy (boilers spec 3.3, 4).
 //!
 //! The numbers marked *(tune)* in the spec are collected here.
 
 pub mod bellows;
 pub mod boiler;
 pub mod damper;
+pub mod economy;
 pub mod engine;
 pub mod fail;
 pub mod fuel;

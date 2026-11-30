@@ -8,6 +8,7 @@
     "fras:gearbox",
     "fras:tachometer",
     "fras:firebox",
+    "fras:chimney",
     "fras:copper_boiler",
     "fras:iron_boiler",
     "fras:steam_dome",

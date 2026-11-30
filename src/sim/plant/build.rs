@@ -10,7 +10,7 @@ use std::collections::{BTreeMap, BTreeSet, HashMap};
 use super::*;
 use crate::sim::fluid::route;
 use crate::sim::geom::{Axis, Dir};
-use crate::sim::multi::{boiler, engine, shape};
+use crate::sim::multi::{boiler, engine, firebox, shape};
 use crate::sim::rot::View;
 use crate::sim::steam::PIPE_STEAM;
 
@@ -81,7 +81,8 @@ impl Works {
         self.engine_of.clear();
         self.plants.clear();
         self.part_plant.clear();
-        self.heats.clear();
+        self.fireboxes.clear();
+        self.firebox_of.clear();
         self.bellows_of.clear();
         self.ex_nets.clear();
     }
@@ -147,6 +148,7 @@ impl Works {
         self.dirty = false;
         self.rebuilds += 1;
         self.build_shells(view);
+        self.build_fireboxes();
         self.build_engines();
         self.build_nets(view);
         self.build_steam();
@@ -253,30 +255,123 @@ impl Works {
                 self.shells[si].dampers.push(d);
             }
         }
-        // Each firebox's bellows: the first by position, on any face.
-        for b in self.sorted_parts(|s| s.kind == Kind::Bellows) {
-            let nozzle = self.parts[&b].spec.dir;
-            let fire = b.offset(nozzle);
-            if let Some(f) = self.parts.get(&fire)
-                && f.spec.kind == Kind::Firebox
-            {
-                self.bellows_of.entry(fire).or_insert(b);
-            }
-        }
-        // The fireboxes that heat each boiler.
-        for si in 0..self.shells.len() {
-            let s = &self.shells[si];
-            if !s.is_boiler() || !s.works() {
+    }
+
+    /// Firebox multiblocks (boilers spec 3): groups that form a box, which
+    /// boiler each heats (one to one), their bellows and their doors.
+    fn build_fireboxes(&mut self) {
+        let mut done: BTreeSet<Pos> = BTreeSet::new();
+        let mut found: Vec<(Cuboid, bool)> = Vec::new();
+        for start in self.sorted_parts(|s| s.kind == Kind::Firebox) {
+            if done.contains(&start) {
                 continue;
             }
-            for spot in boiler::firebox_spots(&s.cuboid) {
-                if self
-                    .parts
-                    .get(&spot)
-                    .is_some_and(|p| p.spec.kind == Kind::Firebox)
-                {
-                    self.heats.entry(spot).or_default().push(si);
+            // A creative firebox stands alone.
+            if self.parts[&start].spec.creative {
+                done.insert(start);
+                found.push((
+                    Cuboid {
+                        min: start,
+                        size: [1, 1, 1],
+                    },
+                    true,
+                ));
+                continue;
+            }
+            let member = |q: Pos| {
+                self.parts
+                    .get(&q)
+                    .is_some_and(|p| p.spec.kind == Kind::Firebox && !p.spec.creative)
+            };
+            let whole = shape::group(start, &member, 4096);
+            done.extend(whole.blocks.iter().copied());
+            let capped = shape::Group {
+                too_big: whole.blocks.len() > firebox::LIMIT,
+                blocks: whole.blocks.clone(),
+            };
+            match firebox::check(&capped) {
+                Ok(c) => found.push((c, false)),
+                Err(r) => {
+                    for q in &whole.blocks {
+                        self.refused.insert(*q, r.clone());
+                    }
                 }
+            }
+        }
+        // Which working boiler each heats.
+        let boilers: Vec<usize> = (0..self.shells.len())
+            .filter(|&si| self.shells[si].is_boiler() && self.shells[si].works())
+            .collect();
+        let cubes: Vec<Cuboid> = boilers.iter().map(|&si| self.shells[si].cuboid).collect();
+        let fires: Vec<Cuboid> = found.iter().map(|(c, _)| *c).collect();
+        let pairing = firebox::pair(&fires, &cubes);
+        for (i, (c, creative)) in found.into_iter().enumerate() {
+            let mut heats = pairing[i].clone().map(|b| boilers[b]);
+            // A creative firebox may heat a boiler of any size.
+            if creative && let Err(firebox::Idle::TooBig { .. }) = heats {
+                let touching: Vec<usize> = boilers
+                    .iter()
+                    .copied()
+                    .filter(|&si| boiler::firebox_spots(&self.shells[si].cuboid).contains(&c.min))
+                    .collect();
+                if let [si] = touching[..] {
+                    heats = Ok(si);
+                }
+            }
+            let facing = self.parts[&c.min].spec.dir;
+            let door = firebox::door(
+                &c,
+                facing,
+                heats.as_ref().ok().map(|&si| &self.shells[si].cuboid),
+            );
+            let index = self.fireboxes.len();
+            for q in c.positions() {
+                self.firebox_of.insert(q, index);
+            }
+            self.fireboxes.push(Firebox {
+                cuboid: c,
+                creative,
+                boiler: heats,
+                door,
+                bellows: Vec::new(),
+            });
+        }
+        // A firebox's bellows: one per two blocks counts, the first by
+        // position, on any face of any block.
+        for b in self.sorted_parts(|s| s.kind == Kind::Bellows) {
+            let nozzle = self.parts[&b].spec.dir;
+            if let Some(&fi) = self.firebox_of.get(&b.offset(nozzle)) {
+                let f = &mut self.fireboxes[fi];
+                if f.bellows.len() < crate::sim::steam::bellows::slots(f.blocks()) {
+                    f.bellows.push(b);
+                    self.bellows_of.insert(b, f.holder());
+                }
+            }
+        }
+        // Each block's door face, and whether it draws the door.
+        for fi in 0..self.fireboxes.len() {
+            let (c, door) = (self.fireboxes[fi].cuboid, self.fireboxes[fi].door);
+            let doors = firebox::door_blocks(&c, door);
+            for q in c.positions() {
+                let look = (door, doors.contains(&q));
+                if let Some(p) = self.parts.get_mut(&q)
+                    && p.look != Some(look)
+                {
+                    p.look = Some(look);
+                    self.fire_looks.push((q, look.0, look.1));
+                }
+            }
+        }
+        // Blocks in no firebox draw a door of their own.
+        for q in self.sorted_parts(|s| s.kind == Kind::Firebox) {
+            if self.firebox_of.contains_key(&q) {
+                continue;
+            }
+            let p = self.parts.get_mut(&q).unwrap();
+            let look = (p.spec.dir, true);
+            if p.look != Some(look) {
+                p.look = Some(look);
+                self.fire_looks.push((q, look.0, look.1));
             }
         }
     }
@@ -912,7 +1007,10 @@ impl Works {
                     steam += self.parts[b].saved.steam;
                     capacity += cap;
                 }
-                rate(Kind::Shell(s.kind), &mut red, &mut red_by);
+                if s.rating() < red {
+                    red = s.rating();
+                    red_by = Some(Kind::Shell(s.kind));
+                }
                 self.shells[si].pool = Some(index);
             }
             for &ni in &nets {
@@ -1025,11 +1123,17 @@ impl Works {
                 }
             }
         }
-        for (spot, boilers) in &self.heats {
-            if let Some(&it) = loose_item.get(spot) {
-                for &b in boilers {
-                    dsu.union(it, b);
+        for f in &self.fireboxes {
+            let Some(&first) = loose_item.get(&f.holder()) else {
+                continue;
+            };
+            for q in f.cuboid.positions() {
+                if let Some(&it) = loose_item.get(&q) {
+                    dsu.union(first, it);
                 }
+            }
+            if let Ok(b) = f.boiler {
+                dsu.union(first, b);
             }
         }
         for (si, s) in self.shells.iter().enumerate() {
@@ -1039,7 +1143,7 @@ impl Works {
                 }
             }
         }
-        for (fire, b) in &self.bellows_of {
+        for (b, fire) in &self.bellows_of {
             if let (Some(&a), Some(&c)) = (loose_item.get(fire), loose_item.get(b)) {
                 dsu.union(a, c);
             }

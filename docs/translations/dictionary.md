@@ -111,6 +111,10 @@ for those, prefer the word a Polish mechanic would use.
 | Furnace damper | Szyber | **mod** |
 | banked fire | przytłumiony ogień | **mod** |
 | Bellows | Miech | **mod** |
+| Chimney / flue | Komin / czopuch | **mod** |
+| smoke | dym | **mod** |
+| round / flat (boiler) | okrągły / płaski (kocioł) | **mod** |
+| economy (steam per fuel) | sprawność | **mod** |
 | Heat exchanger | Wymiennik ciepła | **mod** |
 | condensing | skraplanie | **mod** |
 | Radiator (copper / iron) | Chłodnica (miedziana / żelazna) | **mod** |

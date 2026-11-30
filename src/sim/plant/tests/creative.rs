@@ -178,6 +178,7 @@ fn a_creative_firebox_may_ignore_a_shut_damper() {
         w.insert(p(0, 2, 0), Spec::new(Kind::Dome), None);
         let mut f = Spec::new(Kind::Firebox);
         f.free = free;
+        f.creative = true;
         w.insert(p(0, -1, 0), f, None);
         w.set_heat(p(0, -1, 0), 1000.0);
         let mut d = Spec::new(Kind::Damper).with_dir(Dir::West);

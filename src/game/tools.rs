@@ -169,7 +169,8 @@ pub fn repair_cost(block: Block) -> Vec<(&'static str, u32)> {
         | Block::CreativeSteam
         | Block::CreativeWater
         | Block::CreativeDrain
-        | Block::CreativeFirebox => vec![],
+        | Block::CreativeFirebox
+        | Block::Chimney => vec![],
         // 0.4 (logistics 3.5, 8.2; machines 13.1; progression 4.4). A belt
         // takes leather or wool, which `belts::repair` handles itself.
         Block::ConveyorBelt | Block::Diverter => vec![("minecraft:leather", 1)],
@@ -1241,6 +1242,7 @@ mod tests {
                     | Block::CreativeWater
                     | Block::CreativeDrain
                     | Block::CreativeFirebox
+                    | Block::Chimney
             );
             assert_eq!(repair_cost(b).is_empty(), never_damaged);
         }

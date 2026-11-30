@@ -20,12 +20,16 @@
     },
     "banked": {
       "type": "boolean"
+    },
+    "door": {
+      "type": "boolean"
     }
   },
   "default_state": {
     "facing": "north",
     "lit": "false",
-    "banked": "false"
+    "banked": "false",
+    "door": "true"
   },
   "state_light": {
     "properties": [

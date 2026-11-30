@@ -1,62 +1,122 @@
 {
   "variants": {
-    "banked=false,facing=north,lit=false": {
+    "banked=false,door=false,facing=north,lit=false": {
+      "model": "fras:block/firebox_brick"
+    },
+    "banked=false,door=true,facing=north,lit=false": {
       "model": "fras:block/firebox"
     },
-    "banked=true,facing=north,lit=false": {
+    "banked=true,door=false,facing=north,lit=false": {
+      "model": "fras:block/firebox_brick"
+    },
+    "banked=true,door=true,facing=north,lit=false": {
       "model": "fras:block/firebox"
     },
-    "banked=false,facing=north,lit=true": {
+    "banked=false,door=false,facing=north,lit=true": {
+      "model": "fras:block/firebox_brick"
+    },
+    "banked=false,door=true,facing=north,lit=true": {
       "model": "fras:block/firebox_lit"
     },
-    "banked=true,facing=north,lit=true": {
+    "banked=true,door=false,facing=north,lit=true": {
+      "model": "fras:block/firebox_brick"
+    },
+    "banked=true,door=true,facing=north,lit=true": {
       "model": "fras:block/firebox_lit"
     },
-    "banked=false,facing=east,lit=false": {
+    "banked=false,door=false,facing=east,lit=false": {
+      "model": "fras:block/firebox_brick",
+      "y": 90
+    },
+    "banked=false,door=true,facing=east,lit=false": {
       "model": "fras:block/firebox",
       "y": 90
     },
-    "banked=true,facing=east,lit=false": {
+    "banked=true,door=false,facing=east,lit=false": {
+      "model": "fras:block/firebox_brick",
+      "y": 90
+    },
+    "banked=true,door=true,facing=east,lit=false": {
       "model": "fras:block/firebox",
       "y": 90
     },
-    "banked=false,facing=east,lit=true": {
+    "banked=false,door=false,facing=east,lit=true": {
+      "model": "fras:block/firebox_brick",
+      "y": 90
+    },
+    "banked=false,door=true,facing=east,lit=true": {
       "model": "fras:block/firebox_lit",
       "y": 90
     },
-    "banked=true,facing=east,lit=true": {
+    "banked=true,door=false,facing=east,lit=true": {
+      "model": "fras:block/firebox_brick",
+      "y": 90
+    },
+    "banked=true,door=true,facing=east,lit=true": {
       "model": "fras:block/firebox_lit",
       "y": 90
     },
-    "banked=false,facing=south,lit=false": {
+    "banked=false,door=false,facing=south,lit=false": {
+      "model": "fras:block/firebox_brick",
+      "y": 180
+    },
+    "banked=false,door=true,facing=south,lit=false": {
       "model": "fras:block/firebox",
       "y": 180
     },
-    "banked=true,facing=south,lit=false": {
+    "banked=true,door=false,facing=south,lit=false": {
+      "model": "fras:block/firebox_brick",
+      "y": 180
+    },
+    "banked=true,door=true,facing=south,lit=false": {
       "model": "fras:block/firebox",
       "y": 180
     },
-    "banked=false,facing=south,lit=true": {
+    "banked=false,door=false,facing=south,lit=true": {
+      "model": "fras:block/firebox_brick",
+      "y": 180
+    },
+    "banked=false,door=true,facing=south,lit=true": {
       "model": "fras:block/firebox_lit",
       "y": 180
     },
-    "banked=true,facing=south,lit=true": {
+    "banked=true,door=false,facing=south,lit=true": {
+      "model": "fras:block/firebox_brick",
+      "y": 180
+    },
+    "banked=true,door=true,facing=south,lit=true": {
       "model": "fras:block/firebox_lit",
       "y": 180
     },
-    "banked=false,facing=west,lit=false": {
+    "banked=false,door=false,facing=west,lit=false": {
+      "model": "fras:block/firebox_brick",
+      "y": 270
+    },
+    "banked=false,door=true,facing=west,lit=false": {
       "model": "fras:block/firebox",
       "y": 270
     },
-    "banked=true,facing=west,lit=false": {
+    "banked=true,door=false,facing=west,lit=false": {
+      "model": "fras:block/firebox_brick",
+      "y": 270
+    },
+    "banked=true,door=true,facing=west,lit=false": {
       "model": "fras:block/firebox",
       "y": 270
     },
-    "banked=false,facing=west,lit=true": {
+    "banked=false,door=false,facing=west,lit=true": {
+      "model": "fras:block/firebox_brick",
+      "y": 270
+    },
+    "banked=false,door=true,facing=west,lit=true": {
       "model": "fras:block/firebox_lit",
       "y": 270
     },
-    "banked=true,facing=west,lit=true": {
+    "banked=true,door=false,facing=west,lit=true": {
+      "model": "fras:block/firebox_brick",
+      "y": 270
+    },
+    "banked=true,door=true,facing=west,lit=true": {
       "model": "fras:block/firebox_lit",
       "y": 270
     }
