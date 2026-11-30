@@ -332,6 +332,10 @@
    "parent": "minecraft:block/block",
    "particle": "copper",
    "textures": {
+    "arrow": {
+     "res": "fras:block/brass/arrow",
+     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/arrow.png"
+    },
     "band": {
      "res": "fras:block/brass/trim_rivets",
      "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/trim_rivets.png"
@@ -340,9 +344,21 @@
      "res": "fras:block/brass/brass",
      "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/brass.png"
     },
+    "brass_rivets": {
+     "res": "fras:block/brass/brass_rivets",
+     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/brass_rivets.png"
+    },
+    "cool": {
+     "res": "fras:block/brass/cool",
+     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/cool.png"
+    },
     "copper": {
      "res": "fras:block/brass/copper",
      "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/copper.png"
+    },
+    "hot": {
+     "res": "fras:block/brass/hot",
+     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/hot.png"
     }
    },
    "elements": [
@@ -410,22 +426,41 @@
      }
     },
     {
-     "name": "belt",
+     "name": "hot",
      "from": [
-      1.75,
-      7.5,
-      1.75
+      1.6,
+      3.5,
+      1.6
      ],
      "to": [
-      14.25,
-      8.5,
-      14.25
+      14.4,
+      4.75,
+      14.4
      ],
      "faces": {
-      "north": "brass",
-      "south": "brass",
-      "east": "brass",
-      "west": "brass"
+      "north": "hot",
+      "south": "hot",
+      "east": "hot",
+      "west": "hot"
+     }
+    },
+    {
+     "name": "cool",
+     "from": [
+      1.6,
+      11.25,
+      1.6
+     ],
+     "to": [
+      14.4,
+      12.5,
+      14.4
+     ],
+     "faces": {
+      "north": "cool",
+      "south": "cool",
+      "east": "cool",
+      "west": "cool"
      }
     },
     {
@@ -449,43 +484,143 @@
      }
     },
     {
-     "name": "port_top",
+     "name": "outlet",
      "from": [
-      4.5,
+      5.5,
       15,
-      4.5
+      5.5
      ],
      "to": [
-      11.5,
+      10.5,
       16,
-      11.5
+      10.5
      ],
      "faces": {
-      "north": "brass",
-      "south": "brass",
-      "east": "brass",
-      "west": "brass",
-      "up": "brass"
+      "north": "copper",
+      "south": "copper",
+      "east": "copper",
+      "west": "copper",
+      "up": "copper"
      }
     },
     {
-     "name": "port_bottom",
+     "name": "inlet_flange",
+     "from": [
+      3,
+      0,
+      3
+     ],
+     "to": [
+      13,
+      1.5,
+      13
+     ],
+     "faces": {
+      "north": "brass_rivets",
+      "south": "brass_rivets",
+      "east": "brass_rivets",
+      "west": "brass_rivets",
+      "down": "brass_rivets"
+     }
+    },
+    {
+     "name": "inlet_ring",
+     "from": [
+      3.5,
+      1.5,
+      3.5
+     ],
+     "to": [
+      12.5,
+      2.25,
+      12.5
+     ],
+     "faces": {
+      "north": "hot",
+      "south": "hot",
+      "east": "hot",
+      "west": "hot",
+      "up": "hot"
+     }
+    },
+    {
+     "name": "arrow_n",
      "from": [
       4.5,
-      0,
-      4.5
+      4.5,
+      1.6
      ],
      "to": [
       11.5,
-      1.5,
+      11.5,
+      2
+     ],
+     "faces": {
+      "north": "arrow",
+      "east": "arrow",
+      "west": "arrow",
+      "up": "arrow",
+      "down": "arrow"
+     }
+    },
+    {
+     "name": "arrow_s",
+     "from": [
+      4.5,
+      4.5,
+      14
+     ],
+     "to": [
+      11.5,
+      11.5,
+      14.4
+     ],
+     "faces": {
+      "south": "arrow",
+      "east": "arrow",
+      "west": "arrow",
+      "up": "arrow",
+      "down": "arrow"
+     }
+    },
+    {
+     "name": "arrow_w",
+     "from": [
+      1.6,
+      4.5,
+      4.5
+     ],
+     "to": [
+      2,
+      11.5,
       11.5
      ],
      "faces": {
-      "north": "brass",
-      "south": "brass",
-      "east": "brass",
-      "west": "brass",
-      "down": "brass"
+      "north": "arrow",
+      "south": "arrow",
+      "west": "arrow",
+      "up": "arrow",
+      "down": "arrow"
+     }
+    },
+    {
+     "name": "arrow_e",
+     "from": [
+      14,
+      4.5,
+      4.5
+     ],
+     "to": [
+      14.4,
+      11.5,
+      11.5
+     ],
+     "faces": {
+      "north": "arrow",
+      "south": "arrow",
+      "east": "arrow",
+      "up": "arrow",
+      "down": "arrow"
      }
     },
     {
@@ -3978,14 +4113,14 @@
     {
      "name": "hub",
      "from": [
+      2.5,
       4,
-      5,
-      4
+      2.5
      ],
      "to": [
-      12,
+      13.5,
       11,
-      12
+      13.5
      ],
      "faces": {
       "north": "iron_dark",
@@ -3999,14 +4134,14 @@
     {
      "name": "hub_45",
      "from": [
-      4.25,
-      5.1,
-      4.25
+      2.7,
+      4.05,
+      2.7
      ],
      "to": [
-      11.75,
-      10.9,
-      11.75
+      13.3,
+      10.95,
+      13.3
      ],
      "faces": {
       "north": "iron_dark",
@@ -4021,22 +4156,972 @@
       "angle": 45,
       "origin": [
        8,
-       8,
+       7.5,
        8
       ]
      }
     },
     {
-     "name": "boss",
+     "name": "hub_cap",
      "from": [
-      5.5,
-      4.5,
-      5.5
+      3.75,
+      3.25,
+      3.75
      ],
      "to": [
-      10.5,
+      12.25,
+      4.05,
+      12.25
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "down": "brass"
+     }
+    },
+    {
+     "name": "hub_cap_45",
+     "from": [
+      3.95,
+      3.3,
+      3.95
+     ],
+     "to": [
+      12.05,
+      4.0,
+      12.05
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "down": "brass"
+     },
+     "rotation": {
+      "axis": "y",
+      "angle": 45,
+      "origin": [
+       8,
+       3.65,
+       8
+      ]
+     }
+    },
+    {
+     "name": "hub_ring",
+     "from": [
+      4.5,
+      10.95,
+      4.5
+     ],
+     "to": [
       11.5,
-      10.5
+      11.35,
+      11.5
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass"
+     }
+    },
+    {
+     "name": "hub_ring_45",
+     "from": [
+      4.7,
+      11.0,
+      4.7
+     ],
+     "to": [
+      11.3,
+      11.299999999999999,
+      11.3
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass"
+     },
+     "rotation": {
+      "axis": "y",
+      "angle": 45,
+      "origin": [
+       8,
+       11.149999999999999,
+       8
+      ]
+     }
+    },
+    {
+     "name": "spoke_root_0",
+     "from": [
+      13,
+      6.25,
+      6.25
+     ],
+     "to": [
+      20,
+      9.75,
+      9.75
+     ],
+     "faces": {
+      "north": "iron_dark",
+      "south": "iron_dark",
+      "east": "iron_dark",
+      "west": "iron_dark",
+      "up": "iron_dark",
+      "down": "iron_dark"
+     }
+    },
+    {
+     "name": "spoke_root_1",
+     "from": [
+      13,
+      6.3,
+      6.25
+     ],
+     "to": [
+      20,
+      9.7,
+      9.75
+     ],
+     "faces": {
+      "north": "iron_dark",
+      "south": "iron_dark",
+      "east": "iron_dark",
+      "west": "iron_dark",
+      "up": "iron_dark",
+      "down": "iron_dark"
+     },
+     "rotation": {
+      "axis": "y",
+      "angle": 45.0,
+      "origin": [
+       8,
+       8.0,
+       8
+      ]
+     }
+    },
+    {
+     "name": "spoke_root_2",
+     "from": [
+      6.25,
+      6.25,
+      13
+     ],
+     "to": [
+      9.75,
+      9.75,
+      20
+     ],
+     "faces": {
+      "north": "iron_dark",
+      "south": "iron_dark",
+      "east": "iron_dark",
+      "west": "iron_dark",
+      "up": "iron_dark",
+      "down": "iron_dark"
+     }
+    },
+    {
+     "name": "spoke_root_3",
+     "from": [
+      6.25,
+      6.3,
+      13
+     ],
+     "to": [
+      9.75,
+      9.7,
+      20
+     ],
+     "faces": {
+      "north": "iron_dark",
+      "south": "iron_dark",
+      "east": "iron_dark",
+      "west": "iron_dark",
+      "up": "iron_dark",
+      "down": "iron_dark"
+     },
+     "rotation": {
+      "axis": "y",
+      "angle": 45.0,
+      "origin": [
+       8,
+       8.0,
+       8
+      ]
+     }
+    },
+    {
+     "name": "spoke_root_4",
+     "from": [
+      -4,
+      6.25,
+      6.25
+     ],
+     "to": [
+      3,
+      9.75,
+      9.75
+     ],
+     "faces": {
+      "north": "iron_dark",
+      "south": "iron_dark",
+      "east": "iron_dark",
+      "west": "iron_dark",
+      "up": "iron_dark",
+      "down": "iron_dark"
+     }
+    },
+    {
+     "name": "spoke_root_5",
+     "from": [
+      -4,
+      6.3,
+      6.25
+     ],
+     "to": [
+      3,
+      9.7,
+      9.75
+     ],
+     "faces": {
+      "north": "iron_dark",
+      "south": "iron_dark",
+      "east": "iron_dark",
+      "west": "iron_dark",
+      "up": "iron_dark",
+      "down": "iron_dark"
+     },
+     "rotation": {
+      "axis": "y",
+      "angle": 45.0,
+      "origin": [
+       8,
+       8.0,
+       8
+      ]
+     }
+    },
+    {
+     "name": "spoke_root_6",
+     "from": [
+      6.25,
+      6.25,
+      -4
+     ],
+     "to": [
+      9.75,
+      9.75,
+      3
+     ],
+     "faces": {
+      "north": "iron_dark",
+      "south": "iron_dark",
+      "east": "iron_dark",
+      "west": "iron_dark",
+      "up": "iron_dark",
+      "down": "iron_dark"
+     }
+    },
+    {
+     "name": "spoke_root_7",
+     "from": [
+      6.25,
+      6.3,
+      -4
+     ],
+     "to": [
+      9.75,
+      9.7,
+      3
+     ],
+     "faces": {
+      "north": "iron_dark",
+      "south": "iron_dark",
+      "east": "iron_dark",
+      "west": "iron_dark",
+      "up": "iron_dark",
+      "down": "iron_dark"
+     },
+     "rotation": {
+      "axis": "y",
+      "angle": 45.0,
+      "origin": [
+       8,
+       8.0,
+       8
+      ]
+     }
+    },
+    {
+     "name": "spoke_0",
+     "from": [
+      19.5,
+      6.6,
+      6.9
+     ],
+     "to": [
+      28,
+      9.4,
+      9.1
+     ],
+     "faces": {
+      "north": "iron_dark",
+      "south": "iron_dark",
+      "east": "iron_dark",
+      "west": "iron_dark",
+      "up": "iron_dark",
+      "down": "iron_dark"
+     }
+    },
+    {
+     "name": "spoke_1",
+     "from": [
+      19.5,
+      6.6499999999999995,
+      6.9
+     ],
+     "to": [
+      28,
+      9.35,
+      9.1
+     ],
+     "faces": {
+      "north": "iron_dark",
+      "south": "iron_dark",
+      "east": "iron_dark",
+      "west": "iron_dark",
+      "up": "iron_dark",
+      "down": "iron_dark"
+     },
+     "rotation": {
+      "axis": "y",
+      "angle": 45.0,
+      "origin": [
+       8,
+       8.0,
+       8
+      ]
+     }
+    },
+    {
+     "name": "spoke_2",
+     "from": [
+      6.9,
+      6.6,
+      19.5
+     ],
+     "to": [
+      9.1,
+      9.4,
+      28
+     ],
+     "faces": {
+      "north": "iron_dark",
+      "south": "iron_dark",
+      "east": "iron_dark",
+      "west": "iron_dark",
+      "up": "iron_dark",
+      "down": "iron_dark"
+     }
+    },
+    {
+     "name": "spoke_3",
+     "from": [
+      6.9,
+      6.6499999999999995,
+      19.5
+     ],
+     "to": [
+      9.1,
+      9.35,
+      28
+     ],
+     "faces": {
+      "north": "iron_dark",
+      "south": "iron_dark",
+      "east": "iron_dark",
+      "west": "iron_dark",
+      "up": "iron_dark",
+      "down": "iron_dark"
+     },
+     "rotation": {
+      "axis": "y",
+      "angle": 45.0,
+      "origin": [
+       8,
+       8.0,
+       8
+      ]
+     }
+    },
+    {
+     "name": "spoke_4",
+     "from": [
+      -12,
+      6.6,
+      6.9
+     ],
+     "to": [
+      -3.5,
+      9.4,
+      9.1
+     ],
+     "faces": {
+      "north": "iron_dark",
+      "south": "iron_dark",
+      "east": "iron_dark",
+      "west": "iron_dark",
+      "up": "iron_dark",
+      "down": "iron_dark"
+     }
+    },
+    {
+     "name": "spoke_5",
+     "from": [
+      -12,
+      6.6499999999999995,
+      6.9
+     ],
+     "to": [
+      -3.5,
+      9.35,
+      9.1
+     ],
+     "faces": {
+      "north": "iron_dark",
+      "south": "iron_dark",
+      "east": "iron_dark",
+      "west": "iron_dark",
+      "up": "iron_dark",
+      "down": "iron_dark"
+     },
+     "rotation": {
+      "axis": "y",
+      "angle": 45.0,
+      "origin": [
+       8,
+       8.0,
+       8
+      ]
+     }
+    },
+    {
+     "name": "spoke_6",
+     "from": [
+      6.9,
+      6.6,
+      -12
+     ],
+     "to": [
+      9.1,
+      9.4,
+      -3.5
+     ],
+     "faces": {
+      "north": "iron_dark",
+      "south": "iron_dark",
+      "east": "iron_dark",
+      "west": "iron_dark",
+      "up": "iron_dark",
+      "down": "iron_dark"
+     }
+    },
+    {
+     "name": "spoke_7",
+     "from": [
+      6.9,
+      6.6499999999999995,
+      -12
+     ],
+     "to": [
+      9.1,
+      9.35,
+      -3.5
+     ],
+     "faces": {
+      "north": "iron_dark",
+      "south": "iron_dark",
+      "east": "iron_dark",
+      "west": "iron_dark",
+      "up": "iron_dark",
+      "down": "iron_dark"
+     },
+     "rotation": {
+      "axis": "y",
+      "angle": 45.0,
+      "origin": [
+       8,
+       8.0,
+       8
+      ]
+     }
+    },
+    {
+     "name": "rim_0",
+     "from": [
+      29,
+      5.5,
+      3.175559366578036
+     ],
+     "to": [
+      31.5,
+      10.5,
+      12.824440633421965
+     ],
+     "faces": {
+      "north": "iron_dark",
+      "south": "iron_dark",
+      "east": "iron_dark",
+      "west": "iron_dark",
+      "up": "iron_dark",
+      "down": "iron_dark"
+     }
+    },
+    {
+     "name": "rim_1",
+     "from": [
+      29,
+      5.54,
+      3.175559366578036
+     ],
+     "to": [
+      31.5,
+      10.46,
+      12.824440633421965
+     ],
+     "faces": {
+      "north": "iron_dark",
+      "south": "iron_dark",
+      "east": "iron_dark",
+      "west": "iron_dark",
+      "up": "iron_dark",
+      "down": "iron_dark"
+     },
+     "rotation": {
+      "axis": "y",
+      "angle": 22.5,
+      "origin": [
+       8,
+       8.0,
+       8
+      ]
+     }
+    },
+    {
+     "name": "rim_2",
+     "from": [
+      29,
+      5.5,
+      3.175559366578036
+     ],
+     "to": [
+      31.5,
+      10.5,
+      12.824440633421965
+     ],
+     "faces": {
+      "north": "iron_dark",
+      "south": "iron_dark",
+      "east": "iron_dark",
+      "west": "iron_dark",
+      "up": "iron_dark",
+      "down": "iron_dark"
+     },
+     "rotation": {
+      "axis": "y",
+      "angle": 45.0,
+      "origin": [
+       8,
+       8.0,
+       8
+      ]
+     }
+    },
+    {
+     "name": "rim_3",
+     "from": [
+      3.175559366578036,
+      5.54,
+      29
+     ],
+     "to": [
+      12.824440633421965,
+      10.46,
+      31.5
+     ],
+     "faces": {
+      "north": "iron_dark",
+      "south": "iron_dark",
+      "east": "iron_dark",
+      "west": "iron_dark",
+      "up": "iron_dark",
+      "down": "iron_dark"
+     },
+     "rotation": {
+      "axis": "y",
+      "angle": -22.5,
+      "origin": [
+       8,
+       8.0,
+       8
+      ]
+     }
+    },
+    {
+     "name": "rim_4",
+     "from": [
+      3.175559366578036,
+      5.5,
+      29
+     ],
+     "to": [
+      12.824440633421965,
+      10.5,
+      31.5
+     ],
+     "faces": {
+      "north": "iron_dark",
+      "south": "iron_dark",
+      "east": "iron_dark",
+      "west": "iron_dark",
+      "up": "iron_dark",
+      "down": "iron_dark"
+     }
+    },
+    {
+     "name": "rim_5",
+     "from": [
+      3.175559366578036,
+      5.54,
+      29
+     ],
+     "to": [
+      12.824440633421965,
+      10.46,
+      31.5
+     ],
+     "faces": {
+      "north": "iron_dark",
+      "south": "iron_dark",
+      "east": "iron_dark",
+      "west": "iron_dark",
+      "up": "iron_dark",
+      "down": "iron_dark"
+     },
+     "rotation": {
+      "axis": "y",
+      "angle": 22.5,
+      "origin": [
+       8,
+       8.0,
+       8
+      ]
+     }
+    },
+    {
+     "name": "rim_6",
+     "from": [
+      3.175559366578036,
+      5.5,
+      29
+     ],
+     "to": [
+      12.824440633421965,
+      10.5,
+      31.5
+     ],
+     "faces": {
+      "north": "iron_dark",
+      "south": "iron_dark",
+      "east": "iron_dark",
+      "west": "iron_dark",
+      "up": "iron_dark",
+      "down": "iron_dark"
+     },
+     "rotation": {
+      "axis": "y",
+      "angle": 45.0,
+      "origin": [
+       8,
+       8.0,
+       8
+      ]
+     }
+    },
+    {
+     "name": "rim_7",
+     "from": [
+      -15.5,
+      5.54,
+      3.175559366578036
+     ],
+     "to": [
+      -13,
+      10.46,
+      12.824440633421965
+     ],
+     "faces": {
+      "north": "iron_dark",
+      "south": "iron_dark",
+      "east": "iron_dark",
+      "west": "iron_dark",
+      "up": "iron_dark",
+      "down": "iron_dark"
+     },
+     "rotation": {
+      "axis": "y",
+      "angle": -22.5,
+      "origin": [
+       8,
+       8.0,
+       8
+      ]
+     }
+    },
+    {
+     "name": "rim_8",
+     "from": [
+      -15.5,
+      5.5,
+      3.175559366578036
+     ],
+     "to": [
+      -13,
+      10.5,
+      12.824440633421965
+     ],
+     "faces": {
+      "north": "iron_dark",
+      "south": "iron_dark",
+      "east": "iron_dark",
+      "west": "iron_dark",
+      "up": "iron_dark",
+      "down": "iron_dark"
+     }
+    },
+    {
+     "name": "rim_9",
+     "from": [
+      -15.5,
+      5.54,
+      3.175559366578036
+     ],
+     "to": [
+      -13,
+      10.46,
+      12.824440633421965
+     ],
+     "faces": {
+      "north": "iron_dark",
+      "south": "iron_dark",
+      "east": "iron_dark",
+      "west": "iron_dark",
+      "up": "iron_dark",
+      "down": "iron_dark"
+     },
+     "rotation": {
+      "axis": "y",
+      "angle": 22.5,
+      "origin": [
+       8,
+       8.0,
+       8
+      ]
+     }
+    },
+    {
+     "name": "rim_10",
+     "from": [
+      -15.5,
+      5.5,
+      3.175559366578036
+     ],
+     "to": [
+      -13,
+      10.5,
+      12.824440633421965
+     ],
+     "faces": {
+      "north": "iron_dark",
+      "south": "iron_dark",
+      "east": "iron_dark",
+      "west": "iron_dark",
+      "up": "iron_dark",
+      "down": "iron_dark"
+     },
+     "rotation": {
+      "axis": "y",
+      "angle": 45.0,
+      "origin": [
+       8,
+       8.0,
+       8
+      ]
+     }
+    },
+    {
+     "name": "rim_11",
+     "from": [
+      3.175559366578036,
+      5.54,
+      -15.5
+     ],
+     "to": [
+      12.824440633421965,
+      10.46,
+      -13
+     ],
+     "faces": {
+      "north": "iron_dark",
+      "south": "iron_dark",
+      "east": "iron_dark",
+      "west": "iron_dark",
+      "up": "iron_dark",
+      "down": "iron_dark"
+     },
+     "rotation": {
+      "axis": "y",
+      "angle": -22.5,
+      "origin": [
+       8,
+       8.0,
+       8
+      ]
+     }
+    },
+    {
+     "name": "rim_12",
+     "from": [
+      3.175559366578036,
+      5.5,
+      -15.5
+     ],
+     "to": [
+      12.824440633421965,
+      10.5,
+      -13
+     ],
+     "faces": {
+      "north": "iron_dark",
+      "south": "iron_dark",
+      "east": "iron_dark",
+      "west": "iron_dark",
+      "up": "iron_dark",
+      "down": "iron_dark"
+     }
+    },
+    {
+     "name": "rim_13",
+     "from": [
+      3.175559366578036,
+      5.54,
+      -15.5
+     ],
+     "to": [
+      12.824440633421965,
+      10.46,
+      -13
+     ],
+     "faces": {
+      "north": "iron_dark",
+      "south": "iron_dark",
+      "east": "iron_dark",
+      "west": "iron_dark",
+      "up": "iron_dark",
+      "down": "iron_dark"
+     },
+     "rotation": {
+      "axis": "y",
+      "angle": 22.5,
+      "origin": [
+       8,
+       8.0,
+       8
+      ]
+     }
+    },
+    {
+     "name": "rim_14",
+     "from": [
+      3.175559366578036,
+      5.5,
+      -15.5
+     ],
+     "to": [
+      12.824440633421965,
+      10.5,
+      -13
+     ],
+     "faces": {
+      "north": "iron_dark",
+      "south": "iron_dark",
+      "east": "iron_dark",
+      "west": "iron_dark",
+      "up": "iron_dark",
+      "down": "iron_dark"
+     },
+     "rotation": {
+      "axis": "y",
+      "angle": 45.0,
+      "origin": [
+       8,
+       8.0,
+       8
+      ]
+     }
+    },
+    {
+     "name": "rim_15",
+     "from": [
+      29,
+      5.54,
+      3.175559366578036
+     ],
+     "to": [
+      31.5,
+      10.46,
+      12.824440633421965
+     ],
+     "faces": {
+      "north": "iron_dark",
+      "south": "iron_dark",
+      "east": "iron_dark",
+      "west": "iron_dark",
+      "up": "iron_dark",
+      "down": "iron_dark"
+     },
+     "rotation": {
+      "axis": "y",
+      "angle": -22.5,
+      "origin": [
+       8,
+       8.0,
+       8
+      ]
+     }
+    },
+    {
+     "name": "bead_low_0",
+     "from": [
+      30.6,
+      5.2,
+      3.135776893102105
+     ],
+     "to": [
+      31.7,
+      5.6,
+      12.864223106897896
      ],
      "faces": {
       "north": "brass",
@@ -4048,103 +5133,1312 @@
      }
     },
     {
-     "name": "spoke_x",
+     "name": "bead_low_1",
      "from": [
-      -13,
-      6.75,
-      6.75
+      30.6,
+      5.22,
+      3.135776893102105
      ],
      "to": [
-      29,
-      9.25,
-      9.25
+      31.7,
+      5.58,
+      12.864223106897896
      ],
      "faces": {
-      "north": "flywheel",
-      "south": "flywheel",
-      "east": "flywheel",
-      "west": "flywheel",
-      "up": "flywheel",
-      "down": "flywheel"
-     }
-    },
-    {
-     "name": "spoke_z",
-     "from": [
-      6.75,
-      6.8,
-      -13
-     ],
-     "to": [
-      9.25,
-      9.2,
-      29
-     ],
-     "faces": {
-      "north": "flywheel",
-      "south": "flywheel",
-      "east": "flywheel",
-      "west": "flywheel",
-      "up": "flywheel",
-      "down": "flywheel"
-     }
-    },
-    {
-     "name": "spoke_45a",
-     "from": [
-      -12,
-      6.85,
-      6.85
-     ],
-     "to": [
-      28,
-      9.15,
-      9.15
-     ],
-     "faces": {
-      "north": "flywheel",
-      "south": "flywheel",
-      "east": "flywheel",
-      "west": "flywheel",
-      "up": "flywheel",
-      "down": "flywheel"
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
      },
      "rotation": {
       "axis": "y",
-      "angle": 45,
+      "angle": 22.5,
       "origin": [
        8,
-       8,
+       5.4,
        8
       ]
      }
     },
     {
-     "name": "spoke_45b",
+     "name": "bead_low_2",
      "from": [
-      6.9,
-      6.9,
-      -12
+      30.6,
+      5.2,
+      3.135776893102105
      ],
      "to": [
-      9.1,
-      9.1,
-      28
+      31.7,
+      5.6,
+      12.864223106897896
      ],
      "faces": {
-      "north": "flywheel",
-      "south": "flywheel",
-      "east": "flywheel",
-      "west": "flywheel",
-      "up": "flywheel",
-      "down": "flywheel"
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
      },
      "rotation": {
       "axis": "y",
-      "angle": 45,
+      "angle": 45.0,
       "origin": [
        8,
+       5.4,
+       8
+      ]
+     }
+    },
+    {
+     "name": "bead_low_3",
+     "from": [
+      3.135776893102105,
+      5.22,
+      30.6
+     ],
+     "to": [
+      12.864223106897896,
+      5.58,
+      31.7
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     },
+     "rotation": {
+      "axis": "y",
+      "angle": -22.5,
+      "origin": [
        8,
+       5.4,
+       8
+      ]
+     }
+    },
+    {
+     "name": "bead_low_4",
+     "from": [
+      3.135776893102105,
+      5.2,
+      30.6
+     ],
+     "to": [
+      12.864223106897896,
+      5.6,
+      31.7
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     }
+    },
+    {
+     "name": "bead_low_5",
+     "from": [
+      3.135776893102105,
+      5.22,
+      30.6
+     ],
+     "to": [
+      12.864223106897896,
+      5.58,
+      31.7
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     },
+     "rotation": {
+      "axis": "y",
+      "angle": 22.5,
+      "origin": [
+       8,
+       5.4,
+       8
+      ]
+     }
+    },
+    {
+     "name": "bead_low_6",
+     "from": [
+      3.135776893102105,
+      5.2,
+      30.6
+     ],
+     "to": [
+      12.864223106897896,
+      5.6,
+      31.7
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     },
+     "rotation": {
+      "axis": "y",
+      "angle": 45.0,
+      "origin": [
+       8,
+       5.4,
+       8
+      ]
+     }
+    },
+    {
+     "name": "bead_low_7",
+     "from": [
+      -15.7,
+      5.22,
+      3.135776893102105
+     ],
+     "to": [
+      -14.600000000000001,
+      5.58,
+      12.864223106897896
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     },
+     "rotation": {
+      "axis": "y",
+      "angle": -22.5,
+      "origin": [
+       8,
+       5.4,
+       8
+      ]
+     }
+    },
+    {
+     "name": "bead_low_8",
+     "from": [
+      -15.7,
+      5.2,
+      3.135776893102105
+     ],
+     "to": [
+      -14.600000000000001,
+      5.6,
+      12.864223106897896
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     }
+    },
+    {
+     "name": "bead_low_9",
+     "from": [
+      -15.7,
+      5.22,
+      3.135776893102105
+     ],
+     "to": [
+      -14.600000000000001,
+      5.58,
+      12.864223106897896
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     },
+     "rotation": {
+      "axis": "y",
+      "angle": 22.5,
+      "origin": [
+       8,
+       5.4,
+       8
+      ]
+     }
+    },
+    {
+     "name": "bead_low_10",
+     "from": [
+      -15.7,
+      5.2,
+      3.135776893102105
+     ],
+     "to": [
+      -14.600000000000001,
+      5.6,
+      12.864223106897896
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     },
+     "rotation": {
+      "axis": "y",
+      "angle": 45.0,
+      "origin": [
+       8,
+       5.4,
+       8
+      ]
+     }
+    },
+    {
+     "name": "bead_low_11",
+     "from": [
+      3.135776893102105,
+      5.22,
+      -15.7
+     ],
+     "to": [
+      12.864223106897896,
+      5.58,
+      -14.600000000000001
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     },
+     "rotation": {
+      "axis": "y",
+      "angle": -22.5,
+      "origin": [
+       8,
+       5.4,
+       8
+      ]
+     }
+    },
+    {
+     "name": "bead_low_12",
+     "from": [
+      3.135776893102105,
+      5.2,
+      -15.7
+     ],
+     "to": [
+      12.864223106897896,
+      5.6,
+      -14.600000000000001
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     }
+    },
+    {
+     "name": "bead_low_13",
+     "from": [
+      3.135776893102105,
+      5.22,
+      -15.7
+     ],
+     "to": [
+      12.864223106897896,
+      5.58,
+      -14.600000000000001
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     },
+     "rotation": {
+      "axis": "y",
+      "angle": 22.5,
+      "origin": [
+       8,
+       5.4,
+       8
+      ]
+     }
+    },
+    {
+     "name": "bead_low_14",
+     "from": [
+      3.135776893102105,
+      5.2,
+      -15.7
+     ],
+     "to": [
+      12.864223106897896,
+      5.6,
+      -14.600000000000001
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     },
+     "rotation": {
+      "axis": "y",
+      "angle": 45.0,
+      "origin": [
+       8,
+       5.4,
+       8
+      ]
+     }
+    },
+    {
+     "name": "bead_low_15",
+     "from": [
+      30.6,
+      5.22,
+      3.135776893102105
+     ],
+     "to": [
+      31.7,
+      5.58,
+      12.864223106897896
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     },
+     "rotation": {
+      "axis": "y",
+      "angle": -22.5,
+      "origin": [
+       8,
+       5.4,
+       8
+      ]
+     }
+    },
+    {
+     "name": "bead_high_0",
+     "from": [
+      30.6,
+      10.4,
+      3.135776893102105
+     ],
+     "to": [
+      31.7,
+      10.8,
+      12.864223106897896
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     }
+    },
+    {
+     "name": "bead_high_1",
+     "from": [
+      30.6,
+      10.42,
+      3.135776893102105
+     ],
+     "to": [
+      31.7,
+      10.780000000000001,
+      12.864223106897896
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     },
+     "rotation": {
+      "axis": "y",
+      "angle": 22.5,
+      "origin": [
+       8,
+       10.600000000000001,
+       8
+      ]
+     }
+    },
+    {
+     "name": "bead_high_2",
+     "from": [
+      30.6,
+      10.4,
+      3.135776893102105
+     ],
+     "to": [
+      31.7,
+      10.8,
+      12.864223106897896
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     },
+     "rotation": {
+      "axis": "y",
+      "angle": 45.0,
+      "origin": [
+       8,
+       10.600000000000001,
+       8
+      ]
+     }
+    },
+    {
+     "name": "bead_high_3",
+     "from": [
+      3.135776893102105,
+      10.42,
+      30.6
+     ],
+     "to": [
+      12.864223106897896,
+      10.780000000000001,
+      31.7
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     },
+     "rotation": {
+      "axis": "y",
+      "angle": -22.5,
+      "origin": [
+       8,
+       10.600000000000001,
+       8
+      ]
+     }
+    },
+    {
+     "name": "bead_high_4",
+     "from": [
+      3.135776893102105,
+      10.4,
+      30.6
+     ],
+     "to": [
+      12.864223106897896,
+      10.8,
+      31.7
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     }
+    },
+    {
+     "name": "bead_high_5",
+     "from": [
+      3.135776893102105,
+      10.42,
+      30.6
+     ],
+     "to": [
+      12.864223106897896,
+      10.780000000000001,
+      31.7
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     },
+     "rotation": {
+      "axis": "y",
+      "angle": 22.5,
+      "origin": [
+       8,
+       10.600000000000001,
+       8
+      ]
+     }
+    },
+    {
+     "name": "bead_high_6",
+     "from": [
+      3.135776893102105,
+      10.4,
+      30.6
+     ],
+     "to": [
+      12.864223106897896,
+      10.8,
+      31.7
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     },
+     "rotation": {
+      "axis": "y",
+      "angle": 45.0,
+      "origin": [
+       8,
+       10.600000000000001,
+       8
+      ]
+     }
+    },
+    {
+     "name": "bead_high_7",
+     "from": [
+      -15.7,
+      10.42,
+      3.135776893102105
+     ],
+     "to": [
+      -14.600000000000001,
+      10.780000000000001,
+      12.864223106897896
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     },
+     "rotation": {
+      "axis": "y",
+      "angle": -22.5,
+      "origin": [
+       8,
+       10.600000000000001,
+       8
+      ]
+     }
+    },
+    {
+     "name": "bead_high_8",
+     "from": [
+      -15.7,
+      10.4,
+      3.135776893102105
+     ],
+     "to": [
+      -14.600000000000001,
+      10.8,
+      12.864223106897896
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     }
+    },
+    {
+     "name": "bead_high_9",
+     "from": [
+      -15.7,
+      10.42,
+      3.135776893102105
+     ],
+     "to": [
+      -14.600000000000001,
+      10.780000000000001,
+      12.864223106897896
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     },
+     "rotation": {
+      "axis": "y",
+      "angle": 22.5,
+      "origin": [
+       8,
+       10.600000000000001,
+       8
+      ]
+     }
+    },
+    {
+     "name": "bead_high_10",
+     "from": [
+      -15.7,
+      10.4,
+      3.135776893102105
+     ],
+     "to": [
+      -14.600000000000001,
+      10.8,
+      12.864223106897896
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     },
+     "rotation": {
+      "axis": "y",
+      "angle": 45.0,
+      "origin": [
+       8,
+       10.600000000000001,
+       8
+      ]
+     }
+    },
+    {
+     "name": "bead_high_11",
+     "from": [
+      3.135776893102105,
+      10.42,
+      -15.7
+     ],
+     "to": [
+      12.864223106897896,
+      10.780000000000001,
+      -14.600000000000001
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     },
+     "rotation": {
+      "axis": "y",
+      "angle": -22.5,
+      "origin": [
+       8,
+       10.600000000000001,
+       8
+      ]
+     }
+    },
+    {
+     "name": "bead_high_12",
+     "from": [
+      3.135776893102105,
+      10.4,
+      -15.7
+     ],
+     "to": [
+      12.864223106897896,
+      10.8,
+      -14.600000000000001
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     }
+    },
+    {
+     "name": "bead_high_13",
+     "from": [
+      3.135776893102105,
+      10.42,
+      -15.7
+     ],
+     "to": [
+      12.864223106897896,
+      10.780000000000001,
+      -14.600000000000001
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     },
+     "rotation": {
+      "axis": "y",
+      "angle": 22.5,
+      "origin": [
+       8,
+       10.600000000000001,
+       8
+      ]
+     }
+    },
+    {
+     "name": "bead_high_14",
+     "from": [
+      3.135776893102105,
+      10.4,
+      -15.7
+     ],
+     "to": [
+      12.864223106897896,
+      10.8,
+      -14.600000000000001
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     },
+     "rotation": {
+      "axis": "y",
+      "angle": 45.0,
+      "origin": [
+       8,
+       10.600000000000001,
+       8
+      ]
+     }
+    },
+    {
+     "name": "bead_high_15",
+     "from": [
+      30.6,
+      10.42,
+      3.135776893102105
+     ],
+     "to": [
+      31.7,
+      10.780000000000001,
+      12.864223106897896
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     },
+     "rotation": {
+      "axis": "y",
+      "angle": -22.5,
+      "origin": [
+       8,
+       10.600000000000001,
+       8
+      ]
+     }
+    },
+    {
+     "name": "lip_0",
+     "from": [
+      27,
+      6.2,
+      3.63305781155125
+     ],
+     "to": [
+      29.2,
+      9.8,
+      12.36694218844875
+     ],
+     "faces": {
+      "north": "iron_dark",
+      "south": "iron_dark",
+      "east": "iron_dark",
+      "west": "iron_dark",
+      "up": "iron_dark",
+      "down": "iron_dark"
+     }
+    },
+    {
+     "name": "lip_1",
+     "from": [
+      27,
+      6.24,
+      3.63305781155125
+     ],
+     "to": [
+      29.2,
+      9.760000000000002,
+      12.36694218844875
+     ],
+     "faces": {
+      "north": "iron_dark",
+      "south": "iron_dark",
+      "east": "iron_dark",
+      "west": "iron_dark",
+      "up": "iron_dark",
+      "down": "iron_dark"
+     },
+     "rotation": {
+      "axis": "y",
+      "angle": 22.5,
+      "origin": [
+       8,
+       8.0,
+       8
+      ]
+     }
+    },
+    {
+     "name": "lip_2",
+     "from": [
+      27,
+      6.2,
+      3.63305781155125
+     ],
+     "to": [
+      29.2,
+      9.8,
+      12.36694218844875
+     ],
+     "faces": {
+      "north": "iron_dark",
+      "south": "iron_dark",
+      "east": "iron_dark",
+      "west": "iron_dark",
+      "up": "iron_dark",
+      "down": "iron_dark"
+     },
+     "rotation": {
+      "axis": "y",
+      "angle": 45.0,
+      "origin": [
+       8,
+       8.0,
+       8
+      ]
+     }
+    },
+    {
+     "name": "lip_3",
+     "from": [
+      3.63305781155125,
+      6.24,
+      27
+     ],
+     "to": [
+      12.36694218844875,
+      9.760000000000002,
+      29.2
+     ],
+     "faces": {
+      "north": "iron_dark",
+      "south": "iron_dark",
+      "east": "iron_dark",
+      "west": "iron_dark",
+      "up": "iron_dark",
+      "down": "iron_dark"
+     },
+     "rotation": {
+      "axis": "y",
+      "angle": -22.5,
+      "origin": [
+       8,
+       8.0,
+       8
+      ]
+     }
+    },
+    {
+     "name": "lip_4",
+     "from": [
+      3.63305781155125,
+      6.2,
+      27
+     ],
+     "to": [
+      12.36694218844875,
+      9.8,
+      29.2
+     ],
+     "faces": {
+      "north": "iron_dark",
+      "south": "iron_dark",
+      "east": "iron_dark",
+      "west": "iron_dark",
+      "up": "iron_dark",
+      "down": "iron_dark"
+     }
+    },
+    {
+     "name": "lip_5",
+     "from": [
+      3.63305781155125,
+      6.24,
+      27
+     ],
+     "to": [
+      12.36694218844875,
+      9.760000000000002,
+      29.2
+     ],
+     "faces": {
+      "north": "iron_dark",
+      "south": "iron_dark",
+      "east": "iron_dark",
+      "west": "iron_dark",
+      "up": "iron_dark",
+      "down": "iron_dark"
+     },
+     "rotation": {
+      "axis": "y",
+      "angle": 22.5,
+      "origin": [
+       8,
+       8.0,
+       8
+      ]
+     }
+    },
+    {
+     "name": "lip_6",
+     "from": [
+      3.63305781155125,
+      6.2,
+      27
+     ],
+     "to": [
+      12.36694218844875,
+      9.8,
+      29.2
+     ],
+     "faces": {
+      "north": "iron_dark",
+      "south": "iron_dark",
+      "east": "iron_dark",
+      "west": "iron_dark",
+      "up": "iron_dark",
+      "down": "iron_dark"
+     },
+     "rotation": {
+      "axis": "y",
+      "angle": 45.0,
+      "origin": [
+       8,
+       8.0,
+       8
+      ]
+     }
+    },
+    {
+     "name": "lip_7",
+     "from": [
+      -13.2,
+      6.24,
+      3.63305781155125
+     ],
+     "to": [
+      -11,
+      9.760000000000002,
+      12.36694218844875
+     ],
+     "faces": {
+      "north": "iron_dark",
+      "south": "iron_dark",
+      "east": "iron_dark",
+      "west": "iron_dark",
+      "up": "iron_dark",
+      "down": "iron_dark"
+     },
+     "rotation": {
+      "axis": "y",
+      "angle": -22.5,
+      "origin": [
+       8,
+       8.0,
+       8
+      ]
+     }
+    },
+    {
+     "name": "lip_8",
+     "from": [
+      -13.2,
+      6.2,
+      3.63305781155125
+     ],
+     "to": [
+      -11,
+      9.8,
+      12.36694218844875
+     ],
+     "faces": {
+      "north": "iron_dark",
+      "south": "iron_dark",
+      "east": "iron_dark",
+      "west": "iron_dark",
+      "up": "iron_dark",
+      "down": "iron_dark"
+     }
+    },
+    {
+     "name": "lip_9",
+     "from": [
+      -13.2,
+      6.24,
+      3.63305781155125
+     ],
+     "to": [
+      -11,
+      9.760000000000002,
+      12.36694218844875
+     ],
+     "faces": {
+      "north": "iron_dark",
+      "south": "iron_dark",
+      "east": "iron_dark",
+      "west": "iron_dark",
+      "up": "iron_dark",
+      "down": "iron_dark"
+     },
+     "rotation": {
+      "axis": "y",
+      "angle": 22.5,
+      "origin": [
+       8,
+       8.0,
+       8
+      ]
+     }
+    },
+    {
+     "name": "lip_10",
+     "from": [
+      -13.2,
+      6.2,
+      3.63305781155125
+     ],
+     "to": [
+      -11,
+      9.8,
+      12.36694218844875
+     ],
+     "faces": {
+      "north": "iron_dark",
+      "south": "iron_dark",
+      "east": "iron_dark",
+      "west": "iron_dark",
+      "up": "iron_dark",
+      "down": "iron_dark"
+     },
+     "rotation": {
+      "axis": "y",
+      "angle": 45.0,
+      "origin": [
+       8,
+       8.0,
+       8
+      ]
+     }
+    },
+    {
+     "name": "lip_11",
+     "from": [
+      3.63305781155125,
+      6.24,
+      -13.2
+     ],
+     "to": [
+      12.36694218844875,
+      9.760000000000002,
+      -11
+     ],
+     "faces": {
+      "north": "iron_dark",
+      "south": "iron_dark",
+      "east": "iron_dark",
+      "west": "iron_dark",
+      "up": "iron_dark",
+      "down": "iron_dark"
+     },
+     "rotation": {
+      "axis": "y",
+      "angle": -22.5,
+      "origin": [
+       8,
+       8.0,
+       8
+      ]
+     }
+    },
+    {
+     "name": "lip_12",
+     "from": [
+      3.63305781155125,
+      6.2,
+      -13.2
+     ],
+     "to": [
+      12.36694218844875,
+      9.8,
+      -11
+     ],
+     "faces": {
+      "north": "iron_dark",
+      "south": "iron_dark",
+      "east": "iron_dark",
+      "west": "iron_dark",
+      "up": "iron_dark",
+      "down": "iron_dark"
+     }
+    },
+    {
+     "name": "lip_13",
+     "from": [
+      3.63305781155125,
+      6.24,
+      -13.2
+     ],
+     "to": [
+      12.36694218844875,
+      9.760000000000002,
+      -11
+     ],
+     "faces": {
+      "north": "iron_dark",
+      "south": "iron_dark",
+      "east": "iron_dark",
+      "west": "iron_dark",
+      "up": "iron_dark",
+      "down": "iron_dark"
+     },
+     "rotation": {
+      "axis": "y",
+      "angle": 22.5,
+      "origin": [
+       8,
+       8.0,
+       8
+      ]
+     }
+    },
+    {
+     "name": "lip_14",
+     "from": [
+      3.63305781155125,
+      6.2,
+      -13.2
+     ],
+     "to": [
+      12.36694218844875,
+      9.8,
+      -11
+     ],
+     "faces": {
+      "north": "iron_dark",
+      "south": "iron_dark",
+      "east": "iron_dark",
+      "west": "iron_dark",
+      "up": "iron_dark",
+      "down": "iron_dark"
+     },
+     "rotation": {
+      "axis": "y",
+      "angle": 45.0,
+      "origin": [
+       8,
+       8.0,
+       8
+      ]
+     }
+    },
+    {
+     "name": "lip_15",
+     "from": [
+      27,
+      6.24,
+      3.63305781155125
+     ],
+     "to": [
+      29.2,
+      9.760000000000002,
+      12.36694218844875
+     ],
+     "faces": {
+      "north": "iron_dark",
+      "south": "iron_dark",
+      "east": "iron_dark",
+      "west": "iron_dark",
+      "up": "iron_dark",
+      "down": "iron_dark"
+     },
+     "rotation": {
+      "axis": "y",
+      "angle": -22.5,
+      "origin": [
+       8,
+       8.0,
        8
       ]
      }
@@ -4171,6 +6465,27 @@
      }
     },
     {
+     "name": "pin_cap",
+     "from": [
+      14.5,
+      13.6,
+      6.5
+     ],
+     "to": [
+      17.5,
+      14.1,
+      9.5
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     }
+    },
+    {
      "name": "web",
      "from": [
       8,
@@ -4190,450 +6505,6 @@
       "up": "iron_dark",
       "down": "iron_dark"
      }
-    },
-    {
-     "name": "rim_0",
-     "from": [
-      28.0,
-      6,
-      3.225559366578037
-     ],
-     "to": [
-      31.5,
-      10,
-      12.774440633421964
-     ],
-     "faces": {
-      "north": "flywheel",
-      "south": "flywheel",
-      "east": "flywheel",
-      "west": "flywheel",
-      "up": "flywheel",
-      "down": "flywheel"
-     }
-    },
-    {
-     "name": "rim_1",
-     "from": [
-      26.344379832120488,
-      6,
-      11.548924020518736
-     ],
-     "to": [
-      29.844379832120488,
-      10,
-      21.097805287362664
-     ],
-     "faces": {
-      "north": "flywheel",
-      "south": "flywheel",
-      "east": "flywheel",
-      "west": "flywheel",
-      "up": "flywheel",
-      "down": "flywheel"
-     },
-     "rotation": {
-      "axis": "y",
-      "angle": 22.5,
-      "origin": [
-       28.094379832120488,
-       8.0,
-       16.3233646539407
-      ]
-     }
-    },
-    {
-     "name": "rim_2",
-     "from": [
-      21.629572490807412,
-      6,
-      18.60513185738544
-     ],
-     "to": [
-      25.129572490807412,
-      10,
-      28.15401312422937
-     ],
-     "faces": {
-      "north": "flywheel",
-      "south": "flywheel",
-      "east": "flywheel",
-      "west": "flywheel",
-      "up": "flywheel",
-      "down": "flywheel"
-     },
-     "rotation": {
-      "axis": "y",
-      "angle": -45,
-      "origin": [
-       23.379572490807412,
-       8.0,
-       23.379572490807405
-      ]
-     }
-    },
-    {
-     "name": "rim_3",
-     "from": [
-      11.54892402051874,
-      6,
-      26.344379832120488
-     ],
-     "to": [
-      21.097805287362668,
-      10,
-      29.844379832120488
-     ],
-     "faces": {
-      "north": "flywheel",
-      "south": "flywheel",
-      "east": "flywheel",
-      "west": "flywheel",
-      "up": "flywheel",
-      "down": "flywheel"
-     },
-     "rotation": {
-      "axis": "y",
-      "angle": -22.5,
-      "origin": [
-       16.323364653940704,
-       8.0,
-       28.094379832120488
-      ]
-     }
-    },
-    {
-     "name": "rim_4",
-     "from": [
-      3.2255593665780387,
-      6,
-      28.0
-     ],
-     "to": [
-      12.774440633421964,
-      10,
-      31.5
-     ],
-     "faces": {
-      "north": "flywheel",
-      "south": "flywheel",
-      "east": "flywheel",
-      "west": "flywheel",
-      "up": "flywheel",
-      "down": "flywheel"
-     }
-    },
-    {
-     "name": "rim_5",
-     "from": [
-      -5.097805287362665,
-      6,
-      26.344379832120488
-     ],
-     "to": [
-      4.451075979481261,
-      10,
-      29.844379832120488
-     ],
-     "faces": {
-      "north": "flywheel",
-      "south": "flywheel",
-      "east": "flywheel",
-      "west": "flywheel",
-      "up": "flywheel",
-      "down": "flywheel"
-     },
-     "rotation": {
-      "axis": "y",
-      "angle": 22.5,
-      "origin": [
-       -0.32336465394070224,
-       8.0,
-       28.094379832120488
-      ]
-     }
-    },
-    {
-     "name": "rim_6",
-     "from": [
-      -9.129572490807407,
-      6,
-      18.605131857385448
-     ],
-     "to": [
-      -5.629572490807407,
-      10,
-      28.154013124229376
-     ],
-     "faces": {
-      "north": "flywheel",
-      "south": "flywheel",
-      "east": "flywheel",
-      "west": "flywheel",
-      "up": "flywheel",
-      "down": "flywheel"
-     },
-     "rotation": {
-      "axis": "y",
-      "angle": 45,
-      "origin": [
-       -7.379572490807407,
-       8.0,
-       23.379572490807412
-      ]
-     }
-    },
-    {
-     "name": "rim_7",
-     "from": [
-      -13.844379832120488,
-      6,
-      11.548924020518744
-     ],
-     "to": [
-      -10.344379832120488,
-      10,
-      21.09780528736267
-     ],
-     "faces": {
-      "north": "flywheel",
-      "south": "flywheel",
-      "east": "flywheel",
-      "west": "flywheel",
-      "up": "flywheel",
-      "down": "flywheel"
-     },
-     "rotation": {
-      "axis": "y",
-      "angle": -22.5,
-      "origin": [
-       -12.094379832120488,
-       8.0,
-       16.323364653940708
-      ]
-     }
-    },
-    {
-     "name": "rim_8",
-     "from": [
-      -15.5,
-      6,
-      3.2255593665780387
-     ],
-     "to": [
-      -12.0,
-      10,
-      12.774440633421964
-     ],
-     "faces": {
-      "north": "flywheel",
-      "south": "flywheel",
-      "east": "flywheel",
-      "west": "flywheel",
-      "up": "flywheel",
-      "down": "flywheel"
-     }
-    },
-    {
-     "name": "rim_9",
-     "from": [
-      -13.844379832120488,
-      6,
-      -5.097805287362664
-     ],
-     "to": [
-      -10.344379832120488,
-      10,
-      4.451075979481263
-     ],
-     "faces": {
-      "north": "flywheel",
-      "south": "flywheel",
-      "east": "flywheel",
-      "west": "flywheel",
-      "up": "flywheel",
-      "down": "flywheel"
-     },
-     "rotation": {
-      "axis": "y",
-      "angle": 22.5,
-      "origin": [
-       -12.094379832120488,
-       8.0,
-       -0.32336465394070046
-      ]
-     }
-    },
-    {
-     "name": "rim_10",
-     "from": [
-      -9.129572490807412,
-      6,
-      -12.154013124229369
-     ],
-     "to": [
-      -5.629572490807412,
-      10,
-      -2.6051318573854436
-     ],
-     "faces": {
-      "north": "flywheel",
-      "south": "flywheel",
-      "east": "flywheel",
-      "west": "flywheel",
-      "up": "flywheel",
-      "down": "flywheel"
-     },
-     "rotation": {
-      "axis": "y",
-      "angle": -45,
-      "origin": [
-       -7.379572490807412,
-       8.0,
-       -7.379572490807407
-      ]
-     }
-    },
-    {
-     "name": "rim_11",
-     "from": [
-      -5.09780528736266,
-      6,
-      -13.844379832120488
-     ],
-     "to": [
-      4.451075979481266,
-      10,
-      -10.344379832120488
-     ],
-     "faces": {
-      "north": "flywheel",
-      "south": "flywheel",
-      "east": "flywheel",
-      "west": "flywheel",
-      "up": "flywheel",
-      "down": "flywheel"
-     },
-     "rotation": {
-      "axis": "y",
-      "angle": -22.5,
-      "origin": [
-       -0.3233646539406969,
-       8.0,
-       -12.094379832120488
-      ]
-     }
-    },
-    {
-     "name": "rim_12",
-     "from": [
-      3.2255593665780333,
-      6,
-      -15.5
-     ],
-     "to": [
-      12.77444063342196,
-      10,
-      -12.0
-     ],
-     "faces": {
-      "north": "flywheel",
-      "south": "flywheel",
-      "east": "flywheel",
-      "west": "flywheel",
-      "up": "flywheel",
-      "down": "flywheel"
-     }
-    },
-    {
-     "name": "rim_13",
-     "from": [
-      11.548924020518744,
-      6,
-      -13.844379832120485
-     ],
-     "to": [
-      21.09780528736267,
-      10,
-      -10.344379832120485
-     ],
-     "faces": {
-      "north": "flywheel",
-      "south": "flywheel",
-      "east": "flywheel",
-      "west": "flywheel",
-      "up": "flywheel",
-      "down": "flywheel"
-     },
-     "rotation": {
-      "axis": "y",
-      "angle": 22.5,
-      "origin": [
-       16.323364653940708,
-       8.0,
-       -12.094379832120485
-      ]
-     }
-    },
-    {
-     "name": "rim_14",
-     "from": [
-      21.629572490807405,
-      6,
-      -12.154013124229376
-     ],
-     "to": [
-      25.129572490807405,
-      10,
-      -2.605131857385449
-     ],
-     "faces": {
-      "north": "flywheel",
-      "south": "flywheel",
-      "east": "flywheel",
-      "west": "flywheel",
-      "up": "flywheel",
-      "down": "flywheel"
-     },
-     "rotation": {
-      "axis": "y",
-      "angle": 45,
-      "origin": [
-       23.379572490807405,
-       8.0,
-       -7.379572490807412
-      ]
-     }
-    },
-    {
-     "name": "rim_15",
-     "from": [
-      26.344379832120488,
-      6,
-      -5.097805287362662
-     ],
-     "to": [
-      29.844379832120488,
-      10,
-      4.451075979481264
-     ],
-     "faces": {
-      "north": "flywheel",
-      "south": "flywheel",
-      "east": "flywheel",
-      "west": "flywheel",
-      "up": "flywheel",
-      "down": "flywheel"
-     },
-     "rotation": {
-      "axis": "y",
-      "angle": -22.5,
-      "origin": [
-       28.094379832120488,
-       8.0,
-       -0.3233646539406987
-      ]
-     }
     }
    ],
    "bbmodel": "/home/zyla/git/fras-styles/art/styles/tools/../brass/bbmodel/part_flywheel.bbmodel",
@@ -4647,6 +6518,14 @@
     "brass": {
      "res": "fras:block/brass/brass",
      "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/brass.png"
+    },
+    "iron_dark": {
+     "res": "fras:block/brass/iron_dark",
+     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/iron_dark.png"
+    },
+    "lagging": {
+     "res": "fras:block/brass/lagging",
+     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/lagging.png"
     },
     "planks": {
      "res": "fras:block/brass/planks",
@@ -4687,74 +6566,166 @@
      "name": "hub",
      "from": [
       3.5,
-      4.5,
+      2.5,
       3.5
      ],
      "to": [
       12.5,
-      11.5,
+      13.5,
       12.5
      ],
      "faces": {
-      "north": "wood_axle",
-      "south": "wood_axle",
-      "east": "wood_axle",
-      "west": "wood_axle",
-      "up": "wood_axle_end",
-      "down": "wood_axle_end"
+      "north": "iron_dark",
+      "south": "iron_dark",
+      "east": "iron_dark",
+      "west": "iron_dark",
+      "up": "iron_dark",
+      "down": "iron_dark"
      }
     },
     {
-     "name": "cap_low",
+     "name": "hub_45",
      "from": [
-      5,
-      4,
-      5
+      3.7,
+      2.55,
+      3.7
      ],
      "to": [
-      11,
-      4.5,
-      11
+      12.3,
+      13.45,
+      12.3
+     ],
+     "faces": {
+      "north": "iron_dark",
+      "south": "iron_dark",
+      "east": "iron_dark",
+      "west": "iron_dark",
+      "up": "iron_dark",
+      "down": "iron_dark"
+     },
+     "rotation": {
+      "axis": "y",
+      "angle": 45,
+      "origin": [
+       8,
+       8.0,
+       8
+      ]
+     }
+    },
+    {
+     "name": "flange_low",
+     "from": [
+      2.75,
+      2,
+      2.75
+     ],
+     "to": [
+      13.25,
+      3,
+      13.25
      ],
      "faces": {
       "north": "brass",
       "south": "brass",
       "east": "brass",
       "west": "brass",
+      "up": "brass",
       "down": "brass"
      }
     },
     {
-     "name": "cap_high",
+     "name": "flange_low_45",
      "from": [
-      5,
-      11.5,
-      5
+      2.95,
+      2.05,
+      2.95
      ],
      "to": [
-      11,
-      12,
-      11
+      13.05,
+      2.95,
+      13.05
      ],
      "faces": {
       "north": "brass",
       "south": "brass",
       "east": "brass",
       "west": "brass",
-      "up": "brass"
+      "up": "brass",
+      "down": "brass"
+     },
+     "rotation": {
+      "axis": "y",
+      "angle": 45,
+      "origin": [
+       8,
+       2.5,
+       8
+      ]
      }
     },
     {
-     "name": "spoke_0.0_0",
+     "name": "flange_high",
      "from": [
-      -14.5,
-      6.5,
-      7.0
+      2.75,
+      13,
+      2.75
      ],
      "to": [
-      4,
-      9.5,
-      9.0
+      13.25,
+      14,
+      13.25
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     }
+    },
+    {
+     "name": "flange_high_45",
+     "from": [
+      2.95,
+      13.05,
+      2.95
+     ],
+     "to": [
+      13.05,
+      13.95,
+      13.05
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     },
+     "rotation": {
+      "axis": "y",
+      "angle": 45,
+      "origin": [
+       8,
+       13.5,
+       8
+      ]
+     }
+    },
+    {
+     "name": "arm_low_0",
+     "from": [
+      13,
+      2.5,
+      6.8
+     ],
+     "to": [
+      27.5,
+      4.5,
+      9.2
      ],
      "faces": {
       "north": "wood_axle",
@@ -4766,16 +6737,46 @@
      }
     },
     {
-     "name": "spoke_0.0_1",
+     "name": "arm_low_1",
      "from": [
-      12,
-      6.5,
-      7.0
+      13,
+      2.5,
+      6.8
      ],
      "to": [
-      30.5,
-      9.5,
-      9.0
+      27.5,
+      4.5,
+      9.2
+     ],
+     "faces": {
+      "north": "wood_axle",
+      "south": "wood_axle",
+      "east": "wood_axle",
+      "west": "wood_axle",
+      "up": "wood_axle",
+      "down": "wood_axle"
+     },
+     "rotation": {
+      "axis": "y",
+      "angle": 45.0,
+      "origin": [
+       8,
+       3.5,
+       8
+      ]
+     }
+    },
+    {
+     "name": "arm_low_2",
+     "from": [
+      6.8,
+      2.5,
+      13
+     ],
+     "to": [
+      9.2,
+      4.5,
+      27.5
      ],
      "faces": {
       "north": "wood_axle",
@@ -4787,16 +6788,46 @@
      }
     },
     {
-     "name": "spoke_0.0_2",
+     "name": "arm_low_3",
      "from": [
-      7.0,
-      6.5,
-      -14.5
+      6.8,
+      2.5,
+      13
      ],
      "to": [
-      9.0,
-      9.5,
-      4
+      9.2,
+      4.5,
+      27.5
+     ],
+     "faces": {
+      "north": "wood_axle",
+      "south": "wood_axle",
+      "east": "wood_axle",
+      "west": "wood_axle",
+      "up": "wood_axle",
+      "down": "wood_axle"
+     },
+     "rotation": {
+      "axis": "y",
+      "angle": 45.0,
+      "origin": [
+       8,
+       3.5,
+       8
+      ]
+     }
+    },
+    {
+     "name": "arm_low_4",
+     "from": [
+      -11.5,
+      2.5,
+      6.8
+     ],
+     "to": [
+      3,
+      4.5,
+      9.2
      ],
      "faces": {
       "north": "wood_axle",
@@ -4808,16 +6839,46 @@
      }
     },
     {
-     "name": "spoke_0.0_3",
+     "name": "arm_low_5",
      "from": [
-      7.0,
-      6.5,
-      12
+      -11.5,
+      2.5,
+      6.8
      ],
      "to": [
-      9.0,
-      9.5,
-      30.5
+      3,
+      4.5,
+      9.2
+     ],
+     "faces": {
+      "north": "wood_axle",
+      "south": "wood_axle",
+      "east": "wood_axle",
+      "west": "wood_axle",
+      "up": "wood_axle",
+      "down": "wood_axle"
+     },
+     "rotation": {
+      "axis": "y",
+      "angle": 45.0,
+      "origin": [
+       8,
+       3.5,
+       8
+      ]
+     }
+    },
+    {
+     "name": "arm_low_6",
+     "from": [
+      6.8,
+      2.5,
+      -11.5
+     ],
+     "to": [
+      9.2,
+      4.5,
+      3
      ],
      "faces": {
       "north": "wood_axle",
@@ -4829,79 +6890,2026 @@
      }
     },
     {
-     "name": "paddle_0.0_0",
+     "name": "arm_low_7",
      "from": [
-      -16.0,
+      6.8,
+      2.5,
+      -11.5
+     ],
+     "to": [
+      9.2,
+      4.5,
+      3
+     ],
+     "faces": {
+      "north": "wood_axle",
+      "south": "wood_axle",
+      "east": "wood_axle",
+      "west": "wood_axle",
+      "up": "wood_axle",
+      "down": "wood_axle"
+     },
+     "rotation": {
+      "axis": "y",
+      "angle": 45.0,
+      "origin": [
+       8,
+       3.5,
+       8
+      ]
+     }
+    },
+    {
+     "name": "arm_high_0",
+     "from": [
+      13,
+      11.5,
+      6.8
+     ],
+     "to": [
+      27.5,
+      13.5,
+      9.2
+     ],
+     "faces": {
+      "north": "wood_axle",
+      "south": "wood_axle",
+      "east": "wood_axle",
+      "west": "wood_axle",
+      "up": "wood_axle",
+      "down": "wood_axle"
+     }
+    },
+    {
+     "name": "arm_high_1",
+     "from": [
+      13,
+      11.5,
+      6.8
+     ],
+     "to": [
+      27.5,
+      13.5,
+      9.2
+     ],
+     "faces": {
+      "north": "wood_axle",
+      "south": "wood_axle",
+      "east": "wood_axle",
+      "west": "wood_axle",
+      "up": "wood_axle",
+      "down": "wood_axle"
+     },
+     "rotation": {
+      "axis": "y",
+      "angle": 45.0,
+      "origin": [
+       8,
+       12.5,
+       8
+      ]
+     }
+    },
+    {
+     "name": "arm_high_2",
+     "from": [
+      6.8,
+      11.5,
+      13
+     ],
+     "to": [
+      9.2,
+      13.5,
+      27.5
+     ],
+     "faces": {
+      "north": "wood_axle",
+      "south": "wood_axle",
+      "east": "wood_axle",
+      "west": "wood_axle",
+      "up": "wood_axle",
+      "down": "wood_axle"
+     }
+    },
+    {
+     "name": "arm_high_3",
+     "from": [
+      6.8,
+      11.5,
+      13
+     ],
+     "to": [
+      9.2,
+      13.5,
+      27.5
+     ],
+     "faces": {
+      "north": "wood_axle",
+      "south": "wood_axle",
+      "east": "wood_axle",
+      "west": "wood_axle",
+      "up": "wood_axle",
+      "down": "wood_axle"
+     },
+     "rotation": {
+      "axis": "y",
+      "angle": 45.0,
+      "origin": [
+       8,
+       12.5,
+       8
+      ]
+     }
+    },
+    {
+     "name": "arm_high_4",
+     "from": [
+      -11.5,
+      11.5,
+      6.8
+     ],
+     "to": [
+      3,
+      13.5,
+      9.2
+     ],
+     "faces": {
+      "north": "wood_axle",
+      "south": "wood_axle",
+      "east": "wood_axle",
+      "west": "wood_axle",
+      "up": "wood_axle",
+      "down": "wood_axle"
+     }
+    },
+    {
+     "name": "arm_high_5",
+     "from": [
+      -11.5,
+      11.5,
+      6.8
+     ],
+     "to": [
+      3,
+      13.5,
+      9.2
+     ],
+     "faces": {
+      "north": "wood_axle",
+      "south": "wood_axle",
+      "east": "wood_axle",
+      "west": "wood_axle",
+      "up": "wood_axle",
+      "down": "wood_axle"
+     },
+     "rotation": {
+      "axis": "y",
+      "angle": 45.0,
+      "origin": [
+       8,
+       12.5,
+       8
+      ]
+     }
+    },
+    {
+     "name": "arm_high_6",
+     "from": [
+      6.8,
+      11.5,
+      -11.5
+     ],
+     "to": [
+      9.2,
+      13.5,
+      3
+     ],
+     "faces": {
+      "north": "wood_axle",
+      "south": "wood_axle",
+      "east": "wood_axle",
+      "west": "wood_axle",
+      "up": "wood_axle",
+      "down": "wood_axle"
+     }
+    },
+    {
+     "name": "arm_high_7",
+     "from": [
+      6.8,
+      11.5,
+      -11.5
+     ],
+     "to": [
+      9.2,
+      13.5,
+      3
+     ],
+     "faces": {
+      "north": "wood_axle",
+      "south": "wood_axle",
+      "east": "wood_axle",
+      "west": "wood_axle",
+      "up": "wood_axle",
+      "down": "wood_axle"
+     },
+     "rotation": {
+      "axis": "y",
+      "angle": 45.0,
+      "origin": [
+       8,
+       12.5,
+       8
+      ]
+     }
+    },
+    {
+     "name": "rim_low_0",
+     "from": [
+      27,
       2.0,
-      2.0
+      3.473927917647524
      ],
      "to": [
-      -13.0,
-      14.0,
-      14.0
+      30,
+      4.5,
+      12.526072082352476
      ],
      "faces": {
-      "north": "planks",
-      "south": "planks",
-      "east": "planks",
-      "west": "planks",
-      "up": "planks",
-      "down": "planks"
+      "north": "lagging",
+      "south": "lagging",
+      "east": "lagging",
+      "west": "lagging",
+      "up": "lagging",
+      "down": "lagging"
      }
     },
     {
-     "name": "paddle_0.0_1",
+     "name": "rim_low_1",
      "from": [
-      29.0,
+      27,
+      2.04,
+      3.473927917647524
+     ],
+     "to": [
+      30,
+      4.46,
+      12.526072082352476
+     ],
+     "faces": {
+      "north": "lagging",
+      "south": "lagging",
+      "east": "lagging",
+      "west": "lagging",
+      "up": "lagging",
+      "down": "lagging"
+     },
+     "rotation": {
+      "axis": "y",
+      "angle": 22.5,
+      "origin": [
+       8,
+       3.25,
+       8
+      ]
+     }
+    },
+    {
+     "name": "rim_low_2",
+     "from": [
+      27,
       2.0,
-      2.0
+      3.473927917647524
      ],
      "to": [
-      32.0,
-      14.0,
-      14.0
+      30,
+      4.5,
+      12.526072082352476
      ],
      "faces": {
-      "north": "planks",
-      "south": "planks",
-      "east": "planks",
-      "west": "planks",
-      "up": "planks",
-      "down": "planks"
+      "north": "lagging",
+      "south": "lagging",
+      "east": "lagging",
+      "west": "lagging",
+      "up": "lagging",
+      "down": "lagging"
+     },
+     "rotation": {
+      "axis": "y",
+      "angle": 45.0,
+      "origin": [
+       8,
+       3.25,
+       8
+      ]
      }
     },
     {
-     "name": "paddle_0.0_2",
+     "name": "rim_low_3",
      "from": [
+      3.473927917647524,
+      2.04,
+      27
+     ],
+     "to": [
+      12.526072082352476,
+      4.46,
+      30
+     ],
+     "faces": {
+      "north": "lagging",
+      "south": "lagging",
+      "east": "lagging",
+      "west": "lagging",
+      "up": "lagging",
+      "down": "lagging"
+     },
+     "rotation": {
+      "axis": "y",
+      "angle": -22.5,
+      "origin": [
+       8,
+       3.25,
+       8
+      ]
+     }
+    },
+    {
+     "name": "rim_low_4",
+     "from": [
+      3.473927917647524,
       2.0,
+      27
+     ],
+     "to": [
+      12.526072082352476,
+      4.5,
+      30
+     ],
+     "faces": {
+      "north": "lagging",
+      "south": "lagging",
+      "east": "lagging",
+      "west": "lagging",
+      "up": "lagging",
+      "down": "lagging"
+     }
+    },
+    {
+     "name": "rim_low_5",
+     "from": [
+      3.473927917647524,
+      2.04,
+      27
+     ],
+     "to": [
+      12.526072082352476,
+      4.46,
+      30
+     ],
+     "faces": {
+      "north": "lagging",
+      "south": "lagging",
+      "east": "lagging",
+      "west": "lagging",
+      "up": "lagging",
+      "down": "lagging"
+     },
+     "rotation": {
+      "axis": "y",
+      "angle": 22.5,
+      "origin": [
+       8,
+       3.25,
+       8
+      ]
+     }
+    },
+    {
+     "name": "rim_low_6",
+     "from": [
+      3.473927917647524,
       2.0,
-      -16.0
+      27
      ],
      "to": [
-      14.0,
-      14.0,
-      -13.0
+      12.526072082352476,
+      4.5,
+      30
      ],
      "faces": {
-      "north": "planks",
-      "south": "planks",
-      "east": "planks",
-      "west": "planks",
-      "up": "planks",
-      "down": "planks"
+      "north": "lagging",
+      "south": "lagging",
+      "east": "lagging",
+      "west": "lagging",
+      "up": "lagging",
+      "down": "lagging"
+     },
+     "rotation": {
+      "axis": "y",
+      "angle": 45.0,
+      "origin": [
+       8,
+       3.25,
+       8
+      ]
      }
     },
     {
-     "name": "paddle_0.0_3",
+     "name": "rim_low_7",
      "from": [
+      -14,
+      2.04,
+      3.473927917647524
+     ],
+     "to": [
+      -11,
+      4.46,
+      12.526072082352476
+     ],
+     "faces": {
+      "north": "lagging",
+      "south": "lagging",
+      "east": "lagging",
+      "west": "lagging",
+      "up": "lagging",
+      "down": "lagging"
+     },
+     "rotation": {
+      "axis": "y",
+      "angle": -22.5,
+      "origin": [
+       8,
+       3.25,
+       8
+      ]
+     }
+    },
+    {
+     "name": "rim_low_8",
+     "from": [
+      -14,
       2.0,
+      3.473927917647524
+     ],
+     "to": [
+      -11,
+      4.5,
+      12.526072082352476
+     ],
+     "faces": {
+      "north": "lagging",
+      "south": "lagging",
+      "east": "lagging",
+      "west": "lagging",
+      "up": "lagging",
+      "down": "lagging"
+     }
+    },
+    {
+     "name": "rim_low_9",
+     "from": [
+      -14,
+      2.04,
+      3.473927917647524
+     ],
+     "to": [
+      -11,
+      4.46,
+      12.526072082352476
+     ],
+     "faces": {
+      "north": "lagging",
+      "south": "lagging",
+      "east": "lagging",
+      "west": "lagging",
+      "up": "lagging",
+      "down": "lagging"
+     },
+     "rotation": {
+      "axis": "y",
+      "angle": 22.5,
+      "origin": [
+       8,
+       3.25,
+       8
+      ]
+     }
+    },
+    {
+     "name": "rim_low_10",
+     "from": [
+      -14,
       2.0,
-      29.0
+      3.473927917647524
      ],
      "to": [
+      -11,
+      4.5,
+      12.526072082352476
+     ],
+     "faces": {
+      "north": "lagging",
+      "south": "lagging",
+      "east": "lagging",
+      "west": "lagging",
+      "up": "lagging",
+      "down": "lagging"
+     },
+     "rotation": {
+      "axis": "y",
+      "angle": 45.0,
+      "origin": [
+       8,
+       3.25,
+       8
+      ]
+     }
+    },
+    {
+     "name": "rim_low_11",
+     "from": [
+      3.473927917647524,
+      2.04,
+      -14
+     ],
+     "to": [
+      12.526072082352476,
+      4.46,
+      -11
+     ],
+     "faces": {
+      "north": "lagging",
+      "south": "lagging",
+      "east": "lagging",
+      "west": "lagging",
+      "up": "lagging",
+      "down": "lagging"
+     },
+     "rotation": {
+      "axis": "y",
+      "angle": -22.5,
+      "origin": [
+       8,
+       3.25,
+       8
+      ]
+     }
+    },
+    {
+     "name": "rim_low_12",
+     "from": [
+      3.473927917647524,
+      2.0,
+      -14
+     ],
+     "to": [
+      12.526072082352476,
+      4.5,
+      -11
+     ],
+     "faces": {
+      "north": "lagging",
+      "south": "lagging",
+      "east": "lagging",
+      "west": "lagging",
+      "up": "lagging",
+      "down": "lagging"
+     }
+    },
+    {
+     "name": "rim_low_13",
+     "from": [
+      3.473927917647524,
+      2.04,
+      -14
+     ],
+     "to": [
+      12.526072082352476,
+      4.46,
+      -11
+     ],
+     "faces": {
+      "north": "lagging",
+      "south": "lagging",
+      "east": "lagging",
+      "west": "lagging",
+      "up": "lagging",
+      "down": "lagging"
+     },
+     "rotation": {
+      "axis": "y",
+      "angle": 22.5,
+      "origin": [
+       8,
+       3.25,
+       8
+      ]
+     }
+    },
+    {
+     "name": "rim_low_14",
+     "from": [
+      3.473927917647524,
+      2.0,
+      -14
+     ],
+     "to": [
+      12.526072082352476,
+      4.5,
+      -11
+     ],
+     "faces": {
+      "north": "lagging",
+      "south": "lagging",
+      "east": "lagging",
+      "west": "lagging",
+      "up": "lagging",
+      "down": "lagging"
+     },
+     "rotation": {
+      "axis": "y",
+      "angle": 45.0,
+      "origin": [
+       8,
+       3.25,
+       8
+      ]
+     }
+    },
+    {
+     "name": "rim_low_15",
+     "from": [
+      27,
+      2.04,
+      3.473927917647524
+     ],
+     "to": [
+      30,
+      4.46,
+      12.526072082352476
+     ],
+     "faces": {
+      "north": "lagging",
+      "south": "lagging",
+      "east": "lagging",
+      "west": "lagging",
+      "up": "lagging",
+      "down": "lagging"
+     },
+     "rotation": {
+      "axis": "y",
+      "angle": -22.5,
+      "origin": [
+       8,
+       3.25,
+       8
+      ]
+     }
+    },
+    {
+     "name": "rim_high_0",
+     "from": [
+      27,
+      11.5,
+      3.473927917647524
+     ],
+     "to": [
+      30,
       14.0,
+      12.526072082352476
+     ],
+     "faces": {
+      "north": "lagging",
+      "south": "lagging",
+      "east": "lagging",
+      "west": "lagging",
+      "up": "lagging",
+      "down": "lagging"
+     }
+    },
+    {
+     "name": "rim_high_1",
+     "from": [
+      27,
+      11.54,
+      3.473927917647524
+     ],
+     "to": [
+      30,
+      13.96,
+      12.526072082352476
+     ],
+     "faces": {
+      "north": "lagging",
+      "south": "lagging",
+      "east": "lagging",
+      "west": "lagging",
+      "up": "lagging",
+      "down": "lagging"
+     },
+     "rotation": {
+      "axis": "y",
+      "angle": 22.5,
+      "origin": [
+       8,
+       12.75,
+       8
+      ]
+     }
+    },
+    {
+     "name": "rim_high_2",
+     "from": [
+      27,
+      11.5,
+      3.473927917647524
+     ],
+     "to": [
+      30,
       14.0,
-      32.0
+      12.526072082352476
+     ],
+     "faces": {
+      "north": "lagging",
+      "south": "lagging",
+      "east": "lagging",
+      "west": "lagging",
+      "up": "lagging",
+      "down": "lagging"
+     },
+     "rotation": {
+      "axis": "y",
+      "angle": 45.0,
+      "origin": [
+       8,
+       12.75,
+       8
+      ]
+     }
+    },
+    {
+     "name": "rim_high_3",
+     "from": [
+      3.473927917647524,
+      11.54,
+      27
+     ],
+     "to": [
+      12.526072082352476,
+      13.96,
+      30
+     ],
+     "faces": {
+      "north": "lagging",
+      "south": "lagging",
+      "east": "lagging",
+      "west": "lagging",
+      "up": "lagging",
+      "down": "lagging"
+     },
+     "rotation": {
+      "axis": "y",
+      "angle": -22.5,
+      "origin": [
+       8,
+       12.75,
+       8
+      ]
+     }
+    },
+    {
+     "name": "rim_high_4",
+     "from": [
+      3.473927917647524,
+      11.5,
+      27
+     ],
+     "to": [
+      12.526072082352476,
+      14.0,
+      30
+     ],
+     "faces": {
+      "north": "lagging",
+      "south": "lagging",
+      "east": "lagging",
+      "west": "lagging",
+      "up": "lagging",
+      "down": "lagging"
+     }
+    },
+    {
+     "name": "rim_high_5",
+     "from": [
+      3.473927917647524,
+      11.54,
+      27
+     ],
+     "to": [
+      12.526072082352476,
+      13.96,
+      30
+     ],
+     "faces": {
+      "north": "lagging",
+      "south": "lagging",
+      "east": "lagging",
+      "west": "lagging",
+      "up": "lagging",
+      "down": "lagging"
+     },
+     "rotation": {
+      "axis": "y",
+      "angle": 22.5,
+      "origin": [
+       8,
+       12.75,
+       8
+      ]
+     }
+    },
+    {
+     "name": "rim_high_6",
+     "from": [
+      3.473927917647524,
+      11.5,
+      27
+     ],
+     "to": [
+      12.526072082352476,
+      14.0,
+      30
+     ],
+     "faces": {
+      "north": "lagging",
+      "south": "lagging",
+      "east": "lagging",
+      "west": "lagging",
+      "up": "lagging",
+      "down": "lagging"
+     },
+     "rotation": {
+      "axis": "y",
+      "angle": 45.0,
+      "origin": [
+       8,
+       12.75,
+       8
+      ]
+     }
+    },
+    {
+     "name": "rim_high_7",
+     "from": [
+      -14,
+      11.54,
+      3.473927917647524
+     ],
+     "to": [
+      -11,
+      13.96,
+      12.526072082352476
+     ],
+     "faces": {
+      "north": "lagging",
+      "south": "lagging",
+      "east": "lagging",
+      "west": "lagging",
+      "up": "lagging",
+      "down": "lagging"
+     },
+     "rotation": {
+      "axis": "y",
+      "angle": -22.5,
+      "origin": [
+       8,
+       12.75,
+       8
+      ]
+     }
+    },
+    {
+     "name": "rim_high_8",
+     "from": [
+      -14,
+      11.5,
+      3.473927917647524
+     ],
+     "to": [
+      -11,
+      14.0,
+      12.526072082352476
+     ],
+     "faces": {
+      "north": "lagging",
+      "south": "lagging",
+      "east": "lagging",
+      "west": "lagging",
+      "up": "lagging",
+      "down": "lagging"
+     }
+    },
+    {
+     "name": "rim_high_9",
+     "from": [
+      -14,
+      11.54,
+      3.473927917647524
+     ],
+     "to": [
+      -11,
+      13.96,
+      12.526072082352476
+     ],
+     "faces": {
+      "north": "lagging",
+      "south": "lagging",
+      "east": "lagging",
+      "west": "lagging",
+      "up": "lagging",
+      "down": "lagging"
+     },
+     "rotation": {
+      "axis": "y",
+      "angle": 22.5,
+      "origin": [
+       8,
+       12.75,
+       8
+      ]
+     }
+    },
+    {
+     "name": "rim_high_10",
+     "from": [
+      -14,
+      11.5,
+      3.473927917647524
+     ],
+     "to": [
+      -11,
+      14.0,
+      12.526072082352476
+     ],
+     "faces": {
+      "north": "lagging",
+      "south": "lagging",
+      "east": "lagging",
+      "west": "lagging",
+      "up": "lagging",
+      "down": "lagging"
+     },
+     "rotation": {
+      "axis": "y",
+      "angle": 45.0,
+      "origin": [
+       8,
+       12.75,
+       8
+      ]
+     }
+    },
+    {
+     "name": "rim_high_11",
+     "from": [
+      3.473927917647524,
+      11.54,
+      -14
+     ],
+     "to": [
+      12.526072082352476,
+      13.96,
+      -11
+     ],
+     "faces": {
+      "north": "lagging",
+      "south": "lagging",
+      "east": "lagging",
+      "west": "lagging",
+      "up": "lagging",
+      "down": "lagging"
+     },
+     "rotation": {
+      "axis": "y",
+      "angle": -22.5,
+      "origin": [
+       8,
+       12.75,
+       8
+      ]
+     }
+    },
+    {
+     "name": "rim_high_12",
+     "from": [
+      3.473927917647524,
+      11.5,
+      -14
+     ],
+     "to": [
+      12.526072082352476,
+      14.0,
+      -11
+     ],
+     "faces": {
+      "north": "lagging",
+      "south": "lagging",
+      "east": "lagging",
+      "west": "lagging",
+      "up": "lagging",
+      "down": "lagging"
+     }
+    },
+    {
+     "name": "rim_high_13",
+     "from": [
+      3.473927917647524,
+      11.54,
+      -14
+     ],
+     "to": [
+      12.526072082352476,
+      13.96,
+      -11
+     ],
+     "faces": {
+      "north": "lagging",
+      "south": "lagging",
+      "east": "lagging",
+      "west": "lagging",
+      "up": "lagging",
+      "down": "lagging"
+     },
+     "rotation": {
+      "axis": "y",
+      "angle": 22.5,
+      "origin": [
+       8,
+       12.75,
+       8
+      ]
+     }
+    },
+    {
+     "name": "rim_high_14",
+     "from": [
+      3.473927917647524,
+      11.5,
+      -14
+     ],
+     "to": [
+      12.526072082352476,
+      14.0,
+      -11
+     ],
+     "faces": {
+      "north": "lagging",
+      "south": "lagging",
+      "east": "lagging",
+      "west": "lagging",
+      "up": "lagging",
+      "down": "lagging"
+     },
+     "rotation": {
+      "axis": "y",
+      "angle": 45.0,
+      "origin": [
+       8,
+       12.75,
+       8
+      ]
+     }
+    },
+    {
+     "name": "rim_high_15",
+     "from": [
+      27,
+      11.54,
+      3.473927917647524
+     ],
+     "to": [
+      30,
+      13.96,
+      12.526072082352476
+     ],
+     "faces": {
+      "north": "lagging",
+      "south": "lagging",
+      "east": "lagging",
+      "west": "lagging",
+      "up": "lagging",
+      "down": "lagging"
+     },
+     "rotation": {
+      "axis": "y",
+      "angle": -22.5,
+      "origin": [
+       8,
+       12.75,
+       8
+      ]
+     }
+    },
+    {
+     "name": "tyre_low_0",
+     "from": [
+      29.9,
+      2.3,
+      3.354580497219729
+     ],
+     "to": [
+      30.6,
+      4.2,
+      12.645419502780271
+     ],
+     "faces": {
+      "north": "iron_dark",
+      "south": "iron_dark",
+      "east": "iron_dark",
+      "west": "iron_dark",
+      "up": "iron_dark",
+      "down": "iron_dark"
+     }
+    },
+    {
+     "name": "tyre_low_1",
+     "from": [
+      29.9,
+      2.3299999999999996,
+      3.354580497219729
+     ],
+     "to": [
+      30.6,
+      4.17,
+      12.645419502780271
+     ],
+     "faces": {
+      "north": "iron_dark",
+      "south": "iron_dark",
+      "east": "iron_dark",
+      "west": "iron_dark",
+      "up": "iron_dark",
+      "down": "iron_dark"
+     },
+     "rotation": {
+      "axis": "y",
+      "angle": 22.5,
+      "origin": [
+       8,
+       3.25,
+       8
+      ]
+     }
+    },
+    {
+     "name": "tyre_low_2",
+     "from": [
+      29.9,
+      2.3,
+      3.354580497219729
+     ],
+     "to": [
+      30.6,
+      4.2,
+      12.645419502780271
+     ],
+     "faces": {
+      "north": "iron_dark",
+      "south": "iron_dark",
+      "east": "iron_dark",
+      "west": "iron_dark",
+      "up": "iron_dark",
+      "down": "iron_dark"
+     },
+     "rotation": {
+      "axis": "y",
+      "angle": 45.0,
+      "origin": [
+       8,
+       3.25,
+       8
+      ]
+     }
+    },
+    {
+     "name": "tyre_low_3",
+     "from": [
+      3.354580497219729,
+      2.3299999999999996,
+      29.9
+     ],
+     "to": [
+      12.645419502780271,
+      4.17,
+      30.6
+     ],
+     "faces": {
+      "north": "iron_dark",
+      "south": "iron_dark",
+      "east": "iron_dark",
+      "west": "iron_dark",
+      "up": "iron_dark",
+      "down": "iron_dark"
+     },
+     "rotation": {
+      "axis": "y",
+      "angle": -22.5,
+      "origin": [
+       8,
+       3.25,
+       8
+      ]
+     }
+    },
+    {
+     "name": "tyre_low_4",
+     "from": [
+      3.354580497219729,
+      2.3,
+      29.9
+     ],
+     "to": [
+      12.645419502780271,
+      4.2,
+      30.6
+     ],
+     "faces": {
+      "north": "iron_dark",
+      "south": "iron_dark",
+      "east": "iron_dark",
+      "west": "iron_dark",
+      "up": "iron_dark",
+      "down": "iron_dark"
+     }
+    },
+    {
+     "name": "tyre_low_5",
+     "from": [
+      3.354580497219729,
+      2.3299999999999996,
+      29.9
+     ],
+     "to": [
+      12.645419502780271,
+      4.17,
+      30.6
+     ],
+     "faces": {
+      "north": "iron_dark",
+      "south": "iron_dark",
+      "east": "iron_dark",
+      "west": "iron_dark",
+      "up": "iron_dark",
+      "down": "iron_dark"
+     },
+     "rotation": {
+      "axis": "y",
+      "angle": 22.5,
+      "origin": [
+       8,
+       3.25,
+       8
+      ]
+     }
+    },
+    {
+     "name": "tyre_low_6",
+     "from": [
+      3.354580497219729,
+      2.3,
+      29.9
+     ],
+     "to": [
+      12.645419502780271,
+      4.2,
+      30.6
+     ],
+     "faces": {
+      "north": "iron_dark",
+      "south": "iron_dark",
+      "east": "iron_dark",
+      "west": "iron_dark",
+      "up": "iron_dark",
+      "down": "iron_dark"
+     },
+     "rotation": {
+      "axis": "y",
+      "angle": 45.0,
+      "origin": [
+       8,
+       3.25,
+       8
+      ]
+     }
+    },
+    {
+     "name": "tyre_low_7",
+     "from": [
+      -14.600000000000001,
+      2.3299999999999996,
+      3.354580497219729
+     ],
+     "to": [
+      -13.899999999999999,
+      4.17,
+      12.645419502780271
+     ],
+     "faces": {
+      "north": "iron_dark",
+      "south": "iron_dark",
+      "east": "iron_dark",
+      "west": "iron_dark",
+      "up": "iron_dark",
+      "down": "iron_dark"
+     },
+     "rotation": {
+      "axis": "y",
+      "angle": -22.5,
+      "origin": [
+       8,
+       3.25,
+       8
+      ]
+     }
+    },
+    {
+     "name": "tyre_low_8",
+     "from": [
+      -14.600000000000001,
+      2.3,
+      3.354580497219729
+     ],
+     "to": [
+      -13.899999999999999,
+      4.2,
+      12.645419502780271
+     ],
+     "faces": {
+      "north": "iron_dark",
+      "south": "iron_dark",
+      "east": "iron_dark",
+      "west": "iron_dark",
+      "up": "iron_dark",
+      "down": "iron_dark"
+     }
+    },
+    {
+     "name": "tyre_low_9",
+     "from": [
+      -14.600000000000001,
+      2.3299999999999996,
+      3.354580497219729
+     ],
+     "to": [
+      -13.899999999999999,
+      4.17,
+      12.645419502780271
+     ],
+     "faces": {
+      "north": "iron_dark",
+      "south": "iron_dark",
+      "east": "iron_dark",
+      "west": "iron_dark",
+      "up": "iron_dark",
+      "down": "iron_dark"
+     },
+     "rotation": {
+      "axis": "y",
+      "angle": 22.5,
+      "origin": [
+       8,
+       3.25,
+       8
+      ]
+     }
+    },
+    {
+     "name": "tyre_low_10",
+     "from": [
+      -14.600000000000001,
+      2.3,
+      3.354580497219729
+     ],
+     "to": [
+      -13.899999999999999,
+      4.2,
+      12.645419502780271
+     ],
+     "faces": {
+      "north": "iron_dark",
+      "south": "iron_dark",
+      "east": "iron_dark",
+      "west": "iron_dark",
+      "up": "iron_dark",
+      "down": "iron_dark"
+     },
+     "rotation": {
+      "axis": "y",
+      "angle": 45.0,
+      "origin": [
+       8,
+       3.25,
+       8
+      ]
+     }
+    },
+    {
+     "name": "tyre_low_11",
+     "from": [
+      3.354580497219729,
+      2.3299999999999996,
+      -14.600000000000001
+     ],
+     "to": [
+      12.645419502780271,
+      4.17,
+      -13.899999999999999
+     ],
+     "faces": {
+      "north": "iron_dark",
+      "south": "iron_dark",
+      "east": "iron_dark",
+      "west": "iron_dark",
+      "up": "iron_dark",
+      "down": "iron_dark"
+     },
+     "rotation": {
+      "axis": "y",
+      "angle": -22.5,
+      "origin": [
+       8,
+       3.25,
+       8
+      ]
+     }
+    },
+    {
+     "name": "tyre_low_12",
+     "from": [
+      3.354580497219729,
+      2.3,
+      -14.600000000000001
+     ],
+     "to": [
+      12.645419502780271,
+      4.2,
+      -13.899999999999999
+     ],
+     "faces": {
+      "north": "iron_dark",
+      "south": "iron_dark",
+      "east": "iron_dark",
+      "west": "iron_dark",
+      "up": "iron_dark",
+      "down": "iron_dark"
+     }
+    },
+    {
+     "name": "tyre_low_13",
+     "from": [
+      3.354580497219729,
+      2.3299999999999996,
+      -14.600000000000001
+     ],
+     "to": [
+      12.645419502780271,
+      4.17,
+      -13.899999999999999
+     ],
+     "faces": {
+      "north": "iron_dark",
+      "south": "iron_dark",
+      "east": "iron_dark",
+      "west": "iron_dark",
+      "up": "iron_dark",
+      "down": "iron_dark"
+     },
+     "rotation": {
+      "axis": "y",
+      "angle": 22.5,
+      "origin": [
+       8,
+       3.25,
+       8
+      ]
+     }
+    },
+    {
+     "name": "tyre_low_14",
+     "from": [
+      3.354580497219729,
+      2.3,
+      -14.600000000000001
+     ],
+     "to": [
+      12.645419502780271,
+      4.2,
+      -13.899999999999999
+     ],
+     "faces": {
+      "north": "iron_dark",
+      "south": "iron_dark",
+      "east": "iron_dark",
+      "west": "iron_dark",
+      "up": "iron_dark",
+      "down": "iron_dark"
+     },
+     "rotation": {
+      "axis": "y",
+      "angle": 45.0,
+      "origin": [
+       8,
+       3.25,
+       8
+      ]
+     }
+    },
+    {
+     "name": "tyre_low_15",
+     "from": [
+      29.9,
+      2.3299999999999996,
+      3.354580497219729
+     ],
+     "to": [
+      30.6,
+      4.17,
+      12.645419502780271
+     ],
+     "faces": {
+      "north": "iron_dark",
+      "south": "iron_dark",
+      "east": "iron_dark",
+      "west": "iron_dark",
+      "up": "iron_dark",
+      "down": "iron_dark"
+     },
+     "rotation": {
+      "axis": "y",
+      "angle": -22.5,
+      "origin": [
+       8,
+       3.25,
+       8
+      ]
+     }
+    },
+    {
+     "name": "tyre_high_0",
+     "from": [
+      29.9,
+      11.8,
+      3.354580497219729
+     ],
+     "to": [
+      30.6,
+      13.7,
+      12.645419502780271
+     ],
+     "faces": {
+      "north": "iron_dark",
+      "south": "iron_dark",
+      "east": "iron_dark",
+      "west": "iron_dark",
+      "up": "iron_dark",
+      "down": "iron_dark"
+     }
+    },
+    {
+     "name": "tyre_high_1",
+     "from": [
+      29.9,
+      11.83,
+      3.354580497219729
+     ],
+     "to": [
+      30.6,
+      13.67,
+      12.645419502780271
+     ],
+     "faces": {
+      "north": "iron_dark",
+      "south": "iron_dark",
+      "east": "iron_dark",
+      "west": "iron_dark",
+      "up": "iron_dark",
+      "down": "iron_dark"
+     },
+     "rotation": {
+      "axis": "y",
+      "angle": 22.5,
+      "origin": [
+       8,
+       12.75,
+       8
+      ]
+     }
+    },
+    {
+     "name": "tyre_high_2",
+     "from": [
+      29.9,
+      11.8,
+      3.354580497219729
+     ],
+     "to": [
+      30.6,
+      13.7,
+      12.645419502780271
+     ],
+     "faces": {
+      "north": "iron_dark",
+      "south": "iron_dark",
+      "east": "iron_dark",
+      "west": "iron_dark",
+      "up": "iron_dark",
+      "down": "iron_dark"
+     },
+     "rotation": {
+      "axis": "y",
+      "angle": 45.0,
+      "origin": [
+       8,
+       12.75,
+       8
+      ]
+     }
+    },
+    {
+     "name": "tyre_high_3",
+     "from": [
+      3.354580497219729,
+      11.83,
+      29.9
+     ],
+     "to": [
+      12.645419502780271,
+      13.67,
+      30.6
+     ],
+     "faces": {
+      "north": "iron_dark",
+      "south": "iron_dark",
+      "east": "iron_dark",
+      "west": "iron_dark",
+      "up": "iron_dark",
+      "down": "iron_dark"
+     },
+     "rotation": {
+      "axis": "y",
+      "angle": -22.5,
+      "origin": [
+       8,
+       12.75,
+       8
+      ]
+     }
+    },
+    {
+     "name": "tyre_high_4",
+     "from": [
+      3.354580497219729,
+      11.8,
+      29.9
+     ],
+     "to": [
+      12.645419502780271,
+      13.7,
+      30.6
+     ],
+     "faces": {
+      "north": "iron_dark",
+      "south": "iron_dark",
+      "east": "iron_dark",
+      "west": "iron_dark",
+      "up": "iron_dark",
+      "down": "iron_dark"
+     }
+    },
+    {
+     "name": "tyre_high_5",
+     "from": [
+      3.354580497219729,
+      11.83,
+      29.9
+     ],
+     "to": [
+      12.645419502780271,
+      13.67,
+      30.6
+     ],
+     "faces": {
+      "north": "iron_dark",
+      "south": "iron_dark",
+      "east": "iron_dark",
+      "west": "iron_dark",
+      "up": "iron_dark",
+      "down": "iron_dark"
+     },
+     "rotation": {
+      "axis": "y",
+      "angle": 22.5,
+      "origin": [
+       8,
+       12.75,
+       8
+      ]
+     }
+    },
+    {
+     "name": "tyre_high_6",
+     "from": [
+      3.354580497219729,
+      11.8,
+      29.9
+     ],
+     "to": [
+      12.645419502780271,
+      13.7,
+      30.6
+     ],
+     "faces": {
+      "north": "iron_dark",
+      "south": "iron_dark",
+      "east": "iron_dark",
+      "west": "iron_dark",
+      "up": "iron_dark",
+      "down": "iron_dark"
+     },
+     "rotation": {
+      "axis": "y",
+      "angle": 45.0,
+      "origin": [
+       8,
+       12.75,
+       8
+      ]
+     }
+    },
+    {
+     "name": "tyre_high_7",
+     "from": [
+      -14.600000000000001,
+      11.83,
+      3.354580497219729
+     ],
+     "to": [
+      -13.899999999999999,
+      13.67,
+      12.645419502780271
+     ],
+     "faces": {
+      "north": "iron_dark",
+      "south": "iron_dark",
+      "east": "iron_dark",
+      "west": "iron_dark",
+      "up": "iron_dark",
+      "down": "iron_dark"
+     },
+     "rotation": {
+      "axis": "y",
+      "angle": -22.5,
+      "origin": [
+       8,
+       12.75,
+       8
+      ]
+     }
+    },
+    {
+     "name": "tyre_high_8",
+     "from": [
+      -14.600000000000001,
+      11.8,
+      3.354580497219729
+     ],
+     "to": [
+      -13.899999999999999,
+      13.7,
+      12.645419502780271
+     ],
+     "faces": {
+      "north": "iron_dark",
+      "south": "iron_dark",
+      "east": "iron_dark",
+      "west": "iron_dark",
+      "up": "iron_dark",
+      "down": "iron_dark"
+     }
+    },
+    {
+     "name": "tyre_high_9",
+     "from": [
+      -14.600000000000001,
+      11.83,
+      3.354580497219729
+     ],
+     "to": [
+      -13.899999999999999,
+      13.67,
+      12.645419502780271
+     ],
+     "faces": {
+      "north": "iron_dark",
+      "south": "iron_dark",
+      "east": "iron_dark",
+      "west": "iron_dark",
+      "up": "iron_dark",
+      "down": "iron_dark"
+     },
+     "rotation": {
+      "axis": "y",
+      "angle": 22.5,
+      "origin": [
+       8,
+       12.75,
+       8
+      ]
+     }
+    },
+    {
+     "name": "tyre_high_10",
+     "from": [
+      -14.600000000000001,
+      11.8,
+      3.354580497219729
+     ],
+     "to": [
+      -13.899999999999999,
+      13.7,
+      12.645419502780271
+     ],
+     "faces": {
+      "north": "iron_dark",
+      "south": "iron_dark",
+      "east": "iron_dark",
+      "west": "iron_dark",
+      "up": "iron_dark",
+      "down": "iron_dark"
+     },
+     "rotation": {
+      "axis": "y",
+      "angle": 45.0,
+      "origin": [
+       8,
+       12.75,
+       8
+      ]
+     }
+    },
+    {
+     "name": "tyre_high_11",
+     "from": [
+      3.354580497219729,
+      11.83,
+      -14.600000000000001
+     ],
+     "to": [
+      12.645419502780271,
+      13.67,
+      -13.899999999999999
+     ],
+     "faces": {
+      "north": "iron_dark",
+      "south": "iron_dark",
+      "east": "iron_dark",
+      "west": "iron_dark",
+      "up": "iron_dark",
+      "down": "iron_dark"
+     },
+     "rotation": {
+      "axis": "y",
+      "angle": -22.5,
+      "origin": [
+       8,
+       12.75,
+       8
+      ]
+     }
+    },
+    {
+     "name": "tyre_high_12",
+     "from": [
+      3.354580497219729,
+      11.8,
+      -14.600000000000001
+     ],
+     "to": [
+      12.645419502780271,
+      13.7,
+      -13.899999999999999
+     ],
+     "faces": {
+      "north": "iron_dark",
+      "south": "iron_dark",
+      "east": "iron_dark",
+      "west": "iron_dark",
+      "up": "iron_dark",
+      "down": "iron_dark"
+     }
+    },
+    {
+     "name": "tyre_high_13",
+     "from": [
+      3.354580497219729,
+      11.83,
+      -14.600000000000001
+     ],
+     "to": [
+      12.645419502780271,
+      13.67,
+      -13.899999999999999
+     ],
+     "faces": {
+      "north": "iron_dark",
+      "south": "iron_dark",
+      "east": "iron_dark",
+      "west": "iron_dark",
+      "up": "iron_dark",
+      "down": "iron_dark"
+     },
+     "rotation": {
+      "axis": "y",
+      "angle": 22.5,
+      "origin": [
+       8,
+       12.75,
+       8
+      ]
+     }
+    },
+    {
+     "name": "tyre_high_14",
+     "from": [
+      3.354580497219729,
+      11.8,
+      -14.600000000000001
+     ],
+     "to": [
+      12.645419502780271,
+      13.7,
+      -13.899999999999999
+     ],
+     "faces": {
+      "north": "iron_dark",
+      "south": "iron_dark",
+      "east": "iron_dark",
+      "west": "iron_dark",
+      "up": "iron_dark",
+      "down": "iron_dark"
+     },
+     "rotation": {
+      "axis": "y",
+      "angle": 45.0,
+      "origin": [
+       8,
+       12.75,
+       8
+      ]
+     }
+    },
+    {
+     "name": "tyre_high_15",
+     "from": [
+      29.9,
+      11.83,
+      3.354580497219729
+     ],
+     "to": [
+      30.6,
+      13.67,
+      12.645419502780271
+     ],
+     "faces": {
+      "north": "iron_dark",
+      "south": "iron_dark",
+      "east": "iron_dark",
+      "west": "iron_dark",
+      "up": "iron_dark",
+      "down": "iron_dark"
+     },
+     "rotation": {
+      "axis": "y",
+      "angle": -22.5,
+      "origin": [
+       8,
+       12.75,
+       8
+      ]
+     }
+    },
+    {
+     "name": "paddle_0",
+     "from": [
+      23.5,
+      4.5,
+      7.2
+     ],
+     "to": [
+      32,
+      11.5,
+      8.8
      ],
      "faces": {
       "north": "planks",
@@ -4913,136 +8921,16 @@
      }
     },
     {
-     "name": "spoke_0.1_0",
+     "name": "paddle_1",
      "from": [
-      -14.5,
-      6.6,
-      7.1
+      23.5,
+      4.5,
+      7.2
      ],
      "to": [
-      4,
-      9.4,
-      8.9
-     ],
-     "faces": {
-      "north": "wood_axle",
-      "south": "wood_axle",
-      "east": "wood_axle",
-      "west": "wood_axle",
-      "up": "wood_axle",
-      "down": "wood_axle"
-     },
-     "rotation": {
-      "axis": "y",
-      "angle": 45,
-      "origin": [
-       8,
-       8,
-       8
-      ]
-     }
-    },
-    {
-     "name": "spoke_0.1_1",
-     "from": [
-      12,
-      6.6,
-      7.1
-     ],
-     "to": [
-      30.5,
-      9.4,
-      8.9
-     ],
-     "faces": {
-      "north": "wood_axle",
-      "south": "wood_axle",
-      "east": "wood_axle",
-      "west": "wood_axle",
-      "up": "wood_axle",
-      "down": "wood_axle"
-     },
-     "rotation": {
-      "axis": "y",
-      "angle": 45,
-      "origin": [
-       8,
-       8,
-       8
-      ]
-     }
-    },
-    {
-     "name": "spoke_0.1_2",
-     "from": [
-      7.1,
-      6.6,
-      -14.5
-     ],
-     "to": [
-      8.9,
-      9.4,
-      4
-     ],
-     "faces": {
-      "north": "wood_axle",
-      "south": "wood_axle",
-      "east": "wood_axle",
-      "west": "wood_axle",
-      "up": "wood_axle",
-      "down": "wood_axle"
-     },
-     "rotation": {
-      "axis": "y",
-      "angle": 45,
-      "origin": [
-       8,
-       8,
-       8
-      ]
-     }
-    },
-    {
-     "name": "spoke_0.1_3",
-     "from": [
-      7.1,
-      6.6,
-      12
-     ],
-     "to": [
-      8.9,
-      9.4,
-      30.5
-     ],
-     "faces": {
-      "north": "wood_axle",
-      "south": "wood_axle",
-      "east": "wood_axle",
-      "west": "wood_axle",
-      "up": "wood_axle",
-      "down": "wood_axle"
-     },
-     "rotation": {
-      "axis": "y",
-      "angle": 45,
-      "origin": [
-       8,
-       8,
-       8
-      ]
-     }
-    },
-    {
-     "name": "paddle_0.1_0",
-     "from": [
-      -15.9,
-      2.1,
-      2.1
-     ],
-     "to": [
-      -13.1,
-      13.9,
-      13.9
+      32,
+      11.5,
+      8.8
      ],
      "faces": {
       "north": "planks",
@@ -5054,25 +8942,25 @@
      },
      "rotation": {
       "axis": "y",
-      "angle": 45,
+      "angle": 22.5,
       "origin": [
        8,
-       8,
+       8.0,
        8
       ]
      }
     },
     {
-     "name": "paddle_0.1_1",
+     "name": "paddle_2",
      "from": [
-      29.1,
-      2.1,
-      2.1
+      23.5,
+      4.5,
+      7.2
      ],
      "to": [
-      31.9,
-      13.9,
-      13.9
+      32,
+      11.5,
+      8.8
      ],
      "faces": {
       "north": "planks",
@@ -5084,25 +8972,25 @@
      },
      "rotation": {
       "axis": "y",
-      "angle": 45,
+      "angle": 45.0,
       "origin": [
        8,
-       8,
+       8.0,
        8
       ]
      }
     },
     {
-     "name": "paddle_0.1_2",
+     "name": "paddle_3",
      "from": [
-      2.1,
-      2.1,
-      -15.9
+      7.2,
+      4.5,
+      23.5
      ],
      "to": [
-      13.9,
-      13.9,
-      -13.1
+      8.8,
+      11.5,
+      32
      ],
      "faces": {
       "north": "planks",
@@ -5114,25 +9002,46 @@
      },
      "rotation": {
       "axis": "y",
-      "angle": 45,
+      "angle": -22.5,
       "origin": [
        8,
-       8,
+       8.0,
        8
       ]
      }
     },
     {
-     "name": "paddle_0.1_3",
+     "name": "paddle_4",
      "from": [
-      2.1,
-      2.1,
-      29.1
+      7.2,
+      4.5,
+      23.5
      ],
      "to": [
-      13.9,
-      13.9,
-      31.9
+      8.8,
+      11.5,
+      32
+     ],
+     "faces": {
+      "north": "planks",
+      "south": "planks",
+      "east": "planks",
+      "west": "planks",
+      "up": "planks",
+      "down": "planks"
+     }
+    },
+    {
+     "name": "paddle_5",
+     "from": [
+      7.2,
+      4.5,
+      23.5
+     ],
+     "to": [
+      8.8,
+      11.5,
+      32
      ],
      "faces": {
       "north": "planks",
@@ -5144,10 +9053,292 @@
      },
      "rotation": {
       "axis": "y",
-      "angle": 45,
+      "angle": 22.5,
       "origin": [
        8,
+       8.0,
+       8
+      ]
+     }
+    },
+    {
+     "name": "paddle_6",
+     "from": [
+      7.2,
+      4.5,
+      23.5
+     ],
+     "to": [
+      8.8,
+      11.5,
+      32
+     ],
+     "faces": {
+      "north": "planks",
+      "south": "planks",
+      "east": "planks",
+      "west": "planks",
+      "up": "planks",
+      "down": "planks"
+     },
+     "rotation": {
+      "axis": "y",
+      "angle": 45.0,
+      "origin": [
        8,
+       8.0,
+       8
+      ]
+     }
+    },
+    {
+     "name": "paddle_7",
+     "from": [
+      -16,
+      4.5,
+      7.2
+     ],
+     "to": [
+      -7.5,
+      11.5,
+      8.8
+     ],
+     "faces": {
+      "north": "planks",
+      "south": "planks",
+      "east": "planks",
+      "west": "planks",
+      "up": "planks",
+      "down": "planks"
+     },
+     "rotation": {
+      "axis": "y",
+      "angle": -22.5,
+      "origin": [
+       8,
+       8.0,
+       8
+      ]
+     }
+    },
+    {
+     "name": "paddle_8",
+     "from": [
+      -16,
+      4.5,
+      7.2
+     ],
+     "to": [
+      -7.5,
+      11.5,
+      8.8
+     ],
+     "faces": {
+      "north": "planks",
+      "south": "planks",
+      "east": "planks",
+      "west": "planks",
+      "up": "planks",
+      "down": "planks"
+     }
+    },
+    {
+     "name": "paddle_9",
+     "from": [
+      -16,
+      4.5,
+      7.2
+     ],
+     "to": [
+      -7.5,
+      11.5,
+      8.8
+     ],
+     "faces": {
+      "north": "planks",
+      "south": "planks",
+      "east": "planks",
+      "west": "planks",
+      "up": "planks",
+      "down": "planks"
+     },
+     "rotation": {
+      "axis": "y",
+      "angle": 22.5,
+      "origin": [
+       8,
+       8.0,
+       8
+      ]
+     }
+    },
+    {
+     "name": "paddle_10",
+     "from": [
+      -16,
+      4.5,
+      7.2
+     ],
+     "to": [
+      -7.5,
+      11.5,
+      8.8
+     ],
+     "faces": {
+      "north": "planks",
+      "south": "planks",
+      "east": "planks",
+      "west": "planks",
+      "up": "planks",
+      "down": "planks"
+     },
+     "rotation": {
+      "axis": "y",
+      "angle": 45.0,
+      "origin": [
+       8,
+       8.0,
+       8
+      ]
+     }
+    },
+    {
+     "name": "paddle_11",
+     "from": [
+      7.2,
+      4.5,
+      -16
+     ],
+     "to": [
+      8.8,
+      11.5,
+      -7.5
+     ],
+     "faces": {
+      "north": "planks",
+      "south": "planks",
+      "east": "planks",
+      "west": "planks",
+      "up": "planks",
+      "down": "planks"
+     },
+     "rotation": {
+      "axis": "y",
+      "angle": -22.5,
+      "origin": [
+       8,
+       8.0,
+       8
+      ]
+     }
+    },
+    {
+     "name": "paddle_12",
+     "from": [
+      7.2,
+      4.5,
+      -16
+     ],
+     "to": [
+      8.8,
+      11.5,
+      -7.5
+     ],
+     "faces": {
+      "north": "planks",
+      "south": "planks",
+      "east": "planks",
+      "west": "planks",
+      "up": "planks",
+      "down": "planks"
+     }
+    },
+    {
+     "name": "paddle_13",
+     "from": [
+      7.2,
+      4.5,
+      -16
+     ],
+     "to": [
+      8.8,
+      11.5,
+      -7.5
+     ],
+     "faces": {
+      "north": "planks",
+      "south": "planks",
+      "east": "planks",
+      "west": "planks",
+      "up": "planks",
+      "down": "planks"
+     },
+     "rotation": {
+      "axis": "y",
+      "angle": 22.5,
+      "origin": [
+       8,
+       8.0,
+       8
+      ]
+     }
+    },
+    {
+     "name": "paddle_14",
+     "from": [
+      7.2,
+      4.5,
+      -16
+     ],
+     "to": [
+      8.8,
+      11.5,
+      -7.5
+     ],
+     "faces": {
+      "north": "planks",
+      "south": "planks",
+      "east": "planks",
+      "west": "planks",
+      "up": "planks",
+      "down": "planks"
+     },
+     "rotation": {
+      "axis": "y",
+      "angle": 45.0,
+      "origin": [
+       8,
+       8.0,
+       8
+      ]
+     }
+    },
+    {
+     "name": "paddle_15",
+     "from": [
+      23.5,
+      4.5,
+      7.2
+     ],
+     "to": [
+      32,
+      11.5,
+      8.8
+     ],
+     "faces": {
+      "north": "planks",
+      "south": "planks",
+      "east": "planks",
+      "west": "planks",
+      "up": "planks",
+      "down": "planks"
+     },
+     "rotation": {
+      "axis": "y",
+      "angle": -22.5,
+      "origin": [
+       8,
+       8.0,
        8
       ]
      }

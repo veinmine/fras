@@ -148,6 +148,22 @@ def tex_materials(d):
             elif x % 4 == 1 or y % 4 == 1:
                 px[y][x] = DK
     png(f"{d}/grille.png", px)
+    # The heat exchanger's direction: a red (hot, inlet) and a blue (cooled,
+    # outlet) band, riveted, and a brass plate with an arrow toward the outlet.
+    for name, base, hi, lo in (("hot", "#a3302a", "#c9483e", "#6e1c18"), ("cool", "#2f5f9a", "#4a7cb8", "#1d3e68")):
+        px = noise([(hx(base), 10), (hx(hi), 1), (hx(lo), 1)], 75 if name == "hot" else 76)
+        for x in range(16):
+            px[0][x] = hx(hi)
+            px[15][x] = hx(lo)
+        for x in (1, 6, 11):
+            rivet(px, x, 7, HI, BR[1], DK)
+        png(f"{d}/{name}.png", px)
+    px = noise([(BR[0], 6), (BR[1], 3), (BR[2], 2)], 77)
+    ink = hx("#2b2523")
+    for y, (x0, x1) in ((5, (7, 9)), (6, (6, 10)), (7, (5, 11)), (8, (7, 9)), (9, (7, 9)), (10, (7, 9))):
+        for x in range(x0, x1):
+            px[y][x] = ink
+    png(f"{d}/arrow.png", px)
 
 
 def blocks(E):
@@ -313,33 +329,79 @@ def blocks(E):
             out.append(E(f"{name}_{k}", (cx - hx, y0, cz - hz), (cx + hx, y1, cz + hz), tex, rot=rot))
         return out
 
+    def around(name, r0, r1, half, y0, y1, tex, n, offset=0.0, stagger=0.0, faces=None):
+        """n copies (4, 8 or 16) of a box round the axle (Y): radially r0..r1
+        texels from the centre, `half` texels either side of its spoke line,
+        y0..y1 along the axle. Each copy is the box on one of the four axis
+        spokes turned about the centre by 0, 22.5 or 45 degrees, so every box
+        keeps its true shape; odd copies are `stagger` thinner along the axle
+        so neighbours that overlap never share a face plane."""
+        out = []
+        step = 360 / n
+        for k in range(n):
+            th = (k * step + offset) % 360
+            base = int((th + 22.5 + 1e-6) // 90) * 90 % 360
+            alpha = th - base
+            if alpha > 180:
+                alpha -= 360
+            s0 = stagger if k % 2 else 0.0
+            # The box on the axis spoke at `base` degrees.
+            if base == 0:
+                f, t = (8 + r0, y0 + s0, 8 - half), (8 + r1, y1 - s0, 8 + half)
+            elif base == 90:
+                f, t = (8 - half, y0 + s0, 8 + r0), (8 + half, y1 - s0, 8 + r1)
+            elif base == 180:
+                f, t = (8 - r1, y0 + s0, 8 - half), (8 - r0, y1 - s0, 8 + half)
+            else:
+                f, t = (8 - half, y0 + s0, 8 - r1), (8 + half, y1 - s0, 8 - r0)
+            rot = ("y", alpha, (8, (y0 + y1) / 2, 8)) if abs(alpha) > 1e-6 else None
+            out.append(E(f"{name}_{k}", f, t, tex, rot=rot, **(faces or {})))
+        return out
+
+    def chord(r, n):
+        return r * math.tan(math.pi / n) + 0.15
+
+    def octagon(name, r, y0, y1, tex, **kw):
+        return [E(name, (8 - r, y0, 8 - r), (8 + r, y1, 8 + r), tex, **kw),
+                E(name + "_45", (8 - r + 0.2, y0 + 0.05, 8 - r + 0.2), (8 + r - 0.2, y1 - 0.05, 8 + r - 0.2), tex,
+                  rot=("y", 45, (8, (y0 + y1) / 2, 8)), **kw)]
+
+    # The flywheel, a mill engine's: a heavy cast rim with a turned lip, eight
+    # tapered spokes, a bossed hub keyed on the shaft, and the crank pin and
+    # web where the cylinder's rod meets them (8 texels out on +X, rising
+    # from y 9.5 to 14). Nothing but the web and pin stands above y 11.4,
+    # where the rod sweeps.
     b["part/flywheel"] = (
-        [E("axle", (6, 0, 6), (10, 16, 10), "iron_dark"),
-         E("hub", (4, 5, 4), (12, 11, 12), "iron_dark"),
-         E("hub_45", (4.25, 5.1, 4.25), (11.75, 10.9, 11.75), "iron_dark", rot=("y", 45, (8, 8, 8))),
-         E("boss", (5.5, 4.5, 5.5), (10.5, 11.5, 10.5), "brass"),
-         E("spoke_x", (-13, 6.75, 6.75), (29, 9.25, 9.25), "flywheel"),
-         E("spoke_z", (6.75, 6.8, -13), (9.25, 9.2, 29), "flywheel"),
-         E("spoke_45a", (-12, 6.85, 6.85), (28, 9.15, 9.15), "flywheel", rot=("y", 45, (8, 8, 8))),
-         E("spoke_45b", (6.9, 6.9, -12), (9.1, 9.1, 28), "flywheel", rot=("y", 45, (8, 8, 8))),
-         E("pin", (15, 9.5, 7), (17, 14, 9), "steel"),
-         E("web", (8, 11.1, 6.5), (16.5, 12.1, 9.5), "iron_dark")]
-        + ring("rim", 20, 23.5, 6, 10, 16, "flywheel")
+        [E("axle", (6, 0, 6), (10, 16, 10), "iron_dark")]
+        + octagon("hub", 5.5, 4, 11, "iron_dark")
+        + octagon("hub_cap", 4.25, 3.25, 4.05, "brass", skip=("up",))
+        + octagon("hub_ring", 3.5, 10.95, 11.35, "brass", skip=("down",))
+        + around("spoke_root", 5, 12, 1.75, 6.25, 9.75, "iron_dark", 8, stagger=0.05)
+        + around("spoke", 11.5, 20, 1.1, 6.6, 9.4, "iron_dark", 8, stagger=0.05)
+        + around("rim", 21, 23.5, chord(23.5, 16), 5.5, 10.5, "iron_dark", 16, stagger=0.04)
+        + around("bead_low", 22.6, 23.7, chord(23.7, 16), 5.2, 5.6, "brass", 16, stagger=0.02)
+        + around("bead_high", 22.6, 23.7, chord(23.7, 16), 10.4, 10.8, "brass", 16, stagger=0.02)
+        + around("lip", 19, 21.2, chord(21.2, 16), 6.2, 9.8, "iron_dark", 16, stagger=0.04)
+        + [E("pin", (15, 9.5, 7), (17, 14, 9), "steel"),
+           E("pin_cap", (14.5, 13.6, 6.5), (17.5, 14.1, 9.5), "brass"),
+           E("web", (8, 11.1, 6.5), (16.5, 12.1, 9.5), "iron_dark")]
     )
-    arms = []
-    for t, rot in ((0.0, None), (0.1, ("y", 45, (8, 8, 8)))):
-        w = (7 + t, 9 - t)
-        for i, (u, v) in enumerate((((-14.5, 4), w), ((12, 30.5), w), (w, (-14.5, 4)), (w, (12, 30.5)))):
-            arms.append(E(f"spoke_{t}_{i}", (u[0], 6.5 + t, v[0]), (u[1], 9.5 - t, v[1]), "wood_axle", rot=rot))
-        for i, (u, v) in enumerate((((-16, -13), (2, 14)), ((29, 32), (2, 14)), ((2, 14), (-16, -13)), ((2, 14), (29, 32)))):
-            u2, v2 = (u[0] + t, u[1] - t), (v[0] + t, v[1] - t)
-            arms.append(E(f"paddle_{t}_{i}", (u2[0], 2 + t, v2[0]), (u2[1], 14 - t, v2[1]), "planks", rot=rot))
-    b["part/water_wheel"] = [
-        E("axle", (6, 0, 6), (10, 16, 10), "wood_axle", up="wood_axle_end", down="wood_axle_end"),
-        E("hub", (3.5, 4.5, 3.5), (12.5, 11.5, 12.5), "wood_axle", up="wood_axle_end", down="wood_axle_end"),
-        E("cap_low", (5, 4, 5), (11, 4.5, 11), "brass", skip=("up",)),
-        E("cap_high", (5, 11.5, 5), (11, 12, 11), "brass", skip=("down",)),
-    ] + arms
+    # The water wheel, a mill's: two wooden rims shod with iron, sixteen
+    # paddle boards between them, eight oak arms a side into a cast iron hub
+    # with brass flanges. 3 blocks across, as the paddles always reached.
+    b["part/water_wheel"] = (
+        [E("axle", (6, 0, 6), (10, 16, 10), "wood_axle", up="wood_axle_end", down="wood_axle_end")]
+        + octagon("hub", 4.5, 2.5, 13.5, "iron_dark")
+        + octagon("flange_low", 5.25, 2, 3, "brass")
+        + octagon("flange_high", 5.25, 13, 14, "brass")
+        + around("arm_low", 5, 19.5, 1.2, 2.5, 4.5, "wood_axle", 8)
+        + around("arm_high", 5, 19.5, 1.2, 11.5, 13.5, "wood_axle", 8)
+        + around("rim_low", 19, 22, chord(22, 16), 2, 4.5, "lagging", 16, stagger=0.04)
+        + around("rim_high", 19, 22, chord(22, 16), 11.5, 14, "lagging", 16, stagger=0.04)
+        + around("tyre_low", 21.9, 22.6, chord(22.6, 16), 2.3, 4.2, "iron_dark", 16, stagger=0.03)
+        + around("tyre_high", 21.9, 22.6, chord(22.6, 16), 11.8, 13.7, "iron_dark", 16, stagger=0.03)
+        + around("paddle", 15.5, 24, 0.8, 4.5, 11.5, "planks", 16)
+    )
     b["part/handwheel"] = [
         E("stem", (7, 11, 7), (9, 14, 9), "steel"),
         E("spoke_x", (3, 13.5, 7.5), (13, 14.5, 8.5), "brass"),

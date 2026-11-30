@@ -355,14 +355,24 @@ def brass():
         E("plinth", (0, 0, -0.5), (16, 1, 0), "brass", skip=("south",)),
     ]
     b["firebox_brick"] = [E("body", (0, 0, 0), (16, 16, 16), "band", up="trim", down="trim")]
+    # The heat exchanger, outlet up (its facing), inlet down: a red band and
+    # a broad bolted flange at the hot inlet, a blue band and a plain stub at
+    # the cooled outlet, and an arrow plate on each side pointing the way the
+    # water goes (cooling spec 5.1: "arrows on the texture").
     hx_ = [
         E("drum", (2, 1.5, 2), (14, 14.5, 14), "copper"),
         E("band_low", (1.5, 2, 1.5), (14.5, 3.5, 14.5), "band"),
         E("band_high", (1.5, 12.5, 1.5), (14.5, 14, 14.5), "band"),
-        E("belt", (1.75, 7.5, 1.75), (14.25, 8.5, 14.25), "brass", skip=("up", "down")),
+        E("hot", (1.6, 3.5, 1.6), (14.4, 4.75, 14.4), "hot", skip=("up", "down")),
+        E("cool", (1.6, 11.25, 1.6), (14.4, 12.5, 14.4), "cool", skip=("up", "down")),
         E("dome", (3, 14.5, 3), (13, 15.25, 13), "brass", skip=("down",)),
-        E("port_top", (4.5, 15, 4.5), (11.5, 16, 11.5), "brass", skip=("down",)),
-        E("port_bottom", (4.5, 0, 4.5), (11.5, 1.5, 11.5), "brass", skip=("up",)),
+        E("outlet", (5.5, 15, 5.5), (10.5, 16, 10.5), "copper", skip=("down",)),
+        E("inlet_flange", (3, 0, 3), (13, 1.5, 13), "brass_rivets", skip=("up",)),
+        E("inlet_ring", (3.5, 1.5, 3.5), (12.5, 2.25, 12.5), "hot", skip=("down",)),
+        E("arrow_n", (4.5, 4.5, 1.6), (11.5, 11.5, 2), "arrow", only=("north", "up", "down", "east", "west")),
+        E("arrow_s", (4.5, 4.5, 14), (11.5, 11.5, 14.4), "arrow", only=("south", "up", "down", "east", "west")),
+        E("arrow_w", (1.6, 4.5, 4.5), (2, 11.5, 11.5), "arrow", only=("west", "up", "down", "north", "south")),
+        E("arrow_e", (14, 4.5, 4.5), (14.4, 11.5, 11.5), "arrow", only=("east", "up", "down", "north", "south")),
     ]
     n = 0
     for face in ("north", "south", "east", "west"):
@@ -423,7 +433,7 @@ def brass():
     more, more_particle = brass_more.blocks(E)
     b.update(more)
     particle.update(more_particle)
-    tex.update(own("brass", ["leather", "grille", "steel", "firebrick", "flywheel"]))
+    tex.update(own("brass", ["leather", "grille", "steel", "firebrick", "flywheel", "hot", "cool", "arrow"]))
     rest, rest_particle = brass_rest.blocks(E, tex, VANILLA)
     b.update(rest)
     particle.update(rest_particle)

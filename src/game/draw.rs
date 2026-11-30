@@ -595,38 +595,21 @@ fn disc(
             (corner * a.cos(), corner * a.sin())
         })
         .collect();
-    let face_uv = [0.0, 0.0, (2.0 * r).min(16.0), (2.0 * r).min(16.0)];
     let edge = 2.0 * corner * (std::f32::consts::PI / sides as f32).sin();
     let rim_uv = [0.0, 0.0, edge.min(16.0), (along[1] - along[0]).min(16.0)];
+    // Each face as one triangle per side (a quad with its last corner
+    // doubled), the side's edge across the sprite and the centre at its top:
+    // the boards run parallel to each side, in rings, never skewed.
+    let face_uv = [0.0, 0.0, edge.min(16.0), r.min(16.0)];
     spin(draw, pos, 20, axis, CENTER, rpm, 0.0);
-    // The two faces, as fans of quads round the centre (each over three
-    // corners of the polygon); counterclockwise seen from the front.
-    for k in (0..sides).step_by(2) {
-        let (a, b, c) = (ring[k], ring[(k + 1) % sides], ring[(k + 2) % sides]);
+    for k in 0..sides {
+        let (a, b) = (ring[k], ring[(k + 1) % sides]);
         let w = along[1];
-        draw.quad(
-            face,
-            [
-                point(0.0, 0.0, w),
-                point(a.0, a.1, w),
-                point(b.0, b.1, w),
-                point(c.0, c.1, w),
-            ],
-            face_uv,
-            0xFFFFFF,
-        );
+        let (c, pa, pb) = (point(0.0, 0.0, w), point(a.0, a.1, w), point(b.0, b.1, w));
+        draw.quad(face, [c, pa, pb, pb], face_uv, 0xFFFFFF);
         let w = along[0];
-        draw.quad(
-            face,
-            [
-                point(0.0, 0.0, w),
-                point(c.0, c.1, w),
-                point(b.0, b.1, w),
-                point(a.0, a.1, w),
-            ],
-            face_uv,
-            0xFFFFFF,
-        );
+        let (c, pa, pb) = (point(0.0, 0.0, w), point(a.0, a.1, w), point(b.0, b.1, w));
+        draw.quad(face, [c, pb, pa, pa], face_uv, 0xFFFFFF);
     }
     // The rim.
     for k in 0..sides {
