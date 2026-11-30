@@ -516,7 +516,7 @@ STEAM_BLOCKS = {
         "minecraft:block/iron_block",
     ),
     "pump": (
-        {"template": "minecraft:heavy_core", "properties": {"hardness": 3.0, "occludes": False}, "state_properties": {"facing": DIR_ENUM}, "default_state": {"facing": "north"}, "shapes": {"default": [box([0, 0, 0], [16, 16, 16])]}},
+        {"template": IRON, "properties": {"hardness": 3.0, "occludes": False}, "state_properties": {"facing": DIR_ENUM}, "default_state": {"facing": "north"}},
         "pickaxe",
         "minecraft:block/iron_block",
     ),
@@ -571,8 +571,7 @@ STEAM_BLOCKS = {
 for _name, (_mat, _end, _broken) in PIPES.items():
     STEAM_BLOCKS[_name] = (
         {
-            # W8 spike: two waterlogged-only templates (waterworks spec 2.4).
-            "template": "minecraft:heavy_core" if _name == "copper_pipe" else "minecraft:waxed_copper_grate",
+            "template": COPPER if _name == "copper_pipe" else IRON,
             "properties": {"hardness": 2.0, "occludes": False},
             "state_properties": dict({d: BOOL for d in DIRS}, damaged=BOOL),
             "default_state": dict({d: "false" for d in DIRS}, damaged="false"),
@@ -1091,6 +1090,23 @@ for _name in RUSTING:
     _d.setdefault("state_properties", {})["rust"] = RUST_ENUM
     _d.setdefault("default_state", {})["rust"] = "clean"
     _d["properties"]["random_ticks"] = {"property": "rust", "values": ["clean", "spotty", "rusty"]}
+
+# 0.6 (waterworks spec 2.3, 2.4): parts that take the water they are placed in. Their template becomes
+# heavy core, whose only state is `waterlogged` (the W8 spike: it waterlogs, drains and refills like the
+# chain, with nothing of the heavy core showing). The chain-template parts (shafts, bearing, clutch,
+# pulleys, heat exchanger) already waterlog. Sounds stay the old template's, and a part that took its
+# template's full cube keeps a full cube.
+WATERLOG_TEMPLATE = "minecraft:heavy_core"
+WATERLOGGED = [
+    "copper_pipe", "iron_pipe", "pump", "manual_valve", "redstone_valve", "steam_release", "emergency_valve",
+    "drain", "pressure_gauge", "sight_glass", "tachometer", "wooden_bevel_gear", "iron_bevel_gear", "crank",
+    "gearbox", "copper_radiator", "iron_radiator",
+]
+for _name in WATERLOGGED:
+    _d = BLOCKS[_name][0]
+    _d["properties"].setdefault("sounds", _d["template"])
+    _d.setdefault("shapes", {"default": [box([0, 0, 0], [16, 16, 16])]})
+    _d["template"] = WATERLOG_TEMPLATE
 
 
 # ---- Creative (debugging) blocks: no recipes, a tab of their own, and a

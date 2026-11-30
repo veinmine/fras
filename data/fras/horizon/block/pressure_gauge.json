@@ -1,5 +1,5 @@
 {
-  "template": "minecraft:stone",
+  "template": "minecraft:heavy_core",
   "properties": {
     "hardness": 1.0,
     "sounds": "minecraft:iron_block",

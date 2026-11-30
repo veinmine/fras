@@ -1,10 +1,11 @@
 {
-  "template": "minecraft:oak_planks",
+  "template": "minecraft:heavy_core",
   "properties": {
     "hardness": 1.0,
     "render_shape": "ENTITYBLOCK_ANIMATED",
     "occludes": false,
     "push_reaction": "IMMOVEABLE",
+    "sounds": "minecraft:oak_planks",
     "requires_tool": false
   },
   "state_properties": {

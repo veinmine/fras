@@ -12,6 +12,7 @@
         "rusty"
       ]
     },
+    "sounds": "minecraft:iron_block",
     "requires_tool": false
   },
   "state_properties": {
