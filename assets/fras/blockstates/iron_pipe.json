@@ -2,8 +2,38 @@
   "multipart": [
     {
       "when": {
-        "damaged": "false",
-        "rust": "clean"
+        "OR": [
+          {
+            "down": "false",
+            "up": "false",
+            "north": "true",
+            "south": "true",
+            "west": "false",
+            "east": "false",
+            "damaged": "false",
+            "rust": "clean"
+          },
+          {
+            "down": "false",
+            "up": "false",
+            "north": "false",
+            "south": "false",
+            "west": "true",
+            "east": "true",
+            "damaged": "false",
+            "rust": "clean"
+          },
+          {
+            "down": "true",
+            "up": "true",
+            "north": "false",
+            "south": "false",
+            "west": "false",
+            "east": "false",
+            "damaged": "false",
+            "rust": "clean"
+          }
+        ]
       },
       "apply": {
         "model": "fras:block/iron_pipe/core"
@@ -11,8 +41,38 @@
     },
     {
       "when": {
-        "damaged": "false",
-        "rust": "spotty"
+        "OR": [
+          {
+            "down": "false",
+            "up": "false",
+            "north": "true",
+            "south": "true",
+            "west": "false",
+            "east": "false",
+            "damaged": "false",
+            "rust": "spotty"
+          },
+          {
+            "down": "false",
+            "up": "false",
+            "north": "false",
+            "south": "false",
+            "west": "true",
+            "east": "true",
+            "damaged": "false",
+            "rust": "spotty"
+          },
+          {
+            "down": "true",
+            "up": "true",
+            "north": "false",
+            "south": "false",
+            "west": "false",
+            "east": "false",
+            "damaged": "false",
+            "rust": "spotty"
+          }
+        ]
       },
       "apply": {
         "model": "fras:block/iron_pipe/core_rust_spotty"
@@ -20,8 +80,38 @@
     },
     {
       "when": {
-        "damaged": "false",
-        "rust": "rusty"
+        "OR": [
+          {
+            "down": "false",
+            "up": "false",
+            "north": "true",
+            "south": "true",
+            "west": "false",
+            "east": "false",
+            "damaged": "false",
+            "rust": "rusty"
+          },
+          {
+            "down": "false",
+            "up": "false",
+            "north": "false",
+            "south": "false",
+            "west": "true",
+            "east": "true",
+            "damaged": "false",
+            "rust": "rusty"
+          },
+          {
+            "down": "true",
+            "up": "true",
+            "north": "false",
+            "south": "false",
+            "west": "false",
+            "east": "false",
+            "damaged": "false",
+            "rust": "rusty"
+          }
+        ]
       },
       "apply": {
         "model": "fras:block/iron_pipe/core_rust_rusty"
@@ -29,8 +119,38 @@
     },
     {
       "when": {
-        "damaged": "false",
-        "rust": "leaking"
+        "OR": [
+          {
+            "down": "false",
+            "up": "false",
+            "north": "true",
+            "south": "true",
+            "west": "false",
+            "east": "false",
+            "damaged": "false",
+            "rust": "leaking"
+          },
+          {
+            "down": "false",
+            "up": "false",
+            "north": "false",
+            "south": "false",
+            "west": "true",
+            "east": "true",
+            "damaged": "false",
+            "rust": "leaking"
+          },
+          {
+            "down": "true",
+            "up": "true",
+            "north": "false",
+            "south": "false",
+            "west": "false",
+            "east": "false",
+            "damaged": "false",
+            "rust": "leaking"
+          }
+        ]
       },
       "apply": {
         "model": "fras:block/iron_pipe/core_rust_leaking"
@@ -38,8 +158,38 @@
     },
     {
       "when": {
-        "damaged": "false",
-        "rust": "painted"
+        "OR": [
+          {
+            "down": "false",
+            "up": "false",
+            "north": "true",
+            "south": "true",
+            "west": "false",
+            "east": "false",
+            "damaged": "false",
+            "rust": "painted"
+          },
+          {
+            "down": "false",
+            "up": "false",
+            "north": "false",
+            "south": "false",
+            "west": "true",
+            "east": "true",
+            "damaged": "false",
+            "rust": "painted"
+          },
+          {
+            "down": "true",
+            "up": "true",
+            "north": "false",
+            "south": "false",
+            "west": "false",
+            "east": "false",
+            "damaged": "false",
+            "rust": "painted"
+          }
+        ]
       },
       "apply": {
         "model": "fras:block/iron_pipe/core_rust_painted"
@@ -47,8 +197,673 @@
     },
     {
       "when": {
-        "damaged": "true",
-        "rust": "clean"
+        "OR": [
+          {
+            "down": "false",
+            "up": "false",
+            "north": "false",
+            "south": "false",
+            "west": "false",
+            "east": "false",
+            "damaged": "false",
+            "rust": "clean"
+          },
+          {
+            "down": "true",
+            "up": "false",
+            "damaged": "false",
+            "rust": "clean"
+          },
+          {
+            "up": "true",
+            "down": "false",
+            "damaged": "false",
+            "rust": "clean"
+          },
+          {
+            "north": "true",
+            "south": "false",
+            "damaged": "false",
+            "rust": "clean"
+          },
+          {
+            "south": "true",
+            "north": "false",
+            "damaged": "false",
+            "rust": "clean"
+          },
+          {
+            "west": "true",
+            "east": "false",
+            "damaged": "false",
+            "rust": "clean"
+          },
+          {
+            "east": "true",
+            "west": "false",
+            "damaged": "false",
+            "rust": "clean"
+          },
+          {
+            "north": "true",
+            "east": "true",
+            "damaged": "false",
+            "rust": "clean"
+          },
+          {
+            "north": "true",
+            "west": "true",
+            "damaged": "false",
+            "rust": "clean"
+          },
+          {
+            "south": "true",
+            "east": "true",
+            "damaged": "false",
+            "rust": "clean"
+          },
+          {
+            "south": "true",
+            "west": "true",
+            "damaged": "false",
+            "rust": "clean"
+          },
+          {
+            "north": "true",
+            "up": "true",
+            "damaged": "false",
+            "rust": "clean"
+          },
+          {
+            "north": "true",
+            "down": "true",
+            "damaged": "false",
+            "rust": "clean"
+          },
+          {
+            "south": "true",
+            "up": "true",
+            "damaged": "false",
+            "rust": "clean"
+          },
+          {
+            "south": "true",
+            "down": "true",
+            "damaged": "false",
+            "rust": "clean"
+          },
+          {
+            "east": "true",
+            "up": "true",
+            "damaged": "false",
+            "rust": "clean"
+          },
+          {
+            "east": "true",
+            "down": "true",
+            "damaged": "false",
+            "rust": "clean"
+          },
+          {
+            "west": "true",
+            "up": "true",
+            "damaged": "false",
+            "rust": "clean"
+          },
+          {
+            "west": "true",
+            "down": "true",
+            "damaged": "false",
+            "rust": "clean"
+          }
+        ]
+      },
+      "apply": {
+        "model": "fras:block/iron_pipe/fitting"
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "down": "false",
+            "up": "false",
+            "north": "false",
+            "south": "false",
+            "west": "false",
+            "east": "false",
+            "damaged": "false",
+            "rust": "spotty"
+          },
+          {
+            "down": "true",
+            "up": "false",
+            "damaged": "false",
+            "rust": "spotty"
+          },
+          {
+            "up": "true",
+            "down": "false",
+            "damaged": "false",
+            "rust": "spotty"
+          },
+          {
+            "north": "true",
+            "south": "false",
+            "damaged": "false",
+            "rust": "spotty"
+          },
+          {
+            "south": "true",
+            "north": "false",
+            "damaged": "false",
+            "rust": "spotty"
+          },
+          {
+            "west": "true",
+            "east": "false",
+            "damaged": "false",
+            "rust": "spotty"
+          },
+          {
+            "east": "true",
+            "west": "false",
+            "damaged": "false",
+            "rust": "spotty"
+          },
+          {
+            "north": "true",
+            "east": "true",
+            "damaged": "false",
+            "rust": "spotty"
+          },
+          {
+            "north": "true",
+            "west": "true",
+            "damaged": "false",
+            "rust": "spotty"
+          },
+          {
+            "south": "true",
+            "east": "true",
+            "damaged": "false",
+            "rust": "spotty"
+          },
+          {
+            "south": "true",
+            "west": "true",
+            "damaged": "false",
+            "rust": "spotty"
+          },
+          {
+            "north": "true",
+            "up": "true",
+            "damaged": "false",
+            "rust": "spotty"
+          },
+          {
+            "north": "true",
+            "down": "true",
+            "damaged": "false",
+            "rust": "spotty"
+          },
+          {
+            "south": "true",
+            "up": "true",
+            "damaged": "false",
+            "rust": "spotty"
+          },
+          {
+            "south": "true",
+            "down": "true",
+            "damaged": "false",
+            "rust": "spotty"
+          },
+          {
+            "east": "true",
+            "up": "true",
+            "damaged": "false",
+            "rust": "spotty"
+          },
+          {
+            "east": "true",
+            "down": "true",
+            "damaged": "false",
+            "rust": "spotty"
+          },
+          {
+            "west": "true",
+            "up": "true",
+            "damaged": "false",
+            "rust": "spotty"
+          },
+          {
+            "west": "true",
+            "down": "true",
+            "damaged": "false",
+            "rust": "spotty"
+          }
+        ]
+      },
+      "apply": {
+        "model": "fras:block/iron_pipe/fitting_rust_spotty"
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "down": "false",
+            "up": "false",
+            "north": "false",
+            "south": "false",
+            "west": "false",
+            "east": "false",
+            "damaged": "false",
+            "rust": "rusty"
+          },
+          {
+            "down": "true",
+            "up": "false",
+            "damaged": "false",
+            "rust": "rusty"
+          },
+          {
+            "up": "true",
+            "down": "false",
+            "damaged": "false",
+            "rust": "rusty"
+          },
+          {
+            "north": "true",
+            "south": "false",
+            "damaged": "false",
+            "rust": "rusty"
+          },
+          {
+            "south": "true",
+            "north": "false",
+            "damaged": "false",
+            "rust": "rusty"
+          },
+          {
+            "west": "true",
+            "east": "false",
+            "damaged": "false",
+            "rust": "rusty"
+          },
+          {
+            "east": "true",
+            "west": "false",
+            "damaged": "false",
+            "rust": "rusty"
+          },
+          {
+            "north": "true",
+            "east": "true",
+            "damaged": "false",
+            "rust": "rusty"
+          },
+          {
+            "north": "true",
+            "west": "true",
+            "damaged": "false",
+            "rust": "rusty"
+          },
+          {
+            "south": "true",
+            "east": "true",
+            "damaged": "false",
+            "rust": "rusty"
+          },
+          {
+            "south": "true",
+            "west": "true",
+            "damaged": "false",
+            "rust": "rusty"
+          },
+          {
+            "north": "true",
+            "up": "true",
+            "damaged": "false",
+            "rust": "rusty"
+          },
+          {
+            "north": "true",
+            "down": "true",
+            "damaged": "false",
+            "rust": "rusty"
+          },
+          {
+            "south": "true",
+            "up": "true",
+            "damaged": "false",
+            "rust": "rusty"
+          },
+          {
+            "south": "true",
+            "down": "true",
+            "damaged": "false",
+            "rust": "rusty"
+          },
+          {
+            "east": "true",
+            "up": "true",
+            "damaged": "false",
+            "rust": "rusty"
+          },
+          {
+            "east": "true",
+            "down": "true",
+            "damaged": "false",
+            "rust": "rusty"
+          },
+          {
+            "west": "true",
+            "up": "true",
+            "damaged": "false",
+            "rust": "rusty"
+          },
+          {
+            "west": "true",
+            "down": "true",
+            "damaged": "false",
+            "rust": "rusty"
+          }
+        ]
+      },
+      "apply": {
+        "model": "fras:block/iron_pipe/fitting_rust_rusty"
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "down": "false",
+            "up": "false",
+            "north": "false",
+            "south": "false",
+            "west": "false",
+            "east": "false",
+            "damaged": "false",
+            "rust": "leaking"
+          },
+          {
+            "down": "true",
+            "up": "false",
+            "damaged": "false",
+            "rust": "leaking"
+          },
+          {
+            "up": "true",
+            "down": "false",
+            "damaged": "false",
+            "rust": "leaking"
+          },
+          {
+            "north": "true",
+            "south": "false",
+            "damaged": "false",
+            "rust": "leaking"
+          },
+          {
+            "south": "true",
+            "north": "false",
+            "damaged": "false",
+            "rust": "leaking"
+          },
+          {
+            "west": "true",
+            "east": "false",
+            "damaged": "false",
+            "rust": "leaking"
+          },
+          {
+            "east": "true",
+            "west": "false",
+            "damaged": "false",
+            "rust": "leaking"
+          },
+          {
+            "north": "true",
+            "east": "true",
+            "damaged": "false",
+            "rust": "leaking"
+          },
+          {
+            "north": "true",
+            "west": "true",
+            "damaged": "false",
+            "rust": "leaking"
+          },
+          {
+            "south": "true",
+            "east": "true",
+            "damaged": "false",
+            "rust": "leaking"
+          },
+          {
+            "south": "true",
+            "west": "true",
+            "damaged": "false",
+            "rust": "leaking"
+          },
+          {
+            "north": "true",
+            "up": "true",
+            "damaged": "false",
+            "rust": "leaking"
+          },
+          {
+            "north": "true",
+            "down": "true",
+            "damaged": "false",
+            "rust": "leaking"
+          },
+          {
+            "south": "true",
+            "up": "true",
+            "damaged": "false",
+            "rust": "leaking"
+          },
+          {
+            "south": "true",
+            "down": "true",
+            "damaged": "false",
+            "rust": "leaking"
+          },
+          {
+            "east": "true",
+            "up": "true",
+            "damaged": "false",
+            "rust": "leaking"
+          },
+          {
+            "east": "true",
+            "down": "true",
+            "damaged": "false",
+            "rust": "leaking"
+          },
+          {
+            "west": "true",
+            "up": "true",
+            "damaged": "false",
+            "rust": "leaking"
+          },
+          {
+            "west": "true",
+            "down": "true",
+            "damaged": "false",
+            "rust": "leaking"
+          }
+        ]
+      },
+      "apply": {
+        "model": "fras:block/iron_pipe/fitting_rust_leaking"
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "down": "false",
+            "up": "false",
+            "north": "false",
+            "south": "false",
+            "west": "false",
+            "east": "false",
+            "damaged": "false",
+            "rust": "painted"
+          },
+          {
+            "down": "true",
+            "up": "false",
+            "damaged": "false",
+            "rust": "painted"
+          },
+          {
+            "up": "true",
+            "down": "false",
+            "damaged": "false",
+            "rust": "painted"
+          },
+          {
+            "north": "true",
+            "south": "false",
+            "damaged": "false",
+            "rust": "painted"
+          },
+          {
+            "south": "true",
+            "north": "false",
+            "damaged": "false",
+            "rust": "painted"
+          },
+          {
+            "west": "true",
+            "east": "false",
+            "damaged": "false",
+            "rust": "painted"
+          },
+          {
+            "east": "true",
+            "west": "false",
+            "damaged": "false",
+            "rust": "painted"
+          },
+          {
+            "north": "true",
+            "east": "true",
+            "damaged": "false",
+            "rust": "painted"
+          },
+          {
+            "north": "true",
+            "west": "true",
+            "damaged": "false",
+            "rust": "painted"
+          },
+          {
+            "south": "true",
+            "east": "true",
+            "damaged": "false",
+            "rust": "painted"
+          },
+          {
+            "south": "true",
+            "west": "true",
+            "damaged": "false",
+            "rust": "painted"
+          },
+          {
+            "north": "true",
+            "up": "true",
+            "damaged": "false",
+            "rust": "painted"
+          },
+          {
+            "north": "true",
+            "down": "true",
+            "damaged": "false",
+            "rust": "painted"
+          },
+          {
+            "south": "true",
+            "up": "true",
+            "damaged": "false",
+            "rust": "painted"
+          },
+          {
+            "south": "true",
+            "down": "true",
+            "damaged": "false",
+            "rust": "painted"
+          },
+          {
+            "east": "true",
+            "up": "true",
+            "damaged": "false",
+            "rust": "painted"
+          },
+          {
+            "east": "true",
+            "down": "true",
+            "damaged": "false",
+            "rust": "painted"
+          },
+          {
+            "west": "true",
+            "up": "true",
+            "damaged": "false",
+            "rust": "painted"
+          },
+          {
+            "west": "true",
+            "down": "true",
+            "damaged": "false",
+            "rust": "painted"
+          }
+        ]
+      },
+      "apply": {
+        "model": "fras:block/iron_pipe/fitting_rust_painted"
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "down": "false",
+            "up": "false",
+            "north": "true",
+            "south": "true",
+            "west": "false",
+            "east": "false",
+            "damaged": "true",
+            "rust": "clean"
+          },
+          {
+            "down": "false",
+            "up": "false",
+            "north": "false",
+            "south": "false",
+            "west": "true",
+            "east": "true",
+            "damaged": "true",
+            "rust": "clean"
+          },
+          {
+            "down": "true",
+            "up": "true",
+            "north": "false",
+            "south": "false",
+            "west": "false",
+            "east": "false",
+            "damaged": "true",
+            "rust": "clean"
+          }
+        ]
       },
       "apply": {
         "model": "fras:block/iron_pipe/core_damaged"
@@ -56,8 +871,38 @@
     },
     {
       "when": {
-        "damaged": "true",
-        "rust": "spotty"
+        "OR": [
+          {
+            "down": "false",
+            "up": "false",
+            "north": "true",
+            "south": "true",
+            "west": "false",
+            "east": "false",
+            "damaged": "true",
+            "rust": "spotty"
+          },
+          {
+            "down": "false",
+            "up": "false",
+            "north": "false",
+            "south": "false",
+            "west": "true",
+            "east": "true",
+            "damaged": "true",
+            "rust": "spotty"
+          },
+          {
+            "down": "true",
+            "up": "true",
+            "north": "false",
+            "south": "false",
+            "west": "false",
+            "east": "false",
+            "damaged": "true",
+            "rust": "spotty"
+          }
+        ]
       },
       "apply": {
         "model": "fras:block/iron_pipe/core_damaged_rust_spotty"
@@ -65,8 +910,38 @@
     },
     {
       "when": {
-        "damaged": "true",
-        "rust": "rusty"
+        "OR": [
+          {
+            "down": "false",
+            "up": "false",
+            "north": "true",
+            "south": "true",
+            "west": "false",
+            "east": "false",
+            "damaged": "true",
+            "rust": "rusty"
+          },
+          {
+            "down": "false",
+            "up": "false",
+            "north": "false",
+            "south": "false",
+            "west": "true",
+            "east": "true",
+            "damaged": "true",
+            "rust": "rusty"
+          },
+          {
+            "down": "true",
+            "up": "true",
+            "north": "false",
+            "south": "false",
+            "west": "false",
+            "east": "false",
+            "damaged": "true",
+            "rust": "rusty"
+          }
+        ]
       },
       "apply": {
         "model": "fras:block/iron_pipe/core_damaged_rust_rusty"
@@ -74,8 +949,38 @@
     },
     {
       "when": {
-        "damaged": "true",
-        "rust": "leaking"
+        "OR": [
+          {
+            "down": "false",
+            "up": "false",
+            "north": "true",
+            "south": "true",
+            "west": "false",
+            "east": "false",
+            "damaged": "true",
+            "rust": "leaking"
+          },
+          {
+            "down": "false",
+            "up": "false",
+            "north": "false",
+            "south": "false",
+            "west": "true",
+            "east": "true",
+            "damaged": "true",
+            "rust": "leaking"
+          },
+          {
+            "down": "true",
+            "up": "true",
+            "north": "false",
+            "south": "false",
+            "west": "false",
+            "east": "false",
+            "damaged": "true",
+            "rust": "leaking"
+          }
+        ]
       },
       "apply": {
         "model": "fras:block/iron_pipe/core_damaged_rust_leaking"
@@ -83,11 +988,676 @@
     },
     {
       "when": {
-        "damaged": "true",
-        "rust": "painted"
+        "OR": [
+          {
+            "down": "false",
+            "up": "false",
+            "north": "true",
+            "south": "true",
+            "west": "false",
+            "east": "false",
+            "damaged": "true",
+            "rust": "painted"
+          },
+          {
+            "down": "false",
+            "up": "false",
+            "north": "false",
+            "south": "false",
+            "west": "true",
+            "east": "true",
+            "damaged": "true",
+            "rust": "painted"
+          },
+          {
+            "down": "true",
+            "up": "true",
+            "north": "false",
+            "south": "false",
+            "west": "false",
+            "east": "false",
+            "damaged": "true",
+            "rust": "painted"
+          }
+        ]
       },
       "apply": {
         "model": "fras:block/iron_pipe/core_damaged_rust_painted"
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "down": "false",
+            "up": "false",
+            "north": "false",
+            "south": "false",
+            "west": "false",
+            "east": "false",
+            "damaged": "true",
+            "rust": "clean"
+          },
+          {
+            "down": "true",
+            "up": "false",
+            "damaged": "true",
+            "rust": "clean"
+          },
+          {
+            "up": "true",
+            "down": "false",
+            "damaged": "true",
+            "rust": "clean"
+          },
+          {
+            "north": "true",
+            "south": "false",
+            "damaged": "true",
+            "rust": "clean"
+          },
+          {
+            "south": "true",
+            "north": "false",
+            "damaged": "true",
+            "rust": "clean"
+          },
+          {
+            "west": "true",
+            "east": "false",
+            "damaged": "true",
+            "rust": "clean"
+          },
+          {
+            "east": "true",
+            "west": "false",
+            "damaged": "true",
+            "rust": "clean"
+          },
+          {
+            "north": "true",
+            "east": "true",
+            "damaged": "true",
+            "rust": "clean"
+          },
+          {
+            "north": "true",
+            "west": "true",
+            "damaged": "true",
+            "rust": "clean"
+          },
+          {
+            "south": "true",
+            "east": "true",
+            "damaged": "true",
+            "rust": "clean"
+          },
+          {
+            "south": "true",
+            "west": "true",
+            "damaged": "true",
+            "rust": "clean"
+          },
+          {
+            "north": "true",
+            "up": "true",
+            "damaged": "true",
+            "rust": "clean"
+          },
+          {
+            "north": "true",
+            "down": "true",
+            "damaged": "true",
+            "rust": "clean"
+          },
+          {
+            "south": "true",
+            "up": "true",
+            "damaged": "true",
+            "rust": "clean"
+          },
+          {
+            "south": "true",
+            "down": "true",
+            "damaged": "true",
+            "rust": "clean"
+          },
+          {
+            "east": "true",
+            "up": "true",
+            "damaged": "true",
+            "rust": "clean"
+          },
+          {
+            "east": "true",
+            "down": "true",
+            "damaged": "true",
+            "rust": "clean"
+          },
+          {
+            "west": "true",
+            "up": "true",
+            "damaged": "true",
+            "rust": "clean"
+          },
+          {
+            "west": "true",
+            "down": "true",
+            "damaged": "true",
+            "rust": "clean"
+          }
+        ]
+      },
+      "apply": {
+        "model": "fras:block/iron_pipe/fitting_damaged"
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "down": "false",
+            "up": "false",
+            "north": "false",
+            "south": "false",
+            "west": "false",
+            "east": "false",
+            "damaged": "true",
+            "rust": "spotty"
+          },
+          {
+            "down": "true",
+            "up": "false",
+            "damaged": "true",
+            "rust": "spotty"
+          },
+          {
+            "up": "true",
+            "down": "false",
+            "damaged": "true",
+            "rust": "spotty"
+          },
+          {
+            "north": "true",
+            "south": "false",
+            "damaged": "true",
+            "rust": "spotty"
+          },
+          {
+            "south": "true",
+            "north": "false",
+            "damaged": "true",
+            "rust": "spotty"
+          },
+          {
+            "west": "true",
+            "east": "false",
+            "damaged": "true",
+            "rust": "spotty"
+          },
+          {
+            "east": "true",
+            "west": "false",
+            "damaged": "true",
+            "rust": "spotty"
+          },
+          {
+            "north": "true",
+            "east": "true",
+            "damaged": "true",
+            "rust": "spotty"
+          },
+          {
+            "north": "true",
+            "west": "true",
+            "damaged": "true",
+            "rust": "spotty"
+          },
+          {
+            "south": "true",
+            "east": "true",
+            "damaged": "true",
+            "rust": "spotty"
+          },
+          {
+            "south": "true",
+            "west": "true",
+            "damaged": "true",
+            "rust": "spotty"
+          },
+          {
+            "north": "true",
+            "up": "true",
+            "damaged": "true",
+            "rust": "spotty"
+          },
+          {
+            "north": "true",
+            "down": "true",
+            "damaged": "true",
+            "rust": "spotty"
+          },
+          {
+            "south": "true",
+            "up": "true",
+            "damaged": "true",
+            "rust": "spotty"
+          },
+          {
+            "south": "true",
+            "down": "true",
+            "damaged": "true",
+            "rust": "spotty"
+          },
+          {
+            "east": "true",
+            "up": "true",
+            "damaged": "true",
+            "rust": "spotty"
+          },
+          {
+            "east": "true",
+            "down": "true",
+            "damaged": "true",
+            "rust": "spotty"
+          },
+          {
+            "west": "true",
+            "up": "true",
+            "damaged": "true",
+            "rust": "spotty"
+          },
+          {
+            "west": "true",
+            "down": "true",
+            "damaged": "true",
+            "rust": "spotty"
+          }
+        ]
+      },
+      "apply": {
+        "model": "fras:block/iron_pipe/fitting_damaged_rust_spotty"
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "down": "false",
+            "up": "false",
+            "north": "false",
+            "south": "false",
+            "west": "false",
+            "east": "false",
+            "damaged": "true",
+            "rust": "rusty"
+          },
+          {
+            "down": "true",
+            "up": "false",
+            "damaged": "true",
+            "rust": "rusty"
+          },
+          {
+            "up": "true",
+            "down": "false",
+            "damaged": "true",
+            "rust": "rusty"
+          },
+          {
+            "north": "true",
+            "south": "false",
+            "damaged": "true",
+            "rust": "rusty"
+          },
+          {
+            "south": "true",
+            "north": "false",
+            "damaged": "true",
+            "rust": "rusty"
+          },
+          {
+            "west": "true",
+            "east": "false",
+            "damaged": "true",
+            "rust": "rusty"
+          },
+          {
+            "east": "true",
+            "west": "false",
+            "damaged": "true",
+            "rust": "rusty"
+          },
+          {
+            "north": "true",
+            "east": "true",
+            "damaged": "true",
+            "rust": "rusty"
+          },
+          {
+            "north": "true",
+            "west": "true",
+            "damaged": "true",
+            "rust": "rusty"
+          },
+          {
+            "south": "true",
+            "east": "true",
+            "damaged": "true",
+            "rust": "rusty"
+          },
+          {
+            "south": "true",
+            "west": "true",
+            "damaged": "true",
+            "rust": "rusty"
+          },
+          {
+            "north": "true",
+            "up": "true",
+            "damaged": "true",
+            "rust": "rusty"
+          },
+          {
+            "north": "true",
+            "down": "true",
+            "damaged": "true",
+            "rust": "rusty"
+          },
+          {
+            "south": "true",
+            "up": "true",
+            "damaged": "true",
+            "rust": "rusty"
+          },
+          {
+            "south": "true",
+            "down": "true",
+            "damaged": "true",
+            "rust": "rusty"
+          },
+          {
+            "east": "true",
+            "up": "true",
+            "damaged": "true",
+            "rust": "rusty"
+          },
+          {
+            "east": "true",
+            "down": "true",
+            "damaged": "true",
+            "rust": "rusty"
+          },
+          {
+            "west": "true",
+            "up": "true",
+            "damaged": "true",
+            "rust": "rusty"
+          },
+          {
+            "west": "true",
+            "down": "true",
+            "damaged": "true",
+            "rust": "rusty"
+          }
+        ]
+      },
+      "apply": {
+        "model": "fras:block/iron_pipe/fitting_damaged_rust_rusty"
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "down": "false",
+            "up": "false",
+            "north": "false",
+            "south": "false",
+            "west": "false",
+            "east": "false",
+            "damaged": "true",
+            "rust": "leaking"
+          },
+          {
+            "down": "true",
+            "up": "false",
+            "damaged": "true",
+            "rust": "leaking"
+          },
+          {
+            "up": "true",
+            "down": "false",
+            "damaged": "true",
+            "rust": "leaking"
+          },
+          {
+            "north": "true",
+            "south": "false",
+            "damaged": "true",
+            "rust": "leaking"
+          },
+          {
+            "south": "true",
+            "north": "false",
+            "damaged": "true",
+            "rust": "leaking"
+          },
+          {
+            "west": "true",
+            "east": "false",
+            "damaged": "true",
+            "rust": "leaking"
+          },
+          {
+            "east": "true",
+            "west": "false",
+            "damaged": "true",
+            "rust": "leaking"
+          },
+          {
+            "north": "true",
+            "east": "true",
+            "damaged": "true",
+            "rust": "leaking"
+          },
+          {
+            "north": "true",
+            "west": "true",
+            "damaged": "true",
+            "rust": "leaking"
+          },
+          {
+            "south": "true",
+            "east": "true",
+            "damaged": "true",
+            "rust": "leaking"
+          },
+          {
+            "south": "true",
+            "west": "true",
+            "damaged": "true",
+            "rust": "leaking"
+          },
+          {
+            "north": "true",
+            "up": "true",
+            "damaged": "true",
+            "rust": "leaking"
+          },
+          {
+            "north": "true",
+            "down": "true",
+            "damaged": "true",
+            "rust": "leaking"
+          },
+          {
+            "south": "true",
+            "up": "true",
+            "damaged": "true",
+            "rust": "leaking"
+          },
+          {
+            "south": "true",
+            "down": "true",
+            "damaged": "true",
+            "rust": "leaking"
+          },
+          {
+            "east": "true",
+            "up": "true",
+            "damaged": "true",
+            "rust": "leaking"
+          },
+          {
+            "east": "true",
+            "down": "true",
+            "damaged": "true",
+            "rust": "leaking"
+          },
+          {
+            "west": "true",
+            "up": "true",
+            "damaged": "true",
+            "rust": "leaking"
+          },
+          {
+            "west": "true",
+            "down": "true",
+            "damaged": "true",
+            "rust": "leaking"
+          }
+        ]
+      },
+      "apply": {
+        "model": "fras:block/iron_pipe/fitting_damaged_rust_leaking"
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "down": "false",
+            "up": "false",
+            "north": "false",
+            "south": "false",
+            "west": "false",
+            "east": "false",
+            "damaged": "true",
+            "rust": "painted"
+          },
+          {
+            "down": "true",
+            "up": "false",
+            "damaged": "true",
+            "rust": "painted"
+          },
+          {
+            "up": "true",
+            "down": "false",
+            "damaged": "true",
+            "rust": "painted"
+          },
+          {
+            "north": "true",
+            "south": "false",
+            "damaged": "true",
+            "rust": "painted"
+          },
+          {
+            "south": "true",
+            "north": "false",
+            "damaged": "true",
+            "rust": "painted"
+          },
+          {
+            "west": "true",
+            "east": "false",
+            "damaged": "true",
+            "rust": "painted"
+          },
+          {
+            "east": "true",
+            "west": "false",
+            "damaged": "true",
+            "rust": "painted"
+          },
+          {
+            "north": "true",
+            "east": "true",
+            "damaged": "true",
+            "rust": "painted"
+          },
+          {
+            "north": "true",
+            "west": "true",
+            "damaged": "true",
+            "rust": "painted"
+          },
+          {
+            "south": "true",
+            "east": "true",
+            "damaged": "true",
+            "rust": "painted"
+          },
+          {
+            "south": "true",
+            "west": "true",
+            "damaged": "true",
+            "rust": "painted"
+          },
+          {
+            "north": "true",
+            "up": "true",
+            "damaged": "true",
+            "rust": "painted"
+          },
+          {
+            "north": "true",
+            "down": "true",
+            "damaged": "true",
+            "rust": "painted"
+          },
+          {
+            "south": "true",
+            "up": "true",
+            "damaged": "true",
+            "rust": "painted"
+          },
+          {
+            "south": "true",
+            "down": "true",
+            "damaged": "true",
+            "rust": "painted"
+          },
+          {
+            "east": "true",
+            "up": "true",
+            "damaged": "true",
+            "rust": "painted"
+          },
+          {
+            "east": "true",
+            "down": "true",
+            "damaged": "true",
+            "rust": "painted"
+          },
+          {
+            "west": "true",
+            "up": "true",
+            "damaged": "true",
+            "rust": "painted"
+          },
+          {
+            "west": "true",
+            "down": "true",
+            "damaged": "true",
+            "rust": "painted"
+          }
+        ]
+      },
+      "apply": {
+        "model": "fras:block/iron_pipe/fitting_damaged_rust_painted"
       }
     },
     {

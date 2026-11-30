@@ -628,18 +628,17 @@ def steam_models():
         for mask in range(64):
             for suffix in ["", "_damaged"]:
                 m[f"block/{name}/f_{mask}_flat{suffix}"] = {"parent": f"{NS}:block/{name}/shell{suffix}", "loader": f"{NS}:shell", "mask": mask, "axis": "y", "flat": 1}
-    # Pipes: a core and a flanged arm per connected face (drawn as north,
-    # turned by the multipart).
+    # Pipes: a core (straight runs) or a fitting (bends, branches, ends) and
+    # an arm per connected face (drawn as north, turned by the multipart).
     for name, (mat, flange, broken) in PIPES.items():
         t = {"pipe": mat, "flange": flange, "particle": mat}
         m[f"block/{name}/core"] = {"textures": dict(t), "elements": [el([5, 5, 5], [11, 11, 11], "#pipe")]}
         m[f"block/{name}/core_damaged"] = {"textures": dict(t, broken=broken), "elements": [el([5, 5, 5], [11, 11, 11], "#broken")]}
+        m[f"block/{name}/fitting"] = {"textures": dict(t), "elements": [el([4, 4, 4], [12, 12, 12], "#flange")]}
+        m[f"block/{name}/fitting_damaged"] = {"textures": dict(t, broken=broken), "elements": [el([4, 4, 4], [12, 12, 12], "#broken")]}
         m[f"block/{name}/arm"] = {
             "textures": dict(t),
-            "elements": [
-                el([5, 5, 2], [11, 11, 5], "#pipe", skip=("north", "south")),
-                el([4, 4, 0], [12, 12, 2], "#flange"),
-            ],
+            "elements": [el([5, 5, 0], [11, 11, 5], "#pipe", skip=("north", "south"))],
         }
         m[f"item/{name}"] = {
             "parent": "minecraft:block/block",
@@ -787,10 +786,21 @@ def steam_blockstate(name):
     if name in PIPES:
         # The arm model points north; turn it to each face.
         turn = {"north": {}, "south": {"y": 180}, "east": {"y": 90}, "west": {"y": 270}, "up": {"x": 270}, "down": {"x": 90}}
-        parts = [
-            {"when": {"damaged": "false"}, "apply": {"model": f"{NS}:block/{name}/core"}},
-            {"when": {"damaged": "true"}, "apply": {"model": f"{NS}:block/{name}/core_damaged"}},
-        ]
+        # A straight run (two opposite arms, nothing else) is plain tube; any
+        # other pipe (a bend, tee, cross, end or lone pipe) has a fitting at
+        # its middle, so couplings show only where a run turns, branches or
+        # stops.
+        opposite = {"north": "south", "south": "north", "east": "west", "west": "east", "up": "down", "down": "up"}
+        axes = [("north", "south"), ("east", "west"), ("up", "down")]
+        straight = [{d: "true" if d in pair else "false" for d in DIRS} for pair in axes]
+        fitted = [{d: "false" for d in DIRS}] + [{d: "true", opposite[d]: "false"} for d in DIRS]
+        for i, (a0, a1) in enumerate(axes):
+            for b0, b1 in axes[i + 1:]:
+                fitted += [{a: "true", b: "true"} for a in (a0, a1) for b in (b0, b1)]
+        parts = []
+        for dmg, suffix in [("false", ""), ("true", "_damaged")]:
+            parts.append({"when": {"OR": [dict(c, damaged=dmg) for c in straight]}, "apply": {"model": f"{NS}:block/{name}/core{suffix}"}})
+            parts.append({"when": {"OR": [dict(c, damaged=dmg) for c in fitted]}, "apply": {"model": f"{NS}:block/{name}/fitting{suffix}"}})
         for d in DIRS:
             parts.append({"when": {d: "true"}, "apply": dict({"model": f"{NS}:block/{name}/arm"}, **turn[d])})
         return {"multipart": parts}
@@ -1390,7 +1400,12 @@ def rust_everything(models, states):
                 need(path)
                 for st in RUST_STAGES:
                     pp = json.loads(json.dumps(part))
-                    pp.setdefault("when", {})["rust"] = st
+                    when = pp.setdefault("when", {})
+                    if "OR" in when:
+                        for c in when["OR"]:
+                            c["rust"] = st
+                    else:
+                        when["rust"] = st
                     if st != "clean":
                         pp["apply"]["model"] = f"{part['apply']['model']}_rust_{st}"
                     parts.append(pp)

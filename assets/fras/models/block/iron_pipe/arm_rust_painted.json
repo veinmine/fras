@@ -2,8 +2,6 @@
   "parent": "minecraft:block/block",
   "textures": {
     "band": "fras:block/rust_painted",
-    "brass": "fras:block/brass/brass",
-    "brass_rivets": "fras:block/brass/brass_rivets",
     "particle": "fras:block/rust_painted"
   },
   "elements": [
@@ -11,7 +9,7 @@
       "from": [
         6,
         6,
-        1.5
+        0
       ],
       "to": [
         10,
@@ -23,14 +21,14 @@
           "uv": [
             10,
             6,
-            14.5,
+            16,
             10
           ],
           "texture": "#band"
         },
         "west": {
           "uv": [
-            1.5,
+            0,
             6,
             6,
             10
@@ -40,7 +38,7 @@
         "up": {
           "uv": [
             6,
-            1.5,
+            0,
             10,
             6
           ],
@@ -51,127 +49,9 @@
             6,
             10,
             10,
-            14.5
-          ],
-          "texture": "#band"
-        }
-      }
-    },
-    {
-      "from": [
-        4.5,
-        4.5,
-        0
-      ],
-      "to": [
-        11.5,
-        11.5,
-        1.5
-      ],
-      "faces": {
-        "north": {
-          "uv": [
-            4.5,
-            4.5,
-            11.5,
-            11.5
-          ],
-          "texture": "#brass_rivets"
-        },
-        "east": {
-          "uv": [
-            14.5,
-            4.5,
-            16,
-            11.5
-          ],
-          "texture": "#brass_rivets"
-        },
-        "south": {
-          "uv": [
-            4.5,
-            4.5,
-            11.5,
-            11.5
-          ],
-          "texture": "#brass_rivets"
-        },
-        "west": {
-          "uv": [
-            0,
-            4.5,
-            1.5,
-            11.5
-          ],
-          "texture": "#brass_rivets"
-        },
-        "up": {
-          "uv": [
-            4.5,
-            0,
-            11.5,
-            1.5
-          ],
-          "texture": "#brass_rivets"
-        },
-        "down": {
-          "uv": [
-            4.5,
-            14.5,
-            11.5,
             16
           ],
-          "texture": "#brass_rivets"
-        }
-      }
-    },
-    {
-      "from": [
-        5.75,
-        5.75,
-        3
-      ],
-      "to": [
-        10.25,
-        10.25,
-        3.75
-      ],
-      "faces": {
-        "east": {
-          "uv": [
-            12.25,
-            5.75,
-            13,
-            10.25
-          ],
-          "texture": "#brass"
-        },
-        "west": {
-          "uv": [
-            3,
-            5.75,
-            3.75,
-            10.25
-          ],
-          "texture": "#brass"
-        },
-        "up": {
-          "uv": [
-            5.75,
-            3,
-            10.25,
-            3.75
-          ],
-          "texture": "#brass"
-        },
-        "down": {
-          "uv": [
-            5.75,
-            12.25,
-            10.25,
-            13
-          ],
-          "texture": "#brass"
+          "texture": "#band"
         }
       }
     }

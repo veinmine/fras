@@ -1,0 +1,6 @@
+{
+  "parent": "fras:block/iron_pipe/fitting_rust_leaking",
+  "textures": {
+    "band": "minecraft:block/cracked_deepslate_tiles"
+  }
+}
