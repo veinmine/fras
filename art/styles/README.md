@@ -206,6 +206,43 @@ and a sight glass on its barrel, and rust stages on an iron shaft, clutch and be
 Still drawn as boxes by code: the bearing's mount bracket, the water wheel, the flywheel, the cylinder's
 rods, the handwheel, the governor's flyballs and the grinder's gear and rollers (all with brass sprites).
 
+## The rest of the models
+
+- **Factory line and the remaining blocks** (`art/styles/tools/brass_rest.py`, Blockbench): conveyor belts
+  (flat, rising, falling), both diverters, the bucket elevator (body, boot, head), the washer, trip hammer,
+  lathe, sawmill and inline grinder, machine drives (side and down), the trommel (loose, ends, middles,
+  sockets), both radiators, the drain (and damaged), the grinder, and the creative engine's and load bank's
+  casings. Each starts from `gen_content.py`'s own geometry, so belt surfaces, sockets, footprints and
+  everything the code draws against stay exactly where they were, then gets iron rails, brass caps, hoops,
+  bands, bolts and cages.
+- **More code-drawn parts on standalone models** (`part_models.rs`): the flywheel (a 16-sided ring of
+  22.5° boxes, eight spokes, hub, crank pin and web where the rod expects them), the water wheel (eight
+  paddles, brass hub), the valve handwheel (brass, four spokes), the governor's flyballs (one model for
+  each of the eight steps out) and the grinder's gear. The flywheel and flyballs rust with their blocks.
+- **Item icons**: block items show the block models; the wrench is brass, the hand hammer dark iron on
+  mahogany, and every flat icon's outline is the style's blackened brown. Materials (plates, dusts, crushed
+  ore, rods, gears, rivets) keep their metal colours so they stay easy to tell apart.
+
+Checked in fras-dev (`fras-styles`, no pack): the boiler house running (52 RPM) with the new flywheels
+turning, the ore line running (900 ticks: 38 items made, 0 jams), the water wheel turning in falling
+water (-23.6 RPM), the full showcase, and the creative tabs.
+
+| | |
+|---|---|
+| Every block | ![](screenshots/brass_final_showcase.png) |
+| Boiler house running | ![](screenshots/brass_final_boiler_house.png) |
+| Flywheels turning, two frames | ![](screenshots/brass_rest_flywheel_1.png) ![](screenshots/brass_rest_flywheel_2.png) |
+| Ore line running | ![](screenshots/brass_final_ore_line.png) |
+| Line machines | ![](screenshots/brass_rest_machines.png) |
+| Water wheel in water | ![](screenshots/brass_rest_water_wheel.png) |
+| Creative tabs (item icons) | ![](screenshots/brass_final_tab.png) ![](screenshots/brass_final_tab_creative.png) |
+
+Still boxes or quads in code (all in brass sprites): the cylinder's piston rod, crosshead and connecting
+rod (they are laid between moving points each frame), the bearing's mount bracket, the grinder's two
+rollers, the belts and their rollers, the diverter's flap and the machines' moving parts drawn by
+`belt_draw.rs` (washer paddles, trip hammer, lathe, saw blade, trommel drum), and the pulley discs (kept
+as exact polygons for the belts). The shafts', pulleys' and crank's item icons keep their generated shapes.
+
 ## What adopting a style would mean
 
 - Block models move from `tools/gen_content.py`'s generated JSON to the style's models (or the script
