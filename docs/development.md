@@ -171,7 +171,9 @@ The spec is `specs/waterworks.md`; its exit criteria are in section 10.
 | A bank's outlet buffer is held by its outlet block (3.2) | Held by its first block, which keys the bank, sized 100 mB per block | One key for the bank's state, routing and buffer. The buffer isn't saved per block, so nothing a player sees changes. |
 | A leaking block drips "its leak" from the bank's intake (3.2) | Each leaking block drips 10 mB/s of the bank's intake, shown at that block | One leak rate per rusted-through block, as for other parts. |
 | Placement fix: "the placement fluid is a water source" (2.2) | The event's fluid is a source and the block being replaced is water or a bubble column | The hook gives the fluid as a key; reading the block there needs no key lookup. |
-| Bubble column at soul sand's strength (2.6) | Each tick an entity in the column gains up to 0.06 blocks a tick of upward speed, up to 0.7, both scaled by the vent's flow; no surface launch | Soul sand's in-water numbers. The column is refreshed with the plant step (every 4 ticks). |
+| Bubble column at soul sand's strength (2.6) | Each tick an entity in the column gains up to 0.06 blocks a tick of upward speed, up to 0.7, both scaled by the vent's flow; not in the top block of water, and no surface launch | Soul sand's in-water numbers. The column is refreshed with the plant step (every 4 ticks). In game a player rose 5 blocks in about 5 ticks (faster than soul sand: a player's speed reads as its client's last move) and bobbed ±0.3 blocks at the surface; the top block was left out for that, not yet retested. |
+| Every waterloggable part takes a bucket (2.3) | Parts that use a right-click (emergency valve, sight glass, pressure gauge, tachometer, crank) take one only while sneaking | As a vanilla chest: the click goes to the part first. |
+| Templates: heavy core for the parts that had no waterloggable one (2.4) | Heavy core for 17 parts, with their old template's sounds declared; parts whose template gave their shape get a full cube; the wooden bevel gear and crank no longer burn | The W8 spike passed in game. Heavy core isn't flammable. |
 
 ## Testing in a game
 

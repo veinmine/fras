@@ -170,7 +170,12 @@ pub fn lines(
         }
         if w.partial(pos) {
             out.push(red(tr("fras.inspect.partial", vec![])));
-        } else if block.is_plant() && w.paused(pos) && w.refusal(pos).is_none() {
+        } else if block.is_plant()
+            // A radiator belongs to no plant of its own: its exchanger's says.
+            && !matches!(block, Block::CopperRadiator | Block::IronRadiator)
+            && w.paused(pos)
+            && w.refusal(pos).is_none()
+        {
             out.push(tr("fras.inspect.plant_paused", vec![]));
         }
         // Why a group doesn't form.

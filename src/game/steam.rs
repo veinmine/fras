@@ -803,9 +803,11 @@ fn waterlogged(host: &dyn Host, level: LevelRef, pos: Pos) -> bool {
 fn bubble_columns(host: &mut dyn ServerHost, level: LevelRef, dim: Dim, ticks: u64) {
     let columns = with_level(dim, |l| l.steam.columns.clone());
     for (pos, h, strength) in columns {
+        // Not in the top block of water: what reaches it floats up on its
+        // own way, so a swimming player doesn't bob at the surface.
         let base = pos.offset(Dir::Up);
         let min = [base.x as f64, base.y as f64, base.z as f64];
-        let max = [min[0] + 1.0, min[1] + h as f64, min[2] + 1.0];
+        let max = [min[0] + 1.0, min[1] + (h - 1).max(1) as f64, min[2] + 1.0];
         if let Some(entities) = level.entities_in(&*host, min, max) {
             for e in entities {
                 let vy = e.velocity(&*host).map_or(0.0, |v| v[1]);
