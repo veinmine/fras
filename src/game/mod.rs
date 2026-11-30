@@ -2,6 +2,7 @@
 //!
 //! No mixins: everything here goes through the mod API's hooks and parts.
 
+pub mod bellows_draw;
 pub mod belt_draw;
 pub mod belts;
 pub mod blocks;

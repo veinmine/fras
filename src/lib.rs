@@ -241,6 +241,29 @@ impl Hooks for Fras {
         }
     }
 
+    /// The bellows' moving parts, drawn by its block entity.
+    fn standalone_models(
+        &self,
+        _: &RegistrationContext,
+        event: &mut mod_api::StandaloneModelsEvent<'_>,
+    ) {
+        event
+            .models
+            .extend(game::bellows_draw::MODELS.map(str::to_string));
+    }
+
+    fn client_setup(&self, host: &mut dyn mod_api::ClientHost, _: &mut mod_api::ClientSetupEvent) {
+        game::bellows_draw::resolve(&*host);
+    }
+
+    fn client_resources_reloaded(
+        &self,
+        host: &mut dyn mod_api::ClientHost,
+        _: &mut mod_api::ClientResourcesReloadedEvent,
+    ) {
+        game::bellows_draw::resolve(&*host);
+    }
+
     /// The boiler and tank shells' model loader (multiblocks spec 6.1).
     fn register_model_loaders(
         &self,

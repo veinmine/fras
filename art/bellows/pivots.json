@@ -1,0 +1,207 @@
+{
+  "units": "texels (1/16 block), Minecraft model space: x east, y up, z south. Default orientation: nozzle on NORTH (-z), shaft socket on SOUTH (+z). The blockstate turns the whole thing like the static model.",
+  "parts": {
+    "static": {
+      "pivot": null,
+      "motion": "none; this is the block model proper (minecraft:block/block parent)."
+    },
+    "board": {
+      "pivot": [
+        8,
+        10,
+        3
+      ],
+      "axis": "x",
+      "hinge_line": "x from 0.6 to 15.4 at y=10, z=3 (centre of hinge_pin)",
+      "rest": "closed (0 deg), as modelled",
+      "range_deg": [
+        0,
+        18.48
+      ],
+      "motion": "rotate about X through the pivot so the south (rear) end lifts; driven by the rod. In Blockbench/three.js right-handed terms this is a NEGATIVE X rotation."
+    },
+    "bag": {
+      "pivot": [
+        8,
+        10,
+        3
+      ],
+      "axis": "x",
+      "motion": "fan the pleats with the board: bag_pleat_k (k = 1 bottom .. 5 top) rotates by board_open_deg * k / 5 about the pivot. Rotating the whole bag rigidly lifts it off the lower board. Alternative: scale the group in Y from y=3.5 by (6 + rise)/6, where rise = lift at the rear."
+    },
+    "crank": {
+      "pivot": [
+        8,
+        8,
+        14
+      ],
+      "axis": "z",
+      "motion": "spin with the shaft: angle = shaft angle. At angle 0 the crank pin is straight below the shaft (8, 6.5) and the board is closed.",
+      "crank_pin_radius": 1.5
+    },
+    "rod": {
+      "pivot": [
+        8,
+        6.5,
+        12.4
+      ],
+      "length_pin_to_pin": 4.5,
+      "top_pin_at_rest": [
+        8,
+        11,
+        12.4
+      ],
+      "motion": "per frame: move the pivot to the crank pin, then aim the rod at the board's lug pin. It tilts sideways about Z (crank swing in x) and slightly about X (lug moves on an arc). Code draws it with both rotations; a single Java element can't do both."
+    }
+  },
+  "linkage_table": [
+    {
+      "shaft_deg": 0,
+      "board_open_deg": -0.0,
+      "crank_pin": [
+        8.0,
+        6.5,
+        12.4
+      ],
+      "rod_tilt_about_z_deg": -0.0,
+      "rod_tilt_about_x_deg": 0.0
+    },
+    {
+      "shaft_deg": 30,
+      "board_open_deg": 0.84,
+      "crank_pin": [
+        8.75,
+        6.701,
+        12.4
+      ],
+      "rod_tilt_about_z_deg": 9.59,
+      "rod_tilt_about_x_deg": -0.2
+    },
+    {
+      "shaft_deg": 60,
+      "board_open_deg": 3.41,
+      "crank_pin": [
+        9.299,
+        7.25,
+        12.4
+      ],
+      "rod_tilt_about_z_deg": 16.78,
+      "rod_tilt_about_x_deg": -1.01
+    },
+    {
+      "shaft_deg": 90,
+      "board_open_deg": 7.62,
+      "crank_pin": [
+        9.5,
+        8.0,
+        12.4
+      ],
+      "rod_tilt_about_z_deg": 19.49,
+      "rod_tilt_about_x_deg": -2.91
+    },
+    {
+      "shaft_deg": 120,
+      "board_open_deg": 12.66,
+      "crank_pin": [
+        9.299,
+        8.75,
+        12.4
+      ],
+      "rod_tilt_about_z_deg": 16.86,
+      "rod_tilt_about_x_deg": -5.96
+    },
+    {
+      "shaft_deg": 150,
+      "board_open_deg": 16.85,
+      "crank_pin": [
+        8.75,
+        9.299,
+        12.4
+      ],
+      "rod_tilt_about_z_deg": 9.71,
+      "rod_tilt_about_x_deg": -8.99
+    },
+    {
+      "shaft_deg": 180,
+      "board_open_deg": 18.48,
+      "crank_pin": [
+        8.0,
+        9.5,
+        12.4
+      ],
+      "rod_tilt_about_z_deg": -0.0,
+      "rod_tilt_about_x_deg": -10.26
+    },
+    {
+      "shaft_deg": 210,
+      "board_open_deg": 16.85,
+      "crank_pin": [
+        7.25,
+        9.299,
+        12.4
+      ],
+      "rod_tilt_about_z_deg": -9.71,
+      "rod_tilt_about_x_deg": -8.99
+    },
+    {
+      "shaft_deg": 240,
+      "board_open_deg": 12.66,
+      "crank_pin": [
+        6.701,
+        8.75,
+        12.4
+      ],
+      "rod_tilt_about_z_deg": -16.86,
+      "rod_tilt_about_x_deg": -5.96
+    },
+    {
+      "shaft_deg": 270,
+      "board_open_deg": 7.62,
+      "crank_pin": [
+        6.5,
+        8.0,
+        12.4
+      ],
+      "rod_tilt_about_z_deg": -19.49,
+      "rod_tilt_about_x_deg": -2.91
+    },
+    {
+      "shaft_deg": 300,
+      "board_open_deg": 3.41,
+      "crank_pin": [
+        6.701,
+        7.25,
+        12.4
+      ],
+      "rod_tilt_about_z_deg": -16.78,
+      "rod_tilt_about_x_deg": -1.01
+    },
+    {
+      "shaft_deg": 330,
+      "board_open_deg": 0.84,
+      "crank_pin": [
+        7.25,
+        6.701,
+        12.4
+      ],
+      "rod_tilt_about_z_deg": -9.59,
+      "rod_tilt_about_x_deg": -0.2
+    },
+    {
+      "shaft_deg": 360,
+      "board_open_deg": -0.0,
+      "crank_pin": [
+        8.0,
+        6.5,
+        12.4
+      ],
+      "rod_tilt_about_z_deg": -0.0,
+      "rod_tilt_about_x_deg": 0.0
+    }
+  ],
+  "notes": [
+    "Rate: one pump per shaft revolution; at 16..128 RPM that is 0.27..2.1 pumps per second.",
+    "The existing code draws a 4-texel axle stub on the socket side (range 12..16, radius 2); with this model it would sit inside the bearing boss and crank hub, so code can drop it or keep it as the shaft end."
+  ],
+  "linkage_table_signs": "board_open_deg > 0: rear end up. rod_tilt_about_z_deg > 0: the rod's top leans toward -x (west), because the pin has swung east. rod_tilt_about_x_deg < 0: the rod's top leans toward -z (north). Shaft angle increases with the crank pin swinging toward +x first. The linkage is symmetric, so for the opposite shaft direction read the table backwards."
+}

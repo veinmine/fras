@@ -274,29 +274,15 @@ pub fn submit(block: Block, host: &dyn ClientHost, event: &mut BlockEntitySubmit
             draw.keep();
         }
         Block::Bellows => {
-            let socket = facing(host, state, Dir::North).opposite();
+            // Every frame: the crank, board, bag and rod (bellows_draw.rs).
+            let f = facing(host, state, Dir::North);
             let jammed = blocks::get_str(nbt, "jam").is_some_and(|j| !j.is_empty());
             let rpm = if jammed {
                 0.0
             } else {
                 blocks::get_f64(nbt, "rpm").unwrap_or(0.0)
             };
-            let axis = socket.axis();
-            spin(draw, pos, 1, axis, CENTER, rpm, 0.0);
-            let range = if socket.is_positive() {
-                [12.0, 16.0]
-            } else {
-                [0.0, 4.0]
-            };
-            axle(
-                draw,
-                axis,
-                range,
-                2.0,
-                super::skin::get("wood_axle.side"),
-                super::skin::get("wood_axle.end"),
-            );
-            draw.keep();
+            super::bellows_draw::submit(draw, pos, f, rpm);
         }
         _ => {}
     }

@@ -82,19 +82,7 @@ pub fn spin(
 ) {
     let speed = (rpm * 0.3) as f32;
     let now = draw.animation_time();
-    let phase = {
-        let mut guard = SPINS.lock().unwrap_or_else(|e| e.into_inner());
-        let map = guard.get_or_insert_with(HashMap::new);
-        if map.len() > 100_000 {
-            map.clear();
-        }
-        let entry = map.entry((pos, layer)).or_insert((speed, 0.0));
-        if entry.0 != speed {
-            let angle = now * entry.0 as f64 + entry.1;
-            *entry = (speed, angle - now * speed as f64);
-        }
-        (entry.1 % 360.0) as f32
-    };
+    let phase = (track(pos, layer, rpm, now) % 360.0) as f32;
     let u = axis.unit();
     draw.spin(
         [u[0] as f32, u[1] as f32, u[2] as f32],
@@ -102,6 +90,25 @@ pub fn spin(
         speed,
         phase + offset,
     );
+}
+
+/// Record a spinning layer's speed at animation time `now` (keeping its
+/// angle where it was when the speed changes) and give its phase: the angle
+/// is `now * rpm * 0.3 + phase` degrees. What `spin` turns a part by, for a
+/// part drawn every frame from its angle instead.
+pub fn track(pos: Pos, layer: u8, rpm: f64, now: f64) -> f64 {
+    let speed = (rpm * 0.3) as f32;
+    let mut guard = SPINS.lock().unwrap_or_else(|e| e.into_inner());
+    let map = guard.get_or_insert_with(HashMap::new);
+    if map.len() > 100_000 {
+        map.clear();
+    }
+    let entry = map.entry((pos, layer)).or_insert((speed, 0.0));
+    if entry.0 != speed {
+        let angle = now * entry.0 as f64 + entry.1;
+        *entry = (speed, angle - now * speed as f64);
+    }
+    entry.1
 }
 
 /// The angle (degrees) a spinning layer has turned to at animation time
