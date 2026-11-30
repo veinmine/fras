@@ -1,6 +1,8 @@
-//! The shaft line's turning parts as standalone models (Blockbench,
+//! The turning parts as standalone models (Blockbench,
 //! art/styles/brass/models/part): shafts, the bearing's housing, the
-//! clutch's collar, pulley hubs, the crank and the stubs of cased parts.
+//! clutch's collar, pulley hubs, the crank, the stubs of cased parts, the
+//! flywheel, the water wheel, the handwheel, the governor's flyballs (one
+//! model per step out) and the grinder's gear.
 //! The code still decides where each goes and spins it; a model only gives
 //! its look. A part with no model (resources that lack it) falls back to
 //! the boxes `draw.rs` used before.
@@ -18,7 +20,7 @@ use super::draw::CENTER;
 use crate::sim::geom::Axis;
 
 /// The parts, and whether each has rust stages (its iron rusts with the block).
-pub const PARTS: [(&str, bool); 9] = [
+pub const PARTS: &[(&str, bool)] = &[
     ("wooden_shaft", false),
     ("iron_shaft", true),
     ("bearing_housing", true),
@@ -28,6 +30,18 @@ pub const PARTS: [(&str, bool); 9] = [
     ("crank", false),
     ("stub", false),
     ("stub_big", false),
+    ("flywheel", true),
+    ("water_wheel", false),
+    ("handwheel", false),
+    ("grinder_gear", false),
+    ("flyballs_0", true),
+    ("flyballs_1", true),
+    ("flyballs_2", true),
+    ("flyballs_3", true),
+    ("flyballs_4", true),
+    ("flyballs_5", true),
+    ("flyballs_6", true),
+    ("flyballs_7", true),
 ];
 
 const STAGES: [&str; 4] = ["spotty", "rusty", "leaking", "painted"];
@@ -35,7 +49,7 @@ const STAGES: [&str; 4] = ["spotty", "rusty", "leaking", "painted"];
 /// Every standalone model id, rust stages included.
 pub fn ids() -> Vec<String> {
     let mut out = Vec::new();
-    for (name, rusts) in PARTS {
+    for &(name, rusts) in PARTS {
         out.push(format!("fras:part/{name}"));
         if rusts {
             for s in STAGES {
@@ -122,6 +136,7 @@ mod tests {
         let ids = ids();
         assert!(ids.contains(&"fras:part/iron_shaft_rust_painted".to_string()));
         assert!(!ids.contains(&"fras:part/wooden_shaft_rust_rusty".to_string()));
-        assert_eq!(ids.len(), PARTS.len() + 4 * 3);
+        let rusting = PARTS.iter().filter(|(_, r)| *r).count();
+        assert_eq!(ids.len(), PARTS.len() + 4 * rusting);
     }
 }

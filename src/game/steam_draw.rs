@@ -300,6 +300,12 @@ fn flyballs(draw: &mut dyn BlockEntityDrawContext, pos: Pos, socket: Dir, rpm: f
         }
     };
     spin(draw, pos, 1, axis, CENTER, rpm, 0.0);
+    let model = format!("flyballs_{}", step.clamp(0, 7));
+    let stage = super::draw::stage();
+    if super::part_models::draw(draw, &model, stage, axis, socket.is_positive()) {
+        draw.still();
+        return;
+    }
     // Spindle from the body to the socket face.
     axle(draw, axis, out(11.0, 16.0), 1.0, steel(), steel());
     // Balls: out from the spindle by 1.5 to 5 texels, near the socket end.
@@ -329,6 +335,11 @@ fn flywheel(draw: &mut dyn BlockEntityDrawContext, pos: Pos, axis: Axis, rpm: f6
     let a = unit(axis);
     let (e1, e2) = across(axis);
     spin(draw, pos, 0, axis, CENTER, rpm, 0.0);
+    let stage = super::draw::stage();
+    if super::part_models::draw(draw, "flywheel", stage, axis, true) {
+        draw.still();
+        return;
+    }
     axle(draw, axis, [0.0, 16.0], 2.0, iron(), iron());
     // The rim: 24 texels out, 4 deep, 3 thick across.
     // Dark iron, rusted or painted with the part (rust spec 7.3).
@@ -450,6 +461,10 @@ fn handwheel(draw: &mut dyn BlockEntityDrawContext, axis: Axis, opening: i32) {
     let top = add(CENTER, scale(s, 6.0 / 16.0));
     draw.push();
     draw.rotate_about(s, opening as f32 * 27.0, CENTER);
+    if super::part_models::draw(draw, "handwheel", None, stem, true) {
+        draw.pop();
+        return;
+    }
     beam(
         draw,
         steel(),

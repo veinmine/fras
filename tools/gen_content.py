@@ -876,6 +876,7 @@ IRONISH = {
     # The Brass and Rivets look's iron (brass_look below).
     "fras:block/brass/trim", "fras:block/brass/trim_rivets", "fras:block/brass/iron_dark",
     "fras:block/brass/boiler_iron", "fras:block/brass/boiler_iron_end", "fras:block/brass/tank",
+    "fras:block/brass/flywheel",
 }
 
 # The Brass and Rivets look (art/styles/README.md): the models above are drawn
@@ -1867,7 +1868,7 @@ def main():
     models.update(art_models())
     # The shaft line's iron parts drawn from standalone models rust with
     # their blocks: one model per stage (game/part_models.rs).
-    for part in ["part/iron_shaft", "part/bearing_housing", "part/clutch_collar"]:
+    for part in ["part/iron_shaft", "part/bearing_housing", "part/clutch_collar", "part/flywheel"] + [f"part/flyballs_{i}" for i in range(8)]:
         for st in RUST_STAGES[1:]:
             models[f"{part}_rust_{st}"] = rusted_model(models[part], st, models)
     rust_everything(models, states)

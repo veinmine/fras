@@ -440,6 +440,11 @@ pub fn submit(block: Block, host: &dyn ClientHost, event: &mut BlockEntitySubmit
         }
         Block::WaterWheel => {
             spin(draw, pos, 0, axis, CENTER, rpm, 0.0);
+            if part_models::draw(draw, "water_wheel", None, axis, true) {
+                draw.still();
+                draw.keep();
+                return;
+            }
             axle(draw, axis, [0.0, 16.0], 2.0, log(), log_end());
             // The hub, a little wider than the spokes so their ends hide in it.
             boxed(
@@ -461,16 +466,18 @@ pub fn submit(block: Block, host: &dyn ClientHost, event: &mut BlockEntitySubmit
             };
             // The gear on its socket.
             spin(draw, pos, 0, axis, CENTER, rpm, 0.0);
-            let range = if face.is_positive() {
-                [16.0, 16.5]
-            } else {
-                [-0.5, 0.0]
-            };
-            boxed(
-                draw,
-                span(axis, range, [3.0, 13.0], [3.0, 13.0]),
-                faces(axis, iron(), iron()),
-            );
+            if !part_models::draw(draw, "grinder_gear", None, axis, face.is_positive()) {
+                let range = if face.is_positive() {
+                    [16.0, 16.5]
+                } else {
+                    [-0.5, 0.0]
+                };
+                boxed(
+                    draw,
+                    span(axis, range, [3.0, 13.0], [3.0, 13.0]),
+                    faces(axis, iron(), iron()),
+                );
+            }
             draw.still();
             // Two rollers in the mouth turning toward each other.
             let across = match axis {

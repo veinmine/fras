@@ -286,6 +286,80 @@ def blocks(E):
             E("axle", (lo, 13.5, lo), (hi, 16, hi), "wood_axle", up="wood_axle_end", skip=("down",)),
             E("collar", (lo - 0.5, 14, lo - 0.5), (hi + 0.5, 15, hi + 0.5), "brass", skip=("up", "down")),
         ]
+    # Turning parts that were boxes and quads in code, now models (part_models.rs).
+    import math
+
+    def ring(name, r_in, r_out, y0, y1, n, tex, sign=-1):
+        """A ring of n tangential boxes round the axle (Y) in model space;
+        java_block turns them in 22.5 degree steps only."""
+        out = []
+        rc = (r_in + r_out) / 2
+        chord = 2 * r_out * math.tan(math.pi / n) + 0.2
+        for k in range(n):
+            th = 360 * k / n
+            cx, cz = 8 + rc * math.cos(math.radians(th)), 8 + rc * math.sin(math.radians(th))
+            phi = th % 90
+            if phi > 45 + 1e-6:
+                phi -= 90
+            # Radial along X before the turn when the segment is nearer an X spoke.
+            radial_x = abs(math.cos(math.radians(th))) >= abs(math.sin(math.radians(th))) - 1e-6
+            hx = (r_out - r_in) / 2 if radial_x else chord / 2
+            hz = chord / 2 if radial_x else (r_out - r_in) / 2
+            ang = phi
+            if abs(abs(phi) - 45) < 1e-6:
+                # On a diagonal the turn's sense follows the quadrant.
+                ang = -45 if math.cos(math.radians(th)) * math.sin(math.radians(th)) > 0 else 45
+            rot = ("y", sign * -ang, (cx, (y0 + y1) / 2, cz)) if abs(ang) > 1e-6 else None
+            out.append(E(f"{name}_{k}", (cx - hx, y0, cz - hz), (cx + hx, y1, cz + hz), tex, rot=rot))
+        return out
+
+    b["part/flywheel"] = (
+        [E("axle", (6, 0, 6), (10, 16, 10), "iron_dark"),
+         E("hub", (4, 5, 4), (12, 11, 12), "iron_dark"),
+         E("hub_45", (4.25, 5.1, 4.25), (11.75, 10.9, 11.75), "iron_dark", rot=("y", 45, (8, 8, 8))),
+         E("boss", (5.5, 4.5, 5.5), (10.5, 11.5, 10.5), "brass"),
+         E("spoke_x", (-13, 6.75, 6.75), (29, 9.25, 9.25), "flywheel"),
+         E("spoke_z", (6.75, 6.8, -13), (9.25, 9.2, 29), "flywheel"),
+         E("spoke_45a", (-12, 6.85, 6.85), (28, 9.15, 9.15), "flywheel", rot=("y", 45, (8, 8, 8))),
+         E("spoke_45b", (6.9, 6.9, -12), (9.1, 9.1, 28), "flywheel", rot=("y", 45, (8, 8, 8))),
+         E("pin", (15, 9.5, 7), (17, 14, 9), "steel"),
+         E("web", (8, 11.1, 6.5), (16.5, 12.1, 9.5), "iron_dark")]
+        + ring("rim", 20, 23.5, 6, 10, 16, "flywheel")
+    )
+    arms = []
+    for t, rot in ((0.0, None), (0.1, ("y", 45, (8, 8, 8)))):
+        w = (7 + t, 9 - t)
+        for i, (u, v) in enumerate((((-14.5, 4), w), ((12, 30.5), w), (w, (-14.5, 4)), (w, (12, 30.5)))):
+            arms.append(E(f"spoke_{t}_{i}", (u[0], 6.5 + t, v[0]), (u[1], 9.5 - t, v[1]), "wood_axle", rot=rot))
+        for i, (u, v) in enumerate((((-16, -13), (2, 14)), ((29, 32), (2, 14)), ((2, 14), (-16, -13)), ((2, 14), (29, 32)))):
+            u2, v2 = (u[0] + t, u[1] - t), (v[0] + t, v[1] - t)
+            arms.append(E(f"paddle_{t}_{i}", (u2[0], 2 + t, v2[0]), (u2[1], 14 - t, v2[1]), "planks", rot=rot))
+    b["part/water_wheel"] = [
+        E("axle", (6, 0, 6), (10, 16, 10), "wood_axle", up="wood_axle_end", down="wood_axle_end"),
+        E("hub", (3.5, 4.5, 3.5), (12.5, 11.5, 12.5), "wood_axle", up="wood_axle_end", down="wood_axle_end"),
+        E("cap_low", (5, 4, 5), (11, 4.5, 11), "brass", skip=("up",)),
+        E("cap_high", (5, 11.5, 5), (11, 12, 11), "brass", skip=("down",)),
+    ] + arms
+    b["part/handwheel"] = [
+        E("stem", (7, 11, 7), (9, 14, 9), "steel"),
+        E("spoke_x", (3, 13.5, 7.5), (13, 14.5, 8.5), "brass"),
+        E("spoke_z", (7.5, 13.55, 3), (8.5, 14.45, 13), "brass"),
+        E("cap", (7, 14.5, 7), (9, 15.25, 9), "brass_rivets", skip=("down",)),
+    ] + ring("rim", 4.5, 6, 13.25, 14.75, 8, "brass")
+    for step in range(8):
+        r = 1.5 + step * 0.5
+        balls = [E("spindle", (7, 11, 7), (9, 16, 9), "steel")]
+        for sgn in (-1, 1):
+            c = 8 + sgn * (r + 1.25)
+            lo, hi = (8, c) if sgn > 0 else (c, 8)
+            balls.append(E(f"arm_{sgn}", (lo, 13, 7.75), (hi, 13.5, 8.25), "iron_dark"))
+            balls.append(E(f"ball_{sgn}", (c - 1.25, 12, 6.75), (c + 1.25, 14.5, 9.25), "brass"))
+        b[f"part/flyballs_{step}"] = balls
+    b["part/grinder_gear"] = [
+        E("disc", (3, 16, 3), (13, 16.5, 13), "brass"),
+        E("disc_45", (3.5, 16.05, 3.5), (12.5, 16.45, 12.5), "brass", rot=("y", 45, (8, 16.25, 8))),
+        E("boss", (6, 16.5, 6), (10, 17, 10), "iron_dark", skip=("down",)),
+    ]
     # The furnace damper: a riveted box with a brass rim, its flap at each
     # of the four openings (the flap's place and turn as before).
     flaps = {
@@ -320,6 +394,8 @@ def blocks(E):
         "part/wooden_shaft": "wood_axle", "part/iron_shaft": "iron_dark", "part/bearing_housing": "band",
         "part/clutch_collar": "band", "part/clutch_collar_on": "redstone", "part/pulley_hub": "brass",
         "part/crank": "planks", "part/stub": "wood_axle", "part/stub_big": "wood_axle",
+        "part/flywheel": "flywheel", "part/water_wheel": "planks", "part/handwheel": "brass",
+        "part/grinder_gear": "brass", **{f"part/flyballs_{i}": "brass" for i in range(8)},
         "furnace_damper_0": "band", "furnace_damper_1": "band", "furnace_damper_2": "band",
         "furnace_damper_3": "band", "sight_glass": "brass",
     }

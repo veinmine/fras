@@ -3932,6 +3932,2655 @@
    "model": "/home/zyla/git/fras-styles/art/styles/tools/../brass/models/part/stub_big.json"
   },
   {
+   "out": "part/flywheel",
+   "parent": null,
+   "particle": "flywheel",
+   "textures": {
+    "brass": {
+     "res": "fras:block/brass/brass",
+     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/brass.png"
+    },
+    "flywheel": {
+     "res": "fras:block/brass/flywheel",
+     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/flywheel.png"
+    },
+    "iron_dark": {
+     "res": "fras:block/brass/iron_dark",
+     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/iron_dark.png"
+    },
+    "steel": {
+     "res": "fras:block/brass/steel",
+     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/steel.png"
+    }
+   },
+   "elements": [
+    {
+     "name": "axle",
+     "from": [
+      6,
+      0,
+      6
+     ],
+     "to": [
+      10,
+      16,
+      10
+     ],
+     "faces": {
+      "north": "iron_dark",
+      "south": "iron_dark",
+      "east": "iron_dark",
+      "west": "iron_dark",
+      "up": "iron_dark",
+      "down": "iron_dark"
+     }
+    },
+    {
+     "name": "hub",
+     "from": [
+      4,
+      5,
+      4
+     ],
+     "to": [
+      12,
+      11,
+      12
+     ],
+     "faces": {
+      "north": "iron_dark",
+      "south": "iron_dark",
+      "east": "iron_dark",
+      "west": "iron_dark",
+      "up": "iron_dark",
+      "down": "iron_dark"
+     }
+    },
+    {
+     "name": "hub_45",
+     "from": [
+      4.25,
+      5.1,
+      4.25
+     ],
+     "to": [
+      11.75,
+      10.9,
+      11.75
+     ],
+     "faces": {
+      "north": "iron_dark",
+      "south": "iron_dark",
+      "east": "iron_dark",
+      "west": "iron_dark",
+      "up": "iron_dark",
+      "down": "iron_dark"
+     },
+     "rotation": {
+      "axis": "y",
+      "angle": 45,
+      "origin": [
+       8,
+       8,
+       8
+      ]
+     }
+    },
+    {
+     "name": "boss",
+     "from": [
+      5.5,
+      4.5,
+      5.5
+     ],
+     "to": [
+      10.5,
+      11.5,
+      10.5
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     }
+    },
+    {
+     "name": "spoke_x",
+     "from": [
+      -13,
+      6.75,
+      6.75
+     ],
+     "to": [
+      29,
+      9.25,
+      9.25
+     ],
+     "faces": {
+      "north": "flywheel",
+      "south": "flywheel",
+      "east": "flywheel",
+      "west": "flywheel",
+      "up": "flywheel",
+      "down": "flywheel"
+     }
+    },
+    {
+     "name": "spoke_z",
+     "from": [
+      6.75,
+      6.8,
+      -13
+     ],
+     "to": [
+      9.25,
+      9.2,
+      29
+     ],
+     "faces": {
+      "north": "flywheel",
+      "south": "flywheel",
+      "east": "flywheel",
+      "west": "flywheel",
+      "up": "flywheel",
+      "down": "flywheel"
+     }
+    },
+    {
+     "name": "spoke_45a",
+     "from": [
+      -12,
+      6.85,
+      6.85
+     ],
+     "to": [
+      28,
+      9.15,
+      9.15
+     ],
+     "faces": {
+      "north": "flywheel",
+      "south": "flywheel",
+      "east": "flywheel",
+      "west": "flywheel",
+      "up": "flywheel",
+      "down": "flywheel"
+     },
+     "rotation": {
+      "axis": "y",
+      "angle": 45,
+      "origin": [
+       8,
+       8,
+       8
+      ]
+     }
+    },
+    {
+     "name": "spoke_45b",
+     "from": [
+      6.9,
+      6.9,
+      -12
+     ],
+     "to": [
+      9.1,
+      9.1,
+      28
+     ],
+     "faces": {
+      "north": "flywheel",
+      "south": "flywheel",
+      "east": "flywheel",
+      "west": "flywheel",
+      "up": "flywheel",
+      "down": "flywheel"
+     },
+     "rotation": {
+      "axis": "y",
+      "angle": 45,
+      "origin": [
+       8,
+       8,
+       8
+      ]
+     }
+    },
+    {
+     "name": "pin",
+     "from": [
+      15,
+      9.5,
+      7
+     ],
+     "to": [
+      17,
+      14,
+      9
+     ],
+     "faces": {
+      "north": "steel",
+      "south": "steel",
+      "east": "steel",
+      "west": "steel",
+      "up": "steel",
+      "down": "steel"
+     }
+    },
+    {
+     "name": "web",
+     "from": [
+      8,
+      11.1,
+      6.5
+     ],
+     "to": [
+      16.5,
+      12.1,
+      9.5
+     ],
+     "faces": {
+      "north": "iron_dark",
+      "south": "iron_dark",
+      "east": "iron_dark",
+      "west": "iron_dark",
+      "up": "iron_dark",
+      "down": "iron_dark"
+     }
+    },
+    {
+     "name": "rim_0",
+     "from": [
+      28.0,
+      6,
+      3.225559366578037
+     ],
+     "to": [
+      31.5,
+      10,
+      12.774440633421964
+     ],
+     "faces": {
+      "north": "flywheel",
+      "south": "flywheel",
+      "east": "flywheel",
+      "west": "flywheel",
+      "up": "flywheel",
+      "down": "flywheel"
+     }
+    },
+    {
+     "name": "rim_1",
+     "from": [
+      26.344379832120488,
+      6,
+      11.548924020518736
+     ],
+     "to": [
+      29.844379832120488,
+      10,
+      21.097805287362664
+     ],
+     "faces": {
+      "north": "flywheel",
+      "south": "flywheel",
+      "east": "flywheel",
+      "west": "flywheel",
+      "up": "flywheel",
+      "down": "flywheel"
+     },
+     "rotation": {
+      "axis": "y",
+      "angle": 22.5,
+      "origin": [
+       28.094379832120488,
+       8.0,
+       16.3233646539407
+      ]
+     }
+    },
+    {
+     "name": "rim_2",
+     "from": [
+      21.629572490807412,
+      6,
+      18.60513185738544
+     ],
+     "to": [
+      25.129572490807412,
+      10,
+      28.15401312422937
+     ],
+     "faces": {
+      "north": "flywheel",
+      "south": "flywheel",
+      "east": "flywheel",
+      "west": "flywheel",
+      "up": "flywheel",
+      "down": "flywheel"
+     },
+     "rotation": {
+      "axis": "y",
+      "angle": -45,
+      "origin": [
+       23.379572490807412,
+       8.0,
+       23.379572490807405
+      ]
+     }
+    },
+    {
+     "name": "rim_3",
+     "from": [
+      11.54892402051874,
+      6,
+      26.344379832120488
+     ],
+     "to": [
+      21.097805287362668,
+      10,
+      29.844379832120488
+     ],
+     "faces": {
+      "north": "flywheel",
+      "south": "flywheel",
+      "east": "flywheel",
+      "west": "flywheel",
+      "up": "flywheel",
+      "down": "flywheel"
+     },
+     "rotation": {
+      "axis": "y",
+      "angle": -22.5,
+      "origin": [
+       16.323364653940704,
+       8.0,
+       28.094379832120488
+      ]
+     }
+    },
+    {
+     "name": "rim_4",
+     "from": [
+      3.2255593665780387,
+      6,
+      28.0
+     ],
+     "to": [
+      12.774440633421964,
+      10,
+      31.5
+     ],
+     "faces": {
+      "north": "flywheel",
+      "south": "flywheel",
+      "east": "flywheel",
+      "west": "flywheel",
+      "up": "flywheel",
+      "down": "flywheel"
+     }
+    },
+    {
+     "name": "rim_5",
+     "from": [
+      -5.097805287362665,
+      6,
+      26.344379832120488
+     ],
+     "to": [
+      4.451075979481261,
+      10,
+      29.844379832120488
+     ],
+     "faces": {
+      "north": "flywheel",
+      "south": "flywheel",
+      "east": "flywheel",
+      "west": "flywheel",
+      "up": "flywheel",
+      "down": "flywheel"
+     },
+     "rotation": {
+      "axis": "y",
+      "angle": 22.5,
+      "origin": [
+       -0.32336465394070224,
+       8.0,
+       28.094379832120488
+      ]
+     }
+    },
+    {
+     "name": "rim_6",
+     "from": [
+      -9.129572490807407,
+      6,
+      18.605131857385448
+     ],
+     "to": [
+      -5.629572490807407,
+      10,
+      28.154013124229376
+     ],
+     "faces": {
+      "north": "flywheel",
+      "south": "flywheel",
+      "east": "flywheel",
+      "west": "flywheel",
+      "up": "flywheel",
+      "down": "flywheel"
+     },
+     "rotation": {
+      "axis": "y",
+      "angle": 45,
+      "origin": [
+       -7.379572490807407,
+       8.0,
+       23.379572490807412
+      ]
+     }
+    },
+    {
+     "name": "rim_7",
+     "from": [
+      -13.844379832120488,
+      6,
+      11.548924020518744
+     ],
+     "to": [
+      -10.344379832120488,
+      10,
+      21.09780528736267
+     ],
+     "faces": {
+      "north": "flywheel",
+      "south": "flywheel",
+      "east": "flywheel",
+      "west": "flywheel",
+      "up": "flywheel",
+      "down": "flywheel"
+     },
+     "rotation": {
+      "axis": "y",
+      "angle": -22.5,
+      "origin": [
+       -12.094379832120488,
+       8.0,
+       16.323364653940708
+      ]
+     }
+    },
+    {
+     "name": "rim_8",
+     "from": [
+      -15.5,
+      6,
+      3.2255593665780387
+     ],
+     "to": [
+      -12.0,
+      10,
+      12.774440633421964
+     ],
+     "faces": {
+      "north": "flywheel",
+      "south": "flywheel",
+      "east": "flywheel",
+      "west": "flywheel",
+      "up": "flywheel",
+      "down": "flywheel"
+     }
+    },
+    {
+     "name": "rim_9",
+     "from": [
+      -13.844379832120488,
+      6,
+      -5.097805287362664
+     ],
+     "to": [
+      -10.344379832120488,
+      10,
+      4.451075979481263
+     ],
+     "faces": {
+      "north": "flywheel",
+      "south": "flywheel",
+      "east": "flywheel",
+      "west": "flywheel",
+      "up": "flywheel",
+      "down": "flywheel"
+     },
+     "rotation": {
+      "axis": "y",
+      "angle": 22.5,
+      "origin": [
+       -12.094379832120488,
+       8.0,
+       -0.32336465394070046
+      ]
+     }
+    },
+    {
+     "name": "rim_10",
+     "from": [
+      -9.129572490807412,
+      6,
+      -12.154013124229369
+     ],
+     "to": [
+      -5.629572490807412,
+      10,
+      -2.6051318573854436
+     ],
+     "faces": {
+      "north": "flywheel",
+      "south": "flywheel",
+      "east": "flywheel",
+      "west": "flywheel",
+      "up": "flywheel",
+      "down": "flywheel"
+     },
+     "rotation": {
+      "axis": "y",
+      "angle": -45,
+      "origin": [
+       -7.379572490807412,
+       8.0,
+       -7.379572490807407
+      ]
+     }
+    },
+    {
+     "name": "rim_11",
+     "from": [
+      -5.09780528736266,
+      6,
+      -13.844379832120488
+     ],
+     "to": [
+      4.451075979481266,
+      10,
+      -10.344379832120488
+     ],
+     "faces": {
+      "north": "flywheel",
+      "south": "flywheel",
+      "east": "flywheel",
+      "west": "flywheel",
+      "up": "flywheel",
+      "down": "flywheel"
+     },
+     "rotation": {
+      "axis": "y",
+      "angle": -22.5,
+      "origin": [
+       -0.3233646539406969,
+       8.0,
+       -12.094379832120488
+      ]
+     }
+    },
+    {
+     "name": "rim_12",
+     "from": [
+      3.2255593665780333,
+      6,
+      -15.5
+     ],
+     "to": [
+      12.77444063342196,
+      10,
+      -12.0
+     ],
+     "faces": {
+      "north": "flywheel",
+      "south": "flywheel",
+      "east": "flywheel",
+      "west": "flywheel",
+      "up": "flywheel",
+      "down": "flywheel"
+     }
+    },
+    {
+     "name": "rim_13",
+     "from": [
+      11.548924020518744,
+      6,
+      -13.844379832120485
+     ],
+     "to": [
+      21.09780528736267,
+      10,
+      -10.344379832120485
+     ],
+     "faces": {
+      "north": "flywheel",
+      "south": "flywheel",
+      "east": "flywheel",
+      "west": "flywheel",
+      "up": "flywheel",
+      "down": "flywheel"
+     },
+     "rotation": {
+      "axis": "y",
+      "angle": 22.5,
+      "origin": [
+       16.323364653940708,
+       8.0,
+       -12.094379832120485
+      ]
+     }
+    },
+    {
+     "name": "rim_14",
+     "from": [
+      21.629572490807405,
+      6,
+      -12.154013124229376
+     ],
+     "to": [
+      25.129572490807405,
+      10,
+      -2.605131857385449
+     ],
+     "faces": {
+      "north": "flywheel",
+      "south": "flywheel",
+      "east": "flywheel",
+      "west": "flywheel",
+      "up": "flywheel",
+      "down": "flywheel"
+     },
+     "rotation": {
+      "axis": "y",
+      "angle": 45,
+      "origin": [
+       23.379572490807405,
+       8.0,
+       -7.379572490807412
+      ]
+     }
+    },
+    {
+     "name": "rim_15",
+     "from": [
+      26.344379832120488,
+      6,
+      -5.097805287362662
+     ],
+     "to": [
+      29.844379832120488,
+      10,
+      4.451075979481264
+     ],
+     "faces": {
+      "north": "flywheel",
+      "south": "flywheel",
+      "east": "flywheel",
+      "west": "flywheel",
+      "up": "flywheel",
+      "down": "flywheel"
+     },
+     "rotation": {
+      "axis": "y",
+      "angle": -22.5,
+      "origin": [
+       28.094379832120488,
+       8.0,
+       -0.3233646539406987
+      ]
+     }
+    }
+   ],
+   "bbmodel": "/home/zyla/git/fras-styles/art/styles/tools/../brass/bbmodel/part_flywheel.bbmodel",
+   "model": "/home/zyla/git/fras-styles/art/styles/tools/../brass/models/part/flywheel.json"
+  },
+  {
+   "out": "part/water_wheel",
+   "parent": null,
+   "particle": "planks",
+   "textures": {
+    "brass": {
+     "res": "fras:block/brass/brass",
+     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/brass.png"
+    },
+    "planks": {
+     "res": "fras:block/brass/planks",
+     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/planks.png"
+    },
+    "wood_axle": {
+     "res": "fras:block/brass/wood_axle",
+     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/wood_axle.png"
+    },
+    "wood_axle_end": {
+     "res": "fras:block/brass/wood_axle_end",
+     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/wood_axle_end.png"
+    }
+   },
+   "elements": [
+    {
+     "name": "axle",
+     "from": [
+      6,
+      0,
+      6
+     ],
+     "to": [
+      10,
+      16,
+      10
+     ],
+     "faces": {
+      "north": "wood_axle",
+      "south": "wood_axle",
+      "east": "wood_axle",
+      "west": "wood_axle",
+      "up": "wood_axle_end",
+      "down": "wood_axle_end"
+     }
+    },
+    {
+     "name": "hub",
+     "from": [
+      3.5,
+      4.5,
+      3.5
+     ],
+     "to": [
+      12.5,
+      11.5,
+      12.5
+     ],
+     "faces": {
+      "north": "wood_axle",
+      "south": "wood_axle",
+      "east": "wood_axle",
+      "west": "wood_axle",
+      "up": "wood_axle_end",
+      "down": "wood_axle_end"
+     }
+    },
+    {
+     "name": "cap_low",
+     "from": [
+      5,
+      4,
+      5
+     ],
+     "to": [
+      11,
+      4.5,
+      11
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "down": "brass"
+     }
+    },
+    {
+     "name": "cap_high",
+     "from": [
+      5,
+      11.5,
+      5
+     ],
+     "to": [
+      11,
+      12,
+      11
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass"
+     }
+    },
+    {
+     "name": "spoke_0.0_0",
+     "from": [
+      -14.5,
+      6.5,
+      7.0
+     ],
+     "to": [
+      4,
+      9.5,
+      9.0
+     ],
+     "faces": {
+      "north": "wood_axle",
+      "south": "wood_axle",
+      "east": "wood_axle",
+      "west": "wood_axle",
+      "up": "wood_axle",
+      "down": "wood_axle"
+     }
+    },
+    {
+     "name": "spoke_0.0_1",
+     "from": [
+      12,
+      6.5,
+      7.0
+     ],
+     "to": [
+      30.5,
+      9.5,
+      9.0
+     ],
+     "faces": {
+      "north": "wood_axle",
+      "south": "wood_axle",
+      "east": "wood_axle",
+      "west": "wood_axle",
+      "up": "wood_axle",
+      "down": "wood_axle"
+     }
+    },
+    {
+     "name": "spoke_0.0_2",
+     "from": [
+      7.0,
+      6.5,
+      -14.5
+     ],
+     "to": [
+      9.0,
+      9.5,
+      4
+     ],
+     "faces": {
+      "north": "wood_axle",
+      "south": "wood_axle",
+      "east": "wood_axle",
+      "west": "wood_axle",
+      "up": "wood_axle",
+      "down": "wood_axle"
+     }
+    },
+    {
+     "name": "spoke_0.0_3",
+     "from": [
+      7.0,
+      6.5,
+      12
+     ],
+     "to": [
+      9.0,
+      9.5,
+      30.5
+     ],
+     "faces": {
+      "north": "wood_axle",
+      "south": "wood_axle",
+      "east": "wood_axle",
+      "west": "wood_axle",
+      "up": "wood_axle",
+      "down": "wood_axle"
+     }
+    },
+    {
+     "name": "paddle_0.0_0",
+     "from": [
+      -16.0,
+      2.0,
+      2.0
+     ],
+     "to": [
+      -13.0,
+      14.0,
+      14.0
+     ],
+     "faces": {
+      "north": "planks",
+      "south": "planks",
+      "east": "planks",
+      "west": "planks",
+      "up": "planks",
+      "down": "planks"
+     }
+    },
+    {
+     "name": "paddle_0.0_1",
+     "from": [
+      29.0,
+      2.0,
+      2.0
+     ],
+     "to": [
+      32.0,
+      14.0,
+      14.0
+     ],
+     "faces": {
+      "north": "planks",
+      "south": "planks",
+      "east": "planks",
+      "west": "planks",
+      "up": "planks",
+      "down": "planks"
+     }
+    },
+    {
+     "name": "paddle_0.0_2",
+     "from": [
+      2.0,
+      2.0,
+      -16.0
+     ],
+     "to": [
+      14.0,
+      14.0,
+      -13.0
+     ],
+     "faces": {
+      "north": "planks",
+      "south": "planks",
+      "east": "planks",
+      "west": "planks",
+      "up": "planks",
+      "down": "planks"
+     }
+    },
+    {
+     "name": "paddle_0.0_3",
+     "from": [
+      2.0,
+      2.0,
+      29.0
+     ],
+     "to": [
+      14.0,
+      14.0,
+      32.0
+     ],
+     "faces": {
+      "north": "planks",
+      "south": "planks",
+      "east": "planks",
+      "west": "planks",
+      "up": "planks",
+      "down": "planks"
+     }
+    },
+    {
+     "name": "spoke_0.1_0",
+     "from": [
+      -14.5,
+      6.6,
+      7.1
+     ],
+     "to": [
+      4,
+      9.4,
+      8.9
+     ],
+     "faces": {
+      "north": "wood_axle",
+      "south": "wood_axle",
+      "east": "wood_axle",
+      "west": "wood_axle",
+      "up": "wood_axle",
+      "down": "wood_axle"
+     },
+     "rotation": {
+      "axis": "y",
+      "angle": 45,
+      "origin": [
+       8,
+       8,
+       8
+      ]
+     }
+    },
+    {
+     "name": "spoke_0.1_1",
+     "from": [
+      12,
+      6.6,
+      7.1
+     ],
+     "to": [
+      30.5,
+      9.4,
+      8.9
+     ],
+     "faces": {
+      "north": "wood_axle",
+      "south": "wood_axle",
+      "east": "wood_axle",
+      "west": "wood_axle",
+      "up": "wood_axle",
+      "down": "wood_axle"
+     },
+     "rotation": {
+      "axis": "y",
+      "angle": 45,
+      "origin": [
+       8,
+       8,
+       8
+      ]
+     }
+    },
+    {
+     "name": "spoke_0.1_2",
+     "from": [
+      7.1,
+      6.6,
+      -14.5
+     ],
+     "to": [
+      8.9,
+      9.4,
+      4
+     ],
+     "faces": {
+      "north": "wood_axle",
+      "south": "wood_axle",
+      "east": "wood_axle",
+      "west": "wood_axle",
+      "up": "wood_axle",
+      "down": "wood_axle"
+     },
+     "rotation": {
+      "axis": "y",
+      "angle": 45,
+      "origin": [
+       8,
+       8,
+       8
+      ]
+     }
+    },
+    {
+     "name": "spoke_0.1_3",
+     "from": [
+      7.1,
+      6.6,
+      12
+     ],
+     "to": [
+      8.9,
+      9.4,
+      30.5
+     ],
+     "faces": {
+      "north": "wood_axle",
+      "south": "wood_axle",
+      "east": "wood_axle",
+      "west": "wood_axle",
+      "up": "wood_axle",
+      "down": "wood_axle"
+     },
+     "rotation": {
+      "axis": "y",
+      "angle": 45,
+      "origin": [
+       8,
+       8,
+       8
+      ]
+     }
+    },
+    {
+     "name": "paddle_0.1_0",
+     "from": [
+      -15.9,
+      2.1,
+      2.1
+     ],
+     "to": [
+      -13.1,
+      13.9,
+      13.9
+     ],
+     "faces": {
+      "north": "planks",
+      "south": "planks",
+      "east": "planks",
+      "west": "planks",
+      "up": "planks",
+      "down": "planks"
+     },
+     "rotation": {
+      "axis": "y",
+      "angle": 45,
+      "origin": [
+       8,
+       8,
+       8
+      ]
+     }
+    },
+    {
+     "name": "paddle_0.1_1",
+     "from": [
+      29.1,
+      2.1,
+      2.1
+     ],
+     "to": [
+      31.9,
+      13.9,
+      13.9
+     ],
+     "faces": {
+      "north": "planks",
+      "south": "planks",
+      "east": "planks",
+      "west": "planks",
+      "up": "planks",
+      "down": "planks"
+     },
+     "rotation": {
+      "axis": "y",
+      "angle": 45,
+      "origin": [
+       8,
+       8,
+       8
+      ]
+     }
+    },
+    {
+     "name": "paddle_0.1_2",
+     "from": [
+      2.1,
+      2.1,
+      -15.9
+     ],
+     "to": [
+      13.9,
+      13.9,
+      -13.1
+     ],
+     "faces": {
+      "north": "planks",
+      "south": "planks",
+      "east": "planks",
+      "west": "planks",
+      "up": "planks",
+      "down": "planks"
+     },
+     "rotation": {
+      "axis": "y",
+      "angle": 45,
+      "origin": [
+       8,
+       8,
+       8
+      ]
+     }
+    },
+    {
+     "name": "paddle_0.1_3",
+     "from": [
+      2.1,
+      2.1,
+      29.1
+     ],
+     "to": [
+      13.9,
+      13.9,
+      31.9
+     ],
+     "faces": {
+      "north": "planks",
+      "south": "planks",
+      "east": "planks",
+      "west": "planks",
+      "up": "planks",
+      "down": "planks"
+     },
+     "rotation": {
+      "axis": "y",
+      "angle": 45,
+      "origin": [
+       8,
+       8,
+       8
+      ]
+     }
+    }
+   ],
+   "bbmodel": "/home/zyla/git/fras-styles/art/styles/tools/../brass/bbmodel/part_water_wheel.bbmodel",
+   "model": "/home/zyla/git/fras-styles/art/styles/tools/../brass/models/part/water_wheel.json"
+  },
+  {
+   "out": "part/handwheel",
+   "parent": null,
+   "particle": "brass",
+   "textures": {
+    "brass": {
+     "res": "fras:block/brass/brass",
+     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/brass.png"
+    },
+    "brass_rivets": {
+     "res": "fras:block/brass/brass_rivets",
+     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/brass_rivets.png"
+    },
+    "steel": {
+     "res": "fras:block/brass/steel",
+     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/steel.png"
+    }
+   },
+   "elements": [
+    {
+     "name": "stem",
+     "from": [
+      7,
+      11,
+      7
+     ],
+     "to": [
+      9,
+      14,
+      9
+     ],
+     "faces": {
+      "north": "steel",
+      "south": "steel",
+      "east": "steel",
+      "west": "steel",
+      "up": "steel",
+      "down": "steel"
+     }
+    },
+    {
+     "name": "spoke_x",
+     "from": [
+      3,
+      13.5,
+      7.5
+     ],
+     "to": [
+      13,
+      14.5,
+      8.5
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     }
+    },
+    {
+     "name": "spoke_z",
+     "from": [
+      7.5,
+      13.55,
+      3
+     ],
+     "to": [
+      8.5,
+      14.45,
+      13
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     }
+    },
+    {
+     "name": "cap",
+     "from": [
+      7,
+      14.5,
+      7
+     ],
+     "to": [
+      9,
+      15.25,
+      9
+     ],
+     "faces": {
+      "north": "brass_rivets",
+      "south": "brass_rivets",
+      "east": "brass_rivets",
+      "west": "brass_rivets",
+      "up": "brass_rivets"
+     }
+    },
+    {
+     "name": "rim_0",
+     "from": [
+      12.5,
+      13.25,
+      5.414718625761429
+     ],
+     "to": [
+      14.0,
+      14.75,
+      10.585281374238571
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     }
+    },
+    {
+     "name": "rim_1",
+     "from": [
+      10.962310601229374,
+      13.25,
+      9.127029226990803
+     ],
+     "to": [
+      12.462310601229374,
+      14.75,
+      14.297591975467945
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     },
+     "rotation": {
+      "axis": "y",
+      "angle": -45,
+      "origin": [
+       11.712310601229374,
+       14.0,
+       11.712310601229374
+      ]
+     }
+    },
+    {
+     "name": "rim_2",
+     "from": [
+      5.414718625761429,
+      13.25,
+      12.5
+     ],
+     "to": [
+      10.585281374238571,
+      14.75,
+      14.0
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     }
+    },
+    {
+     "name": "rim_3",
+     "from": [
+      3.5376893987706257,
+      13.25,
+      9.127029226990803
+     ],
+     "to": [
+      5.037689398770626,
+      14.75,
+      14.297591975467945
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     },
+     "rotation": {
+      "axis": "y",
+      "angle": 45,
+      "origin": [
+       4.287689398770626,
+       14.0,
+       11.712310601229374
+      ]
+     }
+    },
+    {
+     "name": "rim_4",
+     "from": [
+      2.0,
+      13.25,
+      5.414718625761429
+     ],
+     "to": [
+      3.5,
+      14.75,
+      10.585281374238571
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     }
+    },
+    {
+     "name": "rim_5",
+     "from": [
+      3.537689398770625,
+      13.25,
+      1.7024080245320552
+     ],
+     "to": [
+      5.037689398770625,
+      14.75,
+      6.872970773009197
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     },
+     "rotation": {
+      "axis": "y",
+      "angle": -45,
+      "origin": [
+       4.287689398770625,
+       14.0,
+       4.287689398770626
+      ]
+     }
+    },
+    {
+     "name": "rim_6",
+     "from": [
+      5.414718625761429,
+      13.25,
+      2.0
+     ],
+     "to": [
+      10.58528137423857,
+      14.75,
+      3.5
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     }
+    },
+    {
+     "name": "rim_7",
+     "from": [
+      10.962310601229373,
+      13.25,
+      1.7024080245320543
+     ],
+     "to": [
+      12.462310601229373,
+      14.75,
+      6.872970773009195
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     },
+     "rotation": {
+      "axis": "y",
+      "angle": 45,
+      "origin": [
+       11.712310601229373,
+       14.0,
+       4.287689398770625
+      ]
+     }
+    }
+   ],
+   "bbmodel": "/home/zyla/git/fras-styles/art/styles/tools/../brass/bbmodel/part_handwheel.bbmodel",
+   "model": "/home/zyla/git/fras-styles/art/styles/tools/../brass/models/part/handwheel.json"
+  },
+  {
+   "out": "part/flyballs_0",
+   "parent": null,
+   "particle": "brass",
+   "textures": {
+    "brass": {
+     "res": "fras:block/brass/brass",
+     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/brass.png"
+    },
+    "iron_dark": {
+     "res": "fras:block/brass/iron_dark",
+     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/iron_dark.png"
+    },
+    "steel": {
+     "res": "fras:block/brass/steel",
+     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/steel.png"
+    }
+   },
+   "elements": [
+    {
+     "name": "spindle",
+     "from": [
+      7,
+      11,
+      7
+     ],
+     "to": [
+      9,
+      16,
+      9
+     ],
+     "faces": {
+      "north": "steel",
+      "south": "steel",
+      "east": "steel",
+      "west": "steel",
+      "up": "steel",
+      "down": "steel"
+     }
+    },
+    {
+     "name": "arm_-1",
+     "from": [
+      5.25,
+      13,
+      7.75
+     ],
+     "to": [
+      8,
+      13.5,
+      8.25
+     ],
+     "faces": {
+      "north": "iron_dark",
+      "south": "iron_dark",
+      "east": "iron_dark",
+      "west": "iron_dark",
+      "up": "iron_dark",
+      "down": "iron_dark"
+     }
+    },
+    {
+     "name": "ball_-1",
+     "from": [
+      4.0,
+      12,
+      6.75
+     ],
+     "to": [
+      6.5,
+      14.5,
+      9.25
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     }
+    },
+    {
+     "name": "arm_1",
+     "from": [
+      8,
+      13,
+      7.75
+     ],
+     "to": [
+      10.75,
+      13.5,
+      8.25
+     ],
+     "faces": {
+      "north": "iron_dark",
+      "south": "iron_dark",
+      "east": "iron_dark",
+      "west": "iron_dark",
+      "up": "iron_dark",
+      "down": "iron_dark"
+     }
+    },
+    {
+     "name": "ball_1",
+     "from": [
+      9.5,
+      12,
+      6.75
+     ],
+     "to": [
+      12.0,
+      14.5,
+      9.25
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     }
+    }
+   ],
+   "bbmodel": "/home/zyla/git/fras-styles/art/styles/tools/../brass/bbmodel/part_flyballs_0.bbmodel",
+   "model": "/home/zyla/git/fras-styles/art/styles/tools/../brass/models/part/flyballs_0.json"
+  },
+  {
+   "out": "part/flyballs_1",
+   "parent": null,
+   "particle": "brass",
+   "textures": {
+    "brass": {
+     "res": "fras:block/brass/brass",
+     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/brass.png"
+    },
+    "iron_dark": {
+     "res": "fras:block/brass/iron_dark",
+     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/iron_dark.png"
+    },
+    "steel": {
+     "res": "fras:block/brass/steel",
+     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/steel.png"
+    }
+   },
+   "elements": [
+    {
+     "name": "spindle",
+     "from": [
+      7,
+      11,
+      7
+     ],
+     "to": [
+      9,
+      16,
+      9
+     ],
+     "faces": {
+      "north": "steel",
+      "south": "steel",
+      "east": "steel",
+      "west": "steel",
+      "up": "steel",
+      "down": "steel"
+     }
+    },
+    {
+     "name": "arm_-1",
+     "from": [
+      4.75,
+      13,
+      7.75
+     ],
+     "to": [
+      8,
+      13.5,
+      8.25
+     ],
+     "faces": {
+      "north": "iron_dark",
+      "south": "iron_dark",
+      "east": "iron_dark",
+      "west": "iron_dark",
+      "up": "iron_dark",
+      "down": "iron_dark"
+     }
+    },
+    {
+     "name": "ball_-1",
+     "from": [
+      3.5,
+      12,
+      6.75
+     ],
+     "to": [
+      6.0,
+      14.5,
+      9.25
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     }
+    },
+    {
+     "name": "arm_1",
+     "from": [
+      8,
+      13,
+      7.75
+     ],
+     "to": [
+      11.25,
+      13.5,
+      8.25
+     ],
+     "faces": {
+      "north": "iron_dark",
+      "south": "iron_dark",
+      "east": "iron_dark",
+      "west": "iron_dark",
+      "up": "iron_dark",
+      "down": "iron_dark"
+     }
+    },
+    {
+     "name": "ball_1",
+     "from": [
+      10.0,
+      12,
+      6.75
+     ],
+     "to": [
+      12.5,
+      14.5,
+      9.25
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     }
+    }
+   ],
+   "bbmodel": "/home/zyla/git/fras-styles/art/styles/tools/../brass/bbmodel/part_flyballs_1.bbmodel",
+   "model": "/home/zyla/git/fras-styles/art/styles/tools/../brass/models/part/flyballs_1.json"
+  },
+  {
+   "out": "part/flyballs_2",
+   "parent": null,
+   "particle": "brass",
+   "textures": {
+    "brass": {
+     "res": "fras:block/brass/brass",
+     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/brass.png"
+    },
+    "iron_dark": {
+     "res": "fras:block/brass/iron_dark",
+     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/iron_dark.png"
+    },
+    "steel": {
+     "res": "fras:block/brass/steel",
+     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/steel.png"
+    }
+   },
+   "elements": [
+    {
+     "name": "spindle",
+     "from": [
+      7,
+      11,
+      7
+     ],
+     "to": [
+      9,
+      16,
+      9
+     ],
+     "faces": {
+      "north": "steel",
+      "south": "steel",
+      "east": "steel",
+      "west": "steel",
+      "up": "steel",
+      "down": "steel"
+     }
+    },
+    {
+     "name": "arm_-1",
+     "from": [
+      4.25,
+      13,
+      7.75
+     ],
+     "to": [
+      8,
+      13.5,
+      8.25
+     ],
+     "faces": {
+      "north": "iron_dark",
+      "south": "iron_dark",
+      "east": "iron_dark",
+      "west": "iron_dark",
+      "up": "iron_dark",
+      "down": "iron_dark"
+     }
+    },
+    {
+     "name": "ball_-1",
+     "from": [
+      3.0,
+      12,
+      6.75
+     ],
+     "to": [
+      5.5,
+      14.5,
+      9.25
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     }
+    },
+    {
+     "name": "arm_1",
+     "from": [
+      8,
+      13,
+      7.75
+     ],
+     "to": [
+      11.75,
+      13.5,
+      8.25
+     ],
+     "faces": {
+      "north": "iron_dark",
+      "south": "iron_dark",
+      "east": "iron_dark",
+      "west": "iron_dark",
+      "up": "iron_dark",
+      "down": "iron_dark"
+     }
+    },
+    {
+     "name": "ball_1",
+     "from": [
+      10.5,
+      12,
+      6.75
+     ],
+     "to": [
+      13.0,
+      14.5,
+      9.25
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     }
+    }
+   ],
+   "bbmodel": "/home/zyla/git/fras-styles/art/styles/tools/../brass/bbmodel/part_flyballs_2.bbmodel",
+   "model": "/home/zyla/git/fras-styles/art/styles/tools/../brass/models/part/flyballs_2.json"
+  },
+  {
+   "out": "part/flyballs_3",
+   "parent": null,
+   "particle": "brass",
+   "textures": {
+    "brass": {
+     "res": "fras:block/brass/brass",
+     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/brass.png"
+    },
+    "iron_dark": {
+     "res": "fras:block/brass/iron_dark",
+     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/iron_dark.png"
+    },
+    "steel": {
+     "res": "fras:block/brass/steel",
+     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/steel.png"
+    }
+   },
+   "elements": [
+    {
+     "name": "spindle",
+     "from": [
+      7,
+      11,
+      7
+     ],
+     "to": [
+      9,
+      16,
+      9
+     ],
+     "faces": {
+      "north": "steel",
+      "south": "steel",
+      "east": "steel",
+      "west": "steel",
+      "up": "steel",
+      "down": "steel"
+     }
+    },
+    {
+     "name": "arm_-1",
+     "from": [
+      3.75,
+      13,
+      7.75
+     ],
+     "to": [
+      8,
+      13.5,
+      8.25
+     ],
+     "faces": {
+      "north": "iron_dark",
+      "south": "iron_dark",
+      "east": "iron_dark",
+      "west": "iron_dark",
+      "up": "iron_dark",
+      "down": "iron_dark"
+     }
+    },
+    {
+     "name": "ball_-1",
+     "from": [
+      2.5,
+      12,
+      6.75
+     ],
+     "to": [
+      5.0,
+      14.5,
+      9.25
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     }
+    },
+    {
+     "name": "arm_1",
+     "from": [
+      8,
+      13,
+      7.75
+     ],
+     "to": [
+      12.25,
+      13.5,
+      8.25
+     ],
+     "faces": {
+      "north": "iron_dark",
+      "south": "iron_dark",
+      "east": "iron_dark",
+      "west": "iron_dark",
+      "up": "iron_dark",
+      "down": "iron_dark"
+     }
+    },
+    {
+     "name": "ball_1",
+     "from": [
+      11.0,
+      12,
+      6.75
+     ],
+     "to": [
+      13.5,
+      14.5,
+      9.25
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     }
+    }
+   ],
+   "bbmodel": "/home/zyla/git/fras-styles/art/styles/tools/../brass/bbmodel/part_flyballs_3.bbmodel",
+   "model": "/home/zyla/git/fras-styles/art/styles/tools/../brass/models/part/flyballs_3.json"
+  },
+  {
+   "out": "part/flyballs_4",
+   "parent": null,
+   "particle": "brass",
+   "textures": {
+    "brass": {
+     "res": "fras:block/brass/brass",
+     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/brass.png"
+    },
+    "iron_dark": {
+     "res": "fras:block/brass/iron_dark",
+     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/iron_dark.png"
+    },
+    "steel": {
+     "res": "fras:block/brass/steel",
+     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/steel.png"
+    }
+   },
+   "elements": [
+    {
+     "name": "spindle",
+     "from": [
+      7,
+      11,
+      7
+     ],
+     "to": [
+      9,
+      16,
+      9
+     ],
+     "faces": {
+      "north": "steel",
+      "south": "steel",
+      "east": "steel",
+      "west": "steel",
+      "up": "steel",
+      "down": "steel"
+     }
+    },
+    {
+     "name": "arm_-1",
+     "from": [
+      3.25,
+      13,
+      7.75
+     ],
+     "to": [
+      8,
+      13.5,
+      8.25
+     ],
+     "faces": {
+      "north": "iron_dark",
+      "south": "iron_dark",
+      "east": "iron_dark",
+      "west": "iron_dark",
+      "up": "iron_dark",
+      "down": "iron_dark"
+     }
+    },
+    {
+     "name": "ball_-1",
+     "from": [
+      2.0,
+      12,
+      6.75
+     ],
+     "to": [
+      4.5,
+      14.5,
+      9.25
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     }
+    },
+    {
+     "name": "arm_1",
+     "from": [
+      8,
+      13,
+      7.75
+     ],
+     "to": [
+      12.75,
+      13.5,
+      8.25
+     ],
+     "faces": {
+      "north": "iron_dark",
+      "south": "iron_dark",
+      "east": "iron_dark",
+      "west": "iron_dark",
+      "up": "iron_dark",
+      "down": "iron_dark"
+     }
+    },
+    {
+     "name": "ball_1",
+     "from": [
+      11.5,
+      12,
+      6.75
+     ],
+     "to": [
+      14.0,
+      14.5,
+      9.25
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     }
+    }
+   ],
+   "bbmodel": "/home/zyla/git/fras-styles/art/styles/tools/../brass/bbmodel/part_flyballs_4.bbmodel",
+   "model": "/home/zyla/git/fras-styles/art/styles/tools/../brass/models/part/flyballs_4.json"
+  },
+  {
+   "out": "part/flyballs_5",
+   "parent": null,
+   "particle": "brass",
+   "textures": {
+    "brass": {
+     "res": "fras:block/brass/brass",
+     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/brass.png"
+    },
+    "iron_dark": {
+     "res": "fras:block/brass/iron_dark",
+     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/iron_dark.png"
+    },
+    "steel": {
+     "res": "fras:block/brass/steel",
+     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/steel.png"
+    }
+   },
+   "elements": [
+    {
+     "name": "spindle",
+     "from": [
+      7,
+      11,
+      7
+     ],
+     "to": [
+      9,
+      16,
+      9
+     ],
+     "faces": {
+      "north": "steel",
+      "south": "steel",
+      "east": "steel",
+      "west": "steel",
+      "up": "steel",
+      "down": "steel"
+     }
+    },
+    {
+     "name": "arm_-1",
+     "from": [
+      2.75,
+      13,
+      7.75
+     ],
+     "to": [
+      8,
+      13.5,
+      8.25
+     ],
+     "faces": {
+      "north": "iron_dark",
+      "south": "iron_dark",
+      "east": "iron_dark",
+      "west": "iron_dark",
+      "up": "iron_dark",
+      "down": "iron_dark"
+     }
+    },
+    {
+     "name": "ball_-1",
+     "from": [
+      1.5,
+      12,
+      6.75
+     ],
+     "to": [
+      4.0,
+      14.5,
+      9.25
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     }
+    },
+    {
+     "name": "arm_1",
+     "from": [
+      8,
+      13,
+      7.75
+     ],
+     "to": [
+      13.25,
+      13.5,
+      8.25
+     ],
+     "faces": {
+      "north": "iron_dark",
+      "south": "iron_dark",
+      "east": "iron_dark",
+      "west": "iron_dark",
+      "up": "iron_dark",
+      "down": "iron_dark"
+     }
+    },
+    {
+     "name": "ball_1",
+     "from": [
+      12.0,
+      12,
+      6.75
+     ],
+     "to": [
+      14.5,
+      14.5,
+      9.25
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     }
+    }
+   ],
+   "bbmodel": "/home/zyla/git/fras-styles/art/styles/tools/../brass/bbmodel/part_flyballs_5.bbmodel",
+   "model": "/home/zyla/git/fras-styles/art/styles/tools/../brass/models/part/flyballs_5.json"
+  },
+  {
+   "out": "part/flyballs_6",
+   "parent": null,
+   "particle": "brass",
+   "textures": {
+    "brass": {
+     "res": "fras:block/brass/brass",
+     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/brass.png"
+    },
+    "iron_dark": {
+     "res": "fras:block/brass/iron_dark",
+     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/iron_dark.png"
+    },
+    "steel": {
+     "res": "fras:block/brass/steel",
+     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/steel.png"
+    }
+   },
+   "elements": [
+    {
+     "name": "spindle",
+     "from": [
+      7,
+      11,
+      7
+     ],
+     "to": [
+      9,
+      16,
+      9
+     ],
+     "faces": {
+      "north": "steel",
+      "south": "steel",
+      "east": "steel",
+      "west": "steel",
+      "up": "steel",
+      "down": "steel"
+     }
+    },
+    {
+     "name": "arm_-1",
+     "from": [
+      2.25,
+      13,
+      7.75
+     ],
+     "to": [
+      8,
+      13.5,
+      8.25
+     ],
+     "faces": {
+      "north": "iron_dark",
+      "south": "iron_dark",
+      "east": "iron_dark",
+      "west": "iron_dark",
+      "up": "iron_dark",
+      "down": "iron_dark"
+     }
+    },
+    {
+     "name": "ball_-1",
+     "from": [
+      1.0,
+      12,
+      6.75
+     ],
+     "to": [
+      3.5,
+      14.5,
+      9.25
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     }
+    },
+    {
+     "name": "arm_1",
+     "from": [
+      8,
+      13,
+      7.75
+     ],
+     "to": [
+      13.75,
+      13.5,
+      8.25
+     ],
+     "faces": {
+      "north": "iron_dark",
+      "south": "iron_dark",
+      "east": "iron_dark",
+      "west": "iron_dark",
+      "up": "iron_dark",
+      "down": "iron_dark"
+     }
+    },
+    {
+     "name": "ball_1",
+     "from": [
+      12.5,
+      12,
+      6.75
+     ],
+     "to": [
+      15.0,
+      14.5,
+      9.25
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     }
+    }
+   ],
+   "bbmodel": "/home/zyla/git/fras-styles/art/styles/tools/../brass/bbmodel/part_flyballs_6.bbmodel",
+   "model": "/home/zyla/git/fras-styles/art/styles/tools/../brass/models/part/flyballs_6.json"
+  },
+  {
+   "out": "part/flyballs_7",
+   "parent": null,
+   "particle": "brass",
+   "textures": {
+    "brass": {
+     "res": "fras:block/brass/brass",
+     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/brass.png"
+    },
+    "iron_dark": {
+     "res": "fras:block/brass/iron_dark",
+     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/iron_dark.png"
+    },
+    "steel": {
+     "res": "fras:block/brass/steel",
+     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/steel.png"
+    }
+   },
+   "elements": [
+    {
+     "name": "spindle",
+     "from": [
+      7,
+      11,
+      7
+     ],
+     "to": [
+      9,
+      16,
+      9
+     ],
+     "faces": {
+      "north": "steel",
+      "south": "steel",
+      "east": "steel",
+      "west": "steel",
+      "up": "steel",
+      "down": "steel"
+     }
+    },
+    {
+     "name": "arm_-1",
+     "from": [
+      1.75,
+      13,
+      7.75
+     ],
+     "to": [
+      8,
+      13.5,
+      8.25
+     ],
+     "faces": {
+      "north": "iron_dark",
+      "south": "iron_dark",
+      "east": "iron_dark",
+      "west": "iron_dark",
+      "up": "iron_dark",
+      "down": "iron_dark"
+     }
+    },
+    {
+     "name": "ball_-1",
+     "from": [
+      0.5,
+      12,
+      6.75
+     ],
+     "to": [
+      3.0,
+      14.5,
+      9.25
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     }
+    },
+    {
+     "name": "arm_1",
+     "from": [
+      8,
+      13,
+      7.75
+     ],
+     "to": [
+      14.25,
+      13.5,
+      8.25
+     ],
+     "faces": {
+      "north": "iron_dark",
+      "south": "iron_dark",
+      "east": "iron_dark",
+      "west": "iron_dark",
+      "up": "iron_dark",
+      "down": "iron_dark"
+     }
+    },
+    {
+     "name": "ball_1",
+     "from": [
+      13.0,
+      12,
+      6.75
+     ],
+     "to": [
+      15.5,
+      14.5,
+      9.25
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     }
+    }
+   ],
+   "bbmodel": "/home/zyla/git/fras-styles/art/styles/tools/../brass/bbmodel/part_flyballs_7.bbmodel",
+   "model": "/home/zyla/git/fras-styles/art/styles/tools/../brass/models/part/flyballs_7.json"
+  },
+  {
+   "out": "part/grinder_gear",
+   "parent": null,
+   "particle": "brass",
+   "textures": {
+    "brass": {
+     "res": "fras:block/brass/brass",
+     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/brass.png"
+    },
+    "iron_dark": {
+     "res": "fras:block/brass/iron_dark",
+     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/iron_dark.png"
+    }
+   },
+   "elements": [
+    {
+     "name": "disc",
+     "from": [
+      3,
+      16,
+      3
+     ],
+     "to": [
+      13,
+      16.5,
+      13
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     }
+    },
+    {
+     "name": "disc_45",
+     "from": [
+      3.5,
+      16.05,
+      3.5
+     ],
+     "to": [
+      12.5,
+      16.45,
+      12.5
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     },
+     "rotation": {
+      "axis": "y",
+      "angle": 45,
+      "origin": [
+       8,
+       16.25,
+       8
+      ]
+     }
+    },
+    {
+     "name": "boss",
+     "from": [
+      6,
+      16.5,
+      6
+     ],
+     "to": [
+      10,
+      17,
+      10
+     ],
+     "faces": {
+      "north": "iron_dark",
+      "south": "iron_dark",
+      "east": "iron_dark",
+      "west": "iron_dark",
+      "up": "iron_dark"
+     }
+    }
+   ],
+   "bbmodel": "/home/zyla/git/fras-styles/art/styles/tools/../brass/bbmodel/part_grinder_gear.bbmodel",
+   "model": "/home/zyla/git/fras-styles/art/styles/tools/../brass/models/part/grinder_gear.json"
+  },
+  {
    "out": "furnace_damper_0",
    "parent": "minecraft:block/block",
    "particle": "band",

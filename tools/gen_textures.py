@@ -105,7 +105,7 @@ PLATE = [
     "...##########...",
 ]
 
-DARK = (40, 40, 44, 255)
+DARK = (43, 37, 35, 255)  # Brass and Rivets: blackened outlines
 METALS = {
     "iron": ((236, 236, 236, 255), (190, 190, 196, 255), (120, 120, 128, 255)),
     "copper": ((240, 160, 120, 255), (200, 110, 70, 255), (130, 70, 45, 255)),
@@ -399,8 +399,8 @@ def main():
     png(os.path.join(OUT, "rust_flakes.png"), draw(FLAKES, {"r": r, "d": d, "o": o}))
     png(os.path.join(OUT, "red_oxide_pigment.png"), draw(PIGMENT, {"r": (160, 55, 35, 255), "l": (200, 85, 60, 255), "d": (110, 35, 25, 255)}))
     png(os.path.join(OUT, "red_oxide_paint.png"), draw(PAINT, {"#": DARK, "h": (120, 85, 50, 255), "w": (176, 176, 184, 255), "r": (150, 45, 32, 255), "l": (200, 85, 60, 255), "d": (100, 30, 22, 255)}))
-    png(os.path.join(OUT, "wrench.png"), draw(WRENCH, {"#": DARK, "w": (176, 176, 184, 255)}))
-    png(os.path.join(OUT, "hand_hammer.png"), draw(HAMMER, {"#": DARK, "w": (170, 170, 178, 255), "b": (120, 85, 50, 255)}))
+    png(os.path.join(OUT, "wrench.png"), draw(WRENCH, {"#": DARK, "w": (214, 166, 70, 255)}))
+    png(os.path.join(OUT, "hand_hammer.png"), draw(HAMMER, {"#": DARK, "w": (92, 96, 108, 255), "b": (132, 66, 42, 255)}))
     png(os.path.join(OUT, "leather_belt.png"), draw(BELT, {"#": (60, 35, 20, 255), "l": (150, 90, 50, 255), "d": (110, 65, 35, 255)}))
     for metal, (h, m, d) in METALS.items():
         png(os.path.join(OUT, f"crushed_{metal}.png"), draw(CRUSHED, {"h": h, "m": m, "#": d}))
