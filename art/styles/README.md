@@ -243,6 +243,37 @@ rollers, the belts and their rollers, the diverter's flap and the machines' movi
 `belt_draw.rs` (washer paddles, trip hammer, lathe, saw blade, trommel drum), and the pulley discs (kept
 as exact polygons for the belts). The shafts', pulleys' and crank's item icons keep their generated shapes.
 
+## Second pass: water wheel, flywheel, pulleys, heat exchanger
+
+- **Water wheel**, redesigned as a mill wheel: two wooden rims shod with iron tyres, sixteen paddle boards
+  between them reaching the old 3-block span, eight oak arms a side into a cast iron hub with brass flanges.
+- **Flywheel**, redesigned as a mill engine's: a heavy cast rim (16 segments) with a turned inner lip and
+  polished brass beads on both edges, eight tapered spokes, an octagonal bossed hub with brass rings, and
+  the crank pin (with a brass cap) and web exactly where the cylinder's rod meets them. Nothing stands in
+  the rod's sweep. It still rusts with the block.
+- Both are built from boxes placed on the four axis spokes and turned about the wheel's centre in 22.5°
+  steps (`around` in `brass_more.py`), so every segment keeps its true shape and the wheel spins without
+  wobble; neighbouring segments are staggered a hair so overlaps never z-fight.
+- **Pulleys**: the faces are drawn as one triangle per side, the side's edge across the sprite, so the
+  boards run in straight rings parallel to each side instead of the skewed kites they were; wooden, iron
+  and large pulleys alike. The rim was already straight.
+- **Heat exchanger direction**: the blockstate already carries it. `facing` is the outlet, the opposite
+  face the inlet (`build.rs`: `ExOut` on `dir`, `ExIn` on its opposite; cooling spec 5.1). The model,
+  outlet up and turned by `facing` like before, now shows it: a red band and a broad bolted brass flange
+  with a red ring at the hot inlet, a blue band and a plain copper stub at the cooled outlet, and an arrow
+  plate on each side pointing from inlet to outlet. Rust and paint still take the iron bands; the damaged
+  model cracks the shell and keeps the markings.
+
+| | |
+|---|---|
+| Water wheel (Blockbench) | ![](screenshots/brass_v2_water_wheel_bb_front.png) ![](screenshots/brass_v2_water_wheel_bb_three_quarter.png) |
+| Water wheel turning in water, two frames | ![](screenshots/brass_v2_water_wheel_1.png) ![](screenshots/brass_v2_water_wheel_2.png) |
+| Flywheel (Blockbench) | ![](screenshots/brass_v2_flywheel_bb_front.png) ![](screenshots/brass_v2_flywheel_bb_three_quarter.png) |
+| Flywheels on the running boiler house, two frames | ![](screenshots/brass_v2_flywheel_1.png) ![](screenshots/brass_v2_flywheel_2.png) |
+| Pulleys with a belt; large pulleys | ![](screenshots/brass_v2_pulleys_belt.png) ![](screenshots/brass_v2_pulleys_large_and_exchangers.png) |
+| Heat exchanger (Blockbench) | ![](screenshots/brass_v2_heat_exchanger_bb.png) |
+| Heat exchangers on hot water, facing east and up | ![](screenshots/brass_v2_heat_exchanger_east.png) ![](screenshots/brass_v2_heat_exchanger_up.png) |
+
 ## What adopting a style would mean
 
 - Block models move from `tools/gen_content.py`'s generated JSON to the style's models (or the script
