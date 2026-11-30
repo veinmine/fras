@@ -91,6 +91,10 @@ pub struct Steam {
     pub fuel_look: HashMap<Pos, super::boiler_house::FuelLook>,
     /// Ticks each smoking firebox has smoked, by holder (the cloud grows).
     pub smoke: HashMap<Pos, u32>,
+    // ---- 0.6 (waterworks spec 2.6) ----
+    /// Bubble columns over venting waterlogged vents facing up: the vent,
+    /// the blocks of water above it and the column's strength.
+    pub columns: Vec<(Pos, i32, f64)>,
 }
 
 // ---- Explosion mode (spec 2, 7.5) -------------------------------------------------
@@ -288,15 +292,18 @@ pub fn pump_sources(host: &dyn Host, level: LevelRef, pos: Pos) -> u32 {
         .as_deref()
         .and_then(Dir::from_name)
         .unwrap_or(Dir::North);
-    Dir::ALL
+    let water = |q: Pos| {
+        level
+            .fluid_state(host, q.to_array())
+            .is_some_and(|f| f.source && f.amount > 0 && f.fluid.id(host).ends_with("water"))
+    };
+    let around = Dir::ALL
         .into_iter()
         .filter(|d| d.axis() != socket.axis())
-        .filter(|d| {
-            level
-                .fluid_state(host, pos.offset(*d).to_array())
-                .is_some_and(|f| f.source && f.amount > 0 && f.fluid.id(host).ends_with("water"))
-        })
-        .count() as u32
+        .filter(|d| water(pos.offset(*d)))
+        .count() as u32;
+    // A waterlogged pump holds a source itself.
+    crate::sim::fluid::pump::sources(around, water(pos))
 }
 
 /// The first solid block in a flywheel's plane, if any (multiblocks spec 4.1).
@@ -365,6 +372,7 @@ pub fn after_rot(host: &mut dyn ServerHost, level: LevelRef, dim: Dim, ticks: u6
         scald(host, level, dim);
     }
     clouds(host, level, dim);
+    bubble_columns(host, level, dim, ticks);
     if !ticks.is_multiple_of(STEP_TICKS) {
         return;
     }
@@ -676,7 +684,7 @@ fn apply_event(host: &mut dyn ServerHost, level: LevelRef, dim: Dim, event: Even
                     for d in Dir::ALL {
                         let r = q.offset(d);
                         let attached = match block_at(&*host, level, r) {
-                            Some(Block::SteamDome) => d == Dir::Up,
+                            Some(Block::SteamDome | Block::IronSteamDome) => d == Dir::Up,
                             Some(Block::PressureGauge | Block::SightGlass) => {
                                 server::property(&*host, level, r, "facing").as_deref()
                                     == Some(d.name())
@@ -777,6 +785,47 @@ fn apply_event(host: &mut dyn ServerHost, level: LevelRef, dim: Dim, event: Even
 
 // ---- Effects and scalding ------------------------------------------------------------
 
+/// Whether a block holds water (waterlogged, or water itself).
+fn water_at(host: &dyn Host, level: LevelRef, pos: Pos) -> bool {
+    level
+        .fluid_state(host, pos.to_array())
+        .is_some_and(|f| f.amount > 0 && f.fluid.id(host).ends_with("water"))
+}
+
+/// Whether a FRAS part is waterlogged.
+fn waterlogged(host: &dyn Host, level: LevelRef, pos: Pos) -> bool {
+    server::property(host, level, pos, "waterlogged").as_deref() == Some("true")
+}
+
+/// Every tick: each bubble column lifts what is in the water above its vent
+/// as soul sand's would (waterworks spec 2.6), and now and then shows its
+/// bubbles rising.
+fn bubble_columns(host: &mut dyn ServerHost, level: LevelRef, dim: Dim, ticks: u64) {
+    let columns = with_level(dim, |l| l.steam.columns.clone());
+    for (pos, h, strength) in columns {
+        // Not in the top block of water: what reaches it floats up on its
+        // own way, so a swimming player doesn't bob at the surface.
+        let base = pos.offset(Dir::Up);
+        let min = [base.x as f64, base.y as f64, base.z as f64];
+        let max = [min[0] + 1.0, min[1] + (h - 1).max(1) as f64, min[2] + 1.0];
+        if let Some(entities) = level.entities_in(&*host, min, max) {
+            for e in entities {
+                let vy = e.velocity(&*host).map_or(0.0, |v| v[1]);
+                let dy = crate::sim::bubbles::push(vy, strength);
+                if dy > 0.0 {
+                    let _ = e.push(host, [0.0, dy, 0.0]);
+                }
+            }
+        }
+        if ticks.is_multiple_of(5) {
+            for dy in 0..h {
+                let c = center(base.offset_by(Dir::Up, dy));
+                particles(host, level, |k| k.bubble_up, c, 0.25, 2, 0.0);
+            }
+        }
+    }
+}
+
 /// The outlet of a vent: the face opposite its pipe face.
 fn outlet(host: &dyn Host, level: LevelRef, pos: Pos) -> Dir {
     server::property(host, level, pos, "facing")
@@ -789,11 +838,46 @@ fn outlet(host: &dyn Host, level: LevelRef, pos: Pos) -> Dir {
 /// Steam from open vents, burst parts and running cylinders.
 fn vent_effects(host: &mut dyn ServerHost, level: LevelRef, dim: Dim) {
     let (vents, exhausts) = with_level(dim, |l| (l.steam.works.vents(), l.steam.works.exhausts()));
+    let mut columns = Vec::new();
     for (pos, v) in vents {
         let is_vent = matches!(
             block_at(&*host, level, pos),
             Some(Block::SteamRelease | Block::EmergencyValve)
         );
+        // Underwater a vent bubbles instead of puffing, and facing up it
+        // makes a bubble column (waterworks spec 2.6).
+        if is_vent && v.rate > 1.0 && waterlogged(&*host, level, pos) {
+            let out = outlet(&*host, level, pos);
+            let at = center(pos.offset(out));
+            particles(
+                host,
+                level,
+                |k| k.bubble,
+                at,
+                0.2,
+                (v.rate / 10.0).ceil() as i32,
+                0.05,
+            );
+            if random() < 0.2 {
+                sound_at(
+                    host,
+                    level,
+                    at,
+                    "minecraft:block.bubble_column.upwards_ambient",
+                    0.5,
+                    1.0,
+                );
+            }
+            if out == Dir::Up {
+                let h = crate::sim::bubbles::height(|dy| {
+                    water_at(&*host, level, pos.offset_by(Dir::Up, dy))
+                });
+                if h > 0 {
+                    columns.push((pos, h, crate::sim::bubbles::strength(v.rate)));
+                }
+            }
+            continue;
+        }
         if v.rate > 1.0 {
             let (at, spread) = if is_vent {
                 let d = outlet(&*host, level, pos).step();
@@ -826,6 +910,7 @@ fn vent_effects(host: &mut dyn ServerHost, level: LevelRef, dim: Dim) {
             );
         }
     }
+    with_level(dim, |l| l.steam.columns = columns);
     for c in exhausts {
         if random() < 0.5 {
             let at = center(c.offset(Dir::Up));
@@ -893,9 +978,16 @@ fn vent_effects(host: &mut dyn ServerHost, level: LevelRef, dim: Dim) {
             .unwrap_or(Dir::North);
         let out = center(pos.offset(facing.opposite()));
         let n = (flow / 20.0).ceil() as i32;
-        particles(host, level, |k| k.drip, out, 0.2, n, 0.0);
-        if content == crate::sim::fluid::Content::HotWater {
-            puff_particles(host, level, out, 0.2, 1, 0.03);
+        if waterlogged(&*host, level, pos) {
+            // An underwater outfall: bubbles, not drips or steam.
+            if content == crate::sim::fluid::Content::HotWater {
+                particles(host, level, |k| k.bubble, out, 0.2, n, 0.05);
+            }
+        } else {
+            particles(host, level, |k| k.drip, out, 0.2, n, 0.0);
+            if content == crate::sim::fluid::Content::HotWater {
+                puff_particles(host, level, out, 0.2, 1, 0.03);
+            }
         }
         if random() < 0.05 {
             sound_at(host, level, out, "minecraft:block.water.ambient", 0.3, 1.2);
@@ -1064,6 +1156,9 @@ fn scald_areas(host: &mut dyn ServerHost, level: LevelRef, dim: Dim) {
             continue;
         }
         match block_at(&*host, level, pos) {
+            // Underwater vents don't scald (waterworks spec 2.6).
+            Some(Block::SteamRelease | Block::EmergencyValve)
+                if waterlogged(&*host, level, pos) => {}
             Some(Block::SteamRelease | Block::EmergencyValve) => {
                 // Two blocks out of the outlet face.
                 let d = outlet(&*host, level, pos);

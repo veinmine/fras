@@ -508,14 +508,21 @@ pub enum ExBlock {
     OutletFull,
     /// Its outlet's network carries another content.
     OutletCarries(Content),
+    /// A line of more exchangers than a bank takes (waterworks spec 3.1).
+    TooLong(usize),
 }
 
-/// A heat exchanger last step.
+/// A bank of heat exchangers last step (a lone one is a bank of one).
 #[derive(Copy, Clone, Debug, Default, PartialEq)]
 pub struct ExState {
     pub inlet: Option<Content>,
     pub power: f64,
+    /// Its blocks, and how many of them are waterlogged.
+    pub blocks: usize,
+    pub wet_blocks: usize,
+    /// Its copper and iron radiators, and how many of them are waterlogged.
     pub radiators: (usize, usize),
+    pub wet_radiators: usize,
     /// Its intake capacity and what it took, mB/s.
     pub capacity: f64,
     pub took: f64,

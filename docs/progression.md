@@ -7,7 +7,7 @@ that machines make.
 | --- | --- | --- |
 | Entry | Vanilla materials | Crank, water wheel, wooden shafts and gears, pulleys (wooden and iron), grinder, firebox, copper boiler, pipes, valves, gauges, conveyor belt |
 | Hand-hammered | Hand-hammer plates | Steam cylinder, iron pipe, lathe, trip hammer, diverter |
-| Machine parts | Iron rods and gears (lathe), rivets (trip hammer), plates | Gearbox, iron bevel gear, clutch, governor, damper, tachometer, iron boiler, storage tank, heat exchanger, washer, sawmill, trommel, bucket elevator |
+| Machine parts | Iron rods and gears (lathe), rivets (trip hammer), plates | Gearbox, iron bevel gear, clutch, governor, damper, tachometer, iron boiler, storage tank, heat exchanger, iron steam dome, washer, sawmill, trommel, bucket elevator |
 
 ## New parts
 
@@ -33,7 +33,8 @@ Tags: `fras:plates/iron`, `fras:plates/copper`, `fras:rods/iron`, `fras:gears/ir
 | Storage tank ×2 | 4 iron plates, 2 rivets, 2 iron ingots |
 | Heat exchanger | 4 iron plates, 2 rivets, 2 copper pipes |
 | Tachometer | 4 iron nuggets, a glass pane, an iron gear, redstone dust |
-| Steam dome | 5 copper ingots around a copper pipe (`CCC` / `CPC`): the old grid was vanilla's copper helmet |
+| Iron steam dome (0.6) | 4 iron plates, a rivet (`PTP` / `P P`) |
+| Copper steam dome | 5 copper ingots around a copper pipe (`CCC` / `CPC`): the old grid was vanilla's copper helmet |
 | Flywheel | 2 iron blocks replace the top and bottom ingots (`IBI` / `ISI` / `IBI`): the old grid was the large iron pulley's |
 
 The changed recipes keep their ids, so a recipe book that knew the old ones shows the new ones.

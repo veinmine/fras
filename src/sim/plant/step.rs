@@ -359,47 +359,68 @@ impl Works {
     fn prepare_cooling(&mut self) {
         let mut ex: HashMap<Pos, ExState> = HashMap::new();
         for x in self.sorted_kind(Kind::Exchanger) {
-            let spec = self.parts[&x].spec;
+            // One state per bank, kept by its first block (waterworks spec 3).
+            let Some(bank) = self.bank(x).filter(|b| b[0] == x) else {
+                continue;
+            };
+            if bank.len() > exchange::MAX_BANK {
+                ex.insert(
+                    x,
+                    ExState {
+                        blocks: bank.len(),
+                        blocked: Some(ExBlock::TooLong(bank.len())),
+                        ..ExState::default()
+                    },
+                );
+                continue;
+            }
+            let dir = self.parts[&x].spec.dir;
             let (inn, out) = self.ex_nets.get(&x).copied().unwrap_or_default();
             let live = |ni: Option<usize>| {
                 ni.filter(|&i| !self.nets[i].mixed && !self.plant_paused(self.nets[i].plant))
             };
             let inlet = live(inn).and_then(|i| self.nets[i].content);
-            // Radiators on its four side faces.
-            let mut rads = Vec::new();
+            let mut power = 0.0;
             let mut count = (0, 0);
-            for d in Dir::ALL {
-                if d.axis() == spec.dir.axis() {
-                    continue;
-                }
-                let q = x.offset(d);
-                if let Some(r) = self.parts.get(&q)
-                    && let Kind::Radiator { copper } = r.spec.kind
-                    && r.spec.dir == d
-                {
-                    if copper {
-                        rads.push(exchange::Radiator::Copper);
-                        count.0 += 1;
-                    } else if r.spec.leaking() {
-                        rads.push(exchange::Radiator::Leaking);
-                        count.1 += 1;
-                    } else {
-                        rads.push(exchange::Radiator::Iron);
-                        count.1 += 1;
+            let (mut wet_blocks, mut wet_rads) = (0, 0);
+            for &b in &bank {
+                let spec = self.parts[&b].spec;
+                // Radiators on its four side faces, each by its own wet state.
+                let mut rads = Vec::new();
+                for d in Dir::ALL {
+                    if d.axis() == dir.axis() {
+                        continue;
+                    }
+                    if let Some(r) = self.parts.get(&b.offset(d))
+                        && let Kind::Radiator { copper } = r.spec.kind
+                        && r.spec.dir == d
+                    {
+                        let wet = r.spec.wet;
+                        if copper {
+                            rads.push(exchange::Radiator::Copper { wet });
+                            count.0 += 1;
+                        } else if r.spec.leaking() {
+                            rads.push(exchange::Radiator::Leaking);
+                            count.1 += 1;
+                        } else {
+                            rads.push(exchange::Radiator::Iron { wet });
+                            count.1 += 1;
+                        }
+                        wet_rads += usize::from(wet);
                     }
                 }
+                power += exchange::power(spec.wet, &rads);
+                wet_blocks += usize::from(spec.wet);
             }
-            let power = exchange::power(spec.wet, &rads);
             let capacity = inlet.map_or(0.0, |c| exchange::capacity(c, power));
             let wants = inlet.and_then(exchange::converts);
+            let room = exchange::BUFFER * bank.len() as f64;
             let blocked = match (live(out), wants) {
                 (_, None) => None,
                 (None, Some(_)) => Some(ExBlock::NoOutlet),
                 (Some(o), Some(w)) => match self.nets[o].content {
                     Some(c) if c != w => Some(ExBlock::OutletCarries(c)),
-                    _ if self.parts[&x].saved.buffer >= exchange::BUFFER - 1e-6 => {
-                        Some(ExBlock::OutletFull)
-                    }
+                    _ if self.parts[&x].saved.buffer >= room - 1e-6 => Some(ExBlock::OutletFull),
                     _ => None,
                 },
             };
@@ -408,7 +429,10 @@ impl Works {
                 ExState {
                     inlet,
                     power,
+                    blocks: bank.len(),
+                    wet_blocks,
                     radiators: count,
+                    wet_radiators: wet_rads,
                     capacity,
                     took: 0.0,
                     blocked,
@@ -439,31 +463,38 @@ impl Works {
         if e.blocked.is_some() || e.inlet.is_none() {
             return 0.0;
         }
-        let room = (exchange::BUFFER - self.parts[&x].saved.buffer).max(0.0);
+        let room = (exchange::BUFFER * e.blocks as f64 - self.parts[&x].saved.buffer).max(0.0);
         (e.capacity - e.took).max(0.0).min(room / DT)
     }
 
     /// An exchanger took `mb_s` of its inlet: its outlet buffer gets the
     /// converted content (less a leak's drip).
+    /// A leaking (rusted through) block in a bank drips from the bank's intake.
     fn ex_take(&mut self, x: Pos, mb_s: f64) {
-        let leaking = self.parts.get(&x).is_some_and(|p| p.spec.leaking());
+        let leaking: Vec<Pos> = self
+            .bank(x)
+            .unwrap_or_default()
+            .into_iter()
+            .filter(|b| self.parts.get(b).is_some_and(|p| p.spec.leaking()))
+            .collect();
+        let blocks = self.exchangers.get(&x).map_or(1, |e| e.blocks.max(1));
         if let Some(e) = self.exchangers.get_mut(&x) {
             e.took += mb_s;
         }
         let mut mb = mb_s * DT;
-        if leaking {
+        let c = self
+            .exchangers
+            .get(&x)
+            .and_then(|e| e.inlet)
+            .unwrap_or(Content::Water);
+        for b in leaking {
             let lost = (LEAK_RATE * DT).min(mb);
             mb -= lost;
-            let c = self
-                .exchangers
-                .get(&x)
-                .and_then(|e| e.inlet)
-                .unwrap_or(Content::Water);
-            let e = self.leaks.entry(x).or_insert((c, 0.0));
+            let e = self.leaks.entry(b).or_insert((c, 0.0));
             e.1 += lost / DT;
         }
         if let Some(p) = self.parts.get_mut(&x) {
-            p.saved.buffer = (p.saved.buffer + mb).min(exchange::BUFFER);
+            p.saved.buffer = (p.saved.buffer + mb).min(exchange::BUFFER * blocks as f64);
         }
     }
 
@@ -974,7 +1005,8 @@ impl Works {
                 if !sh.works() {
                     continue;
                 }
-                for b in &sh.blocks {
+                // Leaking iron domes too (waterworks spec 5).
+                for b in sh.blocks.iter().chain(&sh.domes) {
                     if self.parts.get(b).is_some_and(|x| x.spec.leaking()) {
                         shell_leaks.push(*b);
                     }

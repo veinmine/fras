@@ -43,7 +43,9 @@ pub fn offers(
                 .unwrap_or(Axis::X);
             (face.axis() == axis).then(net)
         }
-        Block::SteamDome => (face != Dir::Down).then_some(Some(Content::Steam)),
+        Block::SteamDome | Block::IronSteamDome => {
+            (face != Dir::Down).then_some(Some(Content::Steam))
+        }
         // A boiler's feed takes water or hot water: it sets no content
         // (cooling spec 7).
         Block::CopperBoiler | Block::IronBoiler => (face != Dir::Up).then_some(None),

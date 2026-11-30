@@ -237,7 +237,7 @@ impl Works {
             }
         }
         // Domes on working boilers.
-        for d in self.sorted_parts(|s| s.kind == Kind::Dome) {
+        for d in self.sorted_parts(|s| matches!(s.kind, Kind::Dome { .. })) {
             if let Some(&si) = self.shell_of.get(&d.offset(Dir::Down))
                 && self.shells[si].is_boiler()
                 && self.shells[si].works()
@@ -494,11 +494,19 @@ impl Works {
                 Some(Role::Fit(End::Exhaust(pos)))
             }
             Kind::Cylinder => (face == s.dir.opposite()).then_some(Role::Fit(End::Cylinder(pos))),
+            // A bank's inlet is its first block's, its outlet its last
+            // block's, both keyed by the first; inner faces join blocks, and a
+            // bank that is too long has neither (waterworks spec 3.1).
             Kind::Exchanger => {
-                if face == s.dir {
-                    Some(Role::Fit(End::ExOut(pos)))
-                } else if face == s.dir.opposite() {
-                    Some(Role::Fit(End::ExIn(pos)))
+                let bank = self.bank(pos)?;
+                if bank.len() > crate::sim::fluid::exchange::MAX_BANK {
+                    return None;
+                }
+                let head = bank[0];
+                if face == s.dir && bank.last() == Some(&pos) {
+                    Some(Role::Fit(End::ExOut(head)))
+                } else if face == s.dir.opposite() && pos == head {
+                    Some(Role::Fit(End::ExIn(head)))
                 } else {
                     None
                 }
@@ -519,7 +527,7 @@ impl Works {
             Kind::Pump => (face == s.dir.opposite()).then_some(Role::Fit(End::Pump(pos))),
             Kind::Source => s.fluid.map(|c| Role::Fit(End::Source(pos, c))),
             Kind::Void => Some(Role::Fit(End::Void(pos))),
-            Kind::Dome => {
+            Kind::Dome { .. } => {
                 let &si = self.shell_of.get(&pos.offset(Dir::Down))?;
                 let sh = &self.shells[si];
                 (face != Dir::Down && sh.is_boiler() && sh.works())
@@ -542,6 +550,39 @@ impl Works {
             | Kind::Bellows
             | Kind::Radiator { .. } => None,
         }
+    }
+
+    /// The bank of heat exchangers `pos` is in (waterworks spec 3.1): the
+    /// exchangers in a straight line along its pipe axis that face the same
+    /// way, from its inlet end. A lone exchanger is a bank of one. The walk
+    /// stops a little past the longest bank, so a line too long to work still
+    /// reads as too long.
+    pub(crate) fn bank(&self, pos: Pos) -> Option<Vec<Pos>> {
+        let s = self.parts.get(&pos)?.spec;
+        if s.kind != Kind::Exchanger {
+            return None;
+        }
+        let same = |q: Pos| {
+            self.parts
+                .get(&q)
+                .is_some_and(|p| p.spec.kind == Kind::Exchanger && p.spec.dir == s.dir)
+        };
+        let limit = 4 * crate::sim::fluid::exchange::MAX_BANK;
+        let mut head = pos;
+        for _ in 0..limit {
+            let back = head.offset(s.dir.opposite());
+            if !same(back) {
+                break;
+            }
+            head = back;
+        }
+        let mut blocks = vec![head];
+        let mut q = head;
+        while blocks.len() < limit && same(q.offset(s.dir)) {
+            q = q.offset(s.dir);
+            blocks.push(q);
+        }
+        Some(blocks)
     }
 
     /// The faces through which a fitting takes part in pipe networks.
@@ -800,7 +841,7 @@ impl Works {
                     if self
                         .parts
                         .get(&q)
-                        .is_some_and(|p| p.spec.kind == Kind::Dome)
+                        .is_some_and(|p| matches!(p.spec.kind, Kind::Dome { .. }))
                         && self.shell_of.get(&q.offset(Dir::Down)) == Some(si)
                         && (direct || self.neighbour(*at, d).is_some())
                     {
@@ -825,8 +866,13 @@ impl Works {
         let liquid = net.content.is_some_and(Content::is_liquid);
         for (e, ats) in &attach {
             let source_cap = match (*e, net.content) {
+                // The sum of the domes this network reaches (waterworks spec 5).
                 (End::Domes(si), Some(Content::Steam)) => Some(
-                    crate::sim::fluid::DOME * domes.get(&si).map_or(1, |d| d.len().max(1)) as f64,
+                    domes
+                        .get(&si)
+                        .map(|d| d.iter().map(|q| self.parts[q].spec.kind.throughput()).sum())
+                        .filter(|t: &f64| *t > 0.0)
+                        .unwrap_or(crate::sim::fluid::DOME),
                 ),
                 (End::Tank(_), Some(_)) => Some(UNLIMITED),
                 (End::Pump(_), Some(Content::Water)) => Some(crate::sim::fluid::pump::source_cap(
@@ -1063,7 +1109,7 @@ impl Works {
                 Kind::Firebox
                     | Kind::Flywheel
                     | Kind::Pump
-                    | Kind::Dome
+                    | Kind::Dome { .. }
                     | Kind::Cylinder
                     | Kind::Vent { .. }
                     | Kind::Damper

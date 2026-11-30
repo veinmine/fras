@@ -1,5 +1,5 @@
 {
-  "template": "minecraft:iron_block",
+  "template": "minecraft:heavy_core",
   "properties": {
     "hardness": 2.0,
     "occludes": false,
@@ -12,6 +12,7 @@
         "rusty"
       ]
     },
+    "sounds": "minecraft:iron_block",
     "requires_tool": false
   },
   "state_properties": {

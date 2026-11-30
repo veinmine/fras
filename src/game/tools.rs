@@ -161,6 +161,7 @@ pub fn repair_cost(block: Block) -> Vec<(&'static str, u32)> {
         Block::CopperRadiator | Block::IronRadiator => vec![],
         Block::Tachometer
         | Block::SteamDome
+        | Block::IronSteamDome
         | Block::Firebox
         | Block::PressureGauge
         | Block::SightGlass => vec![],
@@ -1231,6 +1232,7 @@ mod tests {
                 b,
                 Block::Tachometer
                     | Block::SteamDome
+                    | Block::IronSteamDome
                     | Block::Firebox
                     | Block::PressureGauge
                     | Block::SightGlass

@@ -51,6 +51,8 @@ pub const COPPER_PIPE: f64 = 80.0;
 pub const IRON_PIPE: f64 = 200.0;
 pub const VALVE: f64 = 200.0;
 pub const DOME: f64 = 100.0;
+/// An iron steam dome, mB/s (waterworks spec 5).
+pub const IRON_DOME: f64 = 200.0;
 /// A drain dumps at most this, mB/s.
 pub const DRAIN: f64 = 200.0;
 

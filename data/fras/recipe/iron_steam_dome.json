@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PTP",
+    "P P"
+  ],
+  "key": {
+    "P": "fras:iron_plate",
+    "T": "fras:rivet"
+  },
+  "result": {
+    "id": "fras:iron_steam_dome",
+    "count": 1
+  }
+}

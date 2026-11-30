@@ -20,6 +20,7 @@
     "fras:copper_boiler",
     "fras:iron_boiler",
     "fras:steam_dome",
+    "fras:iron_steam_dome",
     "fras:storage_tank",
     "fras:copper_pipe",
     "fras:iron_pipe",
@@ -87,6 +88,7 @@
     "fras:painted_iron_radiator",
     "fras:painted_furnace_damper",
     "fras:painted_iron_pulley",
-    "fras:painted_large_iron_pulley"
+    "fras:painted_large_iron_pulley",
+    "fras:painted_iron_steam_dome"
   ]
 }

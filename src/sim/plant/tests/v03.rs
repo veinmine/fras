@@ -409,7 +409,7 @@ fn radiators_and_water_add_cooling_power() {
     w.step(&world);
     let e = w.exchanger_info(x).unwrap();
     assert_eq!(e.radiators, (2, 0));
-    let r = exchange::Radiator::Copper;
+    let r = exchange::Radiator::Copper { wet: false };
     assert!((e.power - exchange::power(false, &[r, r])).abs() < 1e-9);
     let mut s = w.parts[&x].spec;
     s.wet = true;

@@ -41,7 +41,7 @@ pub const ITEMS: [&str; 17] = [
 
 /// The rusting blocks, each with a pre-painted item `painted_<name>` that
 /// places it painted (rust spec 7.2).
-pub const PAINTED: [&str; 21] = [
+pub const PAINTED: [&str; 22] = [
     "iron_shaft",
     "bearing",
     "clutch",
@@ -63,6 +63,7 @@ pub const PAINTED: [&str; 21] = [
     "furnace_damper",
     "iron_pulley",
     "large_iron_pulley",
+    "iron_steam_dome",
 ];
 
 #[derive(Default)]
@@ -201,6 +202,8 @@ impl Hooks for Fras {
             drip: r.particle_key("minecraft:dripping_water"),
             large_smoke: r.particle_key("minecraft:large_smoke"),
             cosy_smoke: r.particle_key("minecraft:campfire_cosy_smoke"),
+            bubble: r.particle_key("minecraft:bubble"),
+            bubble_up: r.particle_key("minecraft:bubble_column_up"),
             darkness: r.effect_key("minecraft:darkness"),
         });
     }

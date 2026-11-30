@@ -77,7 +77,7 @@ fn pipe(w: &mut Works, at: Pos, faces: &[Dir]) {
 fn engine_plant(w: &mut Works, fires: usize) {
     boiler(w, ShellKind::IronBoiler);
     fireboxes(w, fires);
-    w.insert(p(0, 2, 0), Spec::new(Kind::Dome), None);
+    w.insert(p(0, 2, 0), Spec::new(Kind::Dome { iron: false }), None);
     pipe(w, p(0, 3, 0), &[Dir::Down, Dir::East]);
     pipe(w, p(1, 3, 0), &[Dir::West, Dir::East]);
     pipe(w, p(2, 3, 0), &[Dir::West, Dir::East]);
@@ -211,7 +211,7 @@ fn safety_plant(w: &mut Works, fires: usize, valves: usize) {
     boiler(w, ShellKind::IronBoiler);
     fireboxes(w, fires);
     for d in [p(0, 2, 0), p(1, 2, 1)].iter().take(valves) {
-        w.insert(*d, Spec::new(Kind::Dome), None);
+        w.insert(*d, Spec::new(Kind::Dome { iron: false }), None);
         let mut v = Spec::new(Kind::Vent { emergency: true }).with_dir(Dir::Down);
         v.set = 5.0;
         w.insert(d.offset(Dir::Up), v, None);
@@ -666,7 +666,7 @@ fn a_new_valve_reads_the_red_line_once_rebuilt() {
     let world = World::default();
     let mut w = Works::new();
     boiler(&mut w, ShellKind::IronBoiler);
-    w.insert(p(0, 2, 0), Spec::new(Kind::Dome), None);
+    w.insert(p(0, 2, 0), Spec::new(Kind::Dome { iron: false }), None);
     w.step(&world);
     w.insert(
         p(0, 3, 0),
@@ -709,7 +709,7 @@ fn fifty_plants_step_and_rebuild_quickly() {
             w.insert(p(x, -1, z0 + z), Spec::new(Kind::Firebox), None);
             w.set_heat(p(x, -1, z0 + z), COAL);
         }
-        w.insert(p(0, 2, z0), Spec::new(Kind::Dome), None);
+        w.insert(p(0, 2, z0), Spec::new(Kind::Dome { iron: false }), None);
         pipe(&mut w, p(0, 3, z0), &[Dir::Down, Dir::East]);
         for x in 1..40 {
             pipe(&mut w, p(x, 3, z0), &[Dir::West, Dir::East]);
@@ -749,7 +749,7 @@ fn fifty_plants_step_and_rebuild_quickly() {
     // A lone network of 2000 pipe blocks off one dome.
     let mut w = Works::new();
     boiler(&mut w, ShellKind::IronBoiler);
-    w.insert(p(0, 2, 0), Spec::new(Kind::Dome), None);
+    w.insert(p(0, 2, 0), Spec::new(Kind::Dome { iron: false }), None);
     pipe(&mut w, p(0, 3, 0), &[Dir::Down, Dir::East]);
     for x in 1..2000 {
         pipe(&mut w, p(x, 3, 0), &[Dir::West, Dir::East]);
@@ -764,3 +764,4 @@ fn fifty_plants_step_and_rebuild_quickly() {
 mod creative;
 mod v03;
 mod v05;
+mod v06;
