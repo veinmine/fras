@@ -248,7 +248,7 @@ pub fn submit(block: Block, host: &dyn ClientHost, event: &mut BlockEntitySubmit
                 Axis::X
             };
             spin(draw, pos, 0, axis, [0.5, 8.5 / 16.0, 0.5], rpm, 0.0);
-            let bars = faces(axis, "block/iron_bars", super::skin::get("iron"));
+            let bars = faces(axis, super::skin::get("grille"), super::skin::get("iron"));
             for (u, v) in [
                 ([3.5, 4.0], [3.5, 13.5]),
                 ([12.5, 13.0], [3.5, 13.5]),

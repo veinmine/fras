@@ -11,7 +11,7 @@ use std::sync::{Arc, LazyLock, RwLock};
 use mod_api::{ClientReloadContext, ClientReloadListener, ReloadApply, ReloadResourceError};
 
 /// The keys a skin may set, with the sprite each draws with by default.
-pub const KEYS: [(&str, &str); 12] = [
+pub const KEYS: [(&str, &str); 13] = [
     // Iron parts: iron shafts, axles, hubs, cranks, crossheads, rods.
     ("iron", "fras:block/brass/iron_dark"),
     // Bearing and housing blocks round a turning axle.
@@ -34,6 +34,8 @@ pub const KEYS: [(&str, &str); 12] = [
     ("oak", "fras:block/brass/planks"),
     // Dark wood: belt drums' cheeks.
     ("dark_wood", "fras:block/brass/lagging"),
+    // The trommel's screen.
+    ("grille", "fras:block/brass/grille"),
 ];
 
 static SKIN: LazyLock<RwLock<HashMap<String, &'static str>>> =
