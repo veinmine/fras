@@ -1,6 +1,0 @@
-{
- "parent": "fras:block/iron_pipe/fitting",
- "textures": {
-  "band": "minecraft:block/cracked_deepslate_tiles"
- }
-}

@@ -1,6 +1,0 @@
-{
- "parent": "fras:block/copper_pipe/fitting",
- "textures": {
-  "brass": "minecraft:block/weathered_cut_copper"
- }
-}

@@ -340,13 +340,11 @@ def brass():
     tex["band"] = tex.pop("trim_rivets")
     b = {}
     b["copper_pipe/core"] = [E("core", (6, 6, 6), (10, 10, 10), "copper")]
-    # A straight run is plain tube; bends, branches and ends get a fitting.
+    # A straight run is plain tube; off straight runs each arm gets a collar.
     b["copper_pipe/arm"] = [E("tube", (6, 6, 0), (10, 10, 6), "copper", skip=("north", "south"))]
-    b["copper_pipe/fitting"] = [
-        E("body", (5, 5, 5), (11, 11, 11), "brass"),
-        E("boss_x", (4.5, 5.5, 5.5), (11.5, 10.5, 10.5), "brass_rivets"),
-        E("boss_y", (5.5, 4.5, 5.5), (10.5, 11.5, 10.5), "brass_rivets"),
-        E("boss_z", (5.5, 5.5, 4.5), (10.5, 10.5, 11.5), "brass_rivets"),
+    b["copper_pipe/collar"] = [
+        E("flange", (4.5, 4.5, 0), (11.5, 11.5, 1.5), "brass"),
+        E("ring", (5.75, 5.75, 3), (10.25, 10.25, 3.75), "trim", skip=("north", "south")),
     ]
     b["firebox"] = [
         E("body", (0, 0, 0), (16, 16, 16), "band", north="door", up="trim", down="trim"),

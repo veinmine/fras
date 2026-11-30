@@ -72,7 +72,7 @@
    "model": "/home/zyla/git/fras-styles/art/styles/tools/../brass/models/block/copper_pipe/arm.json"
   },
   {
-   "out": "copper_pipe/fitting",
+   "out": "copper_pipe/collar",
    "parent": null,
    "particle": "brass",
    "textures": {
@@ -80,23 +80,23 @@
      "res": "fras:block/brass/brass",
      "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/brass.png"
     },
-    "brass_rivets": {
-     "res": "fras:block/brass/brass_rivets",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/brass_rivets.png"
+    "trim": {
+     "res": "fras:block/brass/trim",
+     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/trim.png"
     }
    },
    "elements": [
     {
-     "name": "body",
+     "name": "flange",
      "from": [
-      5,
-      5,
-      5
+      4.5,
+      4.5,
+      0
      ],
      "to": [
-      11,
-      11,
-      11
+      11.5,
+      11.5,
+      1.5
      ],
      "faces": {
       "north": "brass",
@@ -108,71 +108,27 @@
      }
     },
     {
-     "name": "boss_x",
+     "name": "ring",
      "from": [
-      4.5,
-      5.5,
-      5.5
+      5.75,
+      5.75,
+      3
      ],
      "to": [
-      11.5,
-      10.5,
-      10.5
+      10.25,
+      10.25,
+      3.75
      ],
      "faces": {
-      "north": "brass_rivets",
-      "south": "brass_rivets",
-      "east": "brass_rivets",
-      "west": "brass_rivets",
-      "up": "brass_rivets",
-      "down": "brass_rivets"
-     }
-    },
-    {
-     "name": "boss_y",
-     "from": [
-      5.5,
-      4.5,
-      5.5
-     ],
-     "to": [
-      10.5,
-      11.5,
-      10.5
-     ],
-     "faces": {
-      "north": "brass_rivets",
-      "south": "brass_rivets",
-      "east": "brass_rivets",
-      "west": "brass_rivets",
-      "up": "brass_rivets",
-      "down": "brass_rivets"
-     }
-    },
-    {
-     "name": "boss_z",
-     "from": [
-      5.5,
-      5.5,
-      4.5
-     ],
-     "to": [
-      10.5,
-      10.5,
-      11.5
-     ],
-     "faces": {
-      "north": "brass_rivets",
-      "south": "brass_rivets",
-      "east": "brass_rivets",
-      "west": "brass_rivets",
-      "up": "brass_rivets",
-      "down": "brass_rivets"
+      "east": "trim",
+      "west": "trim",
+      "up": "trim",
+      "down": "trim"
      }
     }
    ],
-   "bbmodel": "/home/zyla/git/fras-styles/art/styles/tools/../brass/bbmodel/copper_pipe_fitting.bbmodel",
-   "model": "/home/zyla/git/fras-styles/art/styles/tools/../brass/models/block/copper_pipe/fitting.json"
+   "bbmodel": "/home/zyla/git/fras-styles/art/styles/tools/../brass/bbmodel/copper_pipe_collar.bbmodel",
+   "model": "/home/zyla/git/fras-styles/art/styles/tools/../brass/models/block/copper_pipe/collar.json"
   },
   {
    "out": "firebox",
@@ -1984,6 +1940,10 @@
      "res": "fras:block/brass/brass_rivets",
      "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/brass_rivets.png"
     },
+    "copper": {
+     "res": "fras:block/brass/copper",
+     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/copper.png"
+    },
     "lagging": {
      "res": "fras:block/brass/lagging",
      "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/lagging.png"
@@ -2145,6 +2105,46 @@
       "north": "brass",
       "south": "brass",
       "east": "brass",
+      "up": "brass",
+      "down": "brass"
+     }
+    },
+    {
+     "name": "exhaust",
+     "from": [
+      6,
+      6,
+      13.5
+     ],
+     "to": [
+      10,
+      10,
+      16
+     ],
+     "faces": {
+      "south": "copper",
+      "east": "copper",
+      "west": "copper",
+      "up": "copper",
+      "down": "copper"
+     }
+    },
+    {
+     "name": "exhaust_flange",
+     "from": [
+      5,
+      5,
+      14
+     ],
+     "to": [
+      11,
+      11,
+      15
+     ],
+     "faces": {
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
       "up": "brass",
       "down": "brass"
      }
@@ -2523,13 +2523,13 @@
    "model": "/home/zyla/git/fras-styles/art/styles/tools/../brass/models/block/iron_pipe/arm.json"
   },
   {
-   "out": "iron_pipe/fitting",
+   "out": "iron_pipe/collar",
    "parent": "minecraft:block/block",
-   "particle": "band",
+   "particle": "brass_rivets",
    "textures": {
-    "band": {
-     "res": "fras:block/brass/trim_rivets",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/trim_rivets.png"
+    "brass": {
+     "res": "fras:block/brass/brass",
+     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/brass.png"
     },
     "brass_rivets": {
      "res": "fras:block/brass/brass_rivets",
@@ -2538,58 +2538,16 @@
    },
    "elements": [
     {
-     "name": "body",
-     "from": [
-      5,
-      5,
-      5
-     ],
-     "to": [
-      11,
-      11,
-      11
-     ],
-     "faces": {
-      "north": "band",
-      "south": "band",
-      "east": "band",
-      "west": "band",
-      "up": "band",
-      "down": "band"
-     }
-    },
-    {
-     "name": "boss_x",
+     "name": "flange",
      "from": [
       4.5,
-      5.5,
-      5.5
+      4.5,
+      0
      ],
      "to": [
       11.5,
-      10.5,
-      10.5
-     ],
-     "faces": {
-      "north": "brass_rivets",
-      "south": "brass_rivets",
-      "east": "brass_rivets",
-      "west": "brass_rivets",
-      "up": "brass_rivets",
-      "down": "brass_rivets"
-     }
-    },
-    {
-     "name": "boss_y",
-     "from": [
-      5.5,
-      4.5,
-      5.5
-     ],
-     "to": [
-      10.5,
       11.5,
-      10.5
+      1.5
      ],
      "faces": {
       "north": "brass_rivets",
@@ -2601,29 +2559,27 @@
      }
     },
     {
-     "name": "boss_z",
+     "name": "ring",
      "from": [
-      5.5,
-      5.5,
-      4.5
+      5.75,
+      5.75,
+      3
      ],
      "to": [
-      10.5,
-      10.5,
-      11.5
+      10.25,
+      10.25,
+      3.75
      ],
      "faces": {
-      "north": "brass_rivets",
-      "south": "brass_rivets",
-      "east": "brass_rivets",
-      "west": "brass_rivets",
-      "up": "brass_rivets",
-      "down": "brass_rivets"
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
      }
     }
    ],
-   "bbmodel": "/home/zyla/git/fras-styles/art/styles/tools/../brass/bbmodel/iron_pipe_fitting.bbmodel",
-   "model": "/home/zyla/git/fras-styles/art/styles/tools/../brass/models/block/iron_pipe/fitting.json"
+   "bbmodel": "/home/zyla/git/fras-styles/art/styles/tools/../brass/bbmodel/iron_pipe_collar.bbmodel",
+   "model": "/home/zyla/git/fras-styles/art/styles/tools/../brass/models/block/iron_pipe/collar.json"
   },
   {
    "out": "chimney",

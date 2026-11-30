@@ -190,6 +190,10 @@ def blocks(E):
         E("cover", (2.5, 15, 2.5), (13.5, 15.5, 13.5), "brass_rivets", skip=("down",)),
         E("gland", (5.5, 15.5, 5.5), (10.5, 16, 10.5), "brass", skip=("down",)),
         E("lub", (12, 8, 6.5), (13.5, 10, 9.5), "brass", skip=("west",)),
+        # The exhaust port: on the model's south face, which every horizontal
+        # facing turns to the top, where the exhaust pipe connects.
+        E("exhaust", (6, 6, 13.5), (10, 10, 16), "copper", skip=("north",)),
+        E("exhaust_flange", (5, 5, 14), (11, 11, 15), "brass", skip=("north",)),
     ]
     # Safety valve (emergency) and steam release: pipe up top, brass body,
     # a weighted lever below (emergency) or a plain cap (release).
@@ -209,11 +213,9 @@ def blocks(E):
     b["steam_release"] = valve("band")
     b["iron_pipe/core"] = [E("core", (6, 6, 6), (10, 10, 10), "band")]
     b["iron_pipe/arm"] = [E("tube", (6, 6, 0), (10, 10, 6), "band", skip=("north", "south"))]
-    b["iron_pipe/fitting"] = [
-        E("body", (5, 5, 5), (11, 11, 11), "band"),
-        E("boss_x", (4.5, 5.5, 5.5), (11.5, 10.5, 10.5), "brass_rivets"),
-        E("boss_y", (5.5, 4.5, 5.5), (10.5, 11.5, 10.5), "brass_rivets"),
-        E("boss_z", (5.5, 5.5, 4.5), (10.5, 10.5, 11.5), "brass_rivets"),
+    b["iron_pipe/collar"] = [
+        E("flange", (4.5, 4.5, 0), (11.5, 11.5, 1.5), "brass_rivets"),
+        E("ring", (5.75, 5.75, 3), (10.25, 10.25, 3.75), "brass", skip=("north", "south")),
     ]
     b["chimney"] = [
         E("stack", (3, 0, 3), (13, 16, 13), "trim"),
@@ -452,7 +454,7 @@ def blocks(E):
     particle = {
         "steam_dome": "brass", "iron_steam_dome": "band", "steam_cylinder": "lagging",
         "emergency_valve": "brass_rivets", "steam_release": "brass_rivets",
-        "iron_pipe/core": "band", "iron_pipe/arm": "band", "iron_pipe/fitting": "band", "copper_pipe/fitting": "brass", "chimney": "trim", "pump": "copper",
+        "iron_pipe/core": "band", "iron_pipe/arm": "band", "iron_pipe/collar": "brass_rivets", "copper_pipe/collar": "brass", "chimney": "trim", "pump": "copper",
         "redstone_valve": "band", "governor": "band", "tachometer": "band",
         "iron_bevel_gear": "band", "wooden_bevel_gear": "planks",
         "part/wooden_shaft": "wood_axle", "part/iron_shaft": "iron_dark", "part/bearing_housing": "band",
@@ -488,8 +490,6 @@ def derived(p):
         out.append((f"{block}_damaged", {"parent": p(block), "textures": {key: crack}}))
     out.append(("drain_damaged", {"parent": p("drain"), "textures": {"copper": "minecraft:block/cracked_deepslate_tiles"}}))
     out.append(("iron_pipe/core_damaged", {"parent": p("iron_pipe/core"), "textures": {"band": crack}}))
-    out.append(("iron_pipe/fitting_damaged", {"parent": p("iron_pipe/fitting"), "textures": {"band": crack}}))
-    out.append(("copper_pipe/fitting_damaged", {"parent": p("copper_pipe/fitting"), "textures": {"brass": "minecraft:block/weathered_cut_copper"}}))
     return out
 
 

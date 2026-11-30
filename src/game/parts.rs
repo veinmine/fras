@@ -422,6 +422,11 @@ impl BlockPart for BlockHooks {
         if self.0.is_line_machine() || self.0 == Block::Trommel {
             super::machines::neighbour(dim, pos);
         }
+        if self.0.is_pipe() {
+            with_level(dim, |l| {
+                l.steam.loose.insert(pos);
+            });
+        }
         with_level(dim, |l| match self.0 {
             Block::Bearing => {
                 l.bearings.insert(pos);

@@ -2,35 +2,7 @@
   "multipart": [
     {
       "when": {
-        "OR": [
-          {
-            "down": "false",
-            "up": "false",
-            "north": "true",
-            "south": "true",
-            "west": "false",
-            "east": "false",
-            "damaged": "false"
-          },
-          {
-            "down": "false",
-            "up": "false",
-            "north": "false",
-            "south": "false",
-            "west": "true",
-            "east": "true",
-            "damaged": "false"
-          },
-          {
-            "down": "true",
-            "up": "true",
-            "north": "false",
-            "south": "false",
-            "west": "false",
-            "east": "false",
-            "damaged": "false"
-          }
-        ]
+        "damaged": "false"
       },
       "apply": {
         "model": "fras:block/copper_pipe/core"
@@ -38,254 +10,10 @@
     },
     {
       "when": {
-        "OR": [
-          {
-            "down": "false",
-            "up": "false",
-            "north": "false",
-            "south": "false",
-            "west": "false",
-            "east": "false",
-            "damaged": "false"
-          },
-          {
-            "down": "true",
-            "up": "false",
-            "damaged": "false"
-          },
-          {
-            "up": "true",
-            "down": "false",
-            "damaged": "false"
-          },
-          {
-            "north": "true",
-            "south": "false",
-            "damaged": "false"
-          },
-          {
-            "south": "true",
-            "north": "false",
-            "damaged": "false"
-          },
-          {
-            "west": "true",
-            "east": "false",
-            "damaged": "false"
-          },
-          {
-            "east": "true",
-            "west": "false",
-            "damaged": "false"
-          },
-          {
-            "north": "true",
-            "east": "true",
-            "damaged": "false"
-          },
-          {
-            "north": "true",
-            "west": "true",
-            "damaged": "false"
-          },
-          {
-            "south": "true",
-            "east": "true",
-            "damaged": "false"
-          },
-          {
-            "south": "true",
-            "west": "true",
-            "damaged": "false"
-          },
-          {
-            "north": "true",
-            "up": "true",
-            "damaged": "false"
-          },
-          {
-            "north": "true",
-            "down": "true",
-            "damaged": "false"
-          },
-          {
-            "south": "true",
-            "up": "true",
-            "damaged": "false"
-          },
-          {
-            "south": "true",
-            "down": "true",
-            "damaged": "false"
-          },
-          {
-            "east": "true",
-            "up": "true",
-            "damaged": "false"
-          },
-          {
-            "east": "true",
-            "down": "true",
-            "damaged": "false"
-          },
-          {
-            "west": "true",
-            "up": "true",
-            "damaged": "false"
-          },
-          {
-            "west": "true",
-            "down": "true",
-            "damaged": "false"
-          }
-        ]
-      },
-      "apply": {
-        "model": "fras:block/copper_pipe/fitting"
-      }
-    },
-    {
-      "when": {
-        "OR": [
-          {
-            "down": "false",
-            "up": "false",
-            "north": "true",
-            "south": "true",
-            "west": "false",
-            "east": "false",
-            "damaged": "true"
-          },
-          {
-            "down": "false",
-            "up": "false",
-            "north": "false",
-            "south": "false",
-            "west": "true",
-            "east": "true",
-            "damaged": "true"
-          },
-          {
-            "down": "true",
-            "up": "true",
-            "north": "false",
-            "south": "false",
-            "west": "false",
-            "east": "false",
-            "damaged": "true"
-          }
-        ]
+        "damaged": "true"
       },
       "apply": {
         "model": "fras:block/copper_pipe/core_damaged"
-      }
-    },
-    {
-      "when": {
-        "OR": [
-          {
-            "down": "false",
-            "up": "false",
-            "north": "false",
-            "south": "false",
-            "west": "false",
-            "east": "false",
-            "damaged": "true"
-          },
-          {
-            "down": "true",
-            "up": "false",
-            "damaged": "true"
-          },
-          {
-            "up": "true",
-            "down": "false",
-            "damaged": "true"
-          },
-          {
-            "north": "true",
-            "south": "false",
-            "damaged": "true"
-          },
-          {
-            "south": "true",
-            "north": "false",
-            "damaged": "true"
-          },
-          {
-            "west": "true",
-            "east": "false",
-            "damaged": "true"
-          },
-          {
-            "east": "true",
-            "west": "false",
-            "damaged": "true"
-          },
-          {
-            "north": "true",
-            "east": "true",
-            "damaged": "true"
-          },
-          {
-            "north": "true",
-            "west": "true",
-            "damaged": "true"
-          },
-          {
-            "south": "true",
-            "east": "true",
-            "damaged": "true"
-          },
-          {
-            "south": "true",
-            "west": "true",
-            "damaged": "true"
-          },
-          {
-            "north": "true",
-            "up": "true",
-            "damaged": "true"
-          },
-          {
-            "north": "true",
-            "down": "true",
-            "damaged": "true"
-          },
-          {
-            "south": "true",
-            "up": "true",
-            "damaged": "true"
-          },
-          {
-            "south": "true",
-            "down": "true",
-            "damaged": "true"
-          },
-          {
-            "east": "true",
-            "up": "true",
-            "damaged": "true"
-          },
-          {
-            "east": "true",
-            "down": "true",
-            "damaged": "true"
-          },
-          {
-            "west": "true",
-            "up": "true",
-            "damaged": "true"
-          },
-          {
-            "west": "true",
-            "down": "true",
-            "damaged": "true"
-          }
-        ]
-      },
-      "apply": {
-        "model": "fras:block/copper_pipe/fitting_damaged"
       }
     },
     {
@@ -294,6 +22,96 @@
       },
       "apply": {
         "model": "fras:block/copper_pipe/arm",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "down": "true",
+            "up": "false"
+          },
+          {
+            "north": "true",
+            "south": "false",
+            "down": "true"
+          },
+          {
+            "south": "true",
+            "north": "false",
+            "down": "true"
+          },
+          {
+            "west": "true",
+            "east": "false",
+            "down": "true"
+          },
+          {
+            "east": "true",
+            "west": "false",
+            "down": "true"
+          },
+          {
+            "north": "true",
+            "east": "true",
+            "down": "true"
+          },
+          {
+            "north": "true",
+            "west": "true",
+            "down": "true"
+          },
+          {
+            "south": "true",
+            "east": "true",
+            "down": "true"
+          },
+          {
+            "south": "true",
+            "west": "true",
+            "down": "true"
+          },
+          {
+            "north": "true",
+            "up": "true",
+            "down": "true"
+          },
+          {
+            "north": "true",
+            "down": "true"
+          },
+          {
+            "south": "true",
+            "up": "true",
+            "down": "true"
+          },
+          {
+            "south": "true",
+            "down": "true"
+          },
+          {
+            "east": "true",
+            "up": "true",
+            "down": "true"
+          },
+          {
+            "east": "true",
+            "down": "true"
+          },
+          {
+            "west": "true",
+            "up": "true",
+            "down": "true"
+          },
+          {
+            "west": "true",
+            "down": "true"
+          }
+        ]
+      },
+      "apply": {
+        "model": "fras:block/copper_pipe/collar",
         "x": 90
       }
     },
@@ -308,6 +126,96 @@
     },
     {
       "when": {
+        "OR": [
+          {
+            "up": "true",
+            "down": "false"
+          },
+          {
+            "north": "true",
+            "south": "false",
+            "up": "true"
+          },
+          {
+            "south": "true",
+            "north": "false",
+            "up": "true"
+          },
+          {
+            "west": "true",
+            "east": "false",
+            "up": "true"
+          },
+          {
+            "east": "true",
+            "west": "false",
+            "up": "true"
+          },
+          {
+            "north": "true",
+            "east": "true",
+            "up": "true"
+          },
+          {
+            "north": "true",
+            "west": "true",
+            "up": "true"
+          },
+          {
+            "south": "true",
+            "east": "true",
+            "up": "true"
+          },
+          {
+            "south": "true",
+            "west": "true",
+            "up": "true"
+          },
+          {
+            "north": "true",
+            "up": "true"
+          },
+          {
+            "north": "true",
+            "down": "true",
+            "up": "true"
+          },
+          {
+            "south": "true",
+            "up": "true"
+          },
+          {
+            "south": "true",
+            "down": "true",
+            "up": "true"
+          },
+          {
+            "east": "true",
+            "up": "true"
+          },
+          {
+            "east": "true",
+            "down": "true",
+            "up": "true"
+          },
+          {
+            "west": "true",
+            "up": "true"
+          },
+          {
+            "west": "true",
+            "down": "true",
+            "up": "true"
+          }
+        ]
+      },
+      "apply": {
+        "model": "fras:block/copper_pipe/collar",
+        "x": 270
+      }
+    },
+    {
+      "when": {
         "north": "true"
       },
       "apply": {
@@ -316,10 +224,189 @@
     },
     {
       "when": {
+        "OR": [
+          {
+            "down": "true",
+            "up": "false",
+            "north": "true"
+          },
+          {
+            "up": "true",
+            "down": "false",
+            "north": "true"
+          },
+          {
+            "north": "true",
+            "south": "false"
+          },
+          {
+            "west": "true",
+            "east": "false",
+            "north": "true"
+          },
+          {
+            "east": "true",
+            "west": "false",
+            "north": "true"
+          },
+          {
+            "north": "true",
+            "east": "true"
+          },
+          {
+            "north": "true",
+            "west": "true"
+          },
+          {
+            "south": "true",
+            "east": "true",
+            "north": "true"
+          },
+          {
+            "south": "true",
+            "west": "true",
+            "north": "true"
+          },
+          {
+            "north": "true",
+            "up": "true"
+          },
+          {
+            "north": "true",
+            "down": "true"
+          },
+          {
+            "south": "true",
+            "up": "true",
+            "north": "true"
+          },
+          {
+            "south": "true",
+            "down": "true",
+            "north": "true"
+          },
+          {
+            "east": "true",
+            "up": "true",
+            "north": "true"
+          },
+          {
+            "east": "true",
+            "down": "true",
+            "north": "true"
+          },
+          {
+            "west": "true",
+            "up": "true",
+            "north": "true"
+          },
+          {
+            "west": "true",
+            "down": "true",
+            "north": "true"
+          }
+        ]
+      },
+      "apply": {
+        "model": "fras:block/copper_pipe/collar"
+      }
+    },
+    {
+      "when": {
         "south": "true"
       },
       "apply": {
         "model": "fras:block/copper_pipe/arm",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "down": "true",
+            "up": "false",
+            "south": "true"
+          },
+          {
+            "up": "true",
+            "down": "false",
+            "south": "true"
+          },
+          {
+            "south": "true",
+            "north": "false"
+          },
+          {
+            "west": "true",
+            "east": "false",
+            "south": "true"
+          },
+          {
+            "east": "true",
+            "west": "false",
+            "south": "true"
+          },
+          {
+            "north": "true",
+            "east": "true",
+            "south": "true"
+          },
+          {
+            "north": "true",
+            "west": "true",
+            "south": "true"
+          },
+          {
+            "south": "true",
+            "east": "true"
+          },
+          {
+            "south": "true",
+            "west": "true"
+          },
+          {
+            "north": "true",
+            "up": "true",
+            "south": "true"
+          },
+          {
+            "north": "true",
+            "down": "true",
+            "south": "true"
+          },
+          {
+            "south": "true",
+            "up": "true"
+          },
+          {
+            "south": "true",
+            "down": "true"
+          },
+          {
+            "east": "true",
+            "up": "true",
+            "south": "true"
+          },
+          {
+            "east": "true",
+            "down": "true",
+            "south": "true"
+          },
+          {
+            "west": "true",
+            "up": "true",
+            "south": "true"
+          },
+          {
+            "west": "true",
+            "down": "true",
+            "south": "true"
+          }
+        ]
+      },
+      "apply": {
+        "model": "fras:block/copper_pipe/collar",
         "y": 180
       }
     },
@@ -334,10 +421,190 @@
     },
     {
       "when": {
+        "OR": [
+          {
+            "down": "true",
+            "up": "false",
+            "west": "true"
+          },
+          {
+            "up": "true",
+            "down": "false",
+            "west": "true"
+          },
+          {
+            "north": "true",
+            "south": "false",
+            "west": "true"
+          },
+          {
+            "south": "true",
+            "north": "false",
+            "west": "true"
+          },
+          {
+            "west": "true",
+            "east": "false"
+          },
+          {
+            "north": "true",
+            "east": "true",
+            "west": "true"
+          },
+          {
+            "north": "true",
+            "west": "true"
+          },
+          {
+            "south": "true",
+            "east": "true",
+            "west": "true"
+          },
+          {
+            "south": "true",
+            "west": "true"
+          },
+          {
+            "north": "true",
+            "up": "true",
+            "west": "true"
+          },
+          {
+            "north": "true",
+            "down": "true",
+            "west": "true"
+          },
+          {
+            "south": "true",
+            "up": "true",
+            "west": "true"
+          },
+          {
+            "south": "true",
+            "down": "true",
+            "west": "true"
+          },
+          {
+            "east": "true",
+            "up": "true",
+            "west": "true"
+          },
+          {
+            "east": "true",
+            "down": "true",
+            "west": "true"
+          },
+          {
+            "west": "true",
+            "up": "true"
+          },
+          {
+            "west": "true",
+            "down": "true"
+          }
+        ]
+      },
+      "apply": {
+        "model": "fras:block/copper_pipe/collar",
+        "y": 270
+      }
+    },
+    {
+      "when": {
         "east": "true"
       },
       "apply": {
         "model": "fras:block/copper_pipe/arm",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "down": "true",
+            "up": "false",
+            "east": "true"
+          },
+          {
+            "up": "true",
+            "down": "false",
+            "east": "true"
+          },
+          {
+            "north": "true",
+            "south": "false",
+            "east": "true"
+          },
+          {
+            "south": "true",
+            "north": "false",
+            "east": "true"
+          },
+          {
+            "east": "true",
+            "west": "false"
+          },
+          {
+            "north": "true",
+            "east": "true"
+          },
+          {
+            "north": "true",
+            "west": "true",
+            "east": "true"
+          },
+          {
+            "south": "true",
+            "east": "true"
+          },
+          {
+            "south": "true",
+            "west": "true",
+            "east": "true"
+          },
+          {
+            "north": "true",
+            "up": "true",
+            "east": "true"
+          },
+          {
+            "north": "true",
+            "down": "true",
+            "east": "true"
+          },
+          {
+            "south": "true",
+            "up": "true",
+            "east": "true"
+          },
+          {
+            "south": "true",
+            "down": "true",
+            "east": "true"
+          },
+          {
+            "east": "true",
+            "up": "true"
+          },
+          {
+            "east": "true",
+            "down": "true"
+          },
+          {
+            "west": "true",
+            "up": "true",
+            "east": "true"
+          },
+          {
+            "west": "true",
+            "down": "true",
+            "east": "true"
+          }
+        ]
+      },
+      "apply": {
+        "model": "fras:block/copper_pipe/collar",
         "y": 90
       }
     }

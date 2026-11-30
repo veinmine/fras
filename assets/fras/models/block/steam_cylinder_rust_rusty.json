@@ -4,6 +4,7 @@
     "band": "fras:block/rust_rusty",
     "brass": "fras:block/brass/brass",
     "brass_rivets": "fras:block/brass/brass_rivets",
+    "copper": "fras:block/brass/copper",
     "lagging": "fras:block/brass/lagging",
     "particle": "fras:block/brass/lagging"
   },
@@ -466,6 +467,124 @@
             6.5,
             13.5,
             9.5
+          ],
+          "texture": "#brass"
+        }
+      }
+    },
+    {
+      "from": [
+        6,
+        6,
+        13.5
+      ],
+      "to": [
+        10,
+        10,
+        16
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            0,
+            6,
+            2.5,
+            10
+          ],
+          "texture": "#copper"
+        },
+        "south": {
+          "uv": [
+            6,
+            6,
+            10,
+            10
+          ],
+          "texture": "#copper"
+        },
+        "west": {
+          "uv": [
+            13.5,
+            6,
+            16,
+            10
+          ],
+          "texture": "#copper"
+        },
+        "up": {
+          "uv": [
+            6,
+            13.5,
+            10,
+            16
+          ],
+          "texture": "#copper"
+        },
+        "down": {
+          "uv": [
+            6,
+            0,
+            10,
+            2.5
+          ],
+          "texture": "#copper"
+        }
+      }
+    },
+    {
+      "from": [
+        5,
+        5,
+        14
+      ],
+      "to": [
+        11,
+        11,
+        15
+      ],
+      "faces": {
+        "east": {
+          "uv": [
+            1,
+            5,
+            2,
+            11
+          ],
+          "texture": "#brass"
+        },
+        "south": {
+          "uv": [
+            5,
+            5,
+            11,
+            11
+          ],
+          "texture": "#brass"
+        },
+        "west": {
+          "uv": [
+            14,
+            5,
+            15,
+            11
+          ],
+          "texture": "#brass"
+        },
+        "up": {
+          "uv": [
+            5,
+            14,
+            11,
+            15
+          ],
+          "texture": "#brass"
+        },
+        "down": {
+          "uv": [
+            5,
+            1,
+            11,
+            2
           ],
           "texture": "#brass"
         }
