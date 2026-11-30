@@ -4489,6 +4489,6774 @@
    ],
    "bbmodel": "/home/zyla/git/fras-styles/art/styles/tools/../brass/bbmodel/sight_glass.bbmodel",
    "model": "/home/zyla/git/fras-styles/art/styles/tools/../brass/models/block/sight_glass.json"
+  },
+  {
+   "out": "conveyor_belt",
+   "parent": "minecraft:block/block",
+   "particle": "band",
+   "textures": {
+    "band": {
+     "res": "fras:block/brass/trim_rivets",
+     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/trim_rivets.png"
+    },
+    "brass": {
+     "res": "fras:block/brass/brass",
+     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/brass.png"
+    },
+    "leather": {
+     "res": "fras:block/brass/leather",
+     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/leather.png"
+    }
+   },
+   "elements": [
+    {
+     "name": "part_0",
+     "from": [
+      0,
+      0,
+      0
+     ],
+     "to": [
+      1,
+      5,
+      16
+     ],
+     "faces": {
+      "north": "band",
+      "south": "band",
+      "east": "band",
+      "west": "band",
+      "up": "band",
+      "down": "band"
+     }
+    },
+    {
+     "name": "part_1",
+     "from": [
+      15,
+      0,
+      0
+     ],
+     "to": [
+      16,
+      5,
+      16
+     ],
+     "faces": {
+      "north": "band",
+      "south": "band",
+      "east": "band",
+      "west": "band",
+      "up": "band",
+      "down": "band"
+     }
+    },
+    {
+     "name": "part_2",
+     "from": [
+      1,
+      5,
+      0
+     ],
+     "to": [
+      15,
+      6,
+      16
+     ],
+     "faces": {
+      "north": "leather",
+      "south": "leather",
+      "east": "leather",
+      "west": "leather",
+      "up": "leather",
+      "down": "leather"
+     }
+    },
+    {
+     "name": "part_3",
+     "from": [
+      1,
+      5.02,
+      7
+     ],
+     "to": [
+      15,
+      6.02,
+      9
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass"
+     }
+    },
+    {
+     "name": "cap_w",
+     "from": [
+      0,
+      5,
+      0
+     ],
+     "to": [
+      1,
+      5.5,
+      16
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass"
+     }
+    },
+    {
+     "name": "cap_e",
+     "from": [
+      15,
+      5,
+      0
+     ],
+     "to": [
+      16,
+      5.5,
+      16
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass"
+     }
+    },
+    {
+     "name": "bolt_w_3",
+     "from": [
+      -0.25,
+      2,
+      2.5
+     ],
+     "to": [
+      0.0,
+      3,
+      3.5
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     }
+    },
+    {
+     "name": "bolt_w_8",
+     "from": [
+      -0.25,
+      2,
+      7.5
+     ],
+     "to": [
+      0.0,
+      3,
+      8.5
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     }
+    },
+    {
+     "name": "bolt_w_13",
+     "from": [
+      -0.25,
+      2,
+      12.5
+     ],
+     "to": [
+      0.0,
+      3,
+      13.5
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     }
+    },
+    {
+     "name": "bolt_e_3",
+     "from": [
+      16,
+      2,
+      2.5
+     ],
+     "to": [
+      16.25,
+      3,
+      3.5
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     }
+    },
+    {
+     "name": "bolt_e_8",
+     "from": [
+      16,
+      2,
+      7.5
+     ],
+     "to": [
+      16.25,
+      3,
+      8.5
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     }
+    },
+    {
+     "name": "bolt_e_13",
+     "from": [
+      16,
+      2,
+      12.5
+     ],
+     "to": [
+      16.25,
+      3,
+      13.5
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     }
+    },
+    {
+     "name": "tie",
+     "from": [
+      1,
+      2.5,
+      7
+     ],
+     "to": [
+      15,
+      3.5,
+      9
+     ],
+     "faces": {
+      "north": "band",
+      "south": "band",
+      "east": "band",
+      "west": "band",
+      "down": "band"
+     }
+    }
+   ],
+   "bbmodel": "/home/zyla/git/fras-styles/art/styles/tools/../brass/bbmodel/conveyor_belt.bbmodel",
+   "model": "/home/zyla/git/fras-styles/art/styles/tools/../brass/models/block/conveyor_belt.json"
+  },
+  {
+   "out": "diverter",
+   "parent": "minecraft:block/block",
+   "particle": "band",
+   "textures": {
+    "band": {
+     "res": "fras:block/brass/trim_rivets",
+     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/trim_rivets.png"
+    },
+    "brass": {
+     "res": "fras:block/brass/brass",
+     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/brass.png"
+    },
+    "leather": {
+     "res": "fras:block/brass/leather",
+     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/leather.png"
+    },
+    "trim": {
+     "res": "fras:block/brass/trim",
+     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/trim.png"
+    }
+   },
+   "elements": [
+    {
+     "name": "part_0",
+     "from": [
+      0,
+      0,
+      0
+     ],
+     "to": [
+      1,
+      5,
+      16
+     ],
+     "faces": {
+      "north": "band",
+      "south": "band",
+      "east": "band",
+      "west": "band",
+      "up": "band",
+      "down": "band"
+     }
+    },
+    {
+     "name": "part_1",
+     "from": [
+      15,
+      0,
+      0
+     ],
+     "to": [
+      16,
+      5,
+      16
+     ],
+     "faces": {
+      "north": "band",
+      "south": "band",
+      "east": "band",
+      "west": "band",
+      "up": "band",
+      "down": "band"
+     }
+    },
+    {
+     "name": "part_2",
+     "from": [
+      1,
+      5,
+      0
+     ],
+     "to": [
+      15,
+      6,
+      16
+     ],
+     "faces": {
+      "north": "leather",
+      "south": "leather",
+      "east": "leather",
+      "west": "leather",
+      "up": "leather",
+      "down": "leather"
+     }
+    },
+    {
+     "name": "part_3",
+     "from": [
+      1,
+      5.02,
+      7
+     ],
+     "to": [
+      15,
+      6.02,
+      9
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass"
+     }
+    },
+    {
+     "name": "part_4",
+     "from": [
+      0,
+      5,
+      2
+     ],
+     "to": [
+      1,
+      8,
+      14
+     ],
+     "faces": {
+      "north": "trim",
+      "south": "trim",
+      "east": "trim",
+      "west": "trim",
+      "up": "trim",
+      "down": "trim"
+     }
+    },
+    {
+     "name": "cap_w",
+     "from": [
+      0,
+      5,
+      0
+     ],
+     "to": [
+      1,
+      5.5,
+      16
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass"
+     }
+    },
+    {
+     "name": "cap_e",
+     "from": [
+      15,
+      5,
+      0
+     ],
+     "to": [
+      16,
+      5.5,
+      16
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass"
+     }
+    },
+    {
+     "name": "bolt_w_3",
+     "from": [
+      -0.25,
+      2,
+      2.5
+     ],
+     "to": [
+      0.0,
+      3,
+      3.5
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     }
+    },
+    {
+     "name": "bolt_w_8",
+     "from": [
+      -0.25,
+      2,
+      7.5
+     ],
+     "to": [
+      0.0,
+      3,
+      8.5
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     }
+    },
+    {
+     "name": "bolt_w_13",
+     "from": [
+      -0.25,
+      2,
+      12.5
+     ],
+     "to": [
+      0.0,
+      3,
+      13.5
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     }
+    },
+    {
+     "name": "bolt_e_3",
+     "from": [
+      16,
+      2,
+      2.5
+     ],
+     "to": [
+      16.25,
+      3,
+      3.5
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     }
+    },
+    {
+     "name": "bolt_e_8",
+     "from": [
+      16,
+      2,
+      7.5
+     ],
+     "to": [
+      16.25,
+      3,
+      8.5
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     }
+    },
+    {
+     "name": "bolt_e_13",
+     "from": [
+      16,
+      2,
+      12.5
+     ],
+     "to": [
+      16.25,
+      3,
+      13.5
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     }
+    },
+    {
+     "name": "tie",
+     "from": [
+      1,
+      2.5,
+      7
+     ],
+     "to": [
+      15,
+      3.5,
+      9
+     ],
+     "faces": {
+      "north": "band",
+      "south": "band",
+      "east": "band",
+      "west": "band",
+      "down": "band"
+     }
+    }
+   ],
+   "bbmodel": "/home/zyla/git/fras-styles/art/styles/tools/../brass/bbmodel/diverter.bbmodel",
+   "model": "/home/zyla/git/fras-styles/art/styles/tools/../brass/models/block/diverter.json"
+  },
+  {
+   "out": "diverter_right",
+   "parent": "minecraft:block/block",
+   "particle": "band",
+   "textures": {
+    "band": {
+     "res": "fras:block/brass/trim_rivets",
+     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/trim_rivets.png"
+    },
+    "brass": {
+     "res": "fras:block/brass/brass",
+     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/brass.png"
+    },
+    "leather": {
+     "res": "fras:block/brass/leather",
+     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/leather.png"
+    },
+    "trim": {
+     "res": "fras:block/brass/trim",
+     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/trim.png"
+    }
+   },
+   "elements": [
+    {
+     "name": "part_0",
+     "from": [
+      0,
+      0,
+      0
+     ],
+     "to": [
+      1,
+      5,
+      16
+     ],
+     "faces": {
+      "north": "band",
+      "south": "band",
+      "east": "band",
+      "west": "band",
+      "up": "band",
+      "down": "band"
+     }
+    },
+    {
+     "name": "part_1",
+     "from": [
+      15,
+      0,
+      0
+     ],
+     "to": [
+      16,
+      5,
+      16
+     ],
+     "faces": {
+      "north": "band",
+      "south": "band",
+      "east": "band",
+      "west": "band",
+      "up": "band",
+      "down": "band"
+     }
+    },
+    {
+     "name": "part_2",
+     "from": [
+      1,
+      5,
+      0
+     ],
+     "to": [
+      15,
+      6,
+      16
+     ],
+     "faces": {
+      "north": "leather",
+      "south": "leather",
+      "east": "leather",
+      "west": "leather",
+      "up": "leather",
+      "down": "leather"
+     }
+    },
+    {
+     "name": "part_3",
+     "from": [
+      1,
+      5.02,
+      7
+     ],
+     "to": [
+      15,
+      6.02,
+      9
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass"
+     }
+    },
+    {
+     "name": "part_4",
+     "from": [
+      15,
+      5,
+      2
+     ],
+     "to": [
+      16,
+      8,
+      14
+     ],
+     "faces": {
+      "north": "trim",
+      "south": "trim",
+      "east": "trim",
+      "west": "trim",
+      "up": "trim",
+      "down": "trim"
+     }
+    },
+    {
+     "name": "cap_w",
+     "from": [
+      0,
+      5,
+      0
+     ],
+     "to": [
+      1,
+      5.5,
+      16
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass"
+     }
+    },
+    {
+     "name": "cap_e",
+     "from": [
+      15,
+      5,
+      0
+     ],
+     "to": [
+      16,
+      5.5,
+      16
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass"
+     }
+    },
+    {
+     "name": "bolt_w_3",
+     "from": [
+      -0.25,
+      2,
+      2.5
+     ],
+     "to": [
+      0.0,
+      3,
+      3.5
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     }
+    },
+    {
+     "name": "bolt_w_8",
+     "from": [
+      -0.25,
+      2,
+      7.5
+     ],
+     "to": [
+      0.0,
+      3,
+      8.5
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     }
+    },
+    {
+     "name": "bolt_w_13",
+     "from": [
+      -0.25,
+      2,
+      12.5
+     ],
+     "to": [
+      0.0,
+      3,
+      13.5
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     }
+    },
+    {
+     "name": "bolt_e_3",
+     "from": [
+      16,
+      2,
+      2.5
+     ],
+     "to": [
+      16.25,
+      3,
+      3.5
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     }
+    },
+    {
+     "name": "bolt_e_8",
+     "from": [
+      16,
+      2,
+      7.5
+     ],
+     "to": [
+      16.25,
+      3,
+      8.5
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     }
+    },
+    {
+     "name": "bolt_e_13",
+     "from": [
+      16,
+      2,
+      12.5
+     ],
+     "to": [
+      16.25,
+      3,
+      13.5
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     }
+    },
+    {
+     "name": "tie",
+     "from": [
+      1,
+      2.5,
+      7
+     ],
+     "to": [
+      15,
+      3.5,
+      9
+     ],
+     "faces": {
+      "north": "band",
+      "south": "band",
+      "east": "band",
+      "west": "band",
+      "down": "band"
+     }
+    }
+   ],
+   "bbmodel": "/home/zyla/git/fras-styles/art/styles/tools/../brass/bbmodel/diverter_right.bbmodel",
+   "model": "/home/zyla/git/fras-styles/art/styles/tools/../brass/models/block/diverter_right.json"
+  },
+  {
+   "out": "conveyor_belt_rising",
+   "parent": "minecraft:block/block",
+   "particle": "band",
+   "textures": {
+    "band": {
+     "res": "fras:block/brass/trim_rivets",
+     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/trim_rivets.png"
+    },
+    "brass": {
+     "res": "fras:block/brass/brass",
+     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/brass.png"
+    },
+    "leather": {
+     "res": "fras:block/brass/leather",
+     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/leather.png"
+    }
+   },
+   "elements": [
+    {
+     "name": "part_0",
+     "from": [
+      0,
+      0,
+      0
+     ],
+     "to": [
+      1,
+      8,
+      16
+     ],
+     "faces": {
+      "north": "band",
+      "south": "band",
+      "east": "band",
+      "west": "band",
+      "up": "band",
+      "down": "band"
+     }
+    },
+    {
+     "name": "part_1",
+     "from": [
+      15,
+      0,
+      0
+     ],
+     "to": [
+      16,
+      8,
+      16
+     ],
+     "faces": {
+      "north": "band",
+      "south": "band",
+      "east": "band",
+      "west": "band",
+      "up": "band",
+      "down": "band"
+     }
+    },
+    {
+     "name": "part_2",
+     "from": [
+      1,
+      5,
+      0
+     ],
+     "to": [
+      15,
+      6,
+      22.6
+     ],
+     "faces": {
+      "north": "leather",
+      "south": "leather",
+      "east": "leather",
+      "west": "leather",
+      "up": "leather",
+      "down": "leather"
+     },
+     "rotation": {
+      "axis": "x",
+      "angle": 45,
+      "origin": [
+       8,
+       5.5,
+       16
+      ]
+     }
+    },
+    {
+     "name": "cap_w",
+     "from": [
+      0,
+      8,
+      0
+     ],
+     "to": [
+      1,
+      8.5,
+      16
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass"
+     }
+    },
+    {
+     "name": "cap_e",
+     "from": [
+      15,
+      8,
+      0
+     ],
+     "to": [
+      16,
+      8.5,
+      16
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass"
+     }
+    },
+    {
+     "name": "bolt_w_3",
+     "from": [
+      -0.25,
+      2,
+      2.5
+     ],
+     "to": [
+      0.0,
+      3,
+      3.5
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     }
+    },
+    {
+     "name": "bolt_w_8",
+     "from": [
+      -0.25,
+      2,
+      7.5
+     ],
+     "to": [
+      0.0,
+      3,
+      8.5
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     }
+    },
+    {
+     "name": "bolt_w_13",
+     "from": [
+      -0.25,
+      2,
+      12.5
+     ],
+     "to": [
+      0.0,
+      3,
+      13.5
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     }
+    },
+    {
+     "name": "bolt_e_3",
+     "from": [
+      16,
+      2,
+      2.5
+     ],
+     "to": [
+      16.25,
+      3,
+      3.5
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     }
+    },
+    {
+     "name": "bolt_e_8",
+     "from": [
+      16,
+      2,
+      7.5
+     ],
+     "to": [
+      16.25,
+      3,
+      8.5
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     }
+    },
+    {
+     "name": "bolt_e_13",
+     "from": [
+      16,
+      2,
+      12.5
+     ],
+     "to": [
+      16.25,
+      3,
+      13.5
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     }
+    }
+   ],
+   "bbmodel": "/home/zyla/git/fras-styles/art/styles/tools/../brass/bbmodel/conveyor_belt_rising.bbmodel",
+   "model": "/home/zyla/git/fras-styles/art/styles/tools/../brass/models/block/conveyor_belt_rising.json"
+  },
+  {
+   "out": "conveyor_belt_falling",
+   "parent": "minecraft:block/block",
+   "particle": "band",
+   "textures": {
+    "band": {
+     "res": "fras:block/brass/trim_rivets",
+     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/trim_rivets.png"
+    },
+    "brass": {
+     "res": "fras:block/brass/brass",
+     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/brass.png"
+    },
+    "leather": {
+     "res": "fras:block/brass/leather",
+     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/leather.png"
+    }
+   },
+   "elements": [
+    {
+     "name": "part_0",
+     "from": [
+      0,
+      0,
+      0
+     ],
+     "to": [
+      1,
+      8,
+      16
+     ],
+     "faces": {
+      "north": "band",
+      "south": "band",
+      "east": "band",
+      "west": "band",
+      "up": "band",
+      "down": "band"
+     }
+    },
+    {
+     "name": "part_1",
+     "from": [
+      15,
+      0,
+      0
+     ],
+     "to": [
+      16,
+      8,
+      16
+     ],
+     "faces": {
+      "north": "band",
+      "south": "band",
+      "east": "band",
+      "west": "band",
+      "up": "band",
+      "down": "band"
+     }
+    },
+    {
+     "name": "part_2",
+     "from": [
+      1,
+      5,
+      0
+     ],
+     "to": [
+      15,
+      6,
+      22.6
+     ],
+     "faces": {
+      "north": "leather",
+      "south": "leather",
+      "east": "leather",
+      "west": "leather",
+      "up": "leather",
+      "down": "leather"
+     },
+     "rotation": {
+      "axis": "x",
+      "angle": 45,
+      "origin": [
+       8,
+       5.5,
+       16
+      ]
+     }
+    },
+    {
+     "name": "cap_w",
+     "from": [
+      0,
+      8,
+      0
+     ],
+     "to": [
+      1,
+      8.5,
+      16
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass"
+     }
+    },
+    {
+     "name": "cap_e",
+     "from": [
+      15,
+      8,
+      0
+     ],
+     "to": [
+      16,
+      8.5,
+      16
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass"
+     }
+    },
+    {
+     "name": "bolt_w_3",
+     "from": [
+      -0.25,
+      2,
+      2.5
+     ],
+     "to": [
+      0.0,
+      3,
+      3.5
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     }
+    },
+    {
+     "name": "bolt_w_8",
+     "from": [
+      -0.25,
+      2,
+      7.5
+     ],
+     "to": [
+      0.0,
+      3,
+      8.5
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     }
+    },
+    {
+     "name": "bolt_w_13",
+     "from": [
+      -0.25,
+      2,
+      12.5
+     ],
+     "to": [
+      0.0,
+      3,
+      13.5
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     }
+    },
+    {
+     "name": "bolt_e_3",
+     "from": [
+      16,
+      2,
+      2.5
+     ],
+     "to": [
+      16.25,
+      3,
+      3.5
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     }
+    },
+    {
+     "name": "bolt_e_8",
+     "from": [
+      16,
+      2,
+      7.5
+     ],
+     "to": [
+      16.25,
+      3,
+      8.5
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     }
+    },
+    {
+     "name": "bolt_e_13",
+     "from": [
+      16,
+      2,
+      12.5
+     ],
+     "to": [
+      16.25,
+      3,
+      13.5
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     }
+    }
+   ],
+   "bbmodel": "/home/zyla/git/fras-styles/art/styles/tools/../brass/bbmodel/conveyor_belt_falling.bbmodel",
+   "model": "/home/zyla/git/fras-styles/art/styles/tools/../brass/models/block/conveyor_belt_falling.json"
+  },
+  {
+   "out": "bucket_elevator",
+   "parent": "minecraft:block/block",
+   "particle": "planks",
+   "textures": {
+    "brass": {
+     "res": "fras:block/brass/brass",
+     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/brass.png"
+    },
+    "brass_rivets": {
+     "res": "fras:block/brass/brass_rivets",
+     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/brass_rivets.png"
+    },
+    "planks": {
+     "res": "fras:block/brass/planks",
+     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/planks.png"
+    },
+    "x_block_iron_chain": {
+     "res": "minecraft:block/iron_chain",
+     "file": "/home/zyla/.local/share/horizon-launcher/versions/nightly-2026-11-22-f1bb66f/.local/horizon-client/26.3/assets/minecraft/textures/block/iron_chain.png"
+    }
+   },
+   "elements": [
+    {
+     "name": "part_0",
+     "from": [
+      2,
+      0,
+      2
+     ],
+     "to": [
+      14,
+      16,
+      3
+     ],
+     "faces": {
+      "north": "planks",
+      "south": "planks",
+      "east": "planks",
+      "west": "planks",
+      "up": "planks",
+      "down": "planks"
+     }
+    },
+    {
+     "name": "part_1",
+     "from": [
+      2,
+      0,
+      13
+     ],
+     "to": [
+      14,
+      16,
+      14
+     ],
+     "faces": {
+      "north": "planks",
+      "south": "planks",
+      "east": "planks",
+      "west": "planks",
+      "up": "planks",
+      "down": "planks"
+     }
+    },
+    {
+     "name": "part_2",
+     "from": [
+      2,
+      0,
+      3
+     ],
+     "to": [
+      3,
+      16,
+      13
+     ],
+     "faces": {
+      "north": "planks",
+      "south": "planks",
+      "east": "planks",
+      "west": "planks",
+      "up": "planks",
+      "down": "planks"
+     }
+    },
+    {
+     "name": "part_3",
+     "from": [
+      13,
+      0,
+      3
+     ],
+     "to": [
+      14,
+      16,
+      13
+     ],
+     "faces": {
+      "north": "planks",
+      "south": "planks",
+      "east": "planks",
+      "west": "planks",
+      "up": "planks",
+      "down": "planks"
+     }
+    },
+    {
+     "name": "part_4",
+     "from": [
+      4,
+      0,
+      6
+     ],
+     "to": [
+      12,
+      16,
+      10
+     ],
+     "faces": {
+      "north": "x_block_iron_chain",
+      "south": "x_block_iron_chain",
+      "east": "x_block_iron_chain",
+      "west": "x_block_iron_chain",
+      "up": "x_block_iron_chain",
+      "down": "x_block_iron_chain"
+     }
+    },
+    {
+     "name": "corner_0",
+     "from": [
+      1.75,
+      0,
+      1.75
+     ],
+     "to": [
+      2.5,
+      16,
+      2.5
+     ],
+     "faces": {
+      "north": "brass_rivets",
+      "south": "brass_rivets",
+      "east": "brass_rivets",
+      "west": "brass_rivets",
+      "up": "brass_rivets",
+      "down": "brass_rivets"
+     }
+    },
+    {
+     "name": "corner_1",
+     "from": [
+      13.5,
+      0,
+      1.75
+     ],
+     "to": [
+      14.25,
+      16,
+      2.5
+     ],
+     "faces": {
+      "north": "brass_rivets",
+      "south": "brass_rivets",
+      "east": "brass_rivets",
+      "west": "brass_rivets",
+      "up": "brass_rivets",
+      "down": "brass_rivets"
+     }
+    },
+    {
+     "name": "corner_2",
+     "from": [
+      1.75,
+      0,
+      13.5
+     ],
+     "to": [
+      2.5,
+      16,
+      14.25
+     ],
+     "faces": {
+      "north": "brass_rivets",
+      "south": "brass_rivets",
+      "east": "brass_rivets",
+      "west": "brass_rivets",
+      "up": "brass_rivets",
+      "down": "brass_rivets"
+     }
+    },
+    {
+     "name": "corner_3",
+     "from": [
+      13.5,
+      0,
+      13.5
+     ],
+     "to": [
+      14.25,
+      16,
+      14.25
+     ],
+     "faces": {
+      "north": "brass_rivets",
+      "south": "brass_rivets",
+      "east": "brass_rivets",
+      "west": "brass_rivets",
+      "up": "brass_rivets",
+      "down": "brass_rivets"
+     }
+    },
+    {
+     "name": "hoop_7.5",
+     "from": [
+      1.9,
+      7.5,
+      1.9
+     ],
+     "to": [
+      14.1,
+      8.5,
+      14.1
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass"
+     }
+    }
+   ],
+   "bbmodel": "/home/zyla/git/fras-styles/art/styles/tools/../brass/bbmodel/bucket_elevator.bbmodel",
+   "model": "/home/zyla/git/fras-styles/art/styles/tools/../brass/models/block/bucket_elevator.json"
+  },
+  {
+   "out": "bucket_elevator_boot",
+   "parent": "minecraft:block/block",
+   "particle": "planks",
+   "textures": {
+    "brass": {
+     "res": "fras:block/brass/brass",
+     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/brass.png"
+    },
+    "brass_rivets": {
+     "res": "fras:block/brass/brass_rivets",
+     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/brass_rivets.png"
+    },
+    "planks": {
+     "res": "fras:block/brass/planks",
+     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/planks.png"
+    },
+    "x_block_iron_chain": {
+     "res": "minecraft:block/iron_chain",
+     "file": "/home/zyla/.local/share/horizon-launcher/versions/nightly-2026-11-22-f1bb66f/.local/horizon-client/26.3/assets/minecraft/textures/block/iron_chain.png"
+    }
+   },
+   "elements": [
+    {
+     "name": "part_0",
+     "from": [
+      2,
+      0,
+      2
+     ],
+     "to": [
+      14,
+      16,
+      3
+     ],
+     "faces": {
+      "north": "planks",
+      "south": "planks",
+      "east": "planks",
+      "west": "planks",
+      "up": "planks",
+      "down": "planks"
+     }
+    },
+    {
+     "name": "part_1",
+     "from": [
+      2,
+      0,
+      13
+     ],
+     "to": [
+      14,
+      16,
+      14
+     ],
+     "faces": {
+      "north": "planks",
+      "south": "planks",
+      "east": "planks",
+      "west": "planks",
+      "up": "planks",
+      "down": "planks"
+     }
+    },
+    {
+     "name": "part_2",
+     "from": [
+      2,
+      0,
+      3
+     ],
+     "to": [
+      3,
+      16,
+      13
+     ],
+     "faces": {
+      "north": "planks",
+      "south": "planks",
+      "east": "planks",
+      "west": "planks",
+      "up": "planks",
+      "down": "planks"
+     }
+    },
+    {
+     "name": "part_3",
+     "from": [
+      13,
+      0,
+      3
+     ],
+     "to": [
+      14,
+      16,
+      13
+     ],
+     "faces": {
+      "north": "planks",
+      "south": "planks",
+      "east": "planks",
+      "west": "planks",
+      "up": "planks",
+      "down": "planks"
+     }
+    },
+    {
+     "name": "part_4",
+     "from": [
+      4,
+      0,
+      6
+     ],
+     "to": [
+      12,
+      16,
+      10
+     ],
+     "faces": {
+      "north": "x_block_iron_chain",
+      "south": "x_block_iron_chain",
+      "east": "x_block_iron_chain",
+      "west": "x_block_iron_chain",
+      "up": "x_block_iron_chain",
+      "down": "x_block_iron_chain"
+     }
+    },
+    {
+     "name": "part_5",
+     "from": [
+      1,
+      0,
+      1
+     ],
+     "to": [
+      15,
+      4,
+      15
+     ],
+     "faces": {
+      "north": "planks",
+      "south": "planks",
+      "east": "planks",
+      "west": "planks",
+      "up": "planks",
+      "down": "planks"
+     }
+    },
+    {
+     "name": "corner_0",
+     "from": [
+      1.75,
+      0,
+      1.75
+     ],
+     "to": [
+      2.5,
+      16,
+      2.5
+     ],
+     "faces": {
+      "north": "brass_rivets",
+      "south": "brass_rivets",
+      "east": "brass_rivets",
+      "west": "brass_rivets",
+      "up": "brass_rivets",
+      "down": "brass_rivets"
+     }
+    },
+    {
+     "name": "corner_1",
+     "from": [
+      13.5,
+      0,
+      1.75
+     ],
+     "to": [
+      14.25,
+      16,
+      2.5
+     ],
+     "faces": {
+      "north": "brass_rivets",
+      "south": "brass_rivets",
+      "east": "brass_rivets",
+      "west": "brass_rivets",
+      "up": "brass_rivets",
+      "down": "brass_rivets"
+     }
+    },
+    {
+     "name": "corner_2",
+     "from": [
+      1.75,
+      0,
+      13.5
+     ],
+     "to": [
+      2.5,
+      16,
+      14.25
+     ],
+     "faces": {
+      "north": "brass_rivets",
+      "south": "brass_rivets",
+      "east": "brass_rivets",
+      "west": "brass_rivets",
+      "up": "brass_rivets",
+      "down": "brass_rivets"
+     }
+    },
+    {
+     "name": "corner_3",
+     "from": [
+      13.5,
+      0,
+      13.5
+     ],
+     "to": [
+      14.25,
+      16,
+      14.25
+     ],
+     "faces": {
+      "north": "brass_rivets",
+      "south": "brass_rivets",
+      "east": "brass_rivets",
+      "west": "brass_rivets",
+      "up": "brass_rivets",
+      "down": "brass_rivets"
+     }
+    },
+    {
+     "name": "hoop_7.5",
+     "from": [
+      1.9,
+      7.5,
+      1.9
+     ],
+     "to": [
+      14.1,
+      8.5,
+      14.1
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass"
+     }
+    }
+   ],
+   "bbmodel": "/home/zyla/git/fras-styles/art/styles/tools/../brass/bbmodel/bucket_elevator_boot.bbmodel",
+   "model": "/home/zyla/git/fras-styles/art/styles/tools/../brass/models/block/bucket_elevator_boot.json"
+  },
+  {
+   "out": "bucket_elevator_head",
+   "parent": "minecraft:block/block",
+   "particle": "planks",
+   "textures": {
+    "brass": {
+     "res": "fras:block/brass/brass",
+     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/brass.png"
+    },
+    "brass_rivets": {
+     "res": "fras:block/brass/brass_rivets",
+     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/brass_rivets.png"
+    },
+    "planks": {
+     "res": "fras:block/brass/planks",
+     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/planks.png"
+    },
+    "trim": {
+     "res": "fras:block/brass/trim",
+     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/trim.png"
+    },
+    "x_block_iron_chain": {
+     "res": "minecraft:block/iron_chain",
+     "file": "/home/zyla/.local/share/horizon-launcher/versions/nightly-2026-11-22-f1bb66f/.local/horizon-client/26.3/assets/minecraft/textures/block/iron_chain.png"
+    }
+   },
+   "elements": [
+    {
+     "name": "part_0",
+     "from": [
+      2,
+      0,
+      2
+     ],
+     "to": [
+      14,
+      16,
+      3
+     ],
+     "faces": {
+      "north": "planks",
+      "south": "planks",
+      "east": "planks",
+      "west": "planks",
+      "up": "planks",
+      "down": "planks"
+     }
+    },
+    {
+     "name": "part_1",
+     "from": [
+      2,
+      0,
+      13
+     ],
+     "to": [
+      14,
+      16,
+      14
+     ],
+     "faces": {
+      "north": "planks",
+      "south": "planks",
+      "east": "planks",
+      "west": "planks",
+      "up": "planks",
+      "down": "planks"
+     }
+    },
+    {
+     "name": "part_2",
+     "from": [
+      2,
+      0,
+      3
+     ],
+     "to": [
+      3,
+      16,
+      13
+     ],
+     "faces": {
+      "north": "planks",
+      "south": "planks",
+      "east": "planks",
+      "west": "planks",
+      "up": "planks",
+      "down": "planks"
+     }
+    },
+    {
+     "name": "part_3",
+     "from": [
+      13,
+      0,
+      3
+     ],
+     "to": [
+      14,
+      16,
+      13
+     ],
+     "faces": {
+      "north": "planks",
+      "south": "planks",
+      "east": "planks",
+      "west": "planks",
+      "up": "planks",
+      "down": "planks"
+     }
+    },
+    {
+     "name": "part_4",
+     "from": [
+      4,
+      0,
+      6
+     ],
+     "to": [
+      12,
+      16,
+      10
+     ],
+     "faces": {
+      "north": "x_block_iron_chain",
+      "south": "x_block_iron_chain",
+      "east": "x_block_iron_chain",
+      "west": "x_block_iron_chain",
+      "up": "x_block_iron_chain",
+      "down": "x_block_iron_chain"
+     }
+    },
+    {
+     "name": "part_5",
+     "from": [
+      1,
+      12,
+      1
+     ],
+     "to": [
+      15,
+      16,
+      15
+     ],
+     "faces": {
+      "north": "planks",
+      "south": "planks",
+      "east": "planks",
+      "west": "planks",
+      "up": "planks",
+      "down": "planks"
+     }
+    },
+    {
+     "name": "part_6",
+     "from": [
+      5,
+      9,
+      0
+     ],
+     "to": [
+      11,
+      14,
+      2
+     ],
+     "faces": {
+      "north": "trim",
+      "south": "trim",
+      "east": "trim",
+      "west": "trim",
+      "up": "trim",
+      "down": "trim"
+     }
+    },
+    {
+     "name": "corner_0",
+     "from": [
+      1.75,
+      0,
+      1.75
+     ],
+     "to": [
+      2.5,
+      16,
+      2.5
+     ],
+     "faces": {
+      "north": "brass_rivets",
+      "south": "brass_rivets",
+      "east": "brass_rivets",
+      "west": "brass_rivets",
+      "up": "brass_rivets",
+      "down": "brass_rivets"
+     }
+    },
+    {
+     "name": "corner_1",
+     "from": [
+      13.5,
+      0,
+      1.75
+     ],
+     "to": [
+      14.25,
+      16,
+      2.5
+     ],
+     "faces": {
+      "north": "brass_rivets",
+      "south": "brass_rivets",
+      "east": "brass_rivets",
+      "west": "brass_rivets",
+      "up": "brass_rivets",
+      "down": "brass_rivets"
+     }
+    },
+    {
+     "name": "corner_2",
+     "from": [
+      1.75,
+      0,
+      13.5
+     ],
+     "to": [
+      2.5,
+      16,
+      14.25
+     ],
+     "faces": {
+      "north": "brass_rivets",
+      "south": "brass_rivets",
+      "east": "brass_rivets",
+      "west": "brass_rivets",
+      "up": "brass_rivets",
+      "down": "brass_rivets"
+     }
+    },
+    {
+     "name": "corner_3",
+     "from": [
+      13.5,
+      0,
+      13.5
+     ],
+     "to": [
+      14.25,
+      16,
+      14.25
+     ],
+     "faces": {
+      "north": "brass_rivets",
+      "south": "brass_rivets",
+      "east": "brass_rivets",
+      "west": "brass_rivets",
+      "up": "brass_rivets",
+      "down": "brass_rivets"
+     }
+    },
+    {
+     "name": "hoop_7.5",
+     "from": [
+      1.9,
+      7.5,
+      1.9
+     ],
+     "to": [
+      14.1,
+      8.5,
+      14.1
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass"
+     }
+    }
+   ],
+   "bbmodel": "/home/zyla/git/fras-styles/art/styles/tools/../brass/bbmodel/bucket_elevator_head.bbmodel",
+   "model": "/home/zyla/git/fras-styles/art/styles/tools/../brass/models/block/bucket_elevator_head.json"
+  },
+  {
+   "out": "washer",
+   "parent": "minecraft:block/block",
+   "particle": "band",
+   "textures": {
+    "band": {
+     "res": "fras:block/brass/trim_rivets",
+     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/trim_rivets.png"
+    },
+    "brass": {
+     "res": "fras:block/brass/brass",
+     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/brass.png"
+    },
+    "lagging": {
+     "res": "fras:block/brass/lagging",
+     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/lagging.png"
+    },
+    "leather": {
+     "res": "fras:block/brass/leather",
+     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/leather.png"
+    },
+    "trim": {
+     "res": "fras:block/brass/trim",
+     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/trim.png"
+    }
+   },
+   "elements": [
+    {
+     "name": "part_0",
+     "from": [
+      0,
+      0,
+      0
+     ],
+     "to": [
+      1,
+      5,
+      16
+     ],
+     "faces": {
+      "north": "band",
+      "south": "band",
+      "east": "band",
+      "west": "band",
+      "up": "band",
+      "down": "band"
+     }
+    },
+    {
+     "name": "part_1",
+     "from": [
+      15,
+      0,
+      0
+     ],
+     "to": [
+      16,
+      5,
+      16
+     ],
+     "faces": {
+      "north": "band",
+      "south": "band",
+      "east": "band",
+      "west": "band",
+      "up": "band",
+      "down": "band"
+     }
+    },
+    {
+     "name": "part_2",
+     "from": [
+      1,
+      5,
+      0
+     ],
+     "to": [
+      15,
+      6,
+      16
+     ],
+     "faces": {
+      "north": "leather",
+      "south": "leather",
+      "east": "leather",
+      "west": "leather",
+      "up": "leather",
+      "down": "leather"
+     }
+    },
+    {
+     "name": "part_3",
+     "from": [
+      1,
+      5.02,
+      7
+     ],
+     "to": [
+      15,
+      6.02,
+      9
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass"
+     }
+    },
+    {
+     "name": "part_4",
+     "from": [
+      1,
+      6,
+      1
+     ],
+     "to": [
+      15,
+      14,
+      2
+     ],
+     "faces": {
+      "north": "lagging",
+      "south": "lagging",
+      "east": "lagging",
+      "west": "lagging",
+      "up": "lagging",
+      "down": "lagging"
+     }
+    },
+    {
+     "name": "part_5",
+     "from": [
+      1,
+      6,
+      14
+     ],
+     "to": [
+      15,
+      14,
+      15
+     ],
+     "faces": {
+      "north": "lagging",
+      "south": "lagging",
+      "east": "lagging",
+      "west": "lagging",
+      "up": "lagging",
+      "down": "lagging"
+     }
+    },
+    {
+     "name": "part_6",
+     "from": [
+      0,
+      6,
+      2
+     ],
+     "to": [
+      1,
+      14,
+      14
+     ],
+     "faces": {
+      "north": "lagging",
+      "south": "lagging",
+      "east": "lagging",
+      "west": "lagging",
+      "up": "lagging",
+      "down": "lagging"
+     }
+    },
+    {
+     "name": "part_7",
+     "from": [
+      15,
+      6,
+      2
+     ],
+     "to": [
+      16,
+      14,
+      14
+     ],
+     "faces": {
+      "north": "lagging",
+      "south": "lagging",
+      "east": "lagging",
+      "west": "lagging",
+      "up": "lagging",
+      "down": "lagging"
+     }
+    },
+    {
+     "name": "part_8",
+     "from": [
+      1,
+      10,
+      0.8
+     ],
+     "to": [
+      15,
+      11,
+      1
+     ],
+     "faces": {
+      "north": "trim",
+      "south": "trim",
+      "east": "trim",
+      "west": "trim",
+      "up": "trim"
+     }
+    },
+    {
+     "name": "hoop_7.5",
+     "from": [
+      -0.25,
+      7.5,
+      0.75
+     ],
+     "to": [
+      16.25,
+      8.5,
+      15.25
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass"
+     }
+    },
+    {
+     "name": "hoop_12",
+     "from": [
+      -0.25,
+      12,
+      0.75
+     ],
+     "to": [
+      16.25,
+      13,
+      15.25
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass"
+     }
+    }
+   ],
+   "bbmodel": "/home/zyla/git/fras-styles/art/styles/tools/../brass/bbmodel/washer.bbmodel",
+   "model": "/home/zyla/git/fras-styles/art/styles/tools/../brass/models/block/washer.json"
+  },
+  {
+   "out": "trip_hammer",
+   "parent": "minecraft:block/block",
+   "particle": "band",
+   "textures": {
+    "band": {
+     "res": "fras:block/brass/trim_rivets",
+     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/trim_rivets.png"
+    },
+    "brass": {
+     "res": "fras:block/brass/brass",
+     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/brass.png"
+    },
+    "brass_rivets": {
+     "res": "fras:block/brass/brass_rivets",
+     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/brass_rivets.png"
+    },
+    "leather": {
+     "res": "fras:block/brass/leather",
+     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/leather.png"
+    }
+   },
+   "elements": [
+    {
+     "name": "part_0",
+     "from": [
+      0,
+      0,
+      0
+     ],
+     "to": [
+      1,
+      5,
+      16
+     ],
+     "faces": {
+      "north": "band",
+      "south": "band",
+      "east": "band",
+      "west": "band",
+      "up": "band",
+      "down": "band"
+     }
+    },
+    {
+     "name": "part_1",
+     "from": [
+      15,
+      0,
+      0
+     ],
+     "to": [
+      16,
+      5,
+      16
+     ],
+     "faces": {
+      "north": "band",
+      "south": "band",
+      "east": "band",
+      "west": "band",
+      "up": "band",
+      "down": "band"
+     }
+    },
+    {
+     "name": "part_2",
+     "from": [
+      1,
+      5,
+      0
+     ],
+     "to": [
+      15,
+      6,
+      16
+     ],
+     "faces": {
+      "north": "leather",
+      "south": "leather",
+      "east": "leather",
+      "west": "leather",
+      "up": "leather",
+      "down": "leather"
+     }
+    },
+    {
+     "name": "part_3",
+     "from": [
+      1,
+      5.02,
+      7
+     ],
+     "to": [
+      15,
+      6.02,
+      9
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass"
+     }
+    },
+    {
+     "name": "part_4",
+     "from": [
+      0,
+      5,
+      6
+     ],
+     "to": [
+      1,
+      16,
+      10
+     ],
+     "faces": {
+      "north": "band",
+      "south": "band",
+      "east": "band",
+      "west": "band",
+      "up": "band",
+      "down": "band"
+     }
+    },
+    {
+     "name": "part_5",
+     "from": [
+      15,
+      5,
+      6
+     ],
+     "to": [
+      16,
+      16,
+      10
+     ],
+     "faces": {
+      "north": "band",
+      "south": "band",
+      "east": "band",
+      "west": "band",
+      "up": "band",
+      "down": "band"
+     }
+    },
+    {
+     "name": "part_6",
+     "from": [
+      0,
+      14,
+      6
+     ],
+     "to": [
+      16,
+      16,
+      10
+     ],
+     "faces": {
+      "north": "band",
+      "south": "band",
+      "east": "band",
+      "west": "band",
+      "up": "band",
+      "down": "band"
+     }
+    },
+    {
+     "name": "cap_w",
+     "from": [
+      -0.25,
+      13.75,
+      5.75
+     ],
+     "to": [
+      1.25,
+      16.25,
+      10.25
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     }
+    },
+    {
+     "name": "cap_e",
+     "from": [
+      14.75,
+      13.75,
+      5.75
+     ],
+     "to": [
+      16.25,
+      16.25,
+      10.25
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     }
+    },
+    {
+     "name": "plate_w",
+     "from": [
+      -0.25,
+      7,
+      6.5
+     ],
+     "to": [
+      0,
+      11,
+      9.5
+     ],
+     "faces": {
+      "north": "brass_rivets",
+      "south": "brass_rivets",
+      "west": "brass_rivets",
+      "up": "brass_rivets",
+      "down": "brass_rivets"
+     }
+    },
+    {
+     "name": "plate_e",
+     "from": [
+      16,
+      7,
+      6.5
+     ],
+     "to": [
+      16.25,
+      11,
+      9.5
+     ],
+     "faces": {
+      "north": "brass_rivets",
+      "south": "brass_rivets",
+      "east": "brass_rivets",
+      "up": "brass_rivets",
+      "down": "brass_rivets"
+     }
+    }
+   ],
+   "bbmodel": "/home/zyla/git/fras-styles/art/styles/tools/../brass/bbmodel/trip_hammer.bbmodel",
+   "model": "/home/zyla/git/fras-styles/art/styles/tools/../brass/models/block/trip_hammer.json"
+  },
+  {
+   "out": "lathe",
+   "parent": "minecraft:block/block",
+   "particle": "band",
+   "textures": {
+    "band": {
+     "res": "fras:block/brass/trim_rivets",
+     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/trim_rivets.png"
+    },
+    "brass": {
+     "res": "fras:block/brass/brass",
+     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/brass.png"
+    },
+    "leather": {
+     "res": "fras:block/brass/leather",
+     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/leather.png"
+    },
+    "steel": {
+     "res": "fras:block/brass/steel",
+     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/steel.png"
+    },
+    "trim": {
+     "res": "fras:block/brass/trim",
+     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/trim.png"
+    }
+   },
+   "elements": [
+    {
+     "name": "part_0",
+     "from": [
+      0,
+      0,
+      0
+     ],
+     "to": [
+      1,
+      5,
+      16
+     ],
+     "faces": {
+      "north": "band",
+      "south": "band",
+      "east": "band",
+      "west": "band",
+      "up": "band",
+      "down": "band"
+     }
+    },
+    {
+     "name": "part_1",
+     "from": [
+      15,
+      0,
+      0
+     ],
+     "to": [
+      16,
+      5,
+      16
+     ],
+     "faces": {
+      "north": "band",
+      "south": "band",
+      "east": "band",
+      "west": "band",
+      "up": "band",
+      "down": "band"
+     }
+    },
+    {
+     "name": "part_2",
+     "from": [
+      1,
+      5,
+      0
+     ],
+     "to": [
+      15,
+      6,
+      16
+     ],
+     "faces": {
+      "north": "leather",
+      "south": "leather",
+      "east": "leather",
+      "west": "leather",
+      "up": "leather",
+      "down": "leather"
+     }
+    },
+    {
+     "name": "part_3",
+     "from": [
+      1,
+      5.02,
+      7
+     ],
+     "to": [
+      15,
+      6.02,
+      9
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass"
+     }
+    },
+    {
+     "name": "part_4",
+     "from": [
+      0,
+      5,
+      4
+     ],
+     "to": [
+      1,
+      12,
+      12
+     ],
+     "faces": {
+      "north": "trim",
+      "south": "trim",
+      "east": "trim",
+      "west": "trim",
+      "up": "trim",
+      "down": "trim"
+     }
+    },
+    {
+     "name": "part_5",
+     "from": [
+      15,
+      5,
+      4
+     ],
+     "to": [
+      16,
+      12,
+      12
+     ],
+     "faces": {
+      "north": "trim",
+      "south": "trim",
+      "east": "trim",
+      "west": "trim",
+      "up": "trim",
+      "down": "trim"
+     }
+    },
+    {
+     "name": "part_6",
+     "from": [
+      1,
+      9,
+      3
+     ],
+     "to": [
+      4,
+      13,
+      13
+     ],
+     "faces": {
+      "north": "band",
+      "south": "band",
+      "east": "band",
+      "west": "band",
+      "up": "band",
+      "down": "band"
+     }
+    },
+    {
+     "name": "part_7",
+     "from": [
+      12,
+      9,
+      4
+     ],
+     "to": [
+      15,
+      12,
+      12
+     ],
+     "faces": {
+      "north": "band",
+      "south": "band",
+      "east": "band",
+      "west": "band",
+      "up": "band",
+      "down": "band"
+     }
+    },
+    {
+     "name": "head_band",
+     "from": [
+      0.75,
+      10.5,
+      2.75
+     ],
+     "to": [
+      4.25,
+      11.5,
+      13.25
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass"
+     }
+    },
+    {
+     "name": "tail_wheel",
+     "from": [
+      15,
+      9.5,
+      6.5
+     ],
+     "to": [
+      15.75,
+      11.5,
+      9.5
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "up": "brass",
+      "down": "brass"
+     }
+    },
+    {
+     "name": "bed",
+     "from": [
+      4,
+      8.5,
+      7
+     ],
+     "to": [
+      12,
+      9,
+      9
+     ],
+     "faces": {
+      "north": "steel",
+      "south": "steel",
+      "east": "steel",
+      "west": "steel",
+      "up": "steel"
+     }
+    }
+   ],
+   "bbmodel": "/home/zyla/git/fras-styles/art/styles/tools/../brass/bbmodel/lathe.bbmodel",
+   "model": "/home/zyla/git/fras-styles/art/styles/tools/../brass/models/block/lathe.json"
+  },
+  {
+   "out": "sawmill",
+   "parent": "minecraft:block/block",
+   "particle": "band",
+   "textures": {
+    "band": {
+     "res": "fras:block/brass/trim_rivets",
+     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/trim_rivets.png"
+    },
+    "brass": {
+     "res": "fras:block/brass/brass",
+     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/brass.png"
+    },
+    "brass_rivets": {
+     "res": "fras:block/brass/brass_rivets",
+     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/brass_rivets.png"
+    },
+    "leather": {
+     "res": "fras:block/brass/leather",
+     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/leather.png"
+    },
+    "planks": {
+     "res": "fras:block/brass/planks",
+     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/planks.png"
+    }
+   },
+   "elements": [
+    {
+     "name": "part_0",
+     "from": [
+      0,
+      0,
+      0
+     ],
+     "to": [
+      1,
+      5,
+      16
+     ],
+     "faces": {
+      "north": "band",
+      "south": "band",
+      "east": "band",
+      "west": "band",
+      "up": "band",
+      "down": "band"
+     }
+    },
+    {
+     "name": "part_1",
+     "from": [
+      15,
+      0,
+      0
+     ],
+     "to": [
+      16,
+      5,
+      16
+     ],
+     "faces": {
+      "north": "band",
+      "south": "band",
+      "east": "band",
+      "west": "band",
+      "up": "band",
+      "down": "band"
+     }
+    },
+    {
+     "name": "part_2",
+     "from": [
+      1,
+      5,
+      0
+     ],
+     "to": [
+      15,
+      6,
+      16
+     ],
+     "faces": {
+      "north": "leather",
+      "south": "leather",
+      "east": "leather",
+      "west": "leather",
+      "up": "leather",
+      "down": "leather"
+     }
+    },
+    {
+     "name": "part_3",
+     "from": [
+      1,
+      5.02,
+      7
+     ],
+     "to": [
+      15,
+      6.02,
+      9
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass"
+     }
+    },
+    {
+     "name": "part_4",
+     "from": [
+      0,
+      5,
+      0
+     ],
+     "to": [
+      1,
+      12,
+      16
+     ],
+     "faces": {
+      "north": "planks",
+      "south": "planks",
+      "east": "planks",
+      "west": "planks",
+      "up": "planks",
+      "down": "planks"
+     }
+    },
+    {
+     "name": "part_5",
+     "from": [
+      15,
+      5,
+      0
+     ],
+     "to": [
+      16,
+      12,
+      16
+     ],
+     "faces": {
+      "north": "planks",
+      "south": "planks",
+      "east": "planks",
+      "west": "planks",
+      "up": "planks",
+      "down": "planks"
+     }
+    },
+    {
+     "name": "part_6",
+     "from": [
+      0,
+      12,
+      0
+     ],
+     "to": [
+      16,
+      13,
+      5
+     ],
+     "faces": {
+      "north": "planks",
+      "south": "planks",
+      "east": "planks",
+      "west": "planks",
+      "up": "planks",
+      "down": "planks"
+     }
+    },
+    {
+     "name": "part_7",
+     "from": [
+      0,
+      12,
+      11
+     ],
+     "to": [
+      16,
+      13,
+      16
+     ],
+     "faces": {
+      "north": "planks",
+      "south": "planks",
+      "east": "planks",
+      "west": "planks",
+      "up": "planks",
+      "down": "planks"
+     }
+    },
+    {
+     "name": "edge_n",
+     "from": [
+      0,
+      13,
+      0
+     ],
+     "to": [
+      16,
+      13.5,
+      0.75
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass"
+     }
+    },
+    {
+     "name": "edge_s",
+     "from": [
+      0,
+      13,
+      15.25
+     ],
+     "to": [
+      16,
+      13.5,
+      16
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass"
+     }
+    },
+    {
+     "name": "guard",
+     "from": [
+      7,
+      13,
+      5
+     ],
+     "to": [
+      9,
+      14,
+      11
+     ],
+     "faces": {
+      "north": "brass_rivets",
+      "south": "brass_rivets",
+      "east": "brass_rivets",
+      "west": "brass_rivets",
+      "up": "brass_rivets"
+     }
+    }
+   ],
+   "bbmodel": "/home/zyla/git/fras-styles/art/styles/tools/../brass/bbmodel/sawmill.bbmodel",
+   "model": "/home/zyla/git/fras-styles/art/styles/tools/../brass/models/block/sawmill.json"
+  },
+  {
+   "out": "inline_grinder",
+   "parent": "minecraft:block/block",
+   "particle": "band",
+   "textures": {
+    "band": {
+     "res": "fras:block/brass/trim_rivets",
+     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/trim_rivets.png"
+    },
+    "brass": {
+     "res": "fras:block/brass/brass",
+     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/brass.png"
+    },
+    "leather": {
+     "res": "fras:block/brass/leather",
+     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/leather.png"
+    },
+    "steel": {
+     "res": "fras:block/brass/steel",
+     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/steel.png"
+    }
+   },
+   "elements": [
+    {
+     "name": "part_0",
+     "from": [
+      0,
+      0,
+      0
+     ],
+     "to": [
+      1,
+      5,
+      16
+     ],
+     "faces": {
+      "north": "band",
+      "south": "band",
+      "east": "band",
+      "west": "band",
+      "up": "band",
+      "down": "band"
+     }
+    },
+    {
+     "name": "part_1",
+     "from": [
+      15,
+      0,
+      0
+     ],
+     "to": [
+      16,
+      5,
+      16
+     ],
+     "faces": {
+      "north": "band",
+      "south": "band",
+      "east": "band",
+      "west": "band",
+      "up": "band",
+      "down": "band"
+     }
+    },
+    {
+     "name": "part_2",
+     "from": [
+      1,
+      5,
+      0
+     ],
+     "to": [
+      15,
+      6,
+      16
+     ],
+     "faces": {
+      "north": "leather",
+      "south": "leather",
+      "east": "leather",
+      "west": "leather",
+      "up": "leather",
+      "down": "leather"
+     }
+    },
+    {
+     "name": "part_3",
+     "from": [
+      1,
+      5.02,
+      7
+     ],
+     "to": [
+      15,
+      6.02,
+      9
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass"
+     }
+    },
+    {
+     "name": "part_4",
+     "from": [
+      0,
+      5,
+      2
+     ],
+     "to": [
+      1,
+      14,
+      14
+     ],
+     "faces": {
+      "north": "band",
+      "south": "band",
+      "east": "band",
+      "west": "band",
+      "up": "band",
+      "down": "band"
+     }
+    },
+    {
+     "name": "part_5",
+     "from": [
+      15,
+      5,
+      2
+     ],
+     "to": [
+      16,
+      14,
+      14
+     ],
+     "faces": {
+      "north": "band",
+      "south": "band",
+      "east": "band",
+      "west": "band",
+      "up": "band",
+      "down": "band"
+     }
+    },
+    {
+     "name": "part_6",
+     "from": [
+      1,
+      12,
+      2
+     ],
+     "to": [
+      15,
+      14,
+      14
+     ],
+     "faces": {
+      "north": "band",
+      "south": "band",
+      "east": "band",
+      "west": "band",
+      "up": "steel",
+      "down": "band"
+     }
+    },
+    {
+     "name": "band_w",
+     "from": [
+      -0.25,
+      9,
+      1.75
+     ],
+     "to": [
+      1.25,
+      10,
+      14.25
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     }
+    },
+    {
+     "name": "band_e",
+     "from": [
+      14.75,
+      9,
+      1.75
+     ],
+     "to": [
+      16.25,
+      10,
+      14.25
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     }
+    },
+    {
+     "name": "rim",
+     "from": [
+      0.75,
+      14,
+      1.75
+     ],
+     "to": [
+      15.25,
+      14.5,
+      14.25
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass"
+     }
+    }
+   ],
+   "bbmodel": "/home/zyla/git/fras-styles/art/styles/tools/../brass/bbmodel/inline_grinder.bbmodel",
+   "model": "/home/zyla/git/fras-styles/art/styles/tools/../brass/models/block/inline_grinder.json"
+  },
+  {
+   "out": "machine_drive",
+   "parent": "minecraft:block/block",
+   "particle": "wood_axle",
+   "textures": {
+    "band": {
+     "res": "fras:block/brass/trim_rivets",
+     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/trim_rivets.png"
+    },
+    "brass": {
+     "res": "fras:block/brass/brass",
+     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/brass.png"
+    },
+    "planks": {
+     "res": "fras:block/brass/planks",
+     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/planks.png"
+    },
+    "trim": {
+     "res": "fras:block/brass/trim",
+     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/trim.png"
+    },
+    "wood_axle": {
+     "res": "fras:block/brass/wood_axle",
+     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/wood_axle.png"
+    }
+   },
+   "elements": [
+    {
+     "name": "part_0",
+     "from": [
+      0,
+      0,
+      0
+     ],
+     "to": [
+      2,
+      16,
+      2
+     ],
+     "faces": {
+      "north": "wood_axle",
+      "south": "wood_axle",
+      "east": "wood_axle",
+      "west": "wood_axle",
+      "up": "wood_axle",
+      "down": "wood_axle"
+     }
+    },
+    {
+     "name": "part_1",
+     "from": [
+      14,
+      0,
+      0
+     ],
+     "to": [
+      16,
+      16,
+      2
+     ],
+     "faces": {
+      "north": "wood_axle",
+      "south": "wood_axle",
+      "east": "wood_axle",
+      "west": "wood_axle",
+      "up": "wood_axle",
+      "down": "wood_axle"
+     }
+    },
+    {
+     "name": "part_2",
+     "from": [
+      0,
+      0,
+      14
+     ],
+     "to": [
+      2,
+      16,
+      16
+     ],
+     "faces": {
+      "north": "wood_axle",
+      "south": "wood_axle",
+      "east": "wood_axle",
+      "west": "wood_axle",
+      "up": "wood_axle",
+      "down": "wood_axle"
+     }
+    },
+    {
+     "name": "part_3",
+     "from": [
+      14,
+      0,
+      14
+     ],
+     "to": [
+      16,
+      16,
+      16
+     ],
+     "faces": {
+      "north": "wood_axle",
+      "south": "wood_axle",
+      "east": "wood_axle",
+      "west": "wood_axle",
+      "up": "wood_axle",
+      "down": "wood_axle"
+     }
+    },
+    {
+     "name": "part_4",
+     "from": [
+      2,
+      13,
+      2
+     ],
+     "to": [
+      14,
+      16,
+      14
+     ],
+     "faces": {
+      "north": "planks",
+      "south": "planks",
+      "east": "planks",
+      "west": "planks",
+      "up": "planks",
+      "down": "planks"
+     }
+    },
+    {
+     "name": "part_5",
+     "from": [
+      5,
+      5,
+      5
+     ],
+     "to": [
+      11,
+      11,
+      11
+     ],
+     "faces": {
+      "north": "trim",
+      "south": "trim",
+      "east": "trim",
+      "west": "trim",
+      "up": "trim",
+      "down": "trim"
+     }
+    },
+    {
+     "name": "part_6",
+     "from": [
+      6,
+      6,
+      0
+     ],
+     "to": [
+      10,
+      10,
+      5
+     ],
+     "faces": {
+      "north": "band",
+      "south": "band",
+      "east": "band",
+      "west": "band",
+      "up": "band",
+      "down": "band"
+     }
+    },
+    {
+     "name": "band_0_2",
+     "from": [
+      -0.25,
+      2,
+      -0.25
+     ],
+     "to": [
+      2.25,
+      3,
+      2.25
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass"
+     }
+    },
+    {
+     "name": "band_0_11",
+     "from": [
+      -0.25,
+      11,
+      -0.25
+     ],
+     "to": [
+      2.25,
+      12,
+      2.25
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass"
+     }
+    },
+    {
+     "name": "band_1_2",
+     "from": [
+      13.75,
+      2,
+      -0.25
+     ],
+     "to": [
+      16.25,
+      3,
+      2.25
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass"
+     }
+    },
+    {
+     "name": "band_1_11",
+     "from": [
+      13.75,
+      11,
+      -0.25
+     ],
+     "to": [
+      16.25,
+      12,
+      2.25
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass"
+     }
+    },
+    {
+     "name": "band_2_2",
+     "from": [
+      -0.25,
+      2,
+      13.75
+     ],
+     "to": [
+      2.25,
+      3,
+      16.25
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass"
+     }
+    },
+    {
+     "name": "band_2_11",
+     "from": [
+      -0.25,
+      11,
+      13.75
+     ],
+     "to": [
+      2.25,
+      12,
+      16.25
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass"
+     }
+    },
+    {
+     "name": "band_3_2",
+     "from": [
+      13.75,
+      2,
+      13.75
+     ],
+     "to": [
+      16.25,
+      3,
+      16.25
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass"
+     }
+    },
+    {
+     "name": "band_3_11",
+     "from": [
+      13.75,
+      11,
+      13.75
+     ],
+     "to": [
+      16.25,
+      12,
+      16.25
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass"
+     }
+    }
+   ],
+   "bbmodel": "/home/zyla/git/fras-styles/art/styles/tools/../brass/bbmodel/machine_drive.bbmodel",
+   "model": "/home/zyla/git/fras-styles/art/styles/tools/../brass/models/block/machine_drive.json"
+  },
+  {
+   "out": "machine_drive_down",
+   "parent": "minecraft:block/block",
+   "particle": "wood_axle",
+   "textures": {
+    "band": {
+     "res": "fras:block/brass/trim_rivets",
+     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/trim_rivets.png"
+    },
+    "brass": {
+     "res": "fras:block/brass/brass",
+     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/brass.png"
+    },
+    "planks": {
+     "res": "fras:block/brass/planks",
+     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/planks.png"
+    },
+    "trim": {
+     "res": "fras:block/brass/trim",
+     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/trim.png"
+    },
+    "wood_axle": {
+     "res": "fras:block/brass/wood_axle",
+     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/wood_axle.png"
+    }
+   },
+   "elements": [
+    {
+     "name": "part_0",
+     "from": [
+      0,
+      0,
+      0
+     ],
+     "to": [
+      2,
+      16,
+      2
+     ],
+     "faces": {
+      "north": "wood_axle",
+      "south": "wood_axle",
+      "east": "wood_axle",
+      "west": "wood_axle",
+      "up": "wood_axle",
+      "down": "wood_axle"
+     }
+    },
+    {
+     "name": "part_1",
+     "from": [
+      14,
+      0,
+      0
+     ],
+     "to": [
+      16,
+      16,
+      2
+     ],
+     "faces": {
+      "north": "wood_axle",
+      "south": "wood_axle",
+      "east": "wood_axle",
+      "west": "wood_axle",
+      "up": "wood_axle",
+      "down": "wood_axle"
+     }
+    },
+    {
+     "name": "part_2",
+     "from": [
+      0,
+      0,
+      14
+     ],
+     "to": [
+      2,
+      16,
+      16
+     ],
+     "faces": {
+      "north": "wood_axle",
+      "south": "wood_axle",
+      "east": "wood_axle",
+      "west": "wood_axle",
+      "up": "wood_axle",
+      "down": "wood_axle"
+     }
+    },
+    {
+     "name": "part_3",
+     "from": [
+      14,
+      0,
+      14
+     ],
+     "to": [
+      16,
+      16,
+      16
+     ],
+     "faces": {
+      "north": "wood_axle",
+      "south": "wood_axle",
+      "east": "wood_axle",
+      "west": "wood_axle",
+      "up": "wood_axle",
+      "down": "wood_axle"
+     }
+    },
+    {
+     "name": "part_4",
+     "from": [
+      2,
+      13,
+      2
+     ],
+     "to": [
+      14,
+      16,
+      14
+     ],
+     "faces": {
+      "north": "planks",
+      "south": "planks",
+      "east": "planks",
+      "west": "planks",
+      "up": "planks",
+      "down": "planks"
+     }
+    },
+    {
+     "name": "part_5",
+     "from": [
+      5,
+      5,
+      5
+     ],
+     "to": [
+      11,
+      11,
+      11
+     ],
+     "faces": {
+      "north": "trim",
+      "south": "trim",
+      "east": "trim",
+      "west": "trim",
+      "up": "trim",
+      "down": "trim"
+     }
+    },
+    {
+     "name": "part_6",
+     "from": [
+      6,
+      0,
+      6
+     ],
+     "to": [
+      10,
+      5,
+      10
+     ],
+     "faces": {
+      "north": "band",
+      "south": "band",
+      "east": "band",
+      "west": "band",
+      "up": "band",
+      "down": "band"
+     }
+    },
+    {
+     "name": "band_0_2",
+     "from": [
+      -0.25,
+      2,
+      -0.25
+     ],
+     "to": [
+      2.25,
+      3,
+      2.25
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass"
+     }
+    },
+    {
+     "name": "band_0_11",
+     "from": [
+      -0.25,
+      11,
+      -0.25
+     ],
+     "to": [
+      2.25,
+      12,
+      2.25
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass"
+     }
+    },
+    {
+     "name": "band_1_2",
+     "from": [
+      13.75,
+      2,
+      -0.25
+     ],
+     "to": [
+      16.25,
+      3,
+      2.25
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass"
+     }
+    },
+    {
+     "name": "band_1_11",
+     "from": [
+      13.75,
+      11,
+      -0.25
+     ],
+     "to": [
+      16.25,
+      12,
+      2.25
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass"
+     }
+    },
+    {
+     "name": "band_2_2",
+     "from": [
+      -0.25,
+      2,
+      13.75
+     ],
+     "to": [
+      2.25,
+      3,
+      16.25
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass"
+     }
+    },
+    {
+     "name": "band_2_11",
+     "from": [
+      -0.25,
+      11,
+      13.75
+     ],
+     "to": [
+      2.25,
+      12,
+      16.25
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass"
+     }
+    },
+    {
+     "name": "band_3_2",
+     "from": [
+      13.75,
+      2,
+      13.75
+     ],
+     "to": [
+      16.25,
+      3,
+      16.25
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass"
+     }
+    },
+    {
+     "name": "band_3_11",
+     "from": [
+      13.75,
+      11,
+      13.75
+     ],
+     "to": [
+      16.25,
+      12,
+      16.25
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass"
+     }
+    }
+   ],
+   "bbmodel": "/home/zyla/git/fras-styles/art/styles/tools/../brass/bbmodel/machine_drive_down.bbmodel",
+   "model": "/home/zyla/git/fras-styles/art/styles/tools/../brass/models/block/machine_drive_down.json"
+  },
+  {
+   "out": "trommel",
+   "parent": "minecraft:block/block",
+   "particle": "wood_axle",
+   "textures": {
+    "brass": {
+     "res": "fras:block/brass/brass",
+     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/brass.png"
+    },
+    "grille": {
+     "res": "fras:block/brass/grille",
+     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/grille.png"
+    },
+    "wood_axle": {
+     "res": "fras:block/brass/wood_axle",
+     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/wood_axle.png"
+    }
+   },
+   "elements": [
+    {
+     "name": "part_0",
+     "from": [
+      0,
+      0,
+      0
+     ],
+     "to": [
+      16,
+      3,
+      2
+     ],
+     "faces": {
+      "north": "wood_axle",
+      "south": "wood_axle",
+      "east": "wood_axle",
+      "west": "wood_axle",
+      "up": "wood_axle",
+      "down": "wood_axle"
+     }
+    },
+    {
+     "name": "part_1",
+     "from": [
+      0,
+      0,
+      14
+     ],
+     "to": [
+      16,
+      3,
+      16
+     ],
+     "faces": {
+      "north": "wood_axle",
+      "south": "wood_axle",
+      "east": "wood_axle",
+      "west": "wood_axle",
+      "up": "wood_axle",
+      "down": "wood_axle"
+     }
+    },
+    {
+     "name": "part_2",
+     "from": [
+      4,
+      0,
+      4
+     ],
+     "to": [
+      12,
+      2,
+      12
+     ],
+     "faces": {
+      "north": "grille",
+      "south": "grille",
+      "east": "grille",
+      "west": "grille",
+      "up": "grille",
+      "down": "grille"
+     }
+    },
+    {
+     "name": "part_3",
+     "from": [
+      2,
+      3,
+      2
+     ],
+     "to": [
+      14,
+      14,
+      14
+     ],
+     "faces": {
+      "north": "grille",
+      "south": "grille",
+      "east": "grille",
+      "west": "grille",
+      "up": "grille",
+      "down": "grille"
+     }
+    },
+    {
+     "name": "band_top",
+     "from": [
+      7.5,
+      13,
+      2.75
+     ],
+     "to": [
+      8.5,
+      13.5,
+      13.25
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     }
+    },
+    {
+     "name": "band_bottom",
+     "from": [
+      7.5,
+      2.5,
+      2.75
+     ],
+     "to": [
+      8.5,
+      3,
+      13.25
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     }
+    },
+    {
+     "name": "band_n",
+     "from": [
+      7.5,
+      3,
+      2.5
+     ],
+     "to": [
+      8.5,
+      13,
+      3
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     }
+    },
+    {
+     "name": "band_s",
+     "from": [
+      7.5,
+      3,
+      13
+     ],
+     "to": [
+      8.5,
+      13,
+      13.5
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     }
+    }
+   ],
+   "bbmodel": "/home/zyla/git/fras-styles/art/styles/tools/../brass/bbmodel/trommel.bbmodel",
+   "model": "/home/zyla/git/fras-styles/art/styles/tools/../brass/models/block/trommel.json"
+  },
+  {
+   "out": "trommel_end",
+   "parent": "minecraft:block/block",
+   "particle": "wood_axle",
+   "textures": {
+    "brass": {
+     "res": "fras:block/brass/brass",
+     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/brass.png"
+    },
+    "grille": {
+     "res": "fras:block/brass/grille",
+     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/grille.png"
+    },
+    "trim": {
+     "res": "fras:block/brass/trim",
+     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/trim.png"
+    },
+    "wood_axle": {
+     "res": "fras:block/brass/wood_axle",
+     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/wood_axle.png"
+    }
+   },
+   "elements": [
+    {
+     "name": "part_0",
+     "from": [
+      0,
+      0,
+      0
+     ],
+     "to": [
+      16,
+      3,
+      2
+     ],
+     "faces": {
+      "north": "wood_axle",
+      "south": "wood_axle",
+      "east": "wood_axle",
+      "west": "wood_axle",
+      "up": "wood_axle",
+      "down": "wood_axle"
+     }
+    },
+    {
+     "name": "part_1",
+     "from": [
+      0,
+      0,
+      14
+     ],
+     "to": [
+      16,
+      3,
+      16
+     ],
+     "faces": {
+      "north": "wood_axle",
+      "south": "wood_axle",
+      "east": "wood_axle",
+      "west": "wood_axle",
+      "up": "wood_axle",
+      "down": "wood_axle"
+     }
+    },
+    {
+     "name": "part_2",
+     "from": [
+      4,
+      0,
+      4
+     ],
+     "to": [
+      12,
+      2,
+      12
+     ],
+     "faces": {
+      "north": "grille",
+      "south": "grille",
+      "east": "grille",
+      "west": "grille",
+      "up": "grille",
+      "down": "grille"
+     }
+    },
+    {
+     "name": "part_3",
+     "from": [
+      0,
+      4,
+      3
+     ],
+     "to": [
+      16,
+      13,
+      4
+     ],
+     "faces": {
+      "north": "grille",
+      "south": "grille",
+      "east": "grille",
+      "west": "grille",
+      "up": "grille",
+      "down": "grille"
+     }
+    },
+    {
+     "name": "part_4",
+     "from": [
+      0,
+      4,
+      12
+     ],
+     "to": [
+      16,
+      13,
+      13
+     ],
+     "faces": {
+      "north": "grille",
+      "south": "grille",
+      "east": "grille",
+      "west": "grille",
+      "up": "grille",
+      "down": "grille"
+     }
+    },
+    {
+     "name": "part_5",
+     "from": [
+      0,
+      12,
+      4
+     ],
+     "to": [
+      16,
+      13,
+      12
+     ],
+     "faces": {
+      "north": "grille",
+      "south": "grille",
+      "east": "grille",
+      "west": "grille",
+      "up": "grille",
+      "down": "grille"
+     }
+    },
+    {
+     "name": "part_6",
+     "from": [
+      0,
+      3,
+      4
+     ],
+     "to": [
+      16,
+      4,
+      12
+     ],
+     "faces": {
+      "north": "grille",
+      "south": "grille",
+      "east": "grille",
+      "west": "grille",
+      "up": "grille",
+      "down": "grille"
+     }
+    },
+    {
+     "name": "part_7",
+     "from": [
+      7,
+      4,
+      4
+     ],
+     "to": [
+      9,
+      13,
+      12
+     ],
+     "faces": {
+      "north": "trim",
+      "south": "trim",
+      "east": "trim",
+      "west": "trim",
+      "up": "trim",
+      "down": "trim"
+     }
+    },
+    {
+     "name": "band_top",
+     "from": [
+      7.5,
+      13,
+      2.75
+     ],
+     "to": [
+      8.5,
+      13.5,
+      13.25
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     }
+    },
+    {
+     "name": "band_bottom",
+     "from": [
+      7.5,
+      2.5,
+      2.75
+     ],
+     "to": [
+      8.5,
+      3,
+      13.25
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     }
+    },
+    {
+     "name": "band_n",
+     "from": [
+      7.5,
+      3,
+      2.5
+     ],
+     "to": [
+      8.5,
+      13,
+      3
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     }
+    },
+    {
+     "name": "band_s",
+     "from": [
+      7.5,
+      3,
+      13
+     ],
+     "to": [
+      8.5,
+      13,
+      13.5
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     }
+    }
+   ],
+   "bbmodel": "/home/zyla/git/fras-styles/art/styles/tools/../brass/bbmodel/trommel_end.bbmodel",
+   "model": "/home/zyla/git/fras-styles/art/styles/tools/../brass/models/block/trommel_end.json"
+  },
+  {
+   "out": "trommel_middle",
+   "parent": "minecraft:block/block",
+   "particle": "wood_axle",
+   "textures": {
+    "brass": {
+     "res": "fras:block/brass/brass",
+     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/brass.png"
+    },
+    "grille": {
+     "res": "fras:block/brass/grille",
+     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/grille.png"
+    },
+    "wood_axle": {
+     "res": "fras:block/brass/wood_axle",
+     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/wood_axle.png"
+    }
+   },
+   "elements": [
+    {
+     "name": "part_0",
+     "from": [
+      0,
+      0,
+      0
+     ],
+     "to": [
+      16,
+      3,
+      2
+     ],
+     "faces": {
+      "north": "wood_axle",
+      "south": "wood_axle",
+      "east": "wood_axle",
+      "west": "wood_axle",
+      "up": "wood_axle",
+      "down": "wood_axle"
+     }
+    },
+    {
+     "name": "part_1",
+     "from": [
+      0,
+      0,
+      14
+     ],
+     "to": [
+      16,
+      3,
+      16
+     ],
+     "faces": {
+      "north": "wood_axle",
+      "south": "wood_axle",
+      "east": "wood_axle",
+      "west": "wood_axle",
+      "up": "wood_axle",
+      "down": "wood_axle"
+     }
+    },
+    {
+     "name": "part_2",
+     "from": [
+      4,
+      0,
+      4
+     ],
+     "to": [
+      12,
+      2,
+      12
+     ],
+     "faces": {
+      "north": "grille",
+      "south": "grille",
+      "east": "grille",
+      "west": "grille",
+      "up": "grille",
+      "down": "grille"
+     }
+    },
+    {
+     "name": "part_3",
+     "from": [
+      0,
+      4,
+      3
+     ],
+     "to": [
+      16,
+      13,
+      4
+     ],
+     "faces": {
+      "north": "grille",
+      "south": "grille",
+      "east": "grille",
+      "west": "grille",
+      "up": "grille",
+      "down": "grille"
+     }
+    },
+    {
+     "name": "part_4",
+     "from": [
+      0,
+      4,
+      12
+     ],
+     "to": [
+      16,
+      13,
+      13
+     ],
+     "faces": {
+      "north": "grille",
+      "south": "grille",
+      "east": "grille",
+      "west": "grille",
+      "up": "grille",
+      "down": "grille"
+     }
+    },
+    {
+     "name": "part_5",
+     "from": [
+      0,
+      12,
+      4
+     ],
+     "to": [
+      16,
+      13,
+      12
+     ],
+     "faces": {
+      "north": "grille",
+      "south": "grille",
+      "east": "grille",
+      "west": "grille",
+      "up": "grille",
+      "down": "grille"
+     }
+    },
+    {
+     "name": "part_6",
+     "from": [
+      0,
+      3,
+      4
+     ],
+     "to": [
+      16,
+      4,
+      12
+     ],
+     "faces": {
+      "north": "grille",
+      "south": "grille",
+      "east": "grille",
+      "west": "grille",
+      "up": "grille",
+      "down": "grille"
+     }
+    },
+    {
+     "name": "band_top",
+     "from": [
+      7.5,
+      13,
+      2.75
+     ],
+     "to": [
+      8.5,
+      13.5,
+      13.25
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     }
+    },
+    {
+     "name": "band_bottom",
+     "from": [
+      7.5,
+      2.5,
+      2.75
+     ],
+     "to": [
+      8.5,
+      3,
+      13.25
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     }
+    },
+    {
+     "name": "band_n",
+     "from": [
+      7.5,
+      3,
+      2.5
+     ],
+     "to": [
+      8.5,
+      13,
+      3
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     }
+    },
+    {
+     "name": "band_s",
+     "from": [
+      7.5,
+      3,
+      13
+     ],
+     "to": [
+      8.5,
+      13,
+      13.5
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     }
+    }
+   ],
+   "bbmodel": "/home/zyla/git/fras-styles/art/styles/tools/../brass/bbmodel/trommel_middle.bbmodel",
+   "model": "/home/zyla/git/fras-styles/art/styles/tools/../brass/models/block/trommel_middle.json"
+  },
+  {
+   "out": "trommel_end_socket",
+   "parent": "minecraft:block/block",
+   "particle": "wood_axle",
+   "textures": {
+    "band": {
+     "res": "fras:block/brass/trim_rivets",
+     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/trim_rivets.png"
+    },
+    "brass": {
+     "res": "fras:block/brass/brass",
+     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/brass.png"
+    },
+    "grille": {
+     "res": "fras:block/brass/grille",
+     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/grille.png"
+    },
+    "trim": {
+     "res": "fras:block/brass/trim",
+     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/trim.png"
+    },
+    "wood_axle": {
+     "res": "fras:block/brass/wood_axle",
+     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/wood_axle.png"
+    }
+   },
+   "elements": [
+    {
+     "name": "part_0",
+     "from": [
+      0,
+      0,
+      0
+     ],
+     "to": [
+      16,
+      3,
+      2
+     ],
+     "faces": {
+      "north": "wood_axle",
+      "south": "wood_axle",
+      "east": "wood_axle",
+      "west": "wood_axle",
+      "up": "wood_axle",
+      "down": "wood_axle"
+     }
+    },
+    {
+     "name": "part_1",
+     "from": [
+      0,
+      0,
+      14
+     ],
+     "to": [
+      16,
+      3,
+      16
+     ],
+     "faces": {
+      "north": "wood_axle",
+      "south": "wood_axle",
+      "east": "wood_axle",
+      "west": "wood_axle",
+      "up": "wood_axle",
+      "down": "wood_axle"
+     }
+    },
+    {
+     "name": "part_2",
+     "from": [
+      4,
+      0,
+      4
+     ],
+     "to": [
+      12,
+      2,
+      12
+     ],
+     "faces": {
+      "north": "grille",
+      "south": "grille",
+      "east": "grille",
+      "west": "grille",
+      "up": "grille",
+      "down": "grille"
+     }
+    },
+    {
+     "name": "part_3",
+     "from": [
+      0,
+      4,
+      3
+     ],
+     "to": [
+      16,
+      13,
+      4
+     ],
+     "faces": {
+      "north": "grille",
+      "south": "grille",
+      "east": "grille",
+      "west": "grille",
+      "up": "grille",
+      "down": "grille"
+     }
+    },
+    {
+     "name": "part_4",
+     "from": [
+      0,
+      4,
+      12
+     ],
+     "to": [
+      16,
+      13,
+      13
+     ],
+     "faces": {
+      "north": "grille",
+      "south": "grille",
+      "east": "grille",
+      "west": "grille",
+      "up": "grille",
+      "down": "grille"
+     }
+    },
+    {
+     "name": "part_5",
+     "from": [
+      0,
+      12,
+      4
+     ],
+     "to": [
+      16,
+      13,
+      12
+     ],
+     "faces": {
+      "north": "grille",
+      "south": "grille",
+      "east": "grille",
+      "west": "grille",
+      "up": "grille",
+      "down": "grille"
+     }
+    },
+    {
+     "name": "part_6",
+     "from": [
+      0,
+      3,
+      4
+     ],
+     "to": [
+      16,
+      4,
+      12
+     ],
+     "faces": {
+      "north": "grille",
+      "south": "grille",
+      "east": "grille",
+      "west": "grille",
+      "up": "grille",
+      "down": "grille"
+     }
+    },
+    {
+     "name": "part_7",
+     "from": [
+      7,
+      4,
+      4
+     ],
+     "to": [
+      9,
+      13,
+      12
+     ],
+     "faces": {
+      "north": "trim",
+      "south": "trim",
+      "east": "trim",
+      "west": "trim",
+      "up": "trim",
+      "down": "trim"
+     }
+    },
+    {
+     "name": "part_8",
+     "from": [
+      6,
+      6,
+      0
+     ],
+     "to": [
+      10,
+      10,
+      3
+     ],
+     "faces": {
+      "north": "band",
+      "south": "band",
+      "east": "band",
+      "west": "band",
+      "up": "band",
+      "down": "band"
+     }
+    },
+    {
+     "name": "band_top",
+     "from": [
+      7.5,
+      13,
+      2.75
+     ],
+     "to": [
+      8.5,
+      13.5,
+      13.25
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     }
+    },
+    {
+     "name": "band_bottom",
+     "from": [
+      7.5,
+      2.5,
+      2.75
+     ],
+     "to": [
+      8.5,
+      3,
+      13.25
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     }
+    },
+    {
+     "name": "band_n",
+     "from": [
+      7.5,
+      3,
+      2.5
+     ],
+     "to": [
+      8.5,
+      13,
+      3
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     }
+    },
+    {
+     "name": "band_s",
+     "from": [
+      7.5,
+      3,
+      13
+     ],
+     "to": [
+      8.5,
+      13,
+      13.5
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     }
+    }
+   ],
+   "bbmodel": "/home/zyla/git/fras-styles/art/styles/tools/../brass/bbmodel/trommel_end_socket.bbmodel",
+   "model": "/home/zyla/git/fras-styles/art/styles/tools/../brass/models/block/trommel_end_socket.json"
+  },
+  {
+   "out": "trommel_middle_socket",
+   "parent": "minecraft:block/block",
+   "particle": "wood_axle",
+   "textures": {
+    "band": {
+     "res": "fras:block/brass/trim_rivets",
+     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/trim_rivets.png"
+    },
+    "brass": {
+     "res": "fras:block/brass/brass",
+     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/brass.png"
+    },
+    "grille": {
+     "res": "fras:block/brass/grille",
+     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/grille.png"
+    },
+    "wood_axle": {
+     "res": "fras:block/brass/wood_axle",
+     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/wood_axle.png"
+    }
+   },
+   "elements": [
+    {
+     "name": "part_0",
+     "from": [
+      0,
+      0,
+      0
+     ],
+     "to": [
+      16,
+      3,
+      2
+     ],
+     "faces": {
+      "north": "wood_axle",
+      "south": "wood_axle",
+      "east": "wood_axle",
+      "west": "wood_axle",
+      "up": "wood_axle",
+      "down": "wood_axle"
+     }
+    },
+    {
+     "name": "part_1",
+     "from": [
+      0,
+      0,
+      14
+     ],
+     "to": [
+      16,
+      3,
+      16
+     ],
+     "faces": {
+      "north": "wood_axle",
+      "south": "wood_axle",
+      "east": "wood_axle",
+      "west": "wood_axle",
+      "up": "wood_axle",
+      "down": "wood_axle"
+     }
+    },
+    {
+     "name": "part_2",
+     "from": [
+      4,
+      0,
+      4
+     ],
+     "to": [
+      12,
+      2,
+      12
+     ],
+     "faces": {
+      "north": "grille",
+      "south": "grille",
+      "east": "grille",
+      "west": "grille",
+      "up": "grille",
+      "down": "grille"
+     }
+    },
+    {
+     "name": "part_3",
+     "from": [
+      0,
+      4,
+      3
+     ],
+     "to": [
+      16,
+      13,
+      4
+     ],
+     "faces": {
+      "north": "grille",
+      "south": "grille",
+      "east": "grille",
+      "west": "grille",
+      "up": "grille",
+      "down": "grille"
+     }
+    },
+    {
+     "name": "part_4",
+     "from": [
+      0,
+      4,
+      12
+     ],
+     "to": [
+      16,
+      13,
+      13
+     ],
+     "faces": {
+      "north": "grille",
+      "south": "grille",
+      "east": "grille",
+      "west": "grille",
+      "up": "grille",
+      "down": "grille"
+     }
+    },
+    {
+     "name": "part_5",
+     "from": [
+      0,
+      12,
+      4
+     ],
+     "to": [
+      16,
+      13,
+      12
+     ],
+     "faces": {
+      "north": "grille",
+      "south": "grille",
+      "east": "grille",
+      "west": "grille",
+      "up": "grille",
+      "down": "grille"
+     }
+    },
+    {
+     "name": "part_6",
+     "from": [
+      0,
+      3,
+      4
+     ],
+     "to": [
+      16,
+      4,
+      12
+     ],
+     "faces": {
+      "north": "grille",
+      "south": "grille",
+      "east": "grille",
+      "west": "grille",
+      "up": "grille",
+      "down": "grille"
+     }
+    },
+    {
+     "name": "part_7",
+     "from": [
+      6,
+      6,
+      0
+     ],
+     "to": [
+      10,
+      10,
+      3
+     ],
+     "faces": {
+      "north": "band",
+      "south": "band",
+      "east": "band",
+      "west": "band",
+      "up": "band",
+      "down": "band"
+     }
+    },
+    {
+     "name": "band_top",
+     "from": [
+      7.5,
+      13,
+      2.75
+     ],
+     "to": [
+      8.5,
+      13.5,
+      13.25
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     }
+    },
+    {
+     "name": "band_bottom",
+     "from": [
+      7.5,
+      2.5,
+      2.75
+     ],
+     "to": [
+      8.5,
+      3,
+      13.25
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     }
+    },
+    {
+     "name": "band_n",
+     "from": [
+      7.5,
+      3,
+      2.5
+     ],
+     "to": [
+      8.5,
+      13,
+      3
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     }
+    },
+    {
+     "name": "band_s",
+     "from": [
+      7.5,
+      3,
+      13
+     ],
+     "to": [
+      8.5,
+      13,
+      13.5
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     }
+    }
+   ],
+   "bbmodel": "/home/zyla/git/fras-styles/art/styles/tools/../brass/bbmodel/trommel_middle_socket.bbmodel",
+   "model": "/home/zyla/git/fras-styles/art/styles/tools/../brass/models/block/trommel_middle_socket.json"
+  },
+  {
+   "out": "copper_radiator",
+   "parent": "minecraft:block/block",
+   "particle": "copper",
+   "textures": {
+    "brass": {
+     "res": "fras:block/brass/brass",
+     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/brass.png"
+    },
+    "brass_rivets": {
+     "res": "fras:block/brass/brass_rivets",
+     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/brass_rivets.png"
+    },
+    "copper": {
+     "res": "fras:block/brass/copper",
+     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/copper.png"
+    }
+   },
+   "elements": [
+    {
+     "name": "part_0",
+     "from": [
+      1,
+      0,
+      1
+     ],
+     "to": [
+      15,
+      2,
+      15
+     ],
+     "faces": {
+      "north": "copper",
+      "south": "copper",
+      "east": "copper",
+      "west": "copper",
+      "up": "copper",
+      "down": "copper"
+     }
+    },
+    {
+     "name": "part_1",
+     "from": [
+      1,
+      2,
+      1
+     ],
+     "to": [
+      3,
+      10,
+      15
+     ],
+     "faces": {
+      "north": "copper",
+      "south": "copper",
+      "east": "copper",
+      "west": "copper",
+      "up": "copper",
+      "down": "copper"
+     }
+    },
+    {
+     "name": "part_2",
+     "from": [
+      5,
+      2,
+      1
+     ],
+     "to": [
+      7,
+      10,
+      15
+     ],
+     "faces": {
+      "north": "copper",
+      "south": "copper",
+      "east": "copper",
+      "west": "copper",
+      "up": "copper",
+      "down": "copper"
+     }
+    },
+    {
+     "name": "part_3",
+     "from": [
+      9,
+      2,
+      1
+     ],
+     "to": [
+      11,
+      10,
+      15
+     ],
+     "faces": {
+      "north": "copper",
+      "south": "copper",
+      "east": "copper",
+      "west": "copper",
+      "up": "copper",
+      "down": "copper"
+     }
+    },
+    {
+     "name": "part_4",
+     "from": [
+      13,
+      2,
+      1
+     ],
+     "to": [
+      15,
+      10,
+      15
+     ],
+     "faces": {
+      "north": "copper",
+      "south": "copper",
+      "east": "copper",
+      "west": "copper",
+      "up": "copper",
+      "down": "copper"
+     }
+    },
+    {
+     "name": "header",
+     "from": [
+      0.75,
+      8.75,
+      6.75
+     ],
+     "to": [
+      15.25,
+      10.25,
+      9.25
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     }
+    },
+    {
+     "name": "foot_n",
+     "from": [
+      0.75,
+      0,
+      0.75
+     ],
+     "to": [
+      15.25,
+      0.75,
+      2
+     ],
+     "faces": {
+      "north": "brass_rivets",
+      "south": "brass_rivets",
+      "east": "brass_rivets",
+      "west": "brass_rivets",
+      "down": "brass_rivets"
+     }
+    },
+    {
+     "name": "foot_s",
+     "from": [
+      0.75,
+      0,
+      14
+     ],
+     "to": [
+      15.25,
+      0.75,
+      15.25
+     ],
+     "faces": {
+      "north": "brass_rivets",
+      "south": "brass_rivets",
+      "east": "brass_rivets",
+      "west": "brass_rivets",
+      "down": "brass_rivets"
+     }
+    }
+   ],
+   "bbmodel": "/home/zyla/git/fras-styles/art/styles/tools/../brass/bbmodel/copper_radiator.bbmodel",
+   "model": "/home/zyla/git/fras-styles/art/styles/tools/../brass/models/block/copper_radiator.json"
+  },
+  {
+   "out": "iron_radiator",
+   "parent": "minecraft:block/block",
+   "particle": "trim",
+   "textures": {
+    "brass": {
+     "res": "fras:block/brass/brass",
+     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/brass.png"
+    },
+    "brass_rivets": {
+     "res": "fras:block/brass/brass_rivets",
+     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/brass_rivets.png"
+    },
+    "trim": {
+     "res": "fras:block/brass/trim",
+     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/trim.png"
+    }
+   },
+   "elements": [
+    {
+     "name": "part_0",
+     "from": [
+      1,
+      0,
+      1
+     ],
+     "to": [
+      15,
+      2,
+      15
+     ],
+     "faces": {
+      "north": "trim",
+      "south": "trim",
+      "east": "trim",
+      "west": "trim",
+      "up": "trim",
+      "down": "trim"
+     }
+    },
+    {
+     "name": "part_1",
+     "from": [
+      1,
+      2,
+      1
+     ],
+     "to": [
+      3,
+      10,
+      15
+     ],
+     "faces": {
+      "north": "trim",
+      "south": "trim",
+      "east": "trim",
+      "west": "trim",
+      "up": "trim",
+      "down": "trim"
+     }
+    },
+    {
+     "name": "part_2",
+     "from": [
+      5,
+      2,
+      1
+     ],
+     "to": [
+      7,
+      10,
+      15
+     ],
+     "faces": {
+      "north": "trim",
+      "south": "trim",
+      "east": "trim",
+      "west": "trim",
+      "up": "trim",
+      "down": "trim"
+     }
+    },
+    {
+     "name": "part_3",
+     "from": [
+      9,
+      2,
+      1
+     ],
+     "to": [
+      11,
+      10,
+      15
+     ],
+     "faces": {
+      "north": "trim",
+      "south": "trim",
+      "east": "trim",
+      "west": "trim",
+      "up": "trim",
+      "down": "trim"
+     }
+    },
+    {
+     "name": "part_4",
+     "from": [
+      13,
+      2,
+      1
+     ],
+     "to": [
+      15,
+      10,
+      15
+     ],
+     "faces": {
+      "north": "trim",
+      "south": "trim",
+      "east": "trim",
+      "west": "trim",
+      "up": "trim",
+      "down": "trim"
+     }
+    },
+    {
+     "name": "header",
+     "from": [
+      0.75,
+      8.75,
+      6.75
+     ],
+     "to": [
+      15.25,
+      10.25,
+      9.25
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     }
+    },
+    {
+     "name": "foot_n",
+     "from": [
+      0.75,
+      0,
+      0.75
+     ],
+     "to": [
+      15.25,
+      0.75,
+      2
+     ],
+     "faces": {
+      "north": "brass_rivets",
+      "south": "brass_rivets",
+      "east": "brass_rivets",
+      "west": "brass_rivets",
+      "down": "brass_rivets"
+     }
+    },
+    {
+     "name": "foot_s",
+     "from": [
+      0.75,
+      0,
+      14
+     ],
+     "to": [
+      15.25,
+      0.75,
+      15.25
+     ],
+     "faces": {
+      "north": "brass_rivets",
+      "south": "brass_rivets",
+      "east": "brass_rivets",
+      "west": "brass_rivets",
+      "down": "brass_rivets"
+     }
+    }
+   ],
+   "bbmodel": "/home/zyla/git/fras-styles/art/styles/tools/../brass/bbmodel/iron_radiator.bbmodel",
+   "model": "/home/zyla/git/fras-styles/art/styles/tools/../brass/models/block/iron_radiator.json"
+  },
+  {
+   "out": "drain",
+   "parent": "minecraft:block/block",
+   "particle": "copper",
+   "textures": {
+    "brass": {
+     "res": "fras:block/brass/brass",
+     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/brass.png"
+    },
+    "copper": {
+     "res": "fras:block/brass/copper",
+     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/copper.png"
+    },
+    "grille": {
+     "res": "fras:block/brass/grille",
+     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/grille.png"
+    }
+   },
+   "elements": [
+    {
+     "name": "part_0",
+     "from": [
+      5,
+      6,
+      5
+     ],
+     "to": [
+      11,
+      16,
+      11
+     ],
+     "faces": {
+      "north": "copper",
+      "south": "copper",
+      "east": "copper",
+      "west": "copper",
+      "up": "copper"
+     }
+    },
+    {
+     "name": "part_1",
+     "from": [
+      3,
+      0,
+      3
+     ],
+     "to": [
+      13,
+      6,
+      13
+     ],
+     "faces": {
+      "north": "copper",
+      "south": "copper",
+      "east": "copper",
+      "west": "copper",
+      "up": "copper",
+      "down": "grille"
+     }
+    },
+    {
+     "name": "flange",
+     "from": [
+      4.5,
+      6,
+      4.5
+     ],
+     "to": [
+      11.5,
+      7,
+      11.5
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass"
+     }
+    },
+    {
+     "name": "rim",
+     "from": [
+      2.75,
+      5.5,
+      2.75
+     ],
+     "to": [
+      13.25,
+      6,
+      13.25
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass"
+     }
+    }
+   ],
+   "bbmodel": "/home/zyla/git/fras-styles/art/styles/tools/../brass/bbmodel/drain.bbmodel",
+   "model": "/home/zyla/git/fras-styles/art/styles/tools/../brass/models/block/drain.json"
+  },
+  {
+   "out": "grinder",
+   "parent": "minecraft:block/block",
+   "particle": "wood_axle",
+   "textures": {
+    "brass": {
+     "res": "fras:block/brass/brass",
+     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/brass.png"
+    },
+    "lagging": {
+     "res": "fras:block/brass/lagging",
+     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/lagging.png"
+    },
+    "steel": {
+     "res": "fras:block/brass/steel",
+     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/steel.png"
+    },
+    "wood_axle": {
+     "res": "fras:block/brass/wood_axle",
+     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/wood_axle.png"
+    }
+   },
+   "elements": [
+    {
+     "name": "part_0",
+     "from": [
+      0,
+      0,
+      0
+     ],
+     "to": [
+      16,
+      10,
+      16
+     ],
+     "faces": {
+      "north": "wood_axle",
+      "south": "wood_axle",
+      "east": "wood_axle",
+      "west": "wood_axle",
+      "up": "steel",
+      "down": "steel"
+     }
+    },
+    {
+     "name": "part_1",
+     "from": [
+      0,
+      10,
+      0
+     ],
+     "to": [
+      2,
+      16,
+      2
+     ],
+     "faces": {
+      "north": "lagging",
+      "south": "lagging",
+      "east": "lagging",
+      "west": "lagging",
+      "up": "lagging",
+      "down": "lagging"
+     }
+    },
+    {
+     "name": "part_2",
+     "from": [
+      0,
+      10,
+      14
+     ],
+     "to": [
+      2,
+      16,
+      16
+     ],
+     "faces": {
+      "north": "lagging",
+      "south": "lagging",
+      "east": "lagging",
+      "west": "lagging",
+      "up": "lagging",
+      "down": "lagging"
+     }
+    },
+    {
+     "name": "part_3",
+     "from": [
+      14,
+      10,
+      0
+     ],
+     "to": [
+      16,
+      16,
+      2
+     ],
+     "faces": {
+      "north": "lagging",
+      "south": "lagging",
+      "east": "lagging",
+      "west": "lagging",
+      "up": "lagging",
+      "down": "lagging"
+     }
+    },
+    {
+     "name": "part_4",
+     "from": [
+      14,
+      10,
+      14
+     ],
+     "to": [
+      16,
+      16,
+      16
+     ],
+     "faces": {
+      "north": "lagging",
+      "south": "lagging",
+      "east": "lagging",
+      "west": "lagging",
+      "up": "lagging",
+      "down": "lagging"
+     }
+    },
+    {
+     "name": "hoop_2",
+     "from": [
+      -0.25,
+      2,
+      -0.25
+     ],
+     "to": [
+      16.25,
+      3,
+      16.25
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass"
+     }
+    },
+    {
+     "name": "hoop_7.5",
+     "from": [
+      -0.25,
+      7.5,
+      -0.25
+     ],
+     "to": [
+      16.25,
+      8.5,
+      16.25
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass"
+     }
+    },
+    {
+     "name": "cap_0",
+     "from": [
+      -0.25,
+      15.5,
+      -0.25
+     ],
+     "to": [
+      2.25,
+      16.25,
+      2.25
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     }
+    },
+    {
+     "name": "cap_1",
+     "from": [
+      13.75,
+      15.5,
+      -0.25
+     ],
+     "to": [
+      16.25,
+      16.25,
+      2.25
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     }
+    },
+    {
+     "name": "cap_2",
+     "from": [
+      -0.25,
+      15.5,
+      13.75
+     ],
+     "to": [
+      2.25,
+      16.25,
+      16.25
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     }
+    },
+    {
+     "name": "cap_3",
+     "from": [
+      13.75,
+      15.5,
+      13.75
+     ],
+     "to": [
+      16.25,
+      16.25,
+      16.25
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     }
+    }
+   ],
+   "bbmodel": "/home/zyla/git/fras-styles/art/styles/tools/../brass/bbmodel/grinder.bbmodel",
+   "model": "/home/zyla/git/fras-styles/art/styles/tools/../brass/models/block/grinder.json"
+  },
+  {
+   "out": "creative_engine",
+   "parent": "minecraft:block/block",
+   "particle": "x_block_creative_engine",
+   "textures": {
+    "brass_rivets": {
+     "res": "fras:block/brass/brass_rivets",
+     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/brass_rivets.png"
+    },
+    "x_block_creative_engine": {
+     "res": "fras:block/creative_engine",
+     "file": "/home/zyla/git/fras-styles/art/styles/tools/../../../assets/fras/textures/block/creative_engine.png"
+    }
+   },
+   "elements": [
+    {
+     "name": "part_0",
+     "from": [
+      2,
+      2,
+      2
+     ],
+     "to": [
+      14,
+      14,
+      14
+     ],
+     "faces": {
+      "north": "x_block_creative_engine",
+      "south": "x_block_creative_engine",
+      "east": "x_block_creative_engine",
+      "west": "x_block_creative_engine",
+      "up": "x_block_creative_engine",
+      "down": "x_block_creative_engine"
+     }
+    },
+    {
+     "name": "edge_y_0",
+     "from": [
+      1.5,
+      1.5,
+      1.5
+     ],
+     "to": [
+      2.5,
+      14.5,
+      2.5
+     ],
+     "faces": {
+      "north": "brass_rivets",
+      "south": "brass_rivets",
+      "east": "brass_rivets",
+      "west": "brass_rivets",
+      "up": "brass_rivets",
+      "down": "brass_rivets"
+     }
+    },
+    {
+     "name": "edge_y_1",
+     "from": [
+      13.5,
+      1.5,
+      1.5
+     ],
+     "to": [
+      14.5,
+      14.5,
+      2.5
+     ],
+     "faces": {
+      "north": "brass_rivets",
+      "south": "brass_rivets",
+      "east": "brass_rivets",
+      "west": "brass_rivets",
+      "up": "brass_rivets",
+      "down": "brass_rivets"
+     }
+    },
+    {
+     "name": "edge_y_2",
+     "from": [
+      1.5,
+      1.5,
+      13.5
+     ],
+     "to": [
+      2.5,
+      14.5,
+      14.5
+     ],
+     "faces": {
+      "north": "brass_rivets",
+      "south": "brass_rivets",
+      "east": "brass_rivets",
+      "west": "brass_rivets",
+      "up": "brass_rivets",
+      "down": "brass_rivets"
+     }
+    },
+    {
+     "name": "edge_y_3",
+     "from": [
+      13.5,
+      1.5,
+      13.5
+     ],
+     "to": [
+      14.5,
+      14.5,
+      14.5
+     ],
+     "faces": {
+      "north": "brass_rivets",
+      "south": "brass_rivets",
+      "east": "brass_rivets",
+      "west": "brass_rivets",
+      "up": "brass_rivets",
+      "down": "brass_rivets"
+     }
+    },
+    {
+     "name": "edge_x_0",
+     "from": [
+      2.5,
+      1.5,
+      1.5
+     ],
+     "to": [
+      13.5,
+      2.5,
+      2.5
+     ],
+     "faces": {
+      "north": "brass_rivets",
+      "south": "brass_rivets",
+      "east": "brass_rivets",
+      "west": "brass_rivets",
+      "up": "brass_rivets",
+      "down": "brass_rivets"
+     }
+    },
+    {
+     "name": "edge_x_1",
+     "from": [
+      2.5,
+      13.5,
+      1.5
+     ],
+     "to": [
+      13.5,
+      14.5,
+      2.5
+     ],
+     "faces": {
+      "north": "brass_rivets",
+      "south": "brass_rivets",
+      "east": "brass_rivets",
+      "west": "brass_rivets",
+      "up": "brass_rivets",
+      "down": "brass_rivets"
+     }
+    },
+    {
+     "name": "edge_x_2",
+     "from": [
+      2.5,
+      1.5,
+      13.5
+     ],
+     "to": [
+      13.5,
+      2.5,
+      14.5
+     ],
+     "faces": {
+      "north": "brass_rivets",
+      "south": "brass_rivets",
+      "east": "brass_rivets",
+      "west": "brass_rivets",
+      "up": "brass_rivets",
+      "down": "brass_rivets"
+     }
+    },
+    {
+     "name": "edge_x_3",
+     "from": [
+      2.5,
+      13.5,
+      13.5
+     ],
+     "to": [
+      13.5,
+      14.5,
+      14.5
+     ],
+     "faces": {
+      "north": "brass_rivets",
+      "south": "brass_rivets",
+      "east": "brass_rivets",
+      "west": "brass_rivets",
+      "up": "brass_rivets",
+      "down": "brass_rivets"
+     }
+    },
+    {
+     "name": "edge_z_0",
+     "from": [
+      1.5,
+      1.5,
+      2.5
+     ],
+     "to": [
+      2.5,
+      2.5,
+      13.5
+     ],
+     "faces": {
+      "north": "brass_rivets",
+      "south": "brass_rivets",
+      "east": "brass_rivets",
+      "west": "brass_rivets",
+      "up": "brass_rivets",
+      "down": "brass_rivets"
+     }
+    },
+    {
+     "name": "edge_z_1",
+     "from": [
+      13.5,
+      1.5,
+      2.5
+     ],
+     "to": [
+      14.5,
+      2.5,
+      13.5
+     ],
+     "faces": {
+      "north": "brass_rivets",
+      "south": "brass_rivets",
+      "east": "brass_rivets",
+      "west": "brass_rivets",
+      "up": "brass_rivets",
+      "down": "brass_rivets"
+     }
+    },
+    {
+     "name": "edge_z_2",
+     "from": [
+      1.5,
+      13.5,
+      2.5
+     ],
+     "to": [
+      2.5,
+      14.5,
+      13.5
+     ],
+     "faces": {
+      "north": "brass_rivets",
+      "south": "brass_rivets",
+      "east": "brass_rivets",
+      "west": "brass_rivets",
+      "up": "brass_rivets",
+      "down": "brass_rivets"
+     }
+    },
+    {
+     "name": "edge_z_3",
+     "from": [
+      13.5,
+      13.5,
+      2.5
+     ],
+     "to": [
+      14.5,
+      14.5,
+      13.5
+     ],
+     "faces": {
+      "north": "brass_rivets",
+      "south": "brass_rivets",
+      "east": "brass_rivets",
+      "west": "brass_rivets",
+      "up": "brass_rivets",
+      "down": "brass_rivets"
+     }
+    }
+   ],
+   "bbmodel": "/home/zyla/git/fras-styles/art/styles/tools/../brass/bbmodel/creative_engine.bbmodel",
+   "model": "/home/zyla/git/fras-styles/art/styles/tools/../brass/models/block/creative_engine.json"
+  },
+  {
+   "out": "load_bank",
+   "parent": "minecraft:block/block",
+   "particle": "x_block_creative_load",
+   "textures": {
+    "brass_rivets": {
+     "res": "fras:block/brass/brass_rivets",
+     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/brass_rivets.png"
+    },
+    "x_block_creative_load": {
+     "res": "fras:block/creative_load",
+     "file": "/home/zyla/git/fras-styles/art/styles/tools/../../../assets/fras/textures/block/creative_load.png"
+    }
+   },
+   "elements": [
+    {
+     "name": "part_0",
+     "from": [
+      2,
+      2,
+      2
+     ],
+     "to": [
+      14,
+      14,
+      14
+     ],
+     "faces": {
+      "north": "x_block_creative_load",
+      "south": "x_block_creative_load",
+      "east": "x_block_creative_load",
+      "west": "x_block_creative_load",
+      "up": "x_block_creative_load",
+      "down": "x_block_creative_load"
+     }
+    },
+    {
+     "name": "edge_y_0",
+     "from": [
+      1.5,
+      1.5,
+      1.5
+     ],
+     "to": [
+      2.5,
+      14.5,
+      2.5
+     ],
+     "faces": {
+      "north": "brass_rivets",
+      "south": "brass_rivets",
+      "east": "brass_rivets",
+      "west": "brass_rivets",
+      "up": "brass_rivets",
+      "down": "brass_rivets"
+     }
+    },
+    {
+     "name": "edge_y_1",
+     "from": [
+      13.5,
+      1.5,
+      1.5
+     ],
+     "to": [
+      14.5,
+      14.5,
+      2.5
+     ],
+     "faces": {
+      "north": "brass_rivets",
+      "south": "brass_rivets",
+      "east": "brass_rivets",
+      "west": "brass_rivets",
+      "up": "brass_rivets",
+      "down": "brass_rivets"
+     }
+    },
+    {
+     "name": "edge_y_2",
+     "from": [
+      1.5,
+      1.5,
+      13.5
+     ],
+     "to": [
+      2.5,
+      14.5,
+      14.5
+     ],
+     "faces": {
+      "north": "brass_rivets",
+      "south": "brass_rivets",
+      "east": "brass_rivets",
+      "west": "brass_rivets",
+      "up": "brass_rivets",
+      "down": "brass_rivets"
+     }
+    },
+    {
+     "name": "edge_y_3",
+     "from": [
+      13.5,
+      1.5,
+      13.5
+     ],
+     "to": [
+      14.5,
+      14.5,
+      14.5
+     ],
+     "faces": {
+      "north": "brass_rivets",
+      "south": "brass_rivets",
+      "east": "brass_rivets",
+      "west": "brass_rivets",
+      "up": "brass_rivets",
+      "down": "brass_rivets"
+     }
+    },
+    {
+     "name": "edge_x_0",
+     "from": [
+      2.5,
+      1.5,
+      1.5
+     ],
+     "to": [
+      13.5,
+      2.5,
+      2.5
+     ],
+     "faces": {
+      "north": "brass_rivets",
+      "south": "brass_rivets",
+      "east": "brass_rivets",
+      "west": "brass_rivets",
+      "up": "brass_rivets",
+      "down": "brass_rivets"
+     }
+    },
+    {
+     "name": "edge_x_1",
+     "from": [
+      2.5,
+      13.5,
+      1.5
+     ],
+     "to": [
+      13.5,
+      14.5,
+      2.5
+     ],
+     "faces": {
+      "north": "brass_rivets",
+      "south": "brass_rivets",
+      "east": "brass_rivets",
+      "west": "brass_rivets",
+      "up": "brass_rivets",
+      "down": "brass_rivets"
+     }
+    },
+    {
+     "name": "edge_x_2",
+     "from": [
+      2.5,
+      1.5,
+      13.5
+     ],
+     "to": [
+      13.5,
+      2.5,
+      14.5
+     ],
+     "faces": {
+      "north": "brass_rivets",
+      "south": "brass_rivets",
+      "east": "brass_rivets",
+      "west": "brass_rivets",
+      "up": "brass_rivets",
+      "down": "brass_rivets"
+     }
+    },
+    {
+     "name": "edge_x_3",
+     "from": [
+      2.5,
+      13.5,
+      13.5
+     ],
+     "to": [
+      13.5,
+      14.5,
+      14.5
+     ],
+     "faces": {
+      "north": "brass_rivets",
+      "south": "brass_rivets",
+      "east": "brass_rivets",
+      "west": "brass_rivets",
+      "up": "brass_rivets",
+      "down": "brass_rivets"
+     }
+    },
+    {
+     "name": "edge_z_0",
+     "from": [
+      1.5,
+      1.5,
+      2.5
+     ],
+     "to": [
+      2.5,
+      2.5,
+      13.5
+     ],
+     "faces": {
+      "north": "brass_rivets",
+      "south": "brass_rivets",
+      "east": "brass_rivets",
+      "west": "brass_rivets",
+      "up": "brass_rivets",
+      "down": "brass_rivets"
+     }
+    },
+    {
+     "name": "edge_z_1",
+     "from": [
+      13.5,
+      1.5,
+      2.5
+     ],
+     "to": [
+      14.5,
+      2.5,
+      13.5
+     ],
+     "faces": {
+      "north": "brass_rivets",
+      "south": "brass_rivets",
+      "east": "brass_rivets",
+      "west": "brass_rivets",
+      "up": "brass_rivets",
+      "down": "brass_rivets"
+     }
+    },
+    {
+     "name": "edge_z_2",
+     "from": [
+      1.5,
+      13.5,
+      2.5
+     ],
+     "to": [
+      2.5,
+      14.5,
+      13.5
+     ],
+     "faces": {
+      "north": "brass_rivets",
+      "south": "brass_rivets",
+      "east": "brass_rivets",
+      "west": "brass_rivets",
+      "up": "brass_rivets",
+      "down": "brass_rivets"
+     }
+    },
+    {
+     "name": "edge_z_3",
+     "from": [
+      13.5,
+      13.5,
+      2.5
+     ],
+     "to": [
+      14.5,
+      14.5,
+      13.5
+     ],
+     "faces": {
+      "north": "brass_rivets",
+      "south": "brass_rivets",
+      "east": "brass_rivets",
+      "west": "brass_rivets",
+      "up": "brass_rivets",
+      "down": "brass_rivets"
+     }
+    }
+   ],
+   "bbmodel": "/home/zyla/git/fras-styles/art/styles/tools/../brass/bbmodel/load_bank.bbmodel",
+   "model": "/home/zyla/git/fras-styles/art/styles/tools/../brass/models/block/load_bank.json"
   }
  ]
 }

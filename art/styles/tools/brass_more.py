@@ -346,6 +346,7 @@ def derived(p):
                        ("steam_release", "brass_rivets"), ("redstone_valve", "band"),
                        ("governor", "brass_rivets")):
         out.append((f"{block}_damaged", {"parent": p(block), "textures": {key: crack}}))
+    out.append(("drain_damaged", {"parent": p("drain"), "textures": {"copper": "minecraft:block/cracked_deepslate_tiles"}}))
     out.append(("iron_pipe/core_damaged", {"parent": p("iron_pipe/core"), "textures": {"band": crack}}))
     return out
 

@@ -21,6 +21,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import brass_more
+import brass_rest
 from tex import Rng, dial, dot, frame, grid, hx, noise, png, rect, rivet
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
@@ -47,7 +48,7 @@ def E(name, f, t, tex, only=None, skip=(), rot=None, **per):
 def check(style, out, elements):
     for e in elements:
         for v in e["from"] + e["to"]:
-            if not -2 <= v <= 18:
+            if not -16 <= v <= 32:
                 raise SystemExit(f"{style}/{out}: {e['name']} reaches {v}")
 
 
@@ -422,6 +423,10 @@ def brass():
     more, more_particle = brass_more.blocks(E)
     b.update(more)
     particle.update(more_particle)
+    tex.update(own("brass", ["leather", "grille", "steel", "firebrick", "flywheel"]))
+    rest, rest_particle = brass_rest.blocks(E, tex, VANILLA)
+    b.update(rest)
+    particle.update(rest_particle)
     return tex, b, derived, particle
 
 

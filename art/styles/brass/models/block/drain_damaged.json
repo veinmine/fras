@@ -1,0 +1,6 @@
+{
+ "parent": "fras:block/drain",
+ "textures": {
+  "copper": "minecraft:block/cracked_deepslate_tiles"
+ }
+}
