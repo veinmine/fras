@@ -95,7 +95,7 @@ Not in 0.1 (no hook yet, or left for later):
 | 64 flag combinations × 3 axes of static shell models | One model file per combination naming the `fras:shell` loader, which builds the quads | Generated JSON can't round edges without many small elements; the loader draws only outer faces with rounded long edges, every UV inside its sprite. |
 | Firebox: extraction from below takes the empty buckets lava leaves | No extraction | A `ModContainer`'s output faces are static; the empty bucket stays in the slot for the player. |
 | Gauges and sight glasses don't tick | They tick, like the tachometer | The block entity reads the plant and syncs only when the shown value moves. |
-| Pump waterlogging | Not yet | |
+| Pump waterlogging | Done in 0.6 (waterworks spec 2.3) | |
 | Fluid capability for other mods | Not yet | Left for 0.3 (fluids spec 10). |
 | Explosion setting reaches dedicated servers | Client setting; a dedicated server stays on "full" | Settings are client-side in this Horizon build. |
 | Pump rocking beam moves with speed | Static | |
@@ -161,6 +161,17 @@ The spec is `specs/boilers.md`; its exit criteria are in section 12.
 | "Darkness-like" reduced vision in the smoke (5.2) | Vanilla Darkness, 3 s, refreshed every second for players within the cloud's radius | The closest vanilla effect, with no damage. |
 | Flat boilers: boxy, flat riveted panels, the same bands (2.2) | The shell loader draws them without rounded edges, with the same textures (a `flat` block state) | |
 | Creative firebox (not in the spec) | Always one block; its set heat goes in as it is (no ×2 per block, economy or chimney); may heat a boiler of any size | It is a testing tool: what you set is what the boiler gets. |
+
+## Where 0.6 differs from the spec
+
+The spec is `specs/waterworks.md`; its exit criteria are in section 10.
+
+| Spec | 0.6 | Why |
+| --- | --- | --- |
+| A bank's outlet buffer is held by its outlet block (3.2) | Held by its first block, which keys the bank, sized 100 mB per block | One key for the bank's state, routing and buffer. The buffer isn't saved per block, so nothing a player sees changes. |
+| A leaking block drips "its leak" from the bank's intake (3.2) | Each leaking block drips 10 mB/s of the bank's intake, shown at that block | One leak rate per rusted-through block, as for other parts. |
+| Placement fix: "the placement fluid is a water source" (2.2) | The event's fluid is a source and the block being replaced is water or a bubble column | The hook gives the fluid as a key; reading the block there needs no key lookup. |
+| Bubble column at soul sand's strength (2.6) | Each tick an entity in the column gains up to 0.06 blocks a tick of upward speed, up to 0.7, both scaled by the vent's flow; no surface launch | Soul sand's in-water numbers. The column is refreshed with the plant step (every 4 ticks). |
 
 ## Testing in a game
 

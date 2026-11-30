@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.6 — Waterworks
+
+No migration, and nothing to rebuild: parts that newly take water load dry, every steam dome is now a
+Copper Steam Dome at the same 100 mB/s.
+
+- **Two heat exchangers placed outlet to inlet now form a bank**: their outlet gives hot water instead of
+  water. Put a pipe between them to keep two stages.
+- Waterlogging: FRAS parts placed in a water source keep it (before, placing one deleted the water). Pipes,
+  pump, valves, vents, drain, radiators, gauges, sight glass, tachometer, bevel gears, crank and gearbox
+  can now be waterlogged too.
+- Heat exchanger banks: up to 8 in a line along their pipe axis act as one, up to 200 mB/s.
+- Radiators give three times their power when waterlogged.
+- Iron steam dome (200 mB/s, rusts). A boiler's domes add up.
+- A waterlogged pump counts itself as a water source.
+- Underwater vents bubble and don't scald; facing up they make a bubble column that lifts what is above.
+
 ## 0.5 — Boiler house
 
 **Rebuild your boiler houses before loading a world from 0.4 or earlier** (one firebox per boiler, round

@@ -3,7 +3,10 @@
 A native [Horizon](https://github.com/horizon-rust/horizon) technology mod for Minecraft 26.3: shaft power
 first, steam later. Mod id `fras`. Licence: GPL-3.0-or-later.
 
-**0.5 — Boiler house** (this version): boilers are round or flat, and round ones are rated higher;
+**0.6 — Waterworks** (this version): pipes, pumps, valves, vents, radiators, gauges and the drivetrain's
+thin parts keep the water they are placed in. Heat exchangers in a line make one bank, radiators cool three
+times as well in water, and an iron steam dome lets 200 mB/s out of a boiler. An underwater vent facing up
+makes a bubble column. **0.5 — Boiler house**: boilers are round or flat, and round ones are rated higher;
 iron boilers go up to 16 blocks. A firebox is now a box of firebox blocks that burns as one fire under one
 boiler; a bigger boiler on a smaller fire gets more steam from each fuel item. Every firebox needs a
 chimney, or it smokes the room and gives half its heat. **Worlds from before 0.5 need their boiler houses
@@ -32,6 +35,20 @@ machines), each with a screen (shift-click the buttons for big steps):
 | Creative water source | Water or hot water on every face at a set rate. |
 | Creative drain | Takes any water, hot water or exhaust on every face, without limit. |
 | Creative firebox | Heats its boiler at a set rate (0 to 10 000 kW) with no fuel; bellows work on it, and dampers too unless set to be ignored. Always one block, needs no chimney and heats a boiler of any size. |
+
+## What's in 0.6
+
+| Block | What it does |
+| --- | --- |
+| Waterlogging | Placed in a water source, these keep the water: shafts, bearing, clutch, pulleys, bevel gears, crank, gearbox, pipes, pump, valves, steam release, emergency valve, drain, heat exchanger, radiators, pressure gauge, sight glass, tachometer. A bucket takes it out and puts it back. The governor, water wheel, boilers, belts and machines stay dry. Waterlogged iron rusts fastest: paint it. |
+| Heat exchanger bank | Up to 8 exchangers in a straight line along their pipe axis, all facing the same way, work as one: one inlet (the first block's), one outlet (the last block's), their power added up, at most 200 mB/s. Every block keeps its four sides for radiators. Nine in a line don't work. Put a pipe between two exchangers to keep two stages. |
+| Radiators | Three times as good when waterlogged themselves: copper 375 kW, iron 225 kW. One waterlogged exchanger with four waterlogged copper radiators (2000 kW) condenses one firebox block's exhaust. |
+| Iron steam dome | 4 iron plates and a rivet. 200 mB/s, rusts unless painted. A boiler's domes add up; the old dome is now the Copper Steam Dome (100 mB/s). |
+| Pump | Waterlogged, it counts itself as one of its five water sources. |
+| Underwater vents | A waterlogged steam release or emergency valve bubbles instead of scalding. Facing up, it lifts players, mobs and items through the water above it (up to 16 blocks) while it vents, at full strength from 100 mB/s. |
+
+The wrench shows a bank ("Bank of 3 heat exchangers, 2 waterlogged"), each radiator's power wet or dry,
+and a boiler's domes ("Domes: 2 iron, 1 copper = 500 mB/s").
 
 ## What's in 0.5
 
@@ -69,7 +86,7 @@ for less fuel. A grinder fed water (opposite its socket) works up to 128 RPM. Ir
 | --- | --- |
 | Firebox | Burns any fuel (coal 1000 kW) and heats the boiler above or beside it. |
 | Copper / iron boiler | Blocks that fill a cuboid form one boiler: up to 4 / 8 blocks, rated 4 / 6 bar. Fill by bucket or pump. |
-| Steam dome | Goes on top of a boiler and lets the steam out (100 mB/s). A boiler without one is sealed and bursts when heated. |
+| Steam dome (Copper Steam Dome since 0.6) | Goes on top of a boiler and lets the steam out (100 mB/s). A boiler without one is sealed and bursts when heated. |
 | Storage tank | Up to 27 blocks; holds water or steam (an accumulator). |
 | Copper / iron pipe | 80 / 200 mB/s, rated 4 / 8 bar. One content per network; the wrench connects or cuts a face. |
 | Valve, redstone valve | Opens in 10% steps by hand / while powered. Closed, it splits the network. |
