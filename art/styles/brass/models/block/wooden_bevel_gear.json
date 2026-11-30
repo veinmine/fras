@@ -1,0 +1,178 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "band": "fras:block/brass/trim_rivets",
+  "planks": "fras:block/brass/planks",
+  "particle": "fras:block/brass/planks"
+ },
+ "elements": [
+  {
+   "from": [
+    2,
+    2,
+    2
+   ],
+   "to": [
+    14,
+    14,
+    14
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      2,
+      2,
+      14,
+      14
+     ],
+     "texture": "#planks"
+    },
+    "east": {
+     "uv": [
+      2,
+      2,
+      14,
+      14
+     ],
+     "texture": "#planks"
+    },
+    "south": {
+     "uv": [
+      2,
+      2,
+      14,
+      14
+     ],
+     "texture": "#planks"
+    },
+    "west": {
+     "uv": [
+      2,
+      2,
+      14,
+      14
+     ],
+     "texture": "#planks"
+    },
+    "up": {
+     "uv": [
+      2,
+      2,
+      14,
+      14
+     ],
+     "texture": "#planks"
+    },
+    "down": {
+     "uv": [
+      2,
+      2,
+      14,
+      14
+     ],
+     "texture": "#planks"
+    }
+   }
+  },
+  {
+   "from": [
+    1.75,
+    4,
+    1.75
+   ],
+   "to": [
+    14.25,
+    5.25,
+    14.25
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      1.75,
+      10.75,
+      14.25,
+      12
+     ],
+     "texture": "#band"
+    },
+    "east": {
+     "uv": [
+      1.75,
+      10.75,
+      14.25,
+      12
+     ],
+     "texture": "#band"
+    },
+    "south": {
+     "uv": [
+      1.75,
+      10.75,
+      14.25,
+      12
+     ],
+     "texture": "#band"
+    },
+    "west": {
+     "uv": [
+      1.75,
+      10.75,
+      14.25,
+      12
+     ],
+     "texture": "#band"
+    }
+   }
+  },
+  {
+   "from": [
+    1.75,
+    10.75,
+    1.75
+   ],
+   "to": [
+    14.25,
+    12,
+    14.25
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      1.75,
+      4,
+      14.25,
+      5.25
+     ],
+     "texture": "#band"
+    },
+    "east": {
+     "uv": [
+      1.75,
+      4,
+      14.25,
+      5.25
+     ],
+     "texture": "#band"
+    },
+    "south": {
+     "uv": [
+      1.75,
+      4,
+      14.25,
+      5.25
+     ],
+     "texture": "#band"
+    },
+    "west": {
+     "uv": [
+      1.75,
+      4,
+      14.25,
+      5.25
+     ],
+     "texture": "#band"
+    }
+   }
+  }
+ ]
+}

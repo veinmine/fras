@@ -207,10 +207,48 @@ def blocks(E):
         E("socket", (5, 14, 5), (11, 16, 11), "trim", skip=("down",)),
         E("outlet", (5, 0, 5), (11, 2, 11), "brass", skip=("up",)),
     ]
+    # Redstone valve and governor: the brass valve body on copper pipes; the
+    # redstone valve's signal face east, the governor's spindle sockets east/west.
+    b["redstone_valve"] = [
+        E("pipe_low", (6, 0, 6), (10, 3, 10), "copper", skip=("up",)),
+        E("pipe_high", (6, 13, 6), (10, 16, 10), "copper", skip=("down",)),
+        E("flange_low", (4.5, 3, 4.5), (11.5, 4.5, 11.5), "brass"),
+        E("flange_high", (4.5, 11.5, 4.5), (11.5, 13, 11.5), "brass"),
+        E("body", (4.5, 4.5, 4.5), (11.5, 11.5, 11.5), "band", east="redstone", skip=("up", "down")),
+    ]
+    b["governor"] = [
+        E("pipe_low", (6, 0, 6), (10, 3, 10), "copper", skip=("up",)),
+        E("pipe_high", (6, 13, 6), (10, 16, 10), "copper", skip=("down",)),
+        E("flange_low", (4.5, 3, 4.5), (11.5, 4.5, 11.5), "brass"),
+        E("flange_high", (4.5, 11.5, 4.5), (11.5, 13, 11.5), "brass"),
+        E("body", (4, 4.5, 4), (12, 11.5, 12), "brass_rivets", east="brass", west="brass", skip=("up", "down")),
+        E("band", (3.75, 7.25, 3.75), (12.25, 8.75, 12.25), "band", skip=("up", "down")),
+    ]
+    # Tachometer: the gauge's brass bezel round a dial at y 1..2 (needle above).
+    b["tachometer"] = [
+        E("base", (2, 0, 2), (14, 1, 14), "band"),
+        E("dial", (3, 1, 3), (13, 2, 13), "brass", up="dial", skip=("down",)),
+        E("bezel_w", (2, 1, 3), (3, 3, 13), "brass", skip=("down",)),
+        E("bezel_e", (13, 1, 3), (14, 3, 13), "brass", skip=("down",)),
+        E("bezel_n", (2, 1, 2), (14, 3, 3), "brass", skip=("down",)),
+        E("bezel_s", (2, 1, 13), (14, 3, 14), "brass", skip=("down",)),
+    ]
+    # Bevel gear cases: an iron case with brass corner beads; a wooden one bound in iron.
+    b["iron_bevel_gear"] = [E("case", (2, 2, 2), (14, 14, 14), "band")] + [
+        E(f"bead_{i}", (x, 1.75, z), (x + 1.5, 14.25, z + 1.5), "brass")
+        for i, (x, z) in enumerate(((1.75, 1.75), (12.75, 1.75), (1.75, 12.75), (12.75, 12.75)))
+    ]
+    b["wooden_bevel_gear"] = [
+        E("case", (2, 2, 2), (14, 14, 14), "planks"),
+        E("strap_low", (1.75, 4, 1.75), (14.25, 5.25, 14.25), "band", skip=("up", "down")),
+        E("strap_high", (1.75, 10.75, 1.75), (14.25, 12, 14.25), "band", skip=("up", "down")),
+    ]
     particle = {
         "steam_dome": "brass", "iron_steam_dome": "band", "steam_cylinder": "lagging",
         "emergency_valve": "brass_rivets", "steam_release": "brass_rivets",
         "iron_pipe/core": "band", "iron_pipe/arm": "band", "chimney": "trim", "pump": "copper",
+        "redstone_valve": "band", "governor": "band", "tachometer": "band",
+        "iron_bevel_gear": "band", "wooden_bevel_gear": "planks",
     }
     return b, particle
 
@@ -232,7 +270,8 @@ def derived(p):
     out.append(("flywheel", {"textures": {"particle": RES + "flywheel"}, "elements": []}))
     crack = "minecraft:block/cracked_deepslate_tiles"
     for block, key in (("steam_cylinder", "lagging"), ("emergency_valve", "brass_rivets"),
-                       ("steam_release", "brass_rivets")):
+                       ("steam_release", "brass_rivets"), ("redstone_valve", "band"),
+                       ("governor", "brass_rivets")):
         out.append((f"{block}_damaged", {"parent": p(block), "textures": {key: crack}}))
     out.append(("iron_pipe/core_damaged", {"parent": p("iron_pipe/core"), "textures": {"band": crack}}))
     return out

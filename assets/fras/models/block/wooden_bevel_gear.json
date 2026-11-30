@@ -1,7 +1,8 @@
 {
   "parent": "minecraft:block/block",
   "textures": {
-    "all": "fras:block/brass/planks",
+    "band": "fras:block/brass/trim_rivets",
+    "planks": "fras:block/brass/planks",
     "particle": "fras:block/brass/planks"
   },
   "elements": [
@@ -18,22 +19,158 @@
       ],
       "faces": {
         "north": {
-          "texture": "#all"
-        },
-        "south": {
-          "texture": "#all"
+          "uv": [
+            2,
+            2,
+            14,
+            14
+          ],
+          "texture": "#planks"
         },
         "east": {
-          "texture": "#all"
+          "uv": [
+            2,
+            2,
+            14,
+            14
+          ],
+          "texture": "#planks"
+        },
+        "south": {
+          "uv": [
+            2,
+            2,
+            14,
+            14
+          ],
+          "texture": "#planks"
         },
         "west": {
-          "texture": "#all"
+          "uv": [
+            2,
+            2,
+            14,
+            14
+          ],
+          "texture": "#planks"
         },
         "up": {
-          "texture": "#all"
+          "uv": [
+            2,
+            2,
+            14,
+            14
+          ],
+          "texture": "#planks"
         },
         "down": {
-          "texture": "#all"
+          "uv": [
+            2,
+            2,
+            14,
+            14
+          ],
+          "texture": "#planks"
+        }
+      }
+    },
+    {
+      "from": [
+        1.75,
+        4,
+        1.75
+      ],
+      "to": [
+        14.25,
+        5.25,
+        14.25
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1.75,
+            10.75,
+            14.25,
+            12
+          ],
+          "texture": "#band"
+        },
+        "east": {
+          "uv": [
+            1.75,
+            10.75,
+            14.25,
+            12
+          ],
+          "texture": "#band"
+        },
+        "south": {
+          "uv": [
+            1.75,
+            10.75,
+            14.25,
+            12
+          ],
+          "texture": "#band"
+        },
+        "west": {
+          "uv": [
+            1.75,
+            10.75,
+            14.25,
+            12
+          ],
+          "texture": "#band"
+        }
+      }
+    },
+    {
+      "from": [
+        1.75,
+        10.75,
+        1.75
+      ],
+      "to": [
+        14.25,
+        12,
+        14.25
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1.75,
+            4,
+            14.25,
+            5.25
+          ],
+          "texture": "#band"
+        },
+        "east": {
+          "uv": [
+            1.75,
+            4,
+            14.25,
+            5.25
+          ],
+          "texture": "#band"
+        },
+        "south": {
+          "uv": [
+            1.75,
+            4,
+            14.25,
+            5.25
+          ],
+          "texture": "#band"
+        },
+        "west": {
+          "uv": [
+            1.75,
+            4,
+            14.25,
+            5.25
+          ],
+          "texture": "#band"
         }
       }
     }

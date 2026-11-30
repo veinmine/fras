@@ -417,7 +417,8 @@ def brass():
     }
     particle = {k: "copper" for k in b}
     particle.update({"firebox": "band", "firebox_brick": "band", "gearbox": "band", "manual_valve": "brass", "pressure_gauge": "brass"})
-    tex.update(own("brass", ["lagging"]))
+    tex.update(own("brass", ["lagging", "planks"]))
+    tex["redstone"] = {"res": "minecraft:block/redstone_block", "file": f"{VANILLA}/redstone_block.png"}
     more, more_particle = brass_more.blocks(E)
     b.update(more)
     particle.update(more_particle)

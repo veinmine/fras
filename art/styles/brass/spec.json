@@ -2547,6 +2547,627 @@
    ],
    "bbmodel": "/home/zyla/git/fras-styles/art/styles/tools/../brass/bbmodel/pump.bbmodel",
    "model": "/home/zyla/git/fras-styles/art/styles/tools/../brass/models/block/pump.json"
+  },
+  {
+   "out": "redstone_valve",
+   "parent": "minecraft:block/block",
+   "particle": "band",
+   "textures": {
+    "band": {
+     "res": "fras:block/brass/trim_rivets",
+     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/trim_rivets.png"
+    },
+    "brass": {
+     "res": "fras:block/brass/brass",
+     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/brass.png"
+    },
+    "copper": {
+     "res": "fras:block/brass/copper",
+     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/copper.png"
+    },
+    "redstone": {
+     "res": "minecraft:block/redstone_block",
+     "file": "/home/zyla/.local/share/horizon-launcher/versions/nightly-2026-11-22-f1bb66f/.local/horizon-client/26.3/assets/minecraft/textures/block/redstone_block.png"
+    }
+   },
+   "elements": [
+    {
+     "name": "pipe_low",
+     "from": [
+      6,
+      0,
+      6
+     ],
+     "to": [
+      10,
+      3,
+      10
+     ],
+     "faces": {
+      "north": "copper",
+      "south": "copper",
+      "east": "copper",
+      "west": "copper",
+      "down": "copper"
+     }
+    },
+    {
+     "name": "pipe_high",
+     "from": [
+      6,
+      13,
+      6
+     ],
+     "to": [
+      10,
+      16,
+      10
+     ],
+     "faces": {
+      "north": "copper",
+      "south": "copper",
+      "east": "copper",
+      "west": "copper",
+      "up": "copper"
+     }
+    },
+    {
+     "name": "flange_low",
+     "from": [
+      4.5,
+      3,
+      4.5
+     ],
+     "to": [
+      11.5,
+      4.5,
+      11.5
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     }
+    },
+    {
+     "name": "flange_high",
+     "from": [
+      4.5,
+      11.5,
+      4.5
+     ],
+     "to": [
+      11.5,
+      13,
+      11.5
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     }
+    },
+    {
+     "name": "body",
+     "from": [
+      4.5,
+      4.5,
+      4.5
+     ],
+     "to": [
+      11.5,
+      11.5,
+      11.5
+     ],
+     "faces": {
+      "north": "band",
+      "south": "band",
+      "east": "redstone",
+      "west": "band"
+     }
+    }
+   ],
+   "bbmodel": "/home/zyla/git/fras-styles/art/styles/tools/../brass/bbmodel/redstone_valve.bbmodel",
+   "model": "/home/zyla/git/fras-styles/art/styles/tools/../brass/models/block/redstone_valve.json"
+  },
+  {
+   "out": "governor",
+   "parent": "minecraft:block/block",
+   "particle": "band",
+   "textures": {
+    "band": {
+     "res": "fras:block/brass/trim_rivets",
+     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/trim_rivets.png"
+    },
+    "brass": {
+     "res": "fras:block/brass/brass",
+     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/brass.png"
+    },
+    "brass_rivets": {
+     "res": "fras:block/brass/brass_rivets",
+     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/brass_rivets.png"
+    },
+    "copper": {
+     "res": "fras:block/brass/copper",
+     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/copper.png"
+    }
+   },
+   "elements": [
+    {
+     "name": "pipe_low",
+     "from": [
+      6,
+      0,
+      6
+     ],
+     "to": [
+      10,
+      3,
+      10
+     ],
+     "faces": {
+      "north": "copper",
+      "south": "copper",
+      "east": "copper",
+      "west": "copper",
+      "down": "copper"
+     }
+    },
+    {
+     "name": "pipe_high",
+     "from": [
+      6,
+      13,
+      6
+     ],
+     "to": [
+      10,
+      16,
+      10
+     ],
+     "faces": {
+      "north": "copper",
+      "south": "copper",
+      "east": "copper",
+      "west": "copper",
+      "up": "copper"
+     }
+    },
+    {
+     "name": "flange_low",
+     "from": [
+      4.5,
+      3,
+      4.5
+     ],
+     "to": [
+      11.5,
+      4.5,
+      11.5
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     }
+    },
+    {
+     "name": "flange_high",
+     "from": [
+      4.5,
+      11.5,
+      4.5
+     ],
+     "to": [
+      11.5,
+      13,
+      11.5
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     }
+    },
+    {
+     "name": "body",
+     "from": [
+      4,
+      4.5,
+      4
+     ],
+     "to": [
+      12,
+      11.5,
+      12
+     ],
+     "faces": {
+      "north": "brass_rivets",
+      "south": "brass_rivets",
+      "east": "brass",
+      "west": "brass"
+     }
+    },
+    {
+     "name": "band",
+     "from": [
+      3.75,
+      7.25,
+      3.75
+     ],
+     "to": [
+      12.25,
+      8.75,
+      12.25
+     ],
+     "faces": {
+      "north": "band",
+      "south": "band",
+      "east": "band",
+      "west": "band"
+     }
+    }
+   ],
+   "bbmodel": "/home/zyla/git/fras-styles/art/styles/tools/../brass/bbmodel/governor.bbmodel",
+   "model": "/home/zyla/git/fras-styles/art/styles/tools/../brass/models/block/governor.json"
+  },
+  {
+   "out": "tachometer",
+   "parent": "minecraft:block/block",
+   "particle": "band",
+   "textures": {
+    "band": {
+     "res": "fras:block/brass/trim_rivets",
+     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/trim_rivets.png"
+    },
+    "brass": {
+     "res": "fras:block/brass/brass",
+     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/brass.png"
+    },
+    "dial": {
+     "res": "fras:block/brass/dial",
+     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/dial.png"
+    }
+   },
+   "elements": [
+    {
+     "name": "base",
+     "from": [
+      2,
+      0,
+      2
+     ],
+     "to": [
+      14,
+      1,
+      14
+     ],
+     "faces": {
+      "north": "band",
+      "south": "band",
+      "east": "band",
+      "west": "band",
+      "up": "band",
+      "down": "band"
+     }
+    },
+    {
+     "name": "dial",
+     "from": [
+      3,
+      1,
+      3
+     ],
+     "to": [
+      13,
+      2,
+      13
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "dial"
+     }
+    },
+    {
+     "name": "bezel_w",
+     "from": [
+      2,
+      1,
+      3
+     ],
+     "to": [
+      3,
+      3,
+      13
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass"
+     }
+    },
+    {
+     "name": "bezel_e",
+     "from": [
+      13,
+      1,
+      3
+     ],
+     "to": [
+      14,
+      3,
+      13
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass"
+     }
+    },
+    {
+     "name": "bezel_n",
+     "from": [
+      2,
+      1,
+      2
+     ],
+     "to": [
+      14,
+      3,
+      3
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass"
+     }
+    },
+    {
+     "name": "bezel_s",
+     "from": [
+      2,
+      1,
+      13
+     ],
+     "to": [
+      14,
+      3,
+      14
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass"
+     }
+    }
+   ],
+   "bbmodel": "/home/zyla/git/fras-styles/art/styles/tools/../brass/bbmodel/tachometer.bbmodel",
+   "model": "/home/zyla/git/fras-styles/art/styles/tools/../brass/models/block/tachometer.json"
+  },
+  {
+   "out": "iron_bevel_gear",
+   "parent": "minecraft:block/block",
+   "particle": "band",
+   "textures": {
+    "band": {
+     "res": "fras:block/brass/trim_rivets",
+     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/trim_rivets.png"
+    },
+    "brass": {
+     "res": "fras:block/brass/brass",
+     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/brass.png"
+    }
+   },
+   "elements": [
+    {
+     "name": "case",
+     "from": [
+      2,
+      2,
+      2
+     ],
+     "to": [
+      14,
+      14,
+      14
+     ],
+     "faces": {
+      "north": "band",
+      "south": "band",
+      "east": "band",
+      "west": "band",
+      "up": "band",
+      "down": "band"
+     }
+    },
+    {
+     "name": "bead_0",
+     "from": [
+      1.75,
+      1.75,
+      1.75
+     ],
+     "to": [
+      3.25,
+      14.25,
+      3.25
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     }
+    },
+    {
+     "name": "bead_1",
+     "from": [
+      12.75,
+      1.75,
+      1.75
+     ],
+     "to": [
+      14.25,
+      14.25,
+      3.25
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     }
+    },
+    {
+     "name": "bead_2",
+     "from": [
+      1.75,
+      1.75,
+      12.75
+     ],
+     "to": [
+      3.25,
+      14.25,
+      14.25
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     }
+    },
+    {
+     "name": "bead_3",
+     "from": [
+      12.75,
+      1.75,
+      12.75
+     ],
+     "to": [
+      14.25,
+      14.25,
+      14.25
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     }
+    }
+   ],
+   "bbmodel": "/home/zyla/git/fras-styles/art/styles/tools/../brass/bbmodel/iron_bevel_gear.bbmodel",
+   "model": "/home/zyla/git/fras-styles/art/styles/tools/../brass/models/block/iron_bevel_gear.json"
+  },
+  {
+   "out": "wooden_bevel_gear",
+   "parent": "minecraft:block/block",
+   "particle": "planks",
+   "textures": {
+    "band": {
+     "res": "fras:block/brass/trim_rivets",
+     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/trim_rivets.png"
+    },
+    "planks": {
+     "res": "fras:block/brass/planks",
+     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/planks.png"
+    }
+   },
+   "elements": [
+    {
+     "name": "case",
+     "from": [
+      2,
+      2,
+      2
+     ],
+     "to": [
+      14,
+      14,
+      14
+     ],
+     "faces": {
+      "north": "planks",
+      "south": "planks",
+      "east": "planks",
+      "west": "planks",
+      "up": "planks",
+      "down": "planks"
+     }
+    },
+    {
+     "name": "strap_low",
+     "from": [
+      1.75,
+      4,
+      1.75
+     ],
+     "to": [
+      14.25,
+      5.25,
+      14.25
+     ],
+     "faces": {
+      "north": "band",
+      "south": "band",
+      "east": "band",
+      "west": "band"
+     }
+    },
+    {
+     "name": "strap_high",
+     "from": [
+      1.75,
+      10.75,
+      1.75
+     ],
+     "to": [
+      14.25,
+      12,
+      14.25
+     ],
+     "faces": {
+      "north": "band",
+      "south": "band",
+      "east": "band",
+      "west": "band"
+     }
+    }
+   ],
+   "bbmodel": "/home/zyla/git/fras-styles/art/styles/tools/../brass/bbmodel/wooden_bevel_gear.bbmodel",
+   "model": "/home/zyla/git/fras-styles/art/styles/tools/../brass/models/block/wooden_bevel_gear.json"
   }
  ]
 }
