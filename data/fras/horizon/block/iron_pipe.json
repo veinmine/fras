@@ -1,5 +1,5 @@
 {
-  "template": "minecraft:iron_block",
+  "template": "minecraft:waxed_copper_grate",
   "properties": {
     "hardness": 2.0,
     "occludes": false,

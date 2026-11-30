@@ -1,5 +1,5 @@
 {
-  "template": "minecraft:iron_block",
+  "template": "minecraft:heavy_core",
   "properties": {
     "hardness": 3.0,
     "occludes": false,
@@ -40,5 +40,17 @@
   "default_state": {
     "facing": "north",
     "rust": "clean"
+  },
+  "shapes": {
+    "default": [
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    ]
   }
 }

@@ -317,6 +317,16 @@ impl BlockPart for BlockHooks {
                 state = set(state, "axis", axis.name());
             }
         }
+        // Placed in a water source, a waterloggable part keeps the water
+        // (waterworks spec 2.2); a block without the property is unchanged.
+        if event.fluid.is_source()
+            && level
+                .block_state(pos_of(ctx.pos).to_array())
+                .map(|s| state_props(level, s).0)
+                .is_some_and(|n| n == "minecraft:water" || n == "minecraft:bubble_column")
+        {
+            state = set(state, "waterlogged", "true");
+        }
         // A pre-painted item places its part painted (rust spec 7.2): the
         // item's block state component isn't applied to a mod block.
         if self.0.rusts()

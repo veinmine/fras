@@ -1,5 +1,5 @@
 {
-  "template": "minecraft:copper_block",
+  "template": "minecraft:heavy_core",
   "properties": {
     "hardness": 2.0,
     "occludes": false,

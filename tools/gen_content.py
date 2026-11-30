@@ -510,7 +510,7 @@ STEAM_BLOCKS = {
         "minecraft:block/iron_block",
     ),
     "pump": (
-        {"template": IRON, "properties": {"hardness": 3.0, "occludes": False}, "state_properties": {"facing": DIR_ENUM}, "default_state": {"facing": "north"}},
+        {"template": "minecraft:heavy_core", "properties": {"hardness": 3.0, "occludes": False}, "state_properties": {"facing": DIR_ENUM}, "default_state": {"facing": "north"}, "shapes": {"default": [box([0, 0, 0], [16, 16, 16])]}},
         "pickaxe",
         "minecraft:block/iron_block",
     ),
@@ -565,7 +565,8 @@ STEAM_BLOCKS = {
 for _name, (_mat, _end, _broken) in PIPES.items():
     STEAM_BLOCKS[_name] = (
         {
-            "template": COPPER if _name == "copper_pipe" else IRON,
+            # W8 spike: two waterlogged-only templates (waterworks spec 2.4).
+            "template": "minecraft:heavy_core" if _name == "copper_pipe" else "minecraft:waxed_copper_grate",
             "properties": {"hardness": 2.0, "occludes": False},
             "state_properties": dict({d: BOOL for d in DIRS}, damaged=BOOL),
             "default_state": dict({d: "false" for d in DIRS}, damaged="false"),
