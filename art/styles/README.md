@@ -1,5 +1,8 @@
 # Visual style proposals
 
+**Brass and Rivets is now FRAS's built-in look** (see "The whole mod in Brass and Rivets" below). The other
+four styles stay resource-pack proposals.
+
 An experiment, not a decision: five looks for FRAS, each a resource pack that overrides FRAS's own block
 models and adds its own 16×16 textures. No Rust changes. The same staple blocks are restyled in every
 pack. Every shot shows the same scene in the `fras-dev` instance (world `fras-styles`): a copper pipe run
@@ -127,6 +130,45 @@ blued iron, polished steel, a brass-edged rim, varnished wood and brass. The spr
 in the block atlas, so the pack also uses them as the particles of the empty `flywheel`, `wooden_shaft`,
 `iron_shaft` and `bearing` models. `cargo fmt`, `clippy -D warnings` and `cargo test` pass (two new tests
 in `skin.rs`).
+
+## The whole mod in Brass and Rivets
+
+Every FRAS block now ships in Brass and Rivets, with no pack:
+
+- **22 hand-made models** (Blockbench, `art/styles/brass/models`, 129 cubes): copper and iron pipe, firebox,
+  heat exchanger, pressure gauge, tachometer, gearbox, manual, redstone, release and emergency valves,
+  governor, both domes, steam cylinder, chimney, pump, the two bevel gear cases, plus the boiler and tank
+  shells (texture-only: the `fras:shell` loader's geometry is unchanged).
+- **Everything else is re-skinned**: `tools/gen_content.py` keeps generating the geometry and swaps each
+  placeholder sprite for its brass texture (`BRASS_LOOK`): copper → polished copper, iron → blackened
+  riveted iron, andesite housings → riveted iron, gold → brass, smooth stone → polished steel, logs and
+  planks → varnished mahogany and oiled wood, wool belts → leather, bricks → firebrick, quartz → a cream dial,
+  iron bars and trapdoors → a brass grille. Kept on purpose: redstone (signals), cracked deepslate and
+  weathered copper (damage), rust sprites, and the bucket elevator's chain.
+- **Code-drawn parts** (shafts, bearings, clutch, pulleys, belts, water wheel, crank, flywheel, rods,
+  handwheel, flyballs, trommel drum) default to brass sprites through `game::skin` (13 keys); a resource
+  pack can still override them.
+- **Creative blocks** keep their marks with a brass and black hazard border instead of magenta.
+- **Rust and paint** still work everywhere: the brass iron textures are in `IRONISH`, so every rust stage
+  and painted item is generated from the brass models.
+- 23 textures in `assets/fras/textures/block/brass/` (16×16, the brass palette).
+
+Shots (fras-dev, world `fras-styles`, no resource pack):
+
+| | |
+|---|---|
+| Every block, by milestone (back: shaft power and steam; middle: regulation and creative; front: factory) | ![](screenshots/brass_full_overview.png) |
+| Shaft power and steam rows | ![](screenshots/brass_full_shaft_steam.png) |
+| Regulation, creative and factory rows | ![](screenshots/brass_full_regulation_factory.png) |
+| Line machines close up | ![](screenshots/brass_full_machines.png) |
+| The ore line running (`/fras scenario ore_line`, 1200 ticks: 64 items made, 0 jams) | ![](screenshots/brass_full_ore_line.png) |
+| The boiler house running (51.9 RPM, 5.3 bar) | ![](screenshots/brass_full_boiler_house.png) |
+
+Left in the generated shapes (re-skinned, not remodelled): the factory machines (washer, trip hammer,
+lathe, sawmill, inline grinder, trommel, belts, diverter, bucket elevator), bellows, damper, radiators,
+drain, sight glass, the shaft-power blocks drawn in code, and the creative blocks. Item icons
+(`assets/fras/textures/item`) are unchanged: they are materials and tools, and their palette sits with the
+style already.
 
 ## What adopting a style would mean
 

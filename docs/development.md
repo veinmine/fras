@@ -61,6 +61,13 @@ GitHub, which no mirror carries.
   blockstates, models, loot, tags, recipes, creative tab) and `tools/gen_textures.py` (the placeholder
   item textures, own work). Run both from the repository root after changing them; the language files are
   hand-written.
+- The look (Brass and Rivets, [art/styles/README.md](../art/styles/README.md)): `gen_content.py` draws its
+  models with placeholder vanilla sprites and `brass_look` swaps each for its brass texture (`BRASS_LOOK`,
+  textures in `assets/fras/textures/block/brass/`); the hand-made Blockbench models in
+  `art/styles/brass/models` replace the generated ones (`art_models`); rust stages follow, since `IRONISH`
+  lists the brass iron textures. Those models and textures come from `art/styles/tools/gen.py` and
+  `brass_more.py` built in Blockbench with `bb_build.js`. Parts drawn in code take their sprites from
+  `game::skin` (built-in brass defaults, overridable by a resource pack's `fras_skin/*.json`).
 - `tools/data/vanilla-crafting.json`: vanilla's crafting recipes and item tags for the clash test, written by
   `tools/vanilla_recipes.py` from misode/mcmeta's data dump of the game version in `horizon-mod.toml`. Rerun
   it when that version changes.
