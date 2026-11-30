@@ -1,0 +1,6 @@
+{
+ "parent": "fras:block/heat_exchanger",
+ "textures": {
+  "green": "minecraft:block/cracked_deepslate_tiles"
+ }
+}

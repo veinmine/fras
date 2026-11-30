@@ -1,0 +1,6 @@
+{
+ "parent": "fras:block/gearbox",
+ "textures": {
+  "band": "fras:block/rust_rusty"
+ }
+}

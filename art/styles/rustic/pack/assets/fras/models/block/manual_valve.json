@@ -1,0 +1,374 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "band": "fras:block/style_rustic/iron_band",
+  "copper": "fras:block/style_rustic/copper",
+  "timber": "fras:block/style_rustic/timber",
+  "particle": "fras:block/style_rustic/copper"
+ },
+ "elements": [
+  {
+   "from": [
+    5.5,
+    0,
+    5.5
+   ],
+   "to": [
+    10.5,
+    4.5,
+    10.5
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      5.5,
+      11.5,
+      10.5,
+      16
+     ],
+     "texture": "#copper"
+    },
+    "east": {
+     "uv": [
+      5.5,
+      11.5,
+      10.5,
+      16
+     ],
+     "texture": "#copper"
+    },
+    "south": {
+     "uv": [
+      5.5,
+      11.5,
+      10.5,
+      16
+     ],
+     "texture": "#copper"
+    },
+    "west": {
+     "uv": [
+      5.5,
+      11.5,
+      10.5,
+      16
+     ],
+     "texture": "#copper"
+    },
+    "down": {
+     "uv": [
+      5.5,
+      5.5,
+      10.5,
+      10.5
+     ],
+     "texture": "#copper"
+    }
+   }
+  },
+  {
+   "from": [
+    5.5,
+    11.5,
+    5.5
+   ],
+   "to": [
+    10.5,
+    16,
+    10.5
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      5.5,
+      0,
+      10.5,
+      4.5
+     ],
+     "texture": "#copper"
+    },
+    "east": {
+     "uv": [
+      5.5,
+      0,
+      10.5,
+      4.5
+     ],
+     "texture": "#copper"
+    },
+    "south": {
+     "uv": [
+      5.5,
+      0,
+      10.5,
+      4.5
+     ],
+     "texture": "#copper"
+    },
+    "west": {
+     "uv": [
+      5.5,
+      0,
+      10.5,
+      4.5
+     ],
+     "texture": "#copper"
+    },
+    "up": {
+     "uv": [
+      5.5,
+      5.5,
+      10.5,
+      10.5
+     ],
+     "texture": "#copper"
+    }
+   }
+  },
+  {
+   "from": [
+    5,
+    3,
+    5
+   ],
+   "to": [
+    11,
+    4.5,
+    11
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      5,
+      11.5,
+      11,
+      13
+     ],
+     "texture": "#band"
+    },
+    "east": {
+     "uv": [
+      5,
+      11.5,
+      11,
+      13
+     ],
+     "texture": "#band"
+    },
+    "south": {
+     "uv": [
+      5,
+      11.5,
+      11,
+      13
+     ],
+     "texture": "#band"
+    },
+    "west": {
+     "uv": [
+      5,
+      11.5,
+      11,
+      13
+     ],
+     "texture": "#band"
+    },
+    "up": {
+     "uv": [
+      5,
+      5,
+      11,
+      11
+     ],
+     "texture": "#band"
+    },
+    "down": {
+     "uv": [
+      5,
+      5,
+      11,
+      11
+     ],
+     "texture": "#band"
+    }
+   }
+  },
+  {
+   "from": [
+    5,
+    11.5,
+    5
+   ],
+   "to": [
+    11,
+    13,
+    11
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      5,
+      3,
+      11,
+      4.5
+     ],
+     "texture": "#band"
+    },
+    "east": {
+     "uv": [
+      5,
+      3,
+      11,
+      4.5
+     ],
+     "texture": "#band"
+    },
+    "south": {
+     "uv": [
+      5,
+      3,
+      11,
+      4.5
+     ],
+     "texture": "#band"
+    },
+    "west": {
+     "uv": [
+      5,
+      3,
+      11,
+      4.5
+     ],
+     "texture": "#band"
+    },
+    "up": {
+     "uv": [
+      5,
+      5,
+      11,
+      11
+     ],
+     "texture": "#band"
+    },
+    "down": {
+     "uv": [
+      5,
+      5,
+      11,
+      11
+     ],
+     "texture": "#band"
+    }
+   }
+  },
+  {
+   "from": [
+    4.5,
+    4.5,
+    4.5
+   ],
+   "to": [
+    10.75,
+    11.5,
+    11.5
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      5.25,
+      4.5,
+      11.5,
+      11.5
+     ],
+     "texture": "#copper"
+    },
+    "east": {
+     "uv": [
+      4.5,
+      4.5,
+      11.5,
+      11.5
+     ],
+     "texture": "#copper"
+    },
+    "south": {
+     "uv": [
+      4.5,
+      4.5,
+      10.75,
+      11.5
+     ],
+     "texture": "#copper"
+    },
+    "west": {
+     "uv": [
+      4.5,
+      4.5,
+      11.5,
+      11.5
+     ],
+     "texture": "#copper"
+    }
+   }
+  },
+  {
+   "from": [
+    10.75,
+    6,
+    6
+   ],
+   "to": [
+    12,
+    10,
+    10
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      4,
+      6,
+      5.25,
+      10
+     ],
+     "texture": "#timber"
+    },
+    "east": {
+     "uv": [
+      6,
+      6,
+      10,
+      10
+     ],
+     "texture": "#timber"
+    },
+    "south": {
+     "uv": [
+      10.75,
+      6,
+      12,
+      10
+     ],
+     "texture": "#timber"
+    },
+    "up": {
+     "uv": [
+      10.75,
+      6,
+      12,
+      10
+     ],
+     "texture": "#timber"
+    },
+    "down": {
+     "uv": [
+      10.75,
+      6,
+      12,
+      10
+     ],
+     "texture": "#timber"
+    }
+   }
+  }
+ ]
+}

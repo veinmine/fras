@@ -1,0 +1,110 @@
+# Visual style proposals
+
+An experiment, not a decision: five looks for FRAS, each a resource pack that overrides FRAS's own block
+models and adds its own 16×16 textures. No Rust changes. The same staple blocks are restyled in every
+pack. Every shot shows the same scene in the `fras-dev` instance (world `fras-styles`): a copper pipe run
+with two bends and a manual valve on a heat exchanger, two pressure gauges, two firebox blocks, and a
+creative engine driving a wooden shaft, a gearbox, an iron shaft and a bearing.
+
+| Style | Overview | Close-up |
+|---|---|---|
+| Current look (no pack) | ![](screenshots/baseline_overview.png) | ![](screenshots/baseline_closeup.png) |
+| 1. Vanilla | ![](screenshots/vanilla_overview.png) | ![](screenshots/vanilla_closeup.png) |
+| 2. Brass and Rivets | ![](screenshots/brass_overview.png) | ![](screenshots/brass_closeup.png) |
+| 3. Cast Iron Works | ![](screenshots/castiron_overview.png) | ![](screenshots/castiron_closeup.png) |
+| 4. Rustic Timber | ![](screenshots/rustic_overview.png) | ![](screenshots/rustic_closeup.png) |
+| 5. Painted Enamel | ![](screenshots/enamel_overview.png) | ![](screenshots/enamel_closeup.png) |
+
+## What each pack restyles
+
+`copper_pipe/core` and `copper_pipe/arm` (same names and orientation as the multipart blockstate expects),
+`firebox`, `firebox_lit` and `firebox_brick`, `heat_exchanger`, `pressure_gauge`, `gearbox` and
+`manual_valve`. The derived models are written too, so nothing falls back to the current look: the
+damaged pipe core, heat exchanger and valve (a texture swap), the lit firebox (its door texture swapped),
+and every rust stage (`*_rust_spotty/rusty/leaking/painted`, the `band` texture swapped for the rust
+sprite, as now).
+
+Cube counts per model:
+
+| Style | Pipe core | Pipe arm | Firebox | Firebox wall | Heat exchanger | Gauge | Gearbox | Valve | Total |
+|---|---|---|---|---|---|---|---|---|---|
+| Vanilla | 1 | 2 | 1 | 1 | 5 | 2 | 3 | 3 | 18 |
+| Brass and Rivets | 1 | 3 | 7 | 1 | 23 | 11 | 8 | 6 | 60 |
+| Cast Iron Works | 1 | 2 | 5 | 1 | 11 | 10 | 10 | 6 | 46 |
+| Rustic Timber | 1 | 3 | 3 | 1 | 9 | 10 | 10 | 6 | 43 |
+| Painted Enamel | 1 | 2 | 4 | 1 | 11 | 10 | 5 | 6 | 40 |
+
+## The styles
+
+### 1. Vanilla
+Uses only vanilla textures: `copper_block`, `cut_copper`, `iron_block`, `bricks`, `smooth_stone`,
+`smooth_stone_slab_side`, `furnace_front(_on)`, `polished_andesite`, `quartz_block_bottom`. Pipes are a slim
+4-texel copper tube with a cut-copper ring at each joint. The heat exchanger is a copper drum with two iron
+hoops, the firebox a brick block with a furnace front, the gauge a quartz dial on an andesite plate, the
+gearbox a slab-sided casing with iron ends. The fewest cubes and no textures to maintain. Adopting it means
+copying 40 small JSON files into `tools/gen_content.py`. It looks like it shipped with the game, and it is
+also the least distinctive.
+
+### 2. Brass and Rivets
+Victorian and ornate. Palette: polished brass `#c9973c` (highlight `#f3d27a`), polished copper `#c8693f`
+with a diagonal sheen, blackened iron trim `#2b2523` with brass rivet rows, a cream dial `#efe3c2`. Pipes
+have brass flanges and a thin black ring. The heat exchanger is a copper drum with riveted iron bands, a
+brass belt, a dome cap and 16 rivet heads. The gauge has an octagonal brass bezel (45° bars) and a crest.
+The firebox is riveted black iron with a raised brass door, hinges, a handle, a cornice and a plinth. The
+richest look, with the most cubes (the heat exchanger has 23). Adopting it means 8 new textures. At a
+distance the rivet textures get busy.
+
+### 3. Cast Iron Works
+Heavy industrial. Palette: mottled cast iron `#3a3a3c`, bolted plate with corner bolts, soot blackening
+toward the top, dull oiled copper `#8a4a30` with a little verdigris, and one accent, signal red `#9e2a22`
+(the valve bonnet, the gearbox nameplate, the firebox latch, a stripe on the heat exchanger, one gauge
+bolt). Chunky proportions: 9-texel square bolted pipe flanges, a heat exchanger with corner posts and
+bolted top and bottom plates, a gauge in a square iron box, a gearbox with cooling fins. It reads well from
+far away and is the darkest style, so it needs good lighting in a base. Adopting it means 8 textures.
+
+### 4. Rustic Timber
+A hand-made workshop. Palette: oak staves `#9a6b3e`, dark timber `#5b3d24`, hammered iron straps with nail
+heads `#3d3a38`, hammered copper with patina spots `#b8683c`, rope `#b49a68`, fieldstone `#7d7a74` with a
+brick arch. The heat exchanger is a barrel (staves, a bulge, three iron hoops, a copper lid and a patch).
+The gearbox is a timber-framed crate with a diagonal brace. The firebox is fieldstone with a brick arch,
+a strap-iron door and a timber lintel. Pipes are hammered copper lashed with iron straps and rope. It is
+the most distinctive and the warmest look, and it sits closest to vanilla wood. Adopting it means
+10 textures. An iron-age plant made of barrels is a gameplay story choice too.
+
+### 5. Painted Enamel
+1920s painted machinery. Palette: flat green enamel `#2f5d43` with a cream pinstripe `#e8dcb8`, cream
+`#e2d6b2`, black `#1e1f1f`, smooth brass `#c8a04a`, smooth copper `#c0703f`. Smooth, stepped shapes: the heat
+exchanger is a near-round green drum (three overlapping boxes) with a cream belt, a black cap and a brass
+nameplate. The gauge is a round-stepped black bezel, the gearbox has a bevelled pinstriped casing with a
+brass collar. The textures are low-noise, though the green still has a light speckle that could be
+calmer. Adopting it means 9 textures. It is the most "designed" look and the least like vanilla.
+
+## What adopting a style would mean
+
+- Block models move from `tools/gen_content.py`'s generated JSON to the style's models (or the script
+  writes them). Texture files go in `assets/fras/textures/block/`. The rust variants keep working
+  unchanged if each model keeps a `band` texture key.
+- Only these 8 blocks have been restyled so far. Every other FRAS block would need the same treatment.
+- **Code-drawn parts can't be restyled by a pack.** The wooden and iron shafts, the bearing, clutch,
+  pulleys, gearbox stubs, the valve handwheel and the gauge needle are drawn in `src/game/draw.rs` and
+  `steam_draw.rs` as cubes with vanilla sprite names (`block/stripped_oak_log`, `block/iron_block`,
+  `block/red_concrete`, ...). The empty `wooden_shaft.json`, `iron_shaft.json` and `bearing.json` exist
+  only for particles. That is why the shafts look the same in every shot. Two ways to fix this, both
+  small Rust changes: (a) draw these parts from FRAS's own sprite names (`fras:block/shaft_wood`, ...) so
+  a pack or a style can retexture them, or (b) draw standalone models
+  (`BlockEntityDrawContext::terrain_model`), so the geometry can be restyled as well.
+- The scene blocks keep their current behaviour: the gauge dial stays face up with its top at y=2 (the
+  needle is drawn at y 2.05–2.8 within radius 4.5), and the valve's east side stays clear for the handwheel.
+
+## Files
+
+- `tools/gen.py` writes each style's textures (`<style>/textures/`), the cube data (`<style>/spec.json`),
+  the derived models and `pack.mcmeta`: `python3 -I art/styles/tools/gen.py <vanilla textures/block dir>`.
+  It uses `tools/tex.py`, a pure-Python PNG writer (no PIL).
+- `tools/bb_build.js` runs in Blockbench (MCP `execute_script`, params `{specs: [<abs spec.json>...]}`).
+  For each model it creates a `java_block` project, loads the textures, adds the cubes with relative auto
+  UVs, saves `<style>/bbmodel/<model>.bbmodel` and writes the block model compiled by
+  `Codecs.java_block.compile()`.
+- `tools/zip_packs.sh [dest]` zips each `<style>/pack/` as `fras-style-<style>.zip` (default destination:
+  the `fras-dev` resourcepacks folder).
+- `pack_format` 97 (Minecraft 26.3), with `min_format` 84 and `max_format` 100.

@@ -1,0 +1,6 @@
+{
+ "parent": "fras:block/firebox",
+ "textures": {
+  "front": "fras:block/style_rustic/front_lit"
+ }
+}

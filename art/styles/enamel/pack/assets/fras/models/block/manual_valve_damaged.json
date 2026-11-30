@@ -1,0 +1,6 @@
+{
+ "parent": "fras:block/manual_valve",
+ "textures": {
+  "green": "minecraft:block/cracked_deepslate_tiles"
+ }
+}

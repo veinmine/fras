@@ -1,0 +1,178 @@
+{
+ "textures": {
+  "band": "fras:block/style_rustic/iron_band",
+  "copper": "fras:block/style_rustic/copper",
+  "rope": "fras:block/style_rustic/rope",
+  "particle": "fras:block/style_rustic/copper"
+ },
+ "elements": [
+  {
+   "from": [
+    5.5,
+    5.5,
+    1.5
+   ],
+   "to": [
+    10.5,
+    10.5,
+    5.5
+   ],
+   "faces": {
+    "east": {
+     "uv": [
+      10.5,
+      5.5,
+      14.5,
+      10.5
+     ],
+     "texture": "#copper"
+    },
+    "west": {
+     "uv": [
+      1.5,
+      5.5,
+      5.5,
+      10.5
+     ],
+     "texture": "#copper"
+    },
+    "up": {
+     "uv": [
+      5.5,
+      1.5,
+      10.5,
+      5.5
+     ],
+     "texture": "#copper"
+    },
+    "down": {
+     "uv": [
+      5.5,
+      10.5,
+      10.5,
+      14.5
+     ],
+     "texture": "#copper"
+    }
+   }
+  },
+  {
+   "from": [
+    5,
+    5,
+    0
+   ],
+   "to": [
+    11,
+    11,
+    1.5
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      5,
+      5,
+      11,
+      11
+     ],
+     "texture": "#band"
+    },
+    "east": {
+     "uv": [
+      14.5,
+      5,
+      16,
+      11
+     ],
+     "texture": "#band"
+    },
+    "south": {
+     "uv": [
+      5,
+      5,
+      11,
+      11
+     ],
+     "texture": "#band"
+    },
+    "west": {
+     "uv": [
+      0,
+      5,
+      1.5,
+      11
+     ],
+     "texture": "#band"
+    },
+    "up": {
+     "uv": [
+      5,
+      0,
+      11,
+      1.5
+     ],
+     "texture": "#band"
+    },
+    "down": {
+     "uv": [
+      5,
+      14.5,
+      11,
+      16
+     ],
+     "texture": "#band"
+    }
+   }
+  },
+  {
+   "from": [
+    5.25,
+    5.25,
+    2.75
+   ],
+   "to": [
+    10.75,
+    10.75,
+    4
+   ],
+   "faces": {
+    "east": {
+     "uv": [
+      12,
+      5.25,
+      13.25,
+      10.75
+     ],
+     "texture": "#rope"
+    },
+    "west": {
+     "uv": [
+      2.75,
+      5.25,
+      4,
+      10.75
+     ],
+     "texture": "#rope"
+    },
+    "up": {
+     "uv": [
+      5.25,
+      2.75,
+      10.75,
+      4
+     ],
+     "texture": "#rope"
+    },
+    "down": {
+     "uv": [
+      5.25,
+      12,
+      10.75,
+      13.25
+     ],
+     "texture": "#rope"
+    }
+   }
+  }
+ ]
+}

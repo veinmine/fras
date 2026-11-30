@@ -1,0 +1,6 @@
+{
+ "parent": "fras:block/manual_valve_damaged",
+ "textures": {
+  "band": "fras:block/rust_rusty"
+ }
+}

@@ -1,0 +1,178 @@
+{
+ "textures": {
+  "brass": "fras:block/style_brass/brass",
+  "copper": "fras:block/style_brass/copper",
+  "trim": "fras:block/style_brass/trim",
+  "particle": "fras:block/style_brass/copper"
+ },
+ "elements": [
+  {
+   "from": [
+    6,
+    6,
+    1.5
+   ],
+   "to": [
+    10,
+    10,
+    6
+   ],
+   "faces": {
+    "east": {
+     "uv": [
+      10,
+      6,
+      14.5,
+      10
+     ],
+     "texture": "#copper"
+    },
+    "west": {
+     "uv": [
+      1.5,
+      6,
+      6,
+      10
+     ],
+     "texture": "#copper"
+    },
+    "up": {
+     "uv": [
+      6,
+      1.5,
+      10,
+      6
+     ],
+     "texture": "#copper"
+    },
+    "down": {
+     "uv": [
+      6,
+      10,
+      10,
+      14.5
+     ],
+     "texture": "#copper"
+    }
+   }
+  },
+  {
+   "from": [
+    4.5,
+    4.5,
+    0
+   ],
+   "to": [
+    11.5,
+    11.5,
+    1.5
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      4.5,
+      4.5,
+      11.5,
+      11.5
+     ],
+     "texture": "#brass"
+    },
+    "east": {
+     "uv": [
+      14.5,
+      4.5,
+      16,
+      11.5
+     ],
+     "texture": "#brass"
+    },
+    "south": {
+     "uv": [
+      4.5,
+      4.5,
+      11.5,
+      11.5
+     ],
+     "texture": "#brass"
+    },
+    "west": {
+     "uv": [
+      0,
+      4.5,
+      1.5,
+      11.5
+     ],
+     "texture": "#brass"
+    },
+    "up": {
+     "uv": [
+      4.5,
+      0,
+      11.5,
+      1.5
+     ],
+     "texture": "#brass"
+    },
+    "down": {
+     "uv": [
+      4.5,
+      14.5,
+      11.5,
+      16
+     ],
+     "texture": "#brass"
+    }
+   }
+  },
+  {
+   "from": [
+    5.75,
+    5.75,
+    3
+   ],
+   "to": [
+    10.25,
+    10.25,
+    3.75
+   ],
+   "faces": {
+    "east": {
+     "uv": [
+      12.25,
+      5.75,
+      13,
+      10.25
+     ],
+     "texture": "#trim"
+    },
+    "west": {
+     "uv": [
+      3,
+      5.75,
+      3.75,
+      10.25
+     ],
+     "texture": "#trim"
+    },
+    "up": {
+     "uv": [
+      5.75,
+      3,
+      10.25,
+      3.75
+     ],
+     "texture": "#trim"
+    },
+    "down": {
+     "uv": [
+      5.75,
+      12.25,
+      10.25,
+      13
+     ],
+     "texture": "#trim"
+    }
+   }
+  }
+ ]
+}
