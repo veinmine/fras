@@ -1,13 +1,14 @@
 # Waterlogging, exchanger banks and the iron dome: subsystem spec
 
-Version 0.1 (2026-11-30), **draft for review**, scope: **milestone 0.6 (Waterworks**, working name**)**, after 0.5.
+Version 1.0 (2026-11-30), scope: **milestone 0.6 (Waterworks**, working name**)**, after 0.5.
 Amends `specs/cooling.md` (sections 5, 6 and 12), `specs/multiblocks.md` (3.2), `specs/fluids-and-pipes.md` (7.2)
 and `specs/steam-and-heat.md` (the dome's throughput). Builds on what 0.2 to 0.5 shipped (`docs/development.md`).
 Where this spec and the specs it amends differ, this spec wins; section 12 lists the changes to them.
 
 Written from Marcin's four asks on 2026-11-30 (an iron dome; chainable heat exchangers; waterloggable radiators,
 pipes, pumps, shafts and pulleys; exchanger cooling that depends on waterlogged radiators) and a read of the code
-on `develop` after PR #17. Section 13 lists the open questions with the assumption this draft makes for each.
+on `develop` after PR #17. **Reviewed with Marcin** on 2026-11-30: section 13 lists the questions, section 14 the
+decisions (W5 and W6 changed the draft: the governor stays dry, the gearbox waterlogs, vents make bubble columns).
 
 Numbers marked *(tune)* are starting values for balancing, not commitments.
 
@@ -56,16 +57,17 @@ property and the placement fluid is a water source, set `waterlogged=true`.
 | Copper and iron radiators | Marcin's ask; they now cool better in water (section 4) |
 | Copper and iron pipes | Marcin's ask: a pipe through a lake or into a sea intake |
 | Pump | Marcin's ask; finishes fluids spec 7.2: a waterlogged pump counts itself as one of its five sources (0.2 left this out, `docs/development.md`) |
-| Manual and redstone valve, governor | In-line pipe parts: a pipe run underwater shouldn't break at the valve |
-| Steam release, emergency valve | Pipe-end parts; underwater they vent as bubbles (2.5) |
+| Manual and redstone valve | In-line pipe parts: a pipe run underwater shouldn't break at the valve |
+| Steam release, emergency valve | Pipe-end parts; underwater they vent as a bubble column (2.6) |
 | Drain | An underwater outfall is the obvious place for one |
 | Pressure gauge, sight glass, tachometer | Thin attachments on parts that can now be underwater |
 | Wooden and iron bevel gears, crank | Thin drivetrain parts next to waterlogged shafts |
+| Gearbox | Its gears run in a closed case (Marcin, W5) |
 
 | Left dry | Why |
 | --- | --- |
 | Boilers, tanks, domes, cylinder, flywheel, firebox, chimney, bellows | Full blocks or multiblocks; a waterlogged firebox or chimney makes no sense |
-| Gearbox | A full casing |
+| Governor | Its flyballs spin in the open: water would stop them (Marcin, W5). A governor in a waterlogged pipe run is a dry gap: water stops at it |
 | Water wheel | A waterlogged hub would spill a source into its own paddle ring, which cancels the push (0.1 found open water over the hub does that) |
 | Belts, elevators, machines | Water pushes item entities; underwater belts would fight it |
 | Damper | Sits on a boiler beside the firebox; nothing gained |
@@ -75,7 +77,7 @@ property and the placement fluid is a water source, set `waterlogged=true`.
 
 - **Plan:** give every block in the first table a waterloggable template. The proven one is `minecraft:iron_chain`.
   Its cost: a spare `axis` property on blocks that use `facing` (three times the states: an iron pipe goes from
-  640 to 3,840 states), and blocks that declare their own `axis` (manual and redstone valve, governor) must drop
+  640 to 3,840 states), and blocks that declare their own `axis` (manual and redstone valve) must drop
   it and use the chain's, which has the same name and values.
 - **Spike first** (half a day on archmage, before the rest of 0.6): try a template whose only state is
   `waterlogged`, so no spare `axis`: `minecraft:heavy_core` (no known side behaviour) or
@@ -89,14 +91,28 @@ property and the placement fluid is a water source, set `waterlogged=true`.
   iron pipes, pumps, shafts and radiators must be painted, or built in copper. That is the intended trade, not a
   bug, but the wrench should say it ("waterlogged: rusts fastest, paint it").
 - **Hot pipes** still burn on touch when waterlogged.
-- **Vents underwater:** a waterlogged steam release or emergency valve vents as a bubble column and a hiss, and
-  doesn't scald *(tune)*. Its exhaust still leaves the plant.
+- **Vents underwater:** see 2.6.
 - **Drain:** waterlogged, dumping hot water shows bubbles instead of steam puffs.
 - **One bucket is enough:** waterlogging needs a source in the block, not a lake. Tier 1 has no environmental
   heat, so a bucket in a sealed pocket cools forever. Accepted as in 0.3.
 - **Rebuilds:** filling or emptying a waterlogged block is a state change. Plant parts already queue a refresh
   on any state change (`on_block_state_change`), so wet exchangers and radiators update; shafts get the usual
   property refresh, not a network rebuild. Buckets are rare, so the cost is fine.
+
+### 2.6 Vents make bubble columns
+
+- A waterlogged steam release or emergency valve **facing up**, while it vents, makes an **upward bubble column**
+  like soul sand's *(Marcin, W6)*: bubbles rise from it through the water above to the surface, and players, mobs,
+  items and boats in that water are pushed up. It stops when the vent closes. A vent facing sideways or down
+  bubbles and hisses but makes no column. Underwater vents don't scald *(tune)*.
+- The push follows the flow: full strength (soul sand's) at 100 mB/s or more, less below *(tune)*. The column
+  reaches up to 16 blocks of water *(tune)*.
+- **Not vanilla's bubble column block:** vanilla checks for soul sand or magma below by block, so a column on a FRAS
+  block would pop the next tick, and making it stay needs a mixin. FRAS draws its own column instead: bubble
+  particles, and in the level tick a push on every entity in the water above each venting vent
+  (`level_entities_in` and `entity_push`, both server side). Venting vents are few, so this costs little.
+- **Check in game:** that a server-side push moves a swimming player smoothly (player motion is the client's).
+  If it stutters, the column only pushes mobs, items and boats, and the player gets the particles.
 
 ## 3. Heat exchanger banks
 
@@ -221,13 +237,14 @@ for radiators as it does for the exchanger; banks sum their blocks before `capac
 
 ## 9. Code layout and tests
 
+- `game::effects` (or a small `game::bubbles`): the vent bubble column and its push.
 - `sim::fluid::exchange`: wet radiators, bank power and capacity; `sim::plant::build`: bank formation (line, same
   facing, length cap, all or nothing), dome throughput per dome; `game::parts`: the placement fix; `game::blocks`:
   `wet` for radiators, iron dome; `tools/gen_content.py`: templates, the new block, recipe, painted item.
 - **Unit tests** at least for: power with wet and dry radiators of both metals and a leaking one; a bank of 1, 3
   and 8 sums power and caps at 200; 9 in a line doesn't work; opposite facings don't join; a bank's outlet
   converts once; two banks with a pipe give two stages; banks in parallel split by capacity; a leaking block in a
-  bank; mixed domes sum; the iron dome rusts and leaks; the pump counts itself when waterlogged (5 sources at
+  bank; mixed domes sum; the column's push from the vent's flow and its height through water; the iron dome rusts and leaks; the pump counts itself when waterlogged (5 sources at
   most); the recipe tree still reaches every item and no recipe clashes.
 
 ## 10. Exit criteria
@@ -239,14 +256,16 @@ for radiators as it does for the exchanger; banks sum their blocks before `capac
 3. The same banks in air vent most of the exhaust, and the wrench shows why.
 4. Two exchangers outlet-to-inlet show "Bank of 2"; with a pipe between them, the second cools to water.
 5. A waterlogged pump with no water around it pumps 25 mB/s.
-6. A 0.5 world loads with every part in place and dry, and its boilers keep their domes.
-7. Performance: the 0.5 benchmark plant with its exchangers rebuilt as banks stays within 0.6 ms.
+6. An upward steam release venting at the bottom of a 5-deep pool lifts a dropped item and a player to the surface,
+   and stops when it closes.
+7. A 0.5 world loads with every part in place and dry, and its boilers keep their domes.
+8. Performance: the 0.5 benchmark plant with its exchangers rebuilt as banks stays within 0.6 ms.
 
 ## 11. Starting numbers *(tune)*
 
 Exchanger block 250 kW in air, 500 waterlogged. Copper radiator 125 in air, 375 waterlogged; iron 75 and 225. Bank
 up to 8 blocks, 200 mB/s, buffer 100 mB per block. Copper dome 100 mB/s, iron dome 200. Waterlogged vents don't
-scald. Pump: itself counts as a source when waterlogged, 5 at most (unchanged).
+scald; their bubble column pushes with soul sand's strength from 100 mB/s, up to 16 blocks. Pump: itself counts as a source when waterlogged, 5 at most (unchanged).
 
 | Result | Recipe |
 | --- | --- |
@@ -265,9 +284,9 @@ bank: bateria wymienników ciepła; waterlogged: zalany (as vanilla's "zalany wo
   are waterloggable.
 - **Design doc 4.5:** condensers in banks; one wet exchanger block per firebox block.
 
-## 13. Open questions and assumptions
+## 13. Questions asked
 
-Each item states what this draft assumes. Reply by number; anything skipped stays as proposed.
+All nine were put to Marcin; his answers are in section 14.
 
 1. **W1. Chaining means a bank:** exchangers in line along their axis act as one (section 3). *Alternative:* keep
    them separate and make tees cheaper (an exchanger with a pass-through face), which keeps parallel builds but
@@ -287,3 +306,18 @@ Each item states what this draft assumes. Reply by number; anything skipped stay
 8. **W8. Spike for a waterlogged-only template** before building 0.6, falling back to the chain (2.4).
 9. **W9. Name and scope:** "0.6 Waterworks", only these changes. Anything else for it (lagging, a hot water
    bucket, shared chimneys from boilers Q12)?
+
+## 14. Decisions
+
+Reviewed with Marcin on 2026-11-30.
+
+1. **W1. Chaining is a bank** of exchangers in line (section 3).
+2. **W2. One conversion per bank, 200 mB/s** (3.2).
+3. **W3. Wet radiators give three times their dry power** (4.1).
+4. **W4. The iron dome is a new block** (section 5).
+5. **W5. The waterlog list of 2.3, changed:** the **governor stays dry** (water would stop its flyballs) and the
+   **gearbox waterlogs** (its gears are in a case).
+6. **W6. Waterlogged vents don't scald, and upward ones make bubble columns** like soul sand (2.6).
+7. **W7. No migration:** no backward compatibility is needed before 1.0 (section 7).
+8. **W8. Spike for a waterlogged-only template first,** falling back to the chain (2.4).
+9. **W9. Scope as written** for now; still planning.
