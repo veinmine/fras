@@ -304,14 +304,14 @@ def creative_block(mark):
         row = []
         for x in range(16):
             if x in (0, 15) or y in (0, 15):
-                # Hazard border: 2-pixel magenta and black stripes.
-                magenta = ((x + y) // 2) % 2 == 0
-                row.append((230, 40, 200, 255) if magenta else (20, 10, 24, 255))
+                # Brass and Rivets: a hazard border of brass and black stripes.
+                brass = ((x + y) // 2) % 2 == 0
+                row.append((214, 166, 70, 255) if brass else (24, 20, 18, 255))
             elif x in (1, 14) or y in (1, 14):
-                row.append((70, 20, 90, 255))
+                row.append((122, 83, 32, 255))
             else:
                 c = art[y][x] if x < len(art[y]) else "."
-                row.append(CREATIVE_INK.get(c, (42, 12, 58, 255)))
+                row.append(CREATIVE_INK.get(c, (43, 37, 35, 255)))
         rows.append(row)
     return rows
 

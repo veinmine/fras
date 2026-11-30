@@ -871,7 +871,7 @@ IRONISH = {
 
 # The Brass and Rivets look (art/styles/README.md): the models above are drawn
 # with placeholder vanilla sprites; each is shown with its brass counterpart.
-# Signals (redstone, damage cracks, rust) and see-through sprites keep theirs.
+# Signals (redstone, damage cracks, rust) and the chain keep theirs.
 BRASS_LOOK = {
     "minecraft:block/copper_block": "copper",
     "minecraft:block/cut_copper": "brass",
@@ -894,6 +894,8 @@ BRASS_LOOK = {
     "minecraft:block/bricks": "firebrick",
     "minecraft:block/quartz_block_top": "dial",
     "minecraft:block/white_concrete": "cream",
+    "minecraft:block/iron_bars": "grille",
+    "minecraft:block/iron_trapdoor": "grille",
 }
 # Hand-made models (Blockbench, art/styles/brass) replacing generated ones.
 ART_MODELS = os.path.join(ROOT, "art", "styles", "brass", "models")

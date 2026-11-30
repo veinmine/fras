@@ -1,7 +1,7 @@
 {
   "parent": "minecraft:block/block",
   "textures": {
-    "particle": "minecraft:block/iron_bars",
+    "particle": "fras:block/brass/grille",
     "t0": "fras:block/brass/wood_axle",
     "t1": "fras:block/brass/trim",
     "t2": "fras:block/brass/trim_rivets"

@@ -2,7 +2,7 @@
   "parent": "minecraft:block/block",
   "textures": {
     "pipe": "minecraft:block/cracked_deepslate_tiles",
-    "grate": "minecraft:block/iron_trapdoor",
+    "grate": "fras:block/brass/grille",
     "particle": "fras:block/brass/copper"
   },
   "elements": [

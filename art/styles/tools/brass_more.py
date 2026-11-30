@@ -41,20 +41,18 @@ def tex(d):
         rivet(px, x, 7, HI, BR[1], DK)
     png(f"{d}/tank.png", px)
 
-    # Shell ends: a brass rim, rivet circle and a central manhole boss.
+    # Shell ends: plates that tile across a big end (a riveted seam, a brass
+    # boss at each plate's middle), so a 2x2 end doesn't show four manholes.
     def end(path, field, sd):
-        import math
-
         px = noise(field, sd)
-        for y in range(16):
-            for x in range(16):
-                r = math.hypot(x - 7.5, y - 7.5)
-                if r > 7.2:
-                    px[y][x] = BR[2]
-                elif 5.6 < r < 6.4 and (x + y) % 2 == 0:
-                    px[y][x] = HI
-                elif r < 2.6:
-                    px[y][x] = BR[0] if r < 1.8 else DK
+        frame(px, 0, 0, 16, 16, hx("#4a3f39"), hx("#151110"))
+        for i in (2, 6, 10, 13):
+            for (x, y) in ((i, 1), (i, 13), (1, i), (13, i)):
+                px[y][x] = HI
+                px[y][x + 1] = BR[2]
+                px[y + 1][x] = BR[2]
+        rect(px, 6, 6, 10, 10, BR[0])
+        frame(px, 6, 6, 10, 10, HI, DK)
         png(f"{d}/{path}.png", px)
 
     end("boiler_iron_end", [(TR[0], 6), (TR[1], 3), (TR[2], 2)], 54)
@@ -141,6 +139,15 @@ def tex_materials(d):
     px = noise([(hx("#efe3c2"), 10), (hx("#f6ecd2"), 1), (hx("#dccfa8"), 1)], 74)
     frame(px, 0, 0, 16, 16, BR[1], DK)
     png(f"{d}/cream.png", px)
+    # Grille: brass bars over a dark drum (trommel screens, drain grates).
+    px = grid(hx("#120e0c"))
+    for y in range(16):
+        for x in range(16):
+            if x % 4 == 0 or y % 4 == 0:
+                px[y][x] = BR[0] if (x + y) % 8 else HI
+            elif x % 4 == 1 or y % 4 == 1:
+                px[y][x] = DK
+    png(f"{d}/grille.png", px)
 
 
 def blocks(E):
