@@ -1,0 +1,135 @@
+{
+ "textures": {
+  "trim": "fras:block/brass/trim",
+  "particle": "fras:block/brass/trim"
+ },
+ "elements": [
+  {
+   "from": [
+    7.1,
+    7,
+    5.7
+   ],
+   "to": [
+    8.9,
+    13.6,
+    6.3
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      7.1,
+      2.4,
+      8.9,
+      9
+     ],
+     "texture": "#trim"
+    },
+    "east": {
+     "uv": [
+      9.7,
+      2.4,
+      10.3,
+      9
+     ],
+     "texture": "#trim"
+    },
+    "south": {
+     "uv": [
+      7.1,
+      2.4,
+      8.9,
+      9
+     ],
+     "texture": "#trim"
+    },
+    "west": {
+     "uv": [
+      5.7,
+      2.4,
+      6.3,
+      9
+     ],
+     "texture": "#trim"
+    },
+    "up": {
+     "uv": [
+      7.1,
+      5.7,
+      8.9,
+      6.3
+     ],
+     "texture": "#trim"
+    },
+    "down": {
+     "uv": [
+      7.1,
+      9.7,
+      8.9,
+      10.3
+     ],
+     "texture": "#trim"
+    }
+   }
+  },
+  {
+   "from": [
+    6.6,
+    6.6,
+    5.3
+   ],
+   "to": [
+    9.4,
+    9.4,
+    6.4
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      6.6,
+      6.6,
+      9.4,
+      9.4
+     ],
+     "texture": "#trim"
+    },
+    "east": {
+     "uv": [
+      9.6,
+      6.6,
+      10.7,
+      9.4
+     ],
+     "texture": "#trim"
+    },
+    "west": {
+     "uv": [
+      5.3,
+      6.6,
+      6.4,
+      9.4
+     ],
+     "texture": "#trim"
+    },
+    "up": {
+     "uv": [
+      6.6,
+      5.3,
+      9.4,
+      6.4
+     ],
+     "texture": "#trim"
+    },
+    "down": {
+     "uv": [
+      6.6,
+      9.6,
+      9.4,
+      10.7
+     ],
+     "texture": "#trim"
+    }
+   }
+  }
+ ]
+}

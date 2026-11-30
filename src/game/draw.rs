@@ -509,40 +509,28 @@ pub fn submit(block: Block, host: &dyn ClientHost, event: &mut BlockEntitySubmit
                 .unwrap_or(Dir::Up);
             let needle = blocks::get_f64(nbt, "needle").unwrap_or(0.0);
             let red = blocks::get_f64(nbt, "red").unwrap_or(0.0);
-            let yellow = blocks::get_f64(nbt, "yellow").unwrap_or(0.0);
             let scale = if red > 0.0 { red * 1.25 } else { 128.0 };
-            let frac = (needle / scale).clamp(0.0, 1.0) as f32;
-            let sprite = if red > 0.0 && needle >= red {
-                "block/redstone_block"
-            } else if yellow > 0.0 && needle > 0.05 && needle < yellow {
-                "block/gold_block"
-            } else {
-                "block/black_concrete"
-            };
-            draw.push();
-            // Turn the face-up dial to its facing (as the blockstate turns the model).
-            match facing {
-                Dir::Up => {}
-                Dir::Down => draw.rotate_about([1.0, 0.0, 0.0], 180.0, CENTER),
-                d => {
-                    let y = match d {
-                        Dir::South => 180.0,
-                        Dir::East => -90.0,
-                        Dir::West => 90.0,
-                        _ => 0.0,
-                    };
-                    draw.rotate_about([0.0, 1.0, 0.0], y, CENTER);
-                    draw.rotate_about([1.0, 0.0, 0.0], -90.0, CENTER);
-                }
-            }
-            draw.rotate_about([0.0, 1.0, 0.0], 135.0 - 270.0 * frac, CENTER);
-            let n = Some(CubeFace::new(sprite));
-            boxed(draw, ([7.5, 2.0, 3.5], [8.5, 2.6, 8.5]), [n, n, n, n, n, n]);
-            draw.pop();
+            let (variant, turn) = dial_state(host, state);
+            super::dial::needle(draw, variant, facing, turn, (needle / scale) as f32);
+            // TODO (gauges, work in progress): the friction roller on the
+            // shaft it reads needs that shaft's axis on the client.
         }
         _ => {}
     }
     draw.keep();
+}
+
+/// A dial's variant (1 to 4) and its turn, from its block state.
+pub fn dial_state(host: &dyn ClientHost, state: BlockState) -> (u8, Dir) {
+    let variant = prop(host, state, "variant")
+        .and_then(|v| v.parse::<u8>().ok())
+        .filter(|v| (1..=super::dial::VARIANTS).contains(v))
+        .unwrap_or(super::dial::DEFAULT_VARIANT);
+    let turn = prop(host, state, "turn")
+        .as_deref()
+        .and_then(Dir::from_name)
+        .unwrap_or(Dir::North);
+    (variant, turn)
 }
 
 /// Radius of a pulley's rim (to the middle of its flat sides), texels.

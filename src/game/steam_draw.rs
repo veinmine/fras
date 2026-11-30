@@ -248,7 +248,11 @@ pub fn submit(block: Block, host: &dyn ClientHost, event: &mut BlockEntitySubmit
             let f = facing(host, state, Dir::Up);
             let bar = blocks::get_f64(nbt, "bar").unwrap_or(0.0);
             let red = blocks::get_f64(nbt, "red").unwrap_or(0.0);
-            gauge(draw, f, bar, red);
+            // The red line sits at 80 % of the scale, where the painted red
+            // zone begins (gauges.md); 0 to 8 bar on a part without one.
+            let scale = if red > 0.0 { red * 1.25 } else { 8.0 };
+            let (variant, turn) = super::draw::dial_state(host, state);
+            super::dial::needle(draw, variant, f, turn, (bar / scale) as f32);
             draw.keep();
         }
         Block::SightGlass => {
@@ -503,57 +507,6 @@ fn handwheel(draw: &mut dyn BlockEntityDrawContext, axis: Axis, opening: i32) {
     draw.pop();
 }
 
-/// Turn a face-up drawing to `f` (as the blockstates turn the models).
-fn face_to(draw: &mut dyn BlockEntityDrawContext, f: Dir) {
-    match f {
-        Dir::Up => {}
-        Dir::Down => draw.rotate_about([1.0, 0.0, 0.0], 180.0, CENTER),
-        d => {
-            let y = match d {
-                Dir::South => 180.0,
-                Dir::East => -90.0,
-                Dir::West => 90.0,
-                _ => 0.0,
-            };
-            draw.rotate_about([0.0, 1.0, 0.0], y, CENTER);
-            draw.rotate_about([1.0, 0.0, 0.0], -90.0, CENTER);
-        }
-    }
-}
-
-/// The pressure gauge's dial: 0 to 8 bar over 270°, the needle red above
-/// the red line and yellow from 90% of it (spec 2, 10.1).
-fn gauge(draw: &mut dyn BlockEntityDrawContext, f: Dir, bar: f64, red: f64) {
-    draw.push();
-    face_to(draw, f);
-    // The red arc of the dial from the red line up.
-    if red > 0.0 {
-        let frac = (red / 8.0).clamp(0.0, 1.0) as f32;
-        let a0 = 135.0 - 270.0 * frac;
-        let mark = Some(CubeFace::new("block/redstone_block"));
-        draw.push();
-        draw.rotate_about([0.0, 1.0, 0.0], a0, CENTER);
-        boxed(
-            draw,
-            ([7.6, 2.05, 2.5], [8.4, 2.3, 4.0]),
-            [mark, mark, mark, mark, mark, mark],
-        );
-        draw.pop();
-    }
-    let frac = (bar / 8.0).clamp(0.0, 1.0) as f32;
-    let sprite = if red > 0.0 && bar > red {
-        "block/redstone_block"
-    } else if red > 0.0 && bar >= red * 0.9 {
-        BRASS
-    } else {
-        "block/black_concrete"
-    };
-    draw.rotate_about([0.0, 1.0, 0.0], 135.0 - 270.0 * frac, CENTER);
-    let n = Some(CubeFace::new(sprite));
-    boxed(draw, ([7.5, 2.3, 3.5], [8.5, 2.8, 8.5]), [n, n, n, n, n, n]);
-    draw.pop();
-}
-
 /// The water column in a sight glass on face `f`: its height the level,
 /// with a yellow or red frame when low on a boiler (spec 2, 7.4).
 fn sight_glass(draw: &mut dyn BlockEntityDrawContext, f: Dir, level: f64, warn: i32) {
@@ -614,6 +567,10 @@ pub fn bounds(block: Block, b: &mut [f32; 6]) {
         }
         Block::Governor => {
             *b = [-0.5, -0.5, -0.5, 1.5, 1.5, 1.5];
+        }
+        // The stem and the tachometer's roller reach into the block read.
+        Block::PressureGauge | Block::Tachometer => {
+            *b = [-1.0, -1.0, -1.0, 2.0, 2.0, 2.0];
         }
         _ => {}
     }

@@ -9,6 +9,7 @@ pub mod blocks;
 pub mod boiler_house;
 pub mod creative;
 pub mod debug;
+pub mod dial;
 pub mod draw;
 pub mod effects;
 pub mod firebox;

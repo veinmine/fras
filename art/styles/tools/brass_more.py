@@ -164,6 +164,52 @@ def tex_materials(d):
         for x in range(x0, x1):
             px[y][x] = ink
     png(f"{d}/arrow.png", px)
+    # Upright dials, seen from the front (u right, v down): four variants
+    # (gauges.md). The scale sweeps `sweep` degrees from lower left (or left)
+    # over the top to lower right (or right); the red line is at 80 % of it.
+    import math
+
+    def dial_tex(name, face, rim, sweep, bands, ticks, minor=(), hub=None):
+        """bands: (r0, r1, [(f0, f1, colour), ...]); ticks: (fracs, r0, r1, colour)."""
+        px = grid(face)
+        for y in range(16):
+            for x in range(16):
+                dd = math.hypot(x - 7.5, y - 7.5)
+                if dd > 6.9:
+                    px[y][x] = rim
+                    continue
+                phi = math.degrees(math.atan2(x - 7.5, -(y - 7.5)))
+                f = (phi + sweep / 2) / sweep
+                r0, r1, zones = bands
+                if r0 < dd < r1:
+                    for f0, f1, c in zones:
+                        if f0 <= f <= f1:
+                            px[y][x] = c
+        for fracs, r0, r1, c in [ticks] + list(minor):
+            for f in fracs:
+                phi = math.radians(-sweep / 2 + sweep * f)
+                r = r0
+                while r <= r1 + 1e-6:
+                    px[int(round(7.5 - math.cos(phi) * r))][int(round(7.5 + math.sin(phi) * r))] = c
+                    r += 0.5
+        if hub:
+            for (x, y) in ((7, 7), (8, 7), (7, 8), (8, 8)):
+                px[y][x] = hub
+        png(f"{d}/{name}.png", px)
+
+    ink, cream, white = hx("#1d1712"), hx("#efe3c2"), hx("#f7f2e4")
+    green, amber, red = hx("#3f8a3a"), hx("#d9a520"), hx("#b0302a")
+    # V1 minimal: white face, five bold ticks, only the red end zone.
+    dial_tex("dial_v1", white, ink, 270, (5.0, 6.8, [(0.8, 1.0, red)]), ([0, 0.25, 0.5, 0.75, 1], 4.4, 6.6, ink))
+    # V2 zoned: wide green / amber / red bands over the outer third.
+    dial_tex("dial_v2", cream, BR[0], 270, (4.0, 6.8, [(0, 0.72, green), (0.72, 0.8, amber), (0.8, 1.0, red)]),
+             ([0, 0.5, 1], 2.6, 3.6, ink))
+    # V3 detailed: narrow bands, major and minor ticks, a dark hub.
+    dial_tex("dial_v3", cream, BR[0], 270, (5.3, 6.5, [(0, 0.72, green), (0.72, 0.8, amber), (0.8, 1.0, red)]),
+             ([i / 4 for i in range(5)], 3.4, 5.0, ink), minor=[([i / 8 for i in range(1, 8, 2)], 4.4, 5.0, ink)], hub=ink)
+    # V4 half dial: dark face, 180 degree sweep over the top, bright bands.
+    dial_tex("dial_v4", hx("#1e1f1f"), BR[0], 180, (4.2, 6.8, [(0, 0.72, green), (0.72, 0.8, amber), (0.8, 1.0, red)]),
+             ([0, 0.5, 1], 3.0, 4.0, cream))
 
 
 def blocks(E):
@@ -431,6 +477,94 @@ def blocks(E):
         E("disc_45", (3.5, 16.05, 3.5), (12.5, 16.45, 12.5), "brass", rot=("y", 45, (8, 16.25, 8))),
         E("boss", (6, 16.5, 6), (10, 17, 10), "iron_dark", skip=("down",)),
     ]
+    # Upright dial gauges (pressure gauge, tachometer). Every variant shares
+    # one dial frame: the face looks north (-z), centre (8, 8), front plane
+    # z 6.4; the code turns the frame with the blockstate's y rotation and
+    # draws the needle (part/gauge_needle) and lamp in it. Only the stem
+    # differs: `wall` reaches south into the block the gauge reads (facing is
+    # horizontal), `top` down into the block below, `bottom` up into the one
+    # above. A gauge's stem ends in a riveted pad on the pipe or vessel (12
+    # texels into the block it reads, a pipe's surface); a tachometer's in a
+    # bearing for the friction roller the code spins on the shaft.
+    def bezel_ring(tex, rivets=False):
+        out = [
+            E("bezel_n", (5, 14.2, 6.4), (11, 15.4, 7.6), tex),
+            E("bezel_s", (5, 0.6, 6.4), (11, 1.8, 7.6), tex),
+            E("bezel_w", (0.6, 5, 6.4), (1.8, 11, 7.6), tex),
+            E("bezel_e", (14.2, 5, 6.4), (15.4, 11, 7.6), tex),
+        ]
+        for i, (cx, cy, ang) in enumerate(((2.9, 13.1, 45), (13.1, 13.1, -45), (2.9, 2.9, -45), (13.1, 2.9, 45))):
+            out.append(E(f"bezel_d{i}", (cx - 3, cy - 0.6, 6.45), (cx + 3, cy + 0.6, 7.55), tex, rot=("z", ang, (cx, cy, 7))))
+        if rivets:
+            for i, (x, y) in enumerate(((7.5, 14.6), (7.5, 0.9), (0.9, 7.5), (14.6, 7.5))):
+                out.append(E(f"rivet_{i}", (x, y, 6.1), (x + 0.6, y + 0.6, 6.4), "brass_rivets", skip=("south",)))
+        return out
+
+    def dial_case(v):
+        face = [E("face", (1, 1, 7.0), (15, 15, 7.6), "trim", north=f"dial_v{v}", skip=("south",))]
+        back = [E("back", (2, 2, 7.6), (14, 14, 9.4), "band")]
+        if v == 1:
+            # Plain: the face and its dark back, no bezel.
+            return face + back
+        if v == 3:
+            return face + back + bezel_ring("brass", rivets=True) + [
+                E("glint", (10.5, 11, 6.3), (12, 12, 6.4), "cream", only=("north",)),
+                E("back_rim", (3.5, 3.5, 9.4), (12.5, 12.5, 10), "brass_rivets", skip=("north",)),
+            ]
+        return face + back + bezel_ring("brass" if v == 2 else "iron_dark")
+
+    for block in ("pressure_gauge", "tachometer"):
+        gauge = block == "pressure_gauge"
+        if gauge:
+            tip = {"wall": [E("pad", (4.5, 4.5, 21), (11.5, 11.5, 22), "brass_rivets", skip=("south",))],
+                   "top": [E("pad", (4.5, -6, 4.5), (11.5, -5, 11.5), "brass_rivets", skip=("down",))],
+                   "bottom": [E("pad", (4.5, 21, 4.5), (11.5, 22, 11.5), "brass_rivets", skip=("up",))]}
+            stem = {"wall": E("stem", (7, 7, 9.4), (9, 9, 21), "steel"),
+                    "top": E("stem", (7, -5, 7.5), (9, 1.6, 9.5), "steel"),
+                    "bottom": E("stem", (7, 14.4, 7.5), (9, 21, 9.5), "steel")}
+        else:
+            tip = {"wall": [E("bearing", (6, 6, 16.5), (10, 10, 18.5), "brass_rivets")],
+                   "top": [E("bearing", (6, -2.5, 6.5), (10, -0.5, 10.5), "brass_rivets")],
+                   "bottom": [E("bearing", (6, 16.5, 6.5), (10, 18.5, 10.5), "brass_rivets")]}
+            stem = {"wall": E("stem", (7, 7, 9.4), (9, 9, 16.5), "steel"),
+                    "top": E("stem", (7, -0.5, 7.5), (9, 1.6, 9.5), "steel"),
+                    "bottom": E("stem", (7, 14.4, 7.5), (9, 16.5, 9.5), "steel")}
+        for v in (1, 2, 3, 4):
+            for w in ("wall", "top", "bottom"):
+                extra = []
+                if v == 3:
+                    # A stem flange where the stem leaves the case.
+                    extra = [{"wall": E("flange", (5.5, 5.5, 10), (10.5, 10.5, 11), "brass_rivets"),
+                              "top": E("flange", (5.5, 0.6, 6), (10.5, 1.6, 11), "brass_rivets"),
+                              "bottom": E("flange", (5.5, 14.4, 6), (10.5, 15.4, 11), "brass_rivets")}[w]]
+                b[f"{block}_v{v}_{w}"] = dial_case(v) + [stem[w]] + tip[w] + extra
+    # Needles (in the dial frame, pointing up from the centre): V1 a thick
+    # black blade, V2 black with a white tip, V3 slim brass with a dark hub,
+    # V4 long and cream with a counterweight past the centre.
+    b["part/gauge_needle_v1"] = [
+        E("needle", (7.1, 7, 5.7), (8.9, 13.6, 6.3), "trim"),
+        E("hub", (6.6, 6.6, 5.3), (9.4, 9.4, 6.4), "trim", skip=("south",)),
+    ]
+    b["part/gauge_needle_v2"] = [
+        E("needle", (7.2, 7, 5.7), (8.8, 11.5, 6.3), "trim"),
+        E("tip", (7.3, 11.5, 5.7), (8.7, 13.8, 6.3), "cream"),
+        E("hub", (6.8, 6.8, 5.3), (9.2, 9.2, 6.4), "brass", skip=("south",)),
+    ]
+    b["part/gauge_needle_v3"] = [
+        E("needle", (7.5, 7.5, 5.7), (8.5, 13.2, 6.3), "brass"),
+        E("tail", (7.3, 5.4, 5.7), (8.7, 7.6, 6.3), "brass"),
+        E("hub", (7, 7, 5.3), (9, 9, 6.4), "trim", skip=("south",)),
+    ]
+    b["part/gauge_needle_v4"] = [
+        E("needle", (7.25, 7, 5.7), (8.75, 14.2, 6.3), "cream"),
+        E("weight", (6.8, 4.2, 5.7), (9.2, 7, 6.3), "brass"),
+        E("hub", (6.8, 6.8, 5.3), (9.2, 9.2, 6.4), "brass", skip=("south",)),
+    ]
+    b["part/tach_roller"] = [
+        E("tyre", (6.5, 6, 6.5), (9.5, 10, 9.5), "brass"),
+        E("tyre_45", (6.6, 6.1, 6.6), (9.4, 9.9, 9.4), "brass", rot=("y", 45, (8, 8, 8))),
+        E("axle", (7.4, 4.5, 7.4), (8.6, 11.5, 8.6), "steel"),
+    ]
     # The furnace damper: a riveted box with a brass rim, its flap at each
     # of the four openings (the flap's place and turn as before).
     flaps = {
@@ -464,6 +598,9 @@ def blocks(E):
         "iron_bevel_gear": "band", "wooden_bevel_gear": "planks",
         "part/wooden_shaft": "wood_axle", "part/iron_shaft": "iron_dark", "part/bearing_housing": "band",
         "part/clutch_collar": "band", "part/clutch_collar_on": "redstone", "part/pulley_hub": "brass",
+        **{f"{bl}_v{v}_{w}": "band" for bl in ("pressure_gauge", "tachometer") for v in (1, 2, 3, 4)
+           for w in ("wall", "top", "bottom")},
+        **{f"part/gauge_needle_v{v}": "trim" for v in (1, 2, 3, 4)}, "part/tach_roller": "brass",
         "part/crank": "planks", "part/stub": "wood_axle", "part/stub_big": "wood_axle",
         "part/flywheel": "flywheel", "part/water_wheel": "planks", "part/handwheel": "brass",
         "part/grinder_gear": "brass", **{f"part/flyballs_{i}": "brass" for i in range(8)},

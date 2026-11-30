@@ -34,6 +34,11 @@ pub const PARTS: &[(&str, bool)] = &[
     ("water_wheel", false),
     ("handwheel", false),
     ("grinder_gear", false),
+    ("gauge_needle_v1", false),
+    ("gauge_needle_v2", false),
+    ("gauge_needle_v3", false),
+    ("gauge_needle_v4", false),
+    ("tach_roller", false),
     ("flyballs_0", true),
     ("flyballs_1", true),
     ("flyballs_2", true),
@@ -125,6 +130,15 @@ pub fn draw(
         .is_ok();
     draw.pop();
     ok
+}
+
+/// Draw part `name` as it is, in the current pose (false without its model).
+pub fn draw_plain(draw: &mut dyn BlockEntityDrawContext, name: &str) -> bool {
+    let Some(model) = get(name, None) else {
+        return false;
+    };
+    draw.terrain_model(model, TerrainModelOptions::default())
+        .is_ok()
 }
 
 #[cfg(test)]
