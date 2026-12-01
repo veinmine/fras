@@ -85,6 +85,11 @@ angle); V4 from ~10 blocks (the light needle on the dark face and the half sweep
 V1 is clean but the zone is invisible from afar; V3 is the prettiest close up and the hardest to read.
 Recommendation: V2, or V4 if the dark face fits the room.
 
-Known issues: the first two tachometers placed lagged one change behind once (showing the previous reading)
-before catching up; the roller sits under the dial and is hard to see from the front; no low-pressure shot
-(the boiler house sits at its red line).
+Blockbench, the four variants at 70 %: ![](screenshots/gauges_v2_bb_variants.png)
+
+More shots: `gauges_v2_pressure_low_near.png` (0 bar on a hot-water line), `gauges_v2_speed_100rpm_near.png`.
+
+Follow-up checks: the apparent tachometer lag did not reproduce (after a speed change all dials agree
+within a few seconds; the shaft itself takes that long to spin up). Needles looked compressed toward the
+top in oblique shots from above; head-on they sit where they should (0 bar at the lower left). The
+tachometer's friction roller is now bigger (5 texels across, with spokes) so it shows beside the dial.

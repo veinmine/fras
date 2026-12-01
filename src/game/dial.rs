@@ -73,10 +73,10 @@ pub fn roller(draw: &mut dyn BlockEntityDrawContext, pos: Pos, facing: Dir, shaf
     if shaft == facing.axis() {
         return;
     }
-    // The shaft's centre is one block behind; the roller (1.5 texels round)
-    // rides on a 2-texel shaft, 3.5 texels out toward the dial.
+    // The shaft's centre is one block behind; the roller (2.5 texels round)
+    // rides on a 2-texel shaft, 4.5 texels out toward the dial.
     let s = facing.step();
-    let back = (16.0 - 3.5) / 16.0;
+    let back = (16.0 - 4.5) / 16.0;
     let off = [
         -(s[0] as f32) * back,
         -(s[1] as f32) * back,
@@ -85,7 +85,7 @@ pub fn roller(draw: &mut dyn BlockEntityDrawContext, pos: Pos, facing: Dir, shaf
     let pivot = [0.5 + off[0], 0.5 + off[1], 0.5 + off[2]];
     draw.push();
     draw.translate(off);
-    super::draw::spin(draw, pos, 30, shaft, pivot, -rpm * 2.0 / 1.5, 0.0);
+    super::draw::spin(draw, pos, 30, shaft, pivot, -rpm * 2.0 / 2.5, 0.0);
     part_models::draw(draw, "tach_roller", None, shaft, true);
     draw.still();
     draw.pop();

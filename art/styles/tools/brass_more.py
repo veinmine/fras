@@ -561,8 +561,10 @@ def blocks(E):
         E("hub", (6.8, 6.8, 5.3), (9.2, 9.2, 6.4), "brass", skip=("south",)),
     ]
     b["part/tach_roller"] = [
-        E("tyre", (6.5, 6, 6.5), (9.5, 10, 9.5), "brass"),
-        E("tyre_45", (6.6, 6.1, 6.6), (9.4, 9.9, 9.4), "brass", rot=("y", 45, (8, 8, 8))),
+        E("tyre", (5.5, 6, 5.5), (10.5, 10, 10.5), "brass"),
+        E("tyre_45", (5.7, 6.1, 5.7), (10.3, 9.9, 10.3), "brass", rot=("y", 45, (8, 8, 8))),
+        E("spoke_x", (5.6, 5.8, 7.4), (10.4, 10.2, 8.6), "iron_dark"),
+        E("spoke_z", (7.4, 5.85, 5.6), (8.6, 10.15, 10.4), "iron_dark"),
         E("axle", (7.4, 4.5, 7.4), (8.6, 11.5, 8.6), "steel"),
     ]
     # The furnace damper: a riveted box with a brass rim, its flap at each
