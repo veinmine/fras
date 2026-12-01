@@ -932,6 +932,12 @@ fn tachometer_tick(host: &mut dyn ServerHost, event: &mut BlockEntityTickEvent<'
         .and_then(Dir::from_name)
         .unwrap_or(Dir::Up);
     let part = pos.offset(facing.opposite());
+    // The housing clamps a plain shaft only: none over a broken one, none
+    // through a bearing, pulley or clutch (the client draws it on this).
+    let housing = matches!(
+        server::block_at(&*host, level, part),
+        Some(Block::ShaftWood | Block::ShaftIron)
+    );
     let reading = with_level(dim, |l| l.mech.reading(part));
     let (rpm, red, yellow) = reading.as_ref().map_or((0.0, 0.0, 0.0), |r| {
         (
@@ -956,9 +962,11 @@ fn tachometer_tick(host: &mut dyn ServerHost, event: &mut BlockEntityTickEvent<'
     let shown = blocks::get_f64(nbt, "needle").unwrap_or(-1.0);
     let changed = (shown - rpm).abs() > (0.5f64).max(rpm * 0.03)
         || blocks::get_f64(nbt, "red").unwrap_or(-1.0) != red
-        || blocks::get_f64(nbt, "yellow").unwrap_or(-1.0) != yellow;
+        || blocks::get_f64(nbt, "yellow").unwrap_or(-1.0) != yellow
+        || blocks::get_bool(nbt, "housing") != housing;
     if changed {
         let nbt = &mut event.entity.nbt;
+        blocks::put_bool(nbt, "housing", housing);
         blocks::put_f64(nbt, "needle", rpm);
         blocks::put_f64(nbt, "red", red);
         blocks::put_f64(nbt, "yellow", yellow);

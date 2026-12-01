@@ -533,10 +533,17 @@ def blocks(E):
                 return [E("housing", (x - 3.5, y - 3.5, z - 3.5), (x + 3.5, y + 3.5, z + 3.5), "brass_rivets"),
                         E("housing_band", (x - 3.75, y - 1, z - 3.75), (x + 3.75, y + 1, z + 3.75), "band",
                           skip=("up", "down"))]
-            tip = {"wall": housing((8, 8, 24)), "top": housing((8, -8, 8)), "bottom": housing((8, 24, 8))}
-            stem = {"wall": E("stem", (7, 7, 9.4), (9, 9, 20.5), "steel"),
-                    "top": E("stem", (7, -4.5, 7.5), (9, 1.6, 9.5), "steel"),
-                    "bottom": E("stem", (7, 14.4, 7.5), (9, 20.5, 9.5), "steel")}
+            # The block model stops at its own block's edge; the stem's end
+            # and the housing are a part the code draws only while a plain
+            # shaft is there to clamp (no housing hanging in the air over a
+            # broken shaft, none through a bearing, pulley or clutch).
+            stem = {"wall": E("stem", (7, 7, 9.4), (9, 9, 16), "steel"),
+                    "top": E("stem", (7, 0, 7.5), (9, 1.6, 9.5), "steel"),
+                    "bottom": E("stem", (7, 14.4, 7.5), (9, 16, 9.5), "steel")}
+            b["part/tachometer_housing_wall"] = [E("stem_end", (7, 7, 16), (9, 9, 20.5), "steel")] + housing((8, 8, 24))
+            b["part/tachometer_housing_top"] = [E("stem_end", (7, -4.5, 7.5), (9, 0, 9.5), "steel")] + housing((8, -8, 8))
+            b["part/tachometer_housing_bottom"] = [E("stem_end", (7, 16, 7.5), (9, 20.5, 9.5), "steel")] + housing((8, 24, 8))
+            tip = {"wall": [], "top": [], "bottom": []}
         for w in ("wall", "top", "bottom"):
             b[f"{block}_{w}"] = dial_case() + [stem[w]] + tip[w]
     # The needle, in the dial frame pointing up from the centre: a thin black
@@ -581,6 +588,7 @@ def blocks(E):
         "part/clutch_collar": "band", "part/clutch_collar_on": "redstone", "part/pulley_hub": "brass",
         **{f"{bl}_{w}": "band" for bl in ("pressure_gauge", "tachometer") for w in ("wall", "top", "bottom")},
         "part/gauge_needle": "needle",
+        **{f"part/tachometer_housing_{w}": "brass_rivets" for w in ("wall", "top", "bottom")},
         "part/crank": "planks", "part/stub": "wood_axle", "part/stub_big": "wood_axle",
         "part/flywheel": "flywheel", "part/water_wheel": "planks", "part/handwheel": "brass",
         "part/grinder_gear": "brass", **{f"part/flyballs_{i}": "brass" for i in range(8)},

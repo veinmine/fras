@@ -14,6 +14,13 @@ horizon-launcher native-build . --trust-native-code      # build it into the sel
 cargo horizon-mod build                                  # the package: target/horizon-mod/fras.hmod
 ```
 
+The package holds only what the packager picks: `assets/`, `data/`, `horizon-mod.toml` and the crate's
+sources (`Cargo.toml`, `src/**/*.rs`, README, LICENSE). The art sources (`art/`, Blockbench projects and the
+style generator), `tools/`, `specs/` and the docs are never packed, so nothing needs excluding; most of the
+package (about 2.5 MB) is the generated `assets/`. The packager refuses a `.rs`, or a `.toml` other than
+`Cargo.toml` and `horizon-mod.toml`, anywhere outside `src/`, and a test (`package::no_stray_sources_outside_src`)
+fails first.
+
 CI (`.github/workflows/ci.yml`) runs `cargo fmt --check`, clippy with `-D warnings` and the tests against
 the pinned SDK. The Horizon watch is described in [watch.md](watch.md).
 

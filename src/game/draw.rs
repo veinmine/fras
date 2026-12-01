@@ -512,6 +512,9 @@ pub fn submit(block: Block, host: &dyn ClientHost, event: &mut BlockEntitySubmit
             let scale = if red > 0.0 { red * 1.25 } else { 128.0 };
             let turn = dial_turn(host, state);
             super::dial::needle(draw, facing, turn, (needle / scale) as f32);
+            if blocks::get_bool(nbt, "housing") {
+                super::dial::housing(draw, facing, turn);
+            }
         }
         _ => {}
     }
