@@ -149,6 +149,10 @@ pub struct Firebox {
     pub door: Dir,
     /// The bellows that count: one per two blocks, the first by position.
     pub bellows: Vec<Pos>,
+    /// Its air doors (regulation spec 4.1, 0.6.1): the dampers on its side
+    /// faces, and their opening (the most closed one; 1 with none).
+    pub dampers: Vec<Pos>,
+    pub opening: f64,
 }
 
 impl Firebox {

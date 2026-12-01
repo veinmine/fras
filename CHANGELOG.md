@@ -8,6 +8,12 @@
   and dropped items are no longer thrown out of the water.
 - Sneak-wrenching a radiator also shows its heat exchanger and bank, so a bank with radiators on every face
   can still be read.
+- **The furnace damper moved to the firebox**: it is the firebox's air door, on any of its side faces, and
+  reads the boiler's pressure through a pipe from the port on its top. With no pipe it stays open (the
+  wrench says why). Dampers already on a boiler keep working; the wrench suggests moving them. New ones
+  can't go on a boiler.
+- The bellows are smithy bellows now: teardrop boards hinged at a brass nozzle, an accordion of leather,
+  the crank on a riveted pedestal.
 - The 0.4 line machines now show their station items and the speed of their tops and the trommel's middle
   (those values never reached the client).
 

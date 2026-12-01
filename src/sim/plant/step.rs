@@ -138,6 +138,40 @@ impl Works {
             }
             self.shells[si].opening = least;
         }
+        // A firebox's air doors read their pressure lines; with none, or a
+        // line to no steam, they open (regulation spec 4.1, 0.6.1).
+        for fi in 0..self.fireboxes.len() {
+            let f = &self.fireboxes[fi];
+            if f.dampers.is_empty()
+                || self
+                    .plant_of(f.holder())
+                    .is_some_and(|p| self.plant_paused(p))
+            {
+                continue;
+            }
+            let mut least: f64 = 1.0;
+            for d in f.dampers.clone() {
+                let bar = self.line_pressure(d);
+                let part = self.parts.get_mut(&d).unwrap();
+                if !part.spec.leaking() {
+                    let target = match bar {
+                        Some(p) => damper::target(p, part.spec.set, part.spec.powered),
+                        None if part.spec.powered => 0.0,
+                        None => 1.0,
+                    };
+                    part.saved.opening = damper::travel(part.saved.opening, target, DT);
+                }
+                least = least.min(part.saved.opening);
+            }
+            self.fireboxes[fi].opening = least;
+        }
+    }
+
+    /// What a firebox damper's pressure line reads (None with no line, or a
+    /// line on no steam).
+    pub(crate) fn line_pressure(&self, d: Pos) -> Option<f64> {
+        let i = self.steam_net_at(self.damper_line(d)?)?;
+        Some(self.steam[i].pool.pressure())
     }
 
     fn sorted_kind(&self, kind: Kind) -> Vec<Pos> {
@@ -256,10 +290,11 @@ impl Works {
             let free = self.parts.get(&h).is_some_and(|p| p.spec.free);
             let boiler = f.boiler.as_ref().ok().copied();
             let opening = boiler.map(|b| self.shells[b].opening);
+            // Its own air doors and an old boiler damper: the more closed.
             let damper = if free {
                 1.0
             } else {
-                damper::burn_factor(&opening.into_iter().collect::<Vec<_>>())
+                damper::burn_factor(&opening.into_iter().collect::<Vec<_>>()).min(f.opening)
             };
             let (factor, econ) = if f.creative {
                 (1.0, 1.0)

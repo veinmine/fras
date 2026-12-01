@@ -334,6 +334,8 @@ impl Works {
                 boiler: heats,
                 door,
                 bellows: Vec::new(),
+                dampers: Vec::new(),
+                opening: 1.0,
             });
         }
         // A firebox's bellows: one per two blocks counts, the first by
@@ -346,6 +348,21 @@ impl Works {
                     f.bellows.push(b);
                     self.bellows_of.insert(b, f.holder());
                 }
+            }
+        }
+        // Its air doors: dampers on a side face of any of its blocks
+        // (regulation spec 4.1, 0.6.1). A damper on a boiler is the old
+        // placement (build_shells).
+        for d in self.sorted_parts(|s| s.kind == Kind::Damper) {
+            let out = self.parts[&d].spec.dir;
+            if out.axis() == crate::sim::geom::Axis::Y {
+                continue;
+            }
+            if let Some(&fi) = self.firebox_of.get(&d.offset(out.opposite())) {
+                let opening = self.parts[&d].saved.opening;
+                let f = &mut self.fireboxes[fi];
+                f.dampers.push(d);
+                f.opening = f.opening.min(opening);
             }
         }
         // Each block's door face, and whether it draws the door.
@@ -480,6 +497,13 @@ impl Works {
     }
 
     // ---- Pipe networks -----------------------------------------------------------
+
+    /// A firebox damper's pressure line: the pipe on the port on its top,
+    /// joined to it (regulation spec 4.1, 0.6.1).
+    pub(crate) fn damper_line(&self, d: Pos) -> Option<Pos> {
+        let up = d.offset(Dir::Up);
+        (self.role(up, Dir::Down) == Some(Role::Pipe)).then_some(up)
+    }
 
     /// How the part at `pos` takes part in a pipe network through `face`.
     pub fn role(&self, pos: Pos, face: Dir) -> Option<Role> {
@@ -1186,6 +1210,20 @@ impl Works {
             for d in s.domes.iter().chain(&s.dampers) {
                 if let Some(&it) = loose_item.get(d) {
                     dsu.union(it, si);
+                }
+            }
+        }
+        // A firebox's dampers, and the network their pressure lines are on.
+        for f in &self.fireboxes {
+            let Some(&first) = loose_item.get(&f.holder()) else {
+                continue;
+            };
+            for d in &f.dampers {
+                if let Some(&it) = loose_item.get(d) {
+                    dsu.union(first, it);
+                }
+                if let Some(ni) = self.damper_line(*d).and_then(|q| self.net_of.get(&q)) {
+                    dsu.union(first, net_item(*ni));
                 }
             }
         }

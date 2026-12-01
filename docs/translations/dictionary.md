@@ -109,6 +109,9 @@ for those, prefer the word a Polish mechanic would use.
 | throttle | przepustnica | **mod** |
 | hunting (a governor) | kołysanie (regulatora) | **mod** |
 | Furnace damper | Szyber | **mod** |
+| pressure line (a damper's) | przewód impulsowy | **mod** |
+| port (a pipe connection on a part) | króciec | **mod** |
+| air door (of a firebox) | drzwiczki powietrzne | **mod** |
 | banked fire | przytłumiony ogień | **mod** |
 | Bellows | Miech | **mod** |
 | Chimney / flue | Komin / czopuch | **mod** |

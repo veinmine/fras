@@ -288,3 +288,107 @@ fn the_iron_dome_rusts_and_leaks_steam() {
     // It keeps its throughput.
     assert!((w.shell_info(p(0, 0, 0)).unwrap().dome_flow - 200.0).abs() < 1e-9);
 }
+
+// ---- 0.6.1: the damper as a firebox's air door (regulation spec 4.1) --------
+
+/// The boiler on four fireboxes' heat and a damper on the firebox's west
+/// face at `set` bar; with `line`, a dome and a pipe from the damper's port
+/// up the boiler's side to it (without, the boiler is sealed).
+fn air_door(w: &mut Works, set: f64, line: bool) -> Pos {
+    boiler(w, ShellKind::IronBoiler);
+    fireboxes(w, 4);
+    if line {
+        w.insert(p(0, 2, 0), Spec::new(Kind::Dome { iron: true }), None);
+        pipe(w, p(-1, 0, 0), &[Dir::Down, Dir::Up]);
+        pipe(w, p(-1, 1, 0), &[Dir::Down, Dir::Up]);
+        pipe(w, p(-1, 2, 0), &[Dir::Down, Dir::East]);
+    }
+    let d = p(-1, -1, 0);
+    let mut s = Spec::new(Kind::Damper).with_dir(Dir::West);
+    s.set = set;
+    w.insert(d, s, None);
+    d
+}
+
+fn run_full(w: &mut Works, world: &World, seconds: f64) {
+    for _ in 0..(seconds / DT) as usize {
+        w.step(world);
+        top_up(w);
+    }
+}
+
+#[test]
+fn an_air_door_with_a_pressure_line_holds_the_boiler_at_its_set_pressure() {
+    let world = World::default();
+    let mut w = Works::new();
+    let d = air_door(&mut w, 2.0, true);
+    run_full(&mut w, &world, 600.0);
+    let bar = pressure(&w, p(0, 0, 0));
+    assert!(bar > 1.0 && bar < 2.1, "bar {bar}");
+    let info = w.damper_info(d).unwrap();
+    assert_eq!(info.on, info::DamperOn::Firebox);
+    assert!(info.line);
+    assert!(
+        (info.bar.unwrap() - bar).abs() < 0.05,
+        "reads {:?}",
+        info.bar
+    );
+    assert!(info.opening < 0.5, "opening {}", info.opening);
+    // The firebox burns at its air door's opening.
+    let f = w.fire(p(0, -1, 0)).unwrap();
+    assert!((f.damper - info.opening).abs() < 1e-9);
+    assert!(w.burn_factor(p(0, -1, 0)) < 0.5);
+}
+
+#[test]
+fn an_air_door_with_no_line_stays_open() {
+    let world = World::default();
+    let mut w = Works::new();
+    let d = air_door(&mut w, 2.0, false);
+    run_full(&mut w, &world, 10.0);
+    let info = w.damper_info(d).unwrap();
+    assert_eq!(info.on, info::DamperOn::Firebox);
+    assert!(!info.line);
+    assert_eq!(info.bar, None);
+    assert_eq!(info.opening, 1.0);
+    assert_eq!(w.fire(p(0, -1, 0)).unwrap().damper, 1.0);
+    // Unthrottled, the fire gives its full heat.
+    assert!(w.shells[0].heat > 0.0);
+}
+
+#[test]
+fn redstone_shuts_an_air_door_with_no_line() {
+    let world = World::default();
+    let mut w = Works::new();
+    let d = air_door(&mut w, 8.0, false);
+    let mut s = w.parts[&d].spec;
+    s.powered = true;
+    w.update(d, s);
+    run_full(&mut w, &world, 5.0);
+    assert!(w.damper_info(d).unwrap().opening < 1e-9);
+    assert_eq!(w.burn_factor(p(0, -1, 0)), 0.0);
+}
+
+#[test]
+fn a_damper_on_top_of_a_firebox_or_on_a_boiler_is_no_air_door() {
+    let world = World::default();
+    let mut w = Works::new();
+    boiler(&mut w, ShellKind::IronBoiler);
+    fireboxes(&mut w, 4);
+    // On the boiler's west face: the old placement, which still works.
+    let old = p(-1, 0, 0);
+    w.insert(old, Spec::new(Kind::Damper).with_dir(Dir::West), None);
+    w.step(&world);
+    assert_eq!(w.damper_info(old).unwrap().on, info::DamperOn::Boiler);
+    assert!(w.fireboxes[0].dampers.is_empty());
+}
+
+#[test]
+fn the_pressure_line_ties_the_damper_into_the_firebox_plant() {
+    let world = World::default();
+    let mut w = Works::new();
+    let d = air_door(&mut w, 2.0, true);
+    w.step(&world);
+    assert_eq!(w.plant_of(d), w.plant_of(p(0, -1, 0)));
+    assert_eq!(w.plant_of(p(-1, 1, 0)), w.plant_of(p(0, -1, 0)));
+}

@@ -282,7 +282,19 @@ impl BlockPart for BlockHooks {
                 state = set(state, "socket", socket.name());
             }
             // Like a gauge: on the face of the boiler block it was placed against.
-            Block::FurnaceDamper | Block::CopperRadiator | Block::IronRadiator => {
+            // The damper is a firebox's air door: on its side faces only
+            // (regulation spec 4.1, 0.6.1).
+            Block::FurnaceDamper => {
+                let on = pos_of(ctx.pos).offset(face.opposite());
+                let firebox = level
+                    .block_state(on.to_array())
+                    .is_some_and(|s| state_props(level, s).0 == "fras:firebox");
+                if face.axis() == Axis::Y || !firebox {
+                    return Some(None);
+                }
+                state = set(state, "facing", face.name());
+            }
+            Block::CopperRadiator | Block::IronRadiator => {
                 state = set(state, "facing", face.name());
             }
             Block::HeatExchanger => state = set(state, "facing", face.name()),

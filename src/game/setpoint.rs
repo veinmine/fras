@@ -46,6 +46,7 @@ const WORKING: i32 = 0;
 const ALONE: i32 = 1;
 const REDSTONE: i32 = 2;
 const STUCK: i32 = 3;
+const NO_LINE: i32 = 4;
 
 /// Menu data, every tick for a damper (its chart samples on given ticks),
 /// every 4th for an emergency valve.
@@ -74,8 +75,10 @@ pub fn tick(block: Block, host: &mut dyn ServerHost, event: &mut BlockEntityTick
                     STUCK
                 } else if d.powered {
                     REDSTONE
-                } else if d.bar.is_none() {
+                } else if d.on == crate::sim::plant::info::DamperOn::Nothing {
                     ALONE
+                } else if d.bar.is_none() {
+                    NO_LINE
                 } else {
                     WORKING
                 },
@@ -225,6 +228,7 @@ fn draw_damper(
     let (line, color) = match status {
         STUCK => (tr(host, "fras.inspect.damper_stuck", &[]), RED),
         ALONE => (tr(host, "fras.inspect.damper_alone", &[]), RED),
+        NO_LINE => (tr(host, "fras.inspect.damper_no_line", &[]), RED),
         _ => (
             tr(
                 host,
