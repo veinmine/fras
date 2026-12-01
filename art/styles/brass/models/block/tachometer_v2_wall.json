@@ -40,6 +40,15 @@
      ],
      "texture": "#trim"
     },
+    "south": {
+     "uv": [
+      1.5,
+      4.6,
+      14.5,
+      11.4
+     ],
+     "texture": "#band"
+    },
     "west": {
      "uv": [
       7,
@@ -99,6 +108,15 @@
      ],
      "texture": "#trim"
     },
+    "south": {
+     "uv": [
+      4.6,
+      1.5,
+      11.4,
+      14.5
+     ],
+     "texture": "#band"
+    },
     "west": {
      "uv": [
       7,
@@ -157,6 +175,15 @@
       13.2
      ],
      "texture": "#trim"
+    },
+    "south": {
+     "uv": [
+      2.8,
+      2.8,
+      13.2,
+      13.2
+     ],
+     "texture": "#band"
     },
     "west": {
      "uv": [

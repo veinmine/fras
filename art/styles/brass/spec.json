@@ -10938,6 +10938,7 @@
      ],
      "faces": {
       "north": "dial_v1",
+      "south": "band",
       "east": "trim",
       "west": "trim",
       "up": "trim",
@@ -11051,6 +11052,7 @@
      ],
      "faces": {
       "north": "dial_v1",
+      "south": "band",
       "east": "trim",
       "west": "trim",
       "up": "trim",
@@ -11164,6 +11166,7 @@
      ],
      "faces": {
       "north": "dial_v1",
+      "south": "band",
       "east": "trim",
       "west": "trim",
       "up": "trim",
@@ -11281,6 +11284,7 @@
      ],
      "faces": {
       "north": "dial_v2",
+      "south": "band",
       "east": "trim",
       "west": "trim",
       "up": "trim",
@@ -11301,6 +11305,7 @@
      ],
      "faces": {
       "north": "dial_v2",
+      "south": "band",
       "east": "trim",
       "west": "trim",
       "up": "trim",
@@ -11321,6 +11326,7 @@
      ],
      "faces": {
       "north": "dial_v2",
+      "south": "band",
       "east": "trim",
       "west": "trim",
       "up": "trim",
@@ -11684,6 +11690,7 @@
      ],
      "faces": {
       "north": "dial_v2",
+      "south": "band",
       "east": "trim",
       "west": "trim",
       "up": "trim",
@@ -11704,6 +11711,7 @@
      ],
      "faces": {
       "north": "dial_v2",
+      "south": "band",
       "east": "trim",
       "west": "trim",
       "up": "trim",
@@ -11724,6 +11732,7 @@
      ],
      "faces": {
       "north": "dial_v2",
+      "south": "band",
       "east": "trim",
       "west": "trim",
       "up": "trim",
@@ -12087,6 +12096,7 @@
      ],
      "faces": {
       "north": "dial_v2",
+      "south": "band",
       "east": "trim",
       "west": "trim",
       "up": "trim",
@@ -12107,6 +12117,7 @@
      ],
      "faces": {
       "north": "dial_v2",
+      "south": "band",
       "east": "trim",
       "west": "trim",
       "up": "trim",
@@ -12127,6 +12138,7 @@
      ],
      "faces": {
       "north": "dial_v2",
+      "south": "band",
       "east": "trim",
       "west": "trim",
       "up": "trim",
@@ -12494,6 +12506,7 @@
      ],
      "faces": {
       "north": "dial_v3",
+      "south": "band",
       "east": "trim",
       "west": "trim",
       "up": "trim",
@@ -12956,6 +12969,7 @@
      ],
      "faces": {
       "north": "dial_v3",
+      "south": "band",
       "east": "trim",
       "west": "trim",
       "up": "trim",
@@ -13418,6 +13432,7 @@
      ],
      "faces": {
       "north": "dial_v3",
+      "south": "band",
       "east": "trim",
       "west": "trim",
       "up": "trim",
@@ -13876,6 +13891,7 @@
      ],
      "faces": {
       "north": "dial_v4",
+      "south": "band",
       "east": "trim",
       "west": "trim",
       "up": "trim",
@@ -14197,6 +14213,7 @@
      ],
      "faces": {
       "north": "dial_v4",
+      "south": "band",
       "east": "trim",
       "west": "trim",
       "up": "trim",
@@ -14518,6 +14535,7 @@
      ],
      "faces": {
       "north": "dial_v4",
+      "south": "band",
       "east": "trim",
       "west": "trim",
       "up": "trim",
@@ -14835,6 +14853,7 @@
      ],
      "faces": {
       "north": "dial_v1",
+      "south": "band",
       "east": "trim",
       "west": "trim",
       "up": "trim",
@@ -14968,6 +14987,7 @@
      ],
      "faces": {
       "north": "dial_v1",
+      "south": "band",
       "east": "trim",
       "west": "trim",
       "up": "trim",
@@ -15101,6 +15121,7 @@
      ],
      "faces": {
       "north": "dial_v1",
+      "south": "band",
       "east": "trim",
       "west": "trim",
       "up": "trim",
@@ -15238,6 +15259,7 @@
      ],
      "faces": {
       "north": "dial_v2",
+      "south": "band",
       "east": "trim",
       "west": "trim",
       "up": "trim",
@@ -15258,6 +15280,7 @@
      ],
      "faces": {
       "north": "dial_v2",
+      "south": "band",
       "east": "trim",
       "west": "trim",
       "up": "trim",
@@ -15278,6 +15301,7 @@
      ],
      "faces": {
       "north": "dial_v2",
+      "south": "band",
       "east": "trim",
       "west": "trim",
       "up": "trim",
@@ -15661,6 +15685,7 @@
      ],
      "faces": {
       "north": "dial_v2",
+      "south": "band",
       "east": "trim",
       "west": "trim",
       "up": "trim",
@@ -15681,6 +15706,7 @@
      ],
      "faces": {
       "north": "dial_v2",
+      "south": "band",
       "east": "trim",
       "west": "trim",
       "up": "trim",
@@ -15701,6 +15727,7 @@
      ],
      "faces": {
       "north": "dial_v2",
+      "south": "band",
       "east": "trim",
       "west": "trim",
       "up": "trim",
@@ -16084,6 +16111,7 @@
      ],
      "faces": {
       "north": "dial_v2",
+      "south": "band",
       "east": "trim",
       "west": "trim",
       "up": "trim",
@@ -16104,6 +16132,7 @@
      ],
      "faces": {
       "north": "dial_v2",
+      "south": "band",
       "east": "trim",
       "west": "trim",
       "up": "trim",
@@ -16124,6 +16153,7 @@
      ],
      "faces": {
       "north": "dial_v2",
+      "south": "band",
       "east": "trim",
       "west": "trim",
       "up": "trim",
@@ -16511,6 +16541,7 @@
      ],
      "faces": {
       "north": "dial_v3",
+      "south": "band",
       "east": "trim",
       "west": "trim",
       "up": "trim",
@@ -16993,6 +17024,7 @@
      ],
      "faces": {
       "north": "dial_v3",
+      "south": "band",
       "east": "trim",
       "west": "trim",
       "up": "trim",
@@ -17475,6 +17507,7 @@
      ],
      "faces": {
       "north": "dial_v3",
+      "south": "band",
       "east": "trim",
       "west": "trim",
       "up": "trim",
@@ -17953,6 +17986,7 @@
      ],
      "faces": {
       "north": "dial_v4",
+      "south": "band",
       "east": "trim",
       "west": "trim",
       "up": "trim",
@@ -18294,6 +18328,7 @@
      ],
      "faces": {
       "north": "dial_v4",
+      "south": "band",
       "east": "trim",
       "west": "trim",
       "up": "trim",
@@ -18635,6 +18670,7 @@
      ],
      "faces": {
       "north": "dial_v4",
+      "south": "band",
       "east": "trim",
       "west": "trim",
       "up": "trim",

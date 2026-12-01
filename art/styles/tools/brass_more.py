@@ -535,9 +535,9 @@ def blocks(E):
         are stepped octagons (three overlapping rectangles) that reach under
         the bezel, so no corner shows and the face is covered to the bezel."""
         face = [
-            E("face_h", (1.5, 4.6, 7.0), (14.5, 11.4, 7.6), "trim", north="dial_v2", skip=("south",)),
-            E("face_v", (4.6, 1.5, 7.0), (11.4, 14.5, 7.6), "trim", north="dial_v2", skip=("south",)),
-            E("face_d", (2.8, 2.8, 7.0), (13.2, 13.2, 7.6), "trim", north="dial_v2", skip=("south",)),
+            E("face_h", (1.5, 4.6, 7.0), (14.5, 11.4, 7.6), "trim", north="dial_v2", south="band"),
+            E("face_v", (4.6, 1.5, 7.0), (11.4, 14.5, 7.6), "trim", north="dial_v2", south="band"),
+            E("face_d", (2.8, 2.8, 7.0), (13.2, 13.2, 7.6), "trim", north="dial_v2", south="band"),
         ]
         back = [
             E("back_h", (2.2, 4.8, 7.6), (13.8, 11.2, 9.4), "band"),
@@ -549,7 +549,7 @@ def blocks(E):
     def dial_case(v):
         if v == 2:
             return dial_case_v2()
-        face = [E("face", (1, 1, 7.0), (15, 15, 7.6), "trim", north=f"dial_v{v}", skip=("south",))]
+        face = [E("face", (1, 1, 7.0), (15, 15, 7.6), "trim", north=f"dial_v{v}", south="band")]
         back = [E("back", (2, 2, 7.6), (14, 14, 9.4), "band")]
         if v == 1:
             # Plain: the face and its dark back, no bezel.

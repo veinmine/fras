@@ -127,3 +127,11 @@ part (a bearing, pulley or clutch) the housing overlaps it.
 
 Shots: `gauges_v4_tacho_x_shaft.png` (side and top mounts on an X shaft), `gauges_v4_tacho_z_shaft_top.png`,
 `gauges_v4_tacho_y_shaft_side.png`.
+
+## Dial backs closed
+
+From behind, the dial face had no back faces (its cubes skipped the south side) and the backplate is a
+smaller octagon, so between the plate and the bezel you saw through the face to whatever was behind. The
+face cubes now have back faces (the dark iron of the backplate), so the whole dial is opaque from behind
+and from the sides; the front is unchanged. All variants, both blocks, all mountings.
+Shots: `gauges_v5_back_bb.png`, `gauges_v5_back_bb_three_quarter.png`, `gauges_v5_back_ingame.png`.

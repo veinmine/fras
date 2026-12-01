@@ -39,6 +39,15 @@
           ],
           "texture": "#trim"
         },
+        "south": {
+          "uv": [
+            1,
+            1,
+            15,
+            15
+          ],
+          "texture": "#band"
+        },
         "west": {
           "uv": [
             7,
