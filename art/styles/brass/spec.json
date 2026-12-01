@@ -11268,15 +11268,15 @@
    },
    "elements": [
     {
-     "name": "face",
+     "name": "face_h",
      "from": [
-      1,
-      1,
+      1.5,
+      4.6,
       7.0
      ],
      "to": [
-      15,
-      15,
+      14.5,
+      11.4,
       7.6
      ],
      "faces": {
@@ -11288,15 +11288,55 @@
      }
     },
     {
-     "name": "back",
+     "name": "face_v",
      "from": [
-      2,
-      2,
+      4.6,
+      1.5,
+      7.0
+     ],
+     "to": [
+      11.4,
+      14.5,
+      7.6
+     ],
+     "faces": {
+      "north": "dial_v2",
+      "east": "trim",
+      "west": "trim",
+      "up": "trim",
+      "down": "trim"
+     }
+    },
+    {
+     "name": "face_d",
+     "from": [
+      2.8,
+      2.8,
+      7.0
+     ],
+     "to": [
+      13.2,
+      13.2,
+      7.6
+     ],
+     "faces": {
+      "north": "dial_v2",
+      "east": "trim",
+      "west": "trim",
+      "up": "trim",
+      "down": "trim"
+     }
+    },
+    {
+     "name": "back_h",
+     "from": [
+      2.2,
+      4.8,
       7.6
      ],
      "to": [
-      14,
-      14,
+      13.8,
+      11.2,
       9.4
      ],
      "faces": {
@@ -11309,14 +11349,56 @@
      }
     },
     {
-     "name": "bezel_n",
+     "name": "back_v",
      "from": [
-      5,
+      4.8,
+      2.2,
+      7.62
+     ],
+     "to": [
+      11.2,
+      13.8,
+      9.38
+     ],
+     "faces": {
+      "north": "band",
+      "south": "band",
+      "east": "band",
+      "west": "band",
+      "up": "band",
+      "down": "band"
+     }
+    },
+    {
+     "name": "back_d",
+     "from": [
+      3.2,
+      3.2,
+      7.64
+     ],
+     "to": [
+      12.8,
+      12.8,
+      9.36
+     ],
+     "faces": {
+      "north": "band",
+      "south": "band",
+      "east": "band",
+      "west": "band",
+      "up": "band",
+      "down": "band"
+     }
+    },
+    {
+     "name": "bezel_0",
+     "from": [
+      4.934819638439096,
       14.2,
       6.4
      ],
      "to": [
-      11,
+      11.065180361560904,
       15.4,
       7.6
      ],
@@ -11330,108 +11412,15 @@
      }
     },
     {
-     "name": "bezel_s",
+     "name": "bezel_1",
      "from": [
-      5,
-      0.6,
-      6.4
-     ],
-     "to": [
-      11,
-      1.8,
-      7.6
-     ],
-     "faces": {
-      "north": "brass",
-      "south": "brass",
-      "east": "brass",
-      "west": "brass",
-      "up": "brass",
-      "down": "brass"
-     }
-    },
-    {
-     "name": "bezel_w",
-     "from": [
-      0.6,
-      5,
-      6.4
-     ],
-     "to": [
-      1.8,
-      11,
-      7.6
-     ],
-     "faces": {
-      "north": "brass",
-      "south": "brass",
-      "east": "brass",
-      "west": "brass",
-      "up": "brass",
-      "down": "brass"
-     }
-    },
-    {
-     "name": "bezel_e",
-     "from": [
+      4.934819638439096,
       14.2,
-      5,
-      6.4
+      6.45
      ],
      "to": [
+      11.065180361560904,
       15.4,
-      11,
-      7.6
-     ],
-     "faces": {
-      "north": "brass",
-      "south": "brass",
-      "east": "brass",
-      "west": "brass",
-      "up": "brass",
-      "down": "brass"
-     }
-    },
-    {
-     "name": "bezel_d0",
-     "from": [
-      -0.10000000000000009,
-      12.5,
-      6.45
-     ],
-     "to": [
-      5.9,
-      13.7,
-      7.55
-     ],
-     "faces": {
-      "north": "brass",
-      "south": "brass",
-      "east": "brass",
-      "west": "brass",
-      "up": "brass",
-      "down": "brass"
-     },
-     "rotation": {
-      "axis": "z",
-      "angle": 45,
-      "origin": [
-       2.9,
-       13.1,
-       7
-      ]
-     }
-    },
-    {
-     "name": "bezel_d1",
-     "from": [
-      10.1,
-      12.5,
-      6.45
-     ],
-     "to": [
-      16.1,
-      13.7,
       7.55
      ],
      "faces": {
@@ -11446,22 +11435,43 @@
       "axis": "z",
       "angle": -45,
       "origin": [
-       13.1,
-       13.1,
+       8,
+       8,
        7
       ]
      }
     },
     {
-     "name": "bezel_d2",
+     "name": "bezel_2",
      "from": [
-      -0.10000000000000009,
-      2.3,
+      14.2,
+      4.934819638439096,
+      6.4
+     ],
+     "to": [
+      15.4,
+      11.065180361560904,
+      7.6
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     }
+    },
+    {
+     "name": "bezel_3",
+     "from": [
+      14.2,
+      4.934819638439096,
       6.45
      ],
      "to": [
-      5.9,
-      3.5,
+      15.4,
+      11.065180361560904,
       7.55
      ],
      "faces": {
@@ -11476,22 +11486,43 @@
       "axis": "z",
       "angle": -45,
       "origin": [
-       2.9,
-       2.9,
+       8,
+       8,
        7
       ]
      }
     },
     {
-     "name": "bezel_d3",
+     "name": "bezel_4",
      "from": [
-      10.1,
-      2.3,
+      4.934819638439096,
+      0.5999999999999996,
+      6.4
+     ],
+     "to": [
+      11.065180361560904,
+      1.7999999999999998,
+      7.6
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     }
+    },
+    {
+     "name": "bezel_5",
+     "from": [
+      4.934819638439096,
+      0.5999999999999996,
       6.45
      ],
      "to": [
-      16.1,
-      3.5,
+      11.065180361560904,
+      1.7999999999999998,
       7.55
      ],
      "faces": {
@@ -11504,10 +11535,61 @@
      },
      "rotation": {
       "axis": "z",
-      "angle": 45,
+      "angle": -45,
       "origin": [
-       13.1,
-       2.9,
+       8,
+       8,
+       7
+      ]
+     }
+    },
+    {
+     "name": "bezel_6",
+     "from": [
+      0.5999999999999996,
+      4.934819638439096,
+      6.4
+     ],
+     "to": [
+      1.7999999999999998,
+      11.065180361560904,
+      7.6
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     }
+    },
+    {
+     "name": "bezel_7",
+     "from": [
+      0.5999999999999996,
+      4.934819638439096,
+      6.45
+     ],
+     "to": [
+      1.7999999999999998,
+      11.065180361560904,
+      7.55
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     },
+     "rotation": {
+      "axis": "z",
+      "angle": -45,
+      "origin": [
+       8,
+       8,
        7
       ]
      }
@@ -11589,15 +11671,15 @@
    },
    "elements": [
     {
-     "name": "face",
+     "name": "face_h",
      "from": [
-      1,
-      1,
+      1.5,
+      4.6,
       7.0
      ],
      "to": [
-      15,
-      15,
+      14.5,
+      11.4,
       7.6
      ],
      "faces": {
@@ -11609,15 +11691,55 @@
      }
     },
     {
-     "name": "back",
+     "name": "face_v",
      "from": [
-      2,
-      2,
+      4.6,
+      1.5,
+      7.0
+     ],
+     "to": [
+      11.4,
+      14.5,
+      7.6
+     ],
+     "faces": {
+      "north": "dial_v2",
+      "east": "trim",
+      "west": "trim",
+      "up": "trim",
+      "down": "trim"
+     }
+    },
+    {
+     "name": "face_d",
+     "from": [
+      2.8,
+      2.8,
+      7.0
+     ],
+     "to": [
+      13.2,
+      13.2,
+      7.6
+     ],
+     "faces": {
+      "north": "dial_v2",
+      "east": "trim",
+      "west": "trim",
+      "up": "trim",
+      "down": "trim"
+     }
+    },
+    {
+     "name": "back_h",
+     "from": [
+      2.2,
+      4.8,
       7.6
      ],
      "to": [
-      14,
-      14,
+      13.8,
+      11.2,
       9.4
      ],
      "faces": {
@@ -11630,14 +11752,56 @@
      }
     },
     {
-     "name": "bezel_n",
+     "name": "back_v",
      "from": [
-      5,
+      4.8,
+      2.2,
+      7.62
+     ],
+     "to": [
+      11.2,
+      13.8,
+      9.38
+     ],
+     "faces": {
+      "north": "band",
+      "south": "band",
+      "east": "band",
+      "west": "band",
+      "up": "band",
+      "down": "band"
+     }
+    },
+    {
+     "name": "back_d",
+     "from": [
+      3.2,
+      3.2,
+      7.64
+     ],
+     "to": [
+      12.8,
+      12.8,
+      9.36
+     ],
+     "faces": {
+      "north": "band",
+      "south": "band",
+      "east": "band",
+      "west": "band",
+      "up": "band",
+      "down": "band"
+     }
+    },
+    {
+     "name": "bezel_0",
+     "from": [
+      4.934819638439096,
       14.2,
       6.4
      ],
      "to": [
-      11,
+      11.065180361560904,
       15.4,
       7.6
      ],
@@ -11651,108 +11815,15 @@
      }
     },
     {
-     "name": "bezel_s",
+     "name": "bezel_1",
      "from": [
-      5,
-      0.6,
-      6.4
-     ],
-     "to": [
-      11,
-      1.8,
-      7.6
-     ],
-     "faces": {
-      "north": "brass",
-      "south": "brass",
-      "east": "brass",
-      "west": "brass",
-      "up": "brass",
-      "down": "brass"
-     }
-    },
-    {
-     "name": "bezel_w",
-     "from": [
-      0.6,
-      5,
-      6.4
-     ],
-     "to": [
-      1.8,
-      11,
-      7.6
-     ],
-     "faces": {
-      "north": "brass",
-      "south": "brass",
-      "east": "brass",
-      "west": "brass",
-      "up": "brass",
-      "down": "brass"
-     }
-    },
-    {
-     "name": "bezel_e",
-     "from": [
+      4.934819638439096,
       14.2,
-      5,
-      6.4
+      6.45
      ],
      "to": [
+      11.065180361560904,
       15.4,
-      11,
-      7.6
-     ],
-     "faces": {
-      "north": "brass",
-      "south": "brass",
-      "east": "brass",
-      "west": "brass",
-      "up": "brass",
-      "down": "brass"
-     }
-    },
-    {
-     "name": "bezel_d0",
-     "from": [
-      -0.10000000000000009,
-      12.5,
-      6.45
-     ],
-     "to": [
-      5.9,
-      13.7,
-      7.55
-     ],
-     "faces": {
-      "north": "brass",
-      "south": "brass",
-      "east": "brass",
-      "west": "brass",
-      "up": "brass",
-      "down": "brass"
-     },
-     "rotation": {
-      "axis": "z",
-      "angle": 45,
-      "origin": [
-       2.9,
-       13.1,
-       7
-      ]
-     }
-    },
-    {
-     "name": "bezel_d1",
-     "from": [
-      10.1,
-      12.5,
-      6.45
-     ],
-     "to": [
-      16.1,
-      13.7,
       7.55
      ],
      "faces": {
@@ -11767,22 +11838,43 @@
       "axis": "z",
       "angle": -45,
       "origin": [
-       13.1,
-       13.1,
+       8,
+       8,
        7
       ]
      }
     },
     {
-     "name": "bezel_d2",
+     "name": "bezel_2",
      "from": [
-      -0.10000000000000009,
-      2.3,
+      14.2,
+      4.934819638439096,
+      6.4
+     ],
+     "to": [
+      15.4,
+      11.065180361560904,
+      7.6
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     }
+    },
+    {
+     "name": "bezel_3",
+     "from": [
+      14.2,
+      4.934819638439096,
       6.45
      ],
      "to": [
-      5.9,
-      3.5,
+      15.4,
+      11.065180361560904,
       7.55
      ],
      "faces": {
@@ -11797,22 +11889,43 @@
       "axis": "z",
       "angle": -45,
       "origin": [
-       2.9,
-       2.9,
+       8,
+       8,
        7
       ]
      }
     },
     {
-     "name": "bezel_d3",
+     "name": "bezel_4",
      "from": [
-      10.1,
-      2.3,
+      4.934819638439096,
+      0.5999999999999996,
+      6.4
+     ],
+     "to": [
+      11.065180361560904,
+      1.7999999999999998,
+      7.6
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     }
+    },
+    {
+     "name": "bezel_5",
+     "from": [
+      4.934819638439096,
+      0.5999999999999996,
       6.45
      ],
      "to": [
-      16.1,
-      3.5,
+      11.065180361560904,
+      1.7999999999999998,
       7.55
      ],
      "faces": {
@@ -11825,10 +11938,61 @@
      },
      "rotation": {
       "axis": "z",
-      "angle": 45,
+      "angle": -45,
       "origin": [
-       13.1,
-       2.9,
+       8,
+       8,
+       7
+      ]
+     }
+    },
+    {
+     "name": "bezel_6",
+     "from": [
+      0.5999999999999996,
+      4.934819638439096,
+      6.4
+     ],
+     "to": [
+      1.7999999999999998,
+      11.065180361560904,
+      7.6
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     }
+    },
+    {
+     "name": "bezel_7",
+     "from": [
+      0.5999999999999996,
+      4.934819638439096,
+      6.45
+     ],
+     "to": [
+      1.7999999999999998,
+      11.065180361560904,
+      7.55
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     },
+     "rotation": {
+      "axis": "z",
+      "angle": -45,
+      "origin": [
+       8,
+       8,
        7
       ]
      }
@@ -11910,15 +12074,15 @@
    },
    "elements": [
     {
-     "name": "face",
+     "name": "face_h",
      "from": [
-      1,
-      1,
+      1.5,
+      4.6,
       7.0
      ],
      "to": [
-      15,
-      15,
+      14.5,
+      11.4,
       7.6
      ],
      "faces": {
@@ -11930,15 +12094,55 @@
      }
     },
     {
-     "name": "back",
+     "name": "face_v",
      "from": [
-      2,
-      2,
+      4.6,
+      1.5,
+      7.0
+     ],
+     "to": [
+      11.4,
+      14.5,
+      7.6
+     ],
+     "faces": {
+      "north": "dial_v2",
+      "east": "trim",
+      "west": "trim",
+      "up": "trim",
+      "down": "trim"
+     }
+    },
+    {
+     "name": "face_d",
+     "from": [
+      2.8,
+      2.8,
+      7.0
+     ],
+     "to": [
+      13.2,
+      13.2,
+      7.6
+     ],
+     "faces": {
+      "north": "dial_v2",
+      "east": "trim",
+      "west": "trim",
+      "up": "trim",
+      "down": "trim"
+     }
+    },
+    {
+     "name": "back_h",
+     "from": [
+      2.2,
+      4.8,
       7.6
      ],
      "to": [
-      14,
-      14,
+      13.8,
+      11.2,
       9.4
      ],
      "faces": {
@@ -11951,14 +12155,56 @@
      }
     },
     {
-     "name": "bezel_n",
+     "name": "back_v",
      "from": [
-      5,
+      4.8,
+      2.2,
+      7.62
+     ],
+     "to": [
+      11.2,
+      13.8,
+      9.38
+     ],
+     "faces": {
+      "north": "band",
+      "south": "band",
+      "east": "band",
+      "west": "band",
+      "up": "band",
+      "down": "band"
+     }
+    },
+    {
+     "name": "back_d",
+     "from": [
+      3.2,
+      3.2,
+      7.64
+     ],
+     "to": [
+      12.8,
+      12.8,
+      9.36
+     ],
+     "faces": {
+      "north": "band",
+      "south": "band",
+      "east": "band",
+      "west": "band",
+      "up": "band",
+      "down": "band"
+     }
+    },
+    {
+     "name": "bezel_0",
+     "from": [
+      4.934819638439096,
       14.2,
       6.4
      ],
      "to": [
-      11,
+      11.065180361560904,
       15.4,
       7.6
      ],
@@ -11972,108 +12218,15 @@
      }
     },
     {
-     "name": "bezel_s",
+     "name": "bezel_1",
      "from": [
-      5,
-      0.6,
-      6.4
-     ],
-     "to": [
-      11,
-      1.8,
-      7.6
-     ],
-     "faces": {
-      "north": "brass",
-      "south": "brass",
-      "east": "brass",
-      "west": "brass",
-      "up": "brass",
-      "down": "brass"
-     }
-    },
-    {
-     "name": "bezel_w",
-     "from": [
-      0.6,
-      5,
-      6.4
-     ],
-     "to": [
-      1.8,
-      11,
-      7.6
-     ],
-     "faces": {
-      "north": "brass",
-      "south": "brass",
-      "east": "brass",
-      "west": "brass",
-      "up": "brass",
-      "down": "brass"
-     }
-    },
-    {
-     "name": "bezel_e",
-     "from": [
+      4.934819638439096,
       14.2,
-      5,
-      6.4
+      6.45
      ],
      "to": [
+      11.065180361560904,
       15.4,
-      11,
-      7.6
-     ],
-     "faces": {
-      "north": "brass",
-      "south": "brass",
-      "east": "brass",
-      "west": "brass",
-      "up": "brass",
-      "down": "brass"
-     }
-    },
-    {
-     "name": "bezel_d0",
-     "from": [
-      -0.10000000000000009,
-      12.5,
-      6.45
-     ],
-     "to": [
-      5.9,
-      13.7,
-      7.55
-     ],
-     "faces": {
-      "north": "brass",
-      "south": "brass",
-      "east": "brass",
-      "west": "brass",
-      "up": "brass",
-      "down": "brass"
-     },
-     "rotation": {
-      "axis": "z",
-      "angle": 45,
-      "origin": [
-       2.9,
-       13.1,
-       7
-      ]
-     }
-    },
-    {
-     "name": "bezel_d1",
-     "from": [
-      10.1,
-      12.5,
-      6.45
-     ],
-     "to": [
-      16.1,
-      13.7,
       7.55
      ],
      "faces": {
@@ -12088,22 +12241,43 @@
       "axis": "z",
       "angle": -45,
       "origin": [
-       13.1,
-       13.1,
+       8,
+       8,
        7
       ]
      }
     },
     {
-     "name": "bezel_d2",
+     "name": "bezel_2",
      "from": [
-      -0.10000000000000009,
-      2.3,
+      14.2,
+      4.934819638439096,
+      6.4
+     ],
+     "to": [
+      15.4,
+      11.065180361560904,
+      7.6
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     }
+    },
+    {
+     "name": "bezel_3",
+     "from": [
+      14.2,
+      4.934819638439096,
       6.45
      ],
      "to": [
-      5.9,
-      3.5,
+      15.4,
+      11.065180361560904,
       7.55
      ],
      "faces": {
@@ -12118,22 +12292,43 @@
       "axis": "z",
       "angle": -45,
       "origin": [
-       2.9,
-       2.9,
+       8,
+       8,
        7
       ]
      }
     },
     {
-     "name": "bezel_d3",
+     "name": "bezel_4",
      "from": [
-      10.1,
-      2.3,
+      4.934819638439096,
+      0.5999999999999996,
+      6.4
+     ],
+     "to": [
+      11.065180361560904,
+      1.7999999999999998,
+      7.6
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     }
+    },
+    {
+     "name": "bezel_5",
+     "from": [
+      4.934819638439096,
+      0.5999999999999996,
       6.45
      ],
      "to": [
-      16.1,
-      3.5,
+      11.065180361560904,
+      1.7999999999999998,
       7.55
      ],
      "faces": {
@@ -12146,10 +12341,61 @@
      },
      "rotation": {
       "axis": "z",
-      "angle": 45,
+      "angle": -45,
       "origin": [
-       13.1,
-       2.9,
+       8,
+       8,
+       7
+      ]
+     }
+    },
+    {
+     "name": "bezel_6",
+     "from": [
+      0.5999999999999996,
+      4.934819638439096,
+      6.4
+     ],
+     "to": [
+      1.7999999999999998,
+      11.065180361560904,
+      7.6
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     }
+    },
+    {
+     "name": "bezel_7",
+     "from": [
+      0.5999999999999996,
+      4.934819638439096,
+      6.45
+     ],
+     "to": [
+      1.7999999999999998,
+      11.065180361560904,
+      7.55
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     },
+     "rotation": {
+      "axis": "z",
+      "angle": -45,
+      "origin": [
+       8,
+       8,
        7
       ]
      }
@@ -14922,15 +15168,15 @@
    },
    "elements": [
     {
-     "name": "face",
+     "name": "face_h",
      "from": [
-      1,
-      1,
+      1.5,
+      4.6,
       7.0
      ],
      "to": [
-      15,
-      15,
+      14.5,
+      11.4,
       7.6
      ],
      "faces": {
@@ -14942,15 +15188,55 @@
      }
     },
     {
-     "name": "back",
+     "name": "face_v",
      "from": [
-      2,
-      2,
+      4.6,
+      1.5,
+      7.0
+     ],
+     "to": [
+      11.4,
+      14.5,
+      7.6
+     ],
+     "faces": {
+      "north": "dial_v2",
+      "east": "trim",
+      "west": "trim",
+      "up": "trim",
+      "down": "trim"
+     }
+    },
+    {
+     "name": "face_d",
+     "from": [
+      2.8,
+      2.8,
+      7.0
+     ],
+     "to": [
+      13.2,
+      13.2,
+      7.6
+     ],
+     "faces": {
+      "north": "dial_v2",
+      "east": "trim",
+      "west": "trim",
+      "up": "trim",
+      "down": "trim"
+     }
+    },
+    {
+     "name": "back_h",
+     "from": [
+      2.2,
+      4.8,
       7.6
      ],
      "to": [
-      14,
-      14,
+      13.8,
+      11.2,
       9.4
      ],
      "faces": {
@@ -14963,14 +15249,56 @@
      }
     },
     {
-     "name": "bezel_n",
+     "name": "back_v",
      "from": [
-      5,
+      4.8,
+      2.2,
+      7.62
+     ],
+     "to": [
+      11.2,
+      13.8,
+      9.38
+     ],
+     "faces": {
+      "north": "band",
+      "south": "band",
+      "east": "band",
+      "west": "band",
+      "up": "band",
+      "down": "band"
+     }
+    },
+    {
+     "name": "back_d",
+     "from": [
+      3.2,
+      3.2,
+      7.64
+     ],
+     "to": [
+      12.8,
+      12.8,
+      9.36
+     ],
+     "faces": {
+      "north": "band",
+      "south": "band",
+      "east": "band",
+      "west": "band",
+      "up": "band",
+      "down": "band"
+     }
+    },
+    {
+     "name": "bezel_0",
+     "from": [
+      4.934819638439096,
       14.2,
       6.4
      ],
      "to": [
-      11,
+      11.065180361560904,
       15.4,
       7.6
      ],
@@ -14984,108 +15312,15 @@
      }
     },
     {
-     "name": "bezel_s",
+     "name": "bezel_1",
      "from": [
-      5,
-      0.6,
-      6.4
-     ],
-     "to": [
-      11,
-      1.8,
-      7.6
-     ],
-     "faces": {
-      "north": "brass",
-      "south": "brass",
-      "east": "brass",
-      "west": "brass",
-      "up": "brass",
-      "down": "brass"
-     }
-    },
-    {
-     "name": "bezel_w",
-     "from": [
-      0.6,
-      5,
-      6.4
-     ],
-     "to": [
-      1.8,
-      11,
-      7.6
-     ],
-     "faces": {
-      "north": "brass",
-      "south": "brass",
-      "east": "brass",
-      "west": "brass",
-      "up": "brass",
-      "down": "brass"
-     }
-    },
-    {
-     "name": "bezel_e",
-     "from": [
+      4.934819638439096,
       14.2,
-      5,
-      6.4
+      6.45
      ],
      "to": [
+      11.065180361560904,
       15.4,
-      11,
-      7.6
-     ],
-     "faces": {
-      "north": "brass",
-      "south": "brass",
-      "east": "brass",
-      "west": "brass",
-      "up": "brass",
-      "down": "brass"
-     }
-    },
-    {
-     "name": "bezel_d0",
-     "from": [
-      -0.10000000000000009,
-      12.5,
-      6.45
-     ],
-     "to": [
-      5.9,
-      13.7,
-      7.55
-     ],
-     "faces": {
-      "north": "brass",
-      "south": "brass",
-      "east": "brass",
-      "west": "brass",
-      "up": "brass",
-      "down": "brass"
-     },
-     "rotation": {
-      "axis": "z",
-      "angle": 45,
-      "origin": [
-       2.9,
-       13.1,
-       7
-      ]
-     }
-    },
-    {
-     "name": "bezel_d1",
-     "from": [
-      10.1,
-      12.5,
-      6.45
-     ],
-     "to": [
-      16.1,
-      13.7,
       7.55
      ],
      "faces": {
@@ -15100,22 +15335,43 @@
       "axis": "z",
       "angle": -45,
       "origin": [
-       13.1,
-       13.1,
+       8,
+       8,
        7
       ]
      }
     },
     {
-     "name": "bezel_d2",
+     "name": "bezel_2",
      "from": [
-      -0.10000000000000009,
-      2.3,
+      14.2,
+      4.934819638439096,
+      6.4
+     ],
+     "to": [
+      15.4,
+      11.065180361560904,
+      7.6
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     }
+    },
+    {
+     "name": "bezel_3",
+     "from": [
+      14.2,
+      4.934819638439096,
       6.45
      ],
      "to": [
-      5.9,
-      3.5,
+      15.4,
+      11.065180361560904,
       7.55
      ],
      "faces": {
@@ -15130,22 +15386,43 @@
       "axis": "z",
       "angle": -45,
       "origin": [
-       2.9,
-       2.9,
+       8,
+       8,
        7
       ]
      }
     },
     {
-     "name": "bezel_d3",
+     "name": "bezel_4",
      "from": [
-      10.1,
-      2.3,
+      4.934819638439096,
+      0.5999999999999996,
+      6.4
+     ],
+     "to": [
+      11.065180361560904,
+      1.7999999999999998,
+      7.6
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     }
+    },
+    {
+     "name": "bezel_5",
+     "from": [
+      4.934819638439096,
+      0.5999999999999996,
       6.45
      ],
      "to": [
-      16.1,
-      3.5,
+      11.065180361560904,
+      1.7999999999999998,
       7.55
      ],
      "faces": {
@@ -15158,10 +15435,61 @@
      },
      "rotation": {
       "axis": "z",
-      "angle": 45,
+      "angle": -45,
       "origin": [
-       13.1,
-       2.9,
+       8,
+       8,
+       7
+      ]
+     }
+    },
+    {
+     "name": "bezel_6",
+     "from": [
+      0.5999999999999996,
+      4.934819638439096,
+      6.4
+     ],
+     "to": [
+      1.7999999999999998,
+      11.065180361560904,
+      7.6
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     }
+    },
+    {
+     "name": "bezel_7",
+     "from": [
+      0.5999999999999996,
+      4.934819638439096,
+      6.45
+     ],
+     "to": [
+      1.7999999999999998,
+      11.065180361560904,
+      7.55
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     },
+     "rotation": {
+      "axis": "z",
+      "angle": -45,
+      "origin": [
+       8,
+       8,
        7
       ]
      }
@@ -15244,15 +15572,15 @@
    },
    "elements": [
     {
-     "name": "face",
+     "name": "face_h",
      "from": [
-      1,
-      1,
+      1.5,
+      4.6,
       7.0
      ],
      "to": [
-      15,
-      15,
+      14.5,
+      11.4,
       7.6
      ],
      "faces": {
@@ -15264,15 +15592,55 @@
      }
     },
     {
-     "name": "back",
+     "name": "face_v",
      "from": [
-      2,
-      2,
+      4.6,
+      1.5,
+      7.0
+     ],
+     "to": [
+      11.4,
+      14.5,
+      7.6
+     ],
+     "faces": {
+      "north": "dial_v2",
+      "east": "trim",
+      "west": "trim",
+      "up": "trim",
+      "down": "trim"
+     }
+    },
+    {
+     "name": "face_d",
+     "from": [
+      2.8,
+      2.8,
+      7.0
+     ],
+     "to": [
+      13.2,
+      13.2,
+      7.6
+     ],
+     "faces": {
+      "north": "dial_v2",
+      "east": "trim",
+      "west": "trim",
+      "up": "trim",
+      "down": "trim"
+     }
+    },
+    {
+     "name": "back_h",
+     "from": [
+      2.2,
+      4.8,
       7.6
      ],
      "to": [
-      14,
-      14,
+      13.8,
+      11.2,
       9.4
      ],
      "faces": {
@@ -15285,14 +15653,56 @@
      }
     },
     {
-     "name": "bezel_n",
+     "name": "back_v",
      "from": [
-      5,
+      4.8,
+      2.2,
+      7.62
+     ],
+     "to": [
+      11.2,
+      13.8,
+      9.38
+     ],
+     "faces": {
+      "north": "band",
+      "south": "band",
+      "east": "band",
+      "west": "band",
+      "up": "band",
+      "down": "band"
+     }
+    },
+    {
+     "name": "back_d",
+     "from": [
+      3.2,
+      3.2,
+      7.64
+     ],
+     "to": [
+      12.8,
+      12.8,
+      9.36
+     ],
+     "faces": {
+      "north": "band",
+      "south": "band",
+      "east": "band",
+      "west": "band",
+      "up": "band",
+      "down": "band"
+     }
+    },
+    {
+     "name": "bezel_0",
+     "from": [
+      4.934819638439096,
       14.2,
       6.4
      ],
      "to": [
-      11,
+      11.065180361560904,
       15.4,
       7.6
      ],
@@ -15306,108 +15716,15 @@
      }
     },
     {
-     "name": "bezel_s",
+     "name": "bezel_1",
      "from": [
-      5,
-      0.6,
-      6.4
-     ],
-     "to": [
-      11,
-      1.8,
-      7.6
-     ],
-     "faces": {
-      "north": "brass",
-      "south": "brass",
-      "east": "brass",
-      "west": "brass",
-      "up": "brass",
-      "down": "brass"
-     }
-    },
-    {
-     "name": "bezel_w",
-     "from": [
-      0.6,
-      5,
-      6.4
-     ],
-     "to": [
-      1.8,
-      11,
-      7.6
-     ],
-     "faces": {
-      "north": "brass",
-      "south": "brass",
-      "east": "brass",
-      "west": "brass",
-      "up": "brass",
-      "down": "brass"
-     }
-    },
-    {
-     "name": "bezel_e",
-     "from": [
+      4.934819638439096,
       14.2,
-      5,
-      6.4
+      6.45
      ],
      "to": [
+      11.065180361560904,
       15.4,
-      11,
-      7.6
-     ],
-     "faces": {
-      "north": "brass",
-      "south": "brass",
-      "east": "brass",
-      "west": "brass",
-      "up": "brass",
-      "down": "brass"
-     }
-    },
-    {
-     "name": "bezel_d0",
-     "from": [
-      -0.10000000000000009,
-      12.5,
-      6.45
-     ],
-     "to": [
-      5.9,
-      13.7,
-      7.55
-     ],
-     "faces": {
-      "north": "brass",
-      "south": "brass",
-      "east": "brass",
-      "west": "brass",
-      "up": "brass",
-      "down": "brass"
-     },
-     "rotation": {
-      "axis": "z",
-      "angle": 45,
-      "origin": [
-       2.9,
-       13.1,
-       7
-      ]
-     }
-    },
-    {
-     "name": "bezel_d1",
-     "from": [
-      10.1,
-      12.5,
-      6.45
-     ],
-     "to": [
-      16.1,
-      13.7,
       7.55
      ],
      "faces": {
@@ -15422,22 +15739,43 @@
       "axis": "z",
       "angle": -45,
       "origin": [
-       13.1,
-       13.1,
+       8,
+       8,
        7
       ]
      }
     },
     {
-     "name": "bezel_d2",
+     "name": "bezel_2",
      "from": [
-      -0.10000000000000009,
-      2.3,
+      14.2,
+      4.934819638439096,
+      6.4
+     ],
+     "to": [
+      15.4,
+      11.065180361560904,
+      7.6
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     }
+    },
+    {
+     "name": "bezel_3",
+     "from": [
+      14.2,
+      4.934819638439096,
       6.45
      ],
      "to": [
-      5.9,
-      3.5,
+      15.4,
+      11.065180361560904,
       7.55
      ],
      "faces": {
@@ -15452,22 +15790,43 @@
       "axis": "z",
       "angle": -45,
       "origin": [
-       2.9,
-       2.9,
+       8,
+       8,
        7
       ]
      }
     },
     {
-     "name": "bezel_d3",
+     "name": "bezel_4",
      "from": [
-      10.1,
-      2.3,
+      4.934819638439096,
+      0.5999999999999996,
+      6.4
+     ],
+     "to": [
+      11.065180361560904,
+      1.7999999999999998,
+      7.6
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     }
+    },
+    {
+     "name": "bezel_5",
+     "from": [
+      4.934819638439096,
+      0.5999999999999996,
       6.45
      ],
      "to": [
-      16.1,
-      3.5,
+      11.065180361560904,
+      1.7999999999999998,
       7.55
      ],
      "faces": {
@@ -15480,10 +15839,61 @@
      },
      "rotation": {
       "axis": "z",
-      "angle": 45,
+      "angle": -45,
       "origin": [
-       13.1,
-       2.9,
+       8,
+       8,
+       7
+      ]
+     }
+    },
+    {
+     "name": "bezel_6",
+     "from": [
+      0.5999999999999996,
+      4.934819638439096,
+      6.4
+     ],
+     "to": [
+      1.7999999999999998,
+      11.065180361560904,
+      7.6
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     }
+    },
+    {
+     "name": "bezel_7",
+     "from": [
+      0.5999999999999996,
+      4.934819638439096,
+      6.45
+     ],
+     "to": [
+      1.7999999999999998,
+      11.065180361560904,
+      7.55
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     },
+     "rotation": {
+      "axis": "z",
+      "angle": -45,
+      "origin": [
+       8,
+       8,
        7
       ]
      }
@@ -15566,15 +15976,15 @@
    },
    "elements": [
     {
-     "name": "face",
+     "name": "face_h",
      "from": [
-      1,
-      1,
+      1.5,
+      4.6,
       7.0
      ],
      "to": [
-      15,
-      15,
+      14.5,
+      11.4,
       7.6
      ],
      "faces": {
@@ -15586,15 +15996,55 @@
      }
     },
     {
-     "name": "back",
+     "name": "face_v",
      "from": [
-      2,
-      2,
+      4.6,
+      1.5,
+      7.0
+     ],
+     "to": [
+      11.4,
+      14.5,
+      7.6
+     ],
+     "faces": {
+      "north": "dial_v2",
+      "east": "trim",
+      "west": "trim",
+      "up": "trim",
+      "down": "trim"
+     }
+    },
+    {
+     "name": "face_d",
+     "from": [
+      2.8,
+      2.8,
+      7.0
+     ],
+     "to": [
+      13.2,
+      13.2,
+      7.6
+     ],
+     "faces": {
+      "north": "dial_v2",
+      "east": "trim",
+      "west": "trim",
+      "up": "trim",
+      "down": "trim"
+     }
+    },
+    {
+     "name": "back_h",
+     "from": [
+      2.2,
+      4.8,
       7.6
      ],
      "to": [
-      14,
-      14,
+      13.8,
+      11.2,
       9.4
      ],
      "faces": {
@@ -15607,14 +16057,56 @@
      }
     },
     {
-     "name": "bezel_n",
+     "name": "back_v",
      "from": [
-      5,
+      4.8,
+      2.2,
+      7.62
+     ],
+     "to": [
+      11.2,
+      13.8,
+      9.38
+     ],
+     "faces": {
+      "north": "band",
+      "south": "band",
+      "east": "band",
+      "west": "band",
+      "up": "band",
+      "down": "band"
+     }
+    },
+    {
+     "name": "back_d",
+     "from": [
+      3.2,
+      3.2,
+      7.64
+     ],
+     "to": [
+      12.8,
+      12.8,
+      9.36
+     ],
+     "faces": {
+      "north": "band",
+      "south": "band",
+      "east": "band",
+      "west": "band",
+      "up": "band",
+      "down": "band"
+     }
+    },
+    {
+     "name": "bezel_0",
+     "from": [
+      4.934819638439096,
       14.2,
       6.4
      ],
      "to": [
-      11,
+      11.065180361560904,
       15.4,
       7.6
      ],
@@ -15628,108 +16120,15 @@
      }
     },
     {
-     "name": "bezel_s",
+     "name": "bezel_1",
      "from": [
-      5,
-      0.6,
-      6.4
-     ],
-     "to": [
-      11,
-      1.8,
-      7.6
-     ],
-     "faces": {
-      "north": "brass",
-      "south": "brass",
-      "east": "brass",
-      "west": "brass",
-      "up": "brass",
-      "down": "brass"
-     }
-    },
-    {
-     "name": "bezel_w",
-     "from": [
-      0.6,
-      5,
-      6.4
-     ],
-     "to": [
-      1.8,
-      11,
-      7.6
-     ],
-     "faces": {
-      "north": "brass",
-      "south": "brass",
-      "east": "brass",
-      "west": "brass",
-      "up": "brass",
-      "down": "brass"
-     }
-    },
-    {
-     "name": "bezel_e",
-     "from": [
+      4.934819638439096,
       14.2,
-      5,
-      6.4
+      6.45
      ],
      "to": [
+      11.065180361560904,
       15.4,
-      11,
-      7.6
-     ],
-     "faces": {
-      "north": "brass",
-      "south": "brass",
-      "east": "brass",
-      "west": "brass",
-      "up": "brass",
-      "down": "brass"
-     }
-    },
-    {
-     "name": "bezel_d0",
-     "from": [
-      -0.10000000000000009,
-      12.5,
-      6.45
-     ],
-     "to": [
-      5.9,
-      13.7,
-      7.55
-     ],
-     "faces": {
-      "north": "brass",
-      "south": "brass",
-      "east": "brass",
-      "west": "brass",
-      "up": "brass",
-      "down": "brass"
-     },
-     "rotation": {
-      "axis": "z",
-      "angle": 45,
-      "origin": [
-       2.9,
-       13.1,
-       7
-      ]
-     }
-    },
-    {
-     "name": "bezel_d1",
-     "from": [
-      10.1,
-      12.5,
-      6.45
-     ],
-     "to": [
-      16.1,
-      13.7,
       7.55
      ],
      "faces": {
@@ -15744,22 +16143,43 @@
       "axis": "z",
       "angle": -45,
       "origin": [
-       13.1,
-       13.1,
+       8,
+       8,
        7
       ]
      }
     },
     {
-     "name": "bezel_d2",
+     "name": "bezel_2",
      "from": [
-      -0.10000000000000009,
-      2.3,
+      14.2,
+      4.934819638439096,
+      6.4
+     ],
+     "to": [
+      15.4,
+      11.065180361560904,
+      7.6
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     }
+    },
+    {
+     "name": "bezel_3",
+     "from": [
+      14.2,
+      4.934819638439096,
       6.45
      ],
      "to": [
-      5.9,
-      3.5,
+      15.4,
+      11.065180361560904,
       7.55
      ],
      "faces": {
@@ -15774,22 +16194,43 @@
       "axis": "z",
       "angle": -45,
       "origin": [
-       2.9,
-       2.9,
+       8,
+       8,
        7
       ]
      }
     },
     {
-     "name": "bezel_d3",
+     "name": "bezel_4",
      "from": [
-      10.1,
-      2.3,
+      4.934819638439096,
+      0.5999999999999996,
+      6.4
+     ],
+     "to": [
+      11.065180361560904,
+      1.7999999999999998,
+      7.6
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     }
+    },
+    {
+     "name": "bezel_5",
+     "from": [
+      4.934819638439096,
+      0.5999999999999996,
       6.45
      ],
      "to": [
-      16.1,
-      3.5,
+      11.065180361560904,
+      1.7999999999999998,
       7.55
      ],
      "faces": {
@@ -15802,10 +16243,61 @@
      },
      "rotation": {
       "axis": "z",
-      "angle": 45,
+      "angle": -45,
       "origin": [
-       13.1,
-       2.9,
+       8,
+       8,
+       7
+      ]
+     }
+    },
+    {
+     "name": "bezel_6",
+     "from": [
+      0.5999999999999996,
+      4.934819638439096,
+      6.4
+     ],
+     "to": [
+      1.7999999999999998,
+      11.065180361560904,
+      7.6
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     }
+    },
+    {
+     "name": "bezel_7",
+     "from": [
+      0.5999999999999996,
+      4.934819638439096,
+      6.45
+     ],
+     "to": [
+      1.7999999999999998,
+      11.065180361560904,
+      7.55
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     },
+     "rotation": {
+      "axis": "z",
+      "angle": -45,
+      "origin": [
+       8,
+       8,
        7
       ]
      }
@@ -18276,9 +18768,9 @@
      "res": "fras:block/brass/brass",
      "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/brass.png"
     },
-    "cream": {
-     "res": "fras:block/brass/cream",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/cream.png"
+    "needle": {
+     "res": "fras:block/brass/needle",
+     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/needle.png"
     },
     "trim": {
      "res": "fras:block/brass/trim",
@@ -18289,55 +18781,55 @@
     {
      "name": "needle",
      "from": [
-      7.2,
+      7.5,
       7,
-      5.7
+      5.8
      ],
      "to": [
-      8.8,
-      11.5,
-      6.3
-     ],
-     "faces": {
-      "north": "trim",
-      "south": "trim",
-      "east": "trim",
-      "west": "trim",
-      "up": "trim",
-      "down": "trim"
-     }
-    },
-    {
-     "name": "tip",
-     "from": [
-      7.3,
-      11.5,
-      5.7
-     ],
-     "to": [
-      8.7,
+      8.5,
       13.8,
       6.3
      ],
      "faces": {
-      "north": "cream",
-      "south": "cream",
-      "east": "cream",
-      "west": "cream",
-      "up": "cream",
-      "down": "cream"
+      "north": "needle",
+      "south": "needle",
+      "east": "needle",
+      "west": "needle",
+      "up": "needle",
+      "down": "needle"
+     }
+    },
+    {
+     "name": "tail",
+     "from": [
+      7.4,
+      5.6,
+      5.8
+     ],
+     "to": [
+      8.6,
+      7.4,
+      6.3
+     ],
+     "faces": {
+      "north": "needle",
+      "south": "needle",
+      "east": "needle",
+      "west": "needle",
+      "up": "needle",
+      "down": "needle"
      }
     },
     {
      "name": "hub",
      "from": [
-      6.8,
-      6.8,
+      7,
+      7,
       5.3
      ],
      "to": [
-      9.2,
-      9.2,
+      9,
+      9,
       6.4
      ],
      "faces": {

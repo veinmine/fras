@@ -438,7 +438,7 @@ def brass():
     more, more_particle = brass_more.blocks(E)
     b.update(more)
     particle.update(more_particle)
-    tex.update(own("brass", ["leather", "grille", "steel", "firebrick", "flywheel", "hot", "cool", "arrow", "dial_v1", "dial_v2", "dial_v3", "dial_v4"]))
+    tex.update(own("brass", ["leather", "grille", "steel", "firebrick", "flywheel", "hot", "cool", "arrow", "dial_v1", "dial_v2", "dial_v3", "dial_v4", "needle"]))
     rest, rest_particle = brass_rest.blocks(E, tex, VANILLA)
     b.update(rest)
     particle.update(rest_particle)

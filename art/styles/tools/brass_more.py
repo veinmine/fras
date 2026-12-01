@@ -175,7 +175,7 @@ def tex_materials(d):
         for y in range(16):
             for x in range(16):
                 dd = math.hypot(x - 7.5, y - 7.5)
-                if dd > 6.9:
+                if dd > 6.9 and rim is not None:
                     px[y][x] = rim
                     continue
                 phi = math.degrees(math.atan2(x - 7.5, -(y - 7.5)))
@@ -198,11 +198,16 @@ def tex_materials(d):
         png(f"{d}/{name}.png", px)
 
     ink, cream, white = hx("#1d1712"), hx("#efe3c2"), hx("#f7f2e4")
+    # The needle: near-black enamel with a faint top edge.
+    px = grid(hx("#151211"))
+    for x in range(16):
+        px[0][x] = hx("#2e2826")
+    png(f"{d}/needle.png", px)
     green, amber, red = hx("#3f8a3a"), hx("#d9a520"), hx("#b0302a")
     # V1 minimal: white face, five bold ticks, only the red end zone.
     dial_tex("dial_v1", white, ink, 270, (5.0, 6.8, [(0.8, 1.0, red)]), ([0, 0.25, 0.5, 0.75, 1], 4.4, 6.6, ink))
     # V2 zoned: wide green / amber / red bands over the outer third.
-    dial_tex("dial_v2", cream, BR[0], 270, (4.0, 6.8, [(0, 0.72, green), (0.72, 0.8, amber), (0.8, 1.0, red)]),
+    dial_tex("dial_v2", cream, None, 270, (4.0, 99, [(0, 0.72, green), (0.72, 0.8, amber), (0.8, 1.0, red)]),
              ([0, 0.5, 1], 2.6, 3.6, ink))
     # V3 detailed: narrow bands, major and minor ticks, a dark hub.
     dial_tex("dial_v3", cream, BR[0], 270, (5.3, 6.5, [(0, 0.72, green), (0.72, 0.8, amber), (0.8, 1.0, red)]),
@@ -500,7 +505,50 @@ def blocks(E):
                 out.append(E(f"rivet_{i}", (x, y, 6.1), (x + 0.6, y + 0.6, 6.4), "brass_rivets", skip=("south",)))
         return out
 
+    def bezel_oct(tex, r0=6.2, r1=7.4):
+        """A regular octagonal bezel (flat sides on the axes): eight segments
+        on the four axis spokes, the diagonal four turned 45 degrees about the
+        dial's centre; each spans its side at the outer edge, so neighbours
+        meet at the outer corners and overlap only inside the ring, where the
+        diagonal four sit a hair further back (no shared face planes)."""
+        half = r1 * math.tan(math.pi / 8)
+        out = []
+        for k in range(8):
+            base = (k // 2) * 90 if k % 2 == 0 else ((k // 2) * 90)
+            diag = k % 2 == 1
+            z0, z1 = (6.45, 7.55) if diag else (6.4, 7.6)
+            side = (k // 2) % 4
+            if side == 0:
+                f, t = (8 - half, 8 + r0, z0), (8 + half, 8 + r1, z1)
+            elif side == 1:
+                f, t = (8 + r0, 8 - half, z0), (8 + r1, 8 + half, z1)
+            elif side == 2:
+                f, t = (8 - half, 8 - r1, z0), (8 + half, 8 - r0, z1)
+            else:
+                f, t = (8 - r1, 8 - half, z0), (8 - r0, 8 + half, z1)
+            rot = ("z", -45, (8, 8, 7)) if diag else None
+            out.append(E(f"bezel_{k}", f, t, tex, rot=rot))
+        return out
+
+    def dial_case_v2():
+        """V2 with every plate inside the bezel's outline: the face and back
+        are stepped octagons (three overlapping rectangles) that reach under
+        the bezel, so no corner shows and the face is covered to the bezel."""
+        face = [
+            E("face_h", (1.5, 4.6, 7.0), (14.5, 11.4, 7.6), "trim", north="dial_v2", skip=("south",)),
+            E("face_v", (4.6, 1.5, 7.0), (11.4, 14.5, 7.6), "trim", north="dial_v2", skip=("south",)),
+            E("face_d", (2.8, 2.8, 7.0), (13.2, 13.2, 7.6), "trim", north="dial_v2", skip=("south",)),
+        ]
+        back = [
+            E("back_h", (2.2, 4.8, 7.6), (13.8, 11.2, 9.4), "band"),
+            E("back_v", (4.8, 2.2, 7.62), (11.2, 13.8, 9.38), "band"),
+            E("back_d", (3.2, 3.2, 7.64), (12.8, 12.8, 9.36), "band"),
+        ]
+        return face + back + bezel_oct("brass")
+
     def dial_case(v):
+        if v == 2:
+            return dial_case_v2()
         face = [E("face", (1, 1, 7.0), (15, 15, 7.6), "trim", north=f"dial_v{v}", skip=("south",))]
         back = [E("back", (2, 2, 7.6), (14, 14, 9.4), "band")]
         if v == 1:
@@ -546,9 +594,9 @@ def blocks(E):
         E("hub", (6.6, 6.6, 5.3), (9.4, 9.4, 6.4), "trim", skip=("south",)),
     ]
     b["part/gauge_needle_v2"] = [
-        E("needle", (7.2, 7, 5.7), (8.8, 11.5, 6.3), "trim"),
-        E("tip", (7.3, 11.5, 5.7), (8.7, 13.8, 6.3), "cream"),
-        E("hub", (6.8, 6.8, 5.3), (9.2, 9.2, 6.4), "brass", skip=("south",)),
+        E("needle", (7.5, 7, 5.8), (8.5, 13.8, 6.3), "needle"),
+        E("tail", (7.4, 5.6, 5.8), (8.6, 7.4, 6.3), "needle"),
+        E("hub", (7, 7, 5.3), (9, 9, 6.4), "brass", skip=("south",)),
     ]
     b["part/gauge_needle_v3"] = [
         E("needle", (7.5, 7.5, 5.7), (8.5, 13.2, 6.3), "brass"),

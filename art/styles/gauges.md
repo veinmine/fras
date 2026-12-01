@@ -93,3 +93,22 @@ Follow-up checks: the apparent tachometer lag did not reproduce (after a speed c
 within a few seconds; the shaft itself takes that long to spin up). Needles looked compressed toward the
 top in oblique shots from above; head-on they sit where they should (0 bar at the lower left). The
 tachometer's friction roller is now bigger (5 texels across, with spokes) so it shows beside the dial.
+
+## Iteration 3: V2 refined
+
+![](screenshots/gauges_v3_bb_front.png)
+
+- **Needle**: 1 texel wide, solid black (with a short black tail), the brass hub cap kept at the centre.
+- **Bezel**: a regular octagon of eight segments, each spanning its side at the outer edge; the four
+  diagonal segments are the same box turned 45° about the dial's centre, so neighbours meet at the outer
+  corners and overlap only inside the ring (set a hair back, so no faces share a plane).
+- **Face and backplate**: stepped octagons (three overlapping rectangles each) that reach under the
+  bezel, so no plate corner shows from the front, side or behind, and the face is covered right up to the
+  bezel's inner edge.
+- **Colour bands** now run out to the edge of the texture under the bezel, so no cream or brass rim shows
+  between the bands and the frame. (The sector below the sweep stays cream.)
+- Only V2 changed; the other variants are as they were.
+
+Shots: `gauges_v3_bb_front.png`, `gauges_v3_bb_back.png`, `gauges_v3_bb_three_quarter.png` (Blockbench);
+`gauges_v3_pipe_low.png` (on a hot-water pipe at 0 bar), `gauges_v3_boiler_high.png` (on the boiler near its
+red line), `gauges_v3_shaft_high.png` (tachometer at 100 RPM on a shaft).
