@@ -571,12 +571,18 @@ def blocks(E):
                     "top": E("stem", (7, -5, 7.5), (9, 1.6, 9.5), "steel"),
                     "bottom": E("stem", (7, 14.4, 7.5), (9, 21, 9.5), "steel")}
         else:
-            tip = {"wall": [E("bearing", (6, 6, 16.5), (10, 10, 18.5), "brass_rivets")],
-                   "top": [E("bearing", (6, -2.5, 6.5), (10, -0.5, 10.5), "brass_rivets")],
-                   "bottom": [E("bearing", (6, 16.5, 6.5), (10, 18.5, 10.5), "brass_rivets")]}
-            stem = {"wall": E("stem", (7, 7, 9.4), (9, 9, 16.5), "steel"),
-                    "top": E("stem", (7, -0.5, 7.5), (9, 1.6, 9.5), "steel"),
-                    "bottom": E("stem", (7, 14.4, 7.5), (9, 16.5, 9.5), "steel")}
+            # A riveted bearing housing clamped round the shaft it reads (the
+            # shaft's centre is 16 texels behind the dial's block centre),
+            # the shaft passing through it on whichever axis it runs.
+            def housing(c):
+                x, y, z = c
+                return [E("housing", (x - 3.5, y - 3.5, z - 3.5), (x + 3.5, y + 3.5, z + 3.5), "brass_rivets"),
+                        E("housing_band", (x - 3.75, y - 1, z - 3.75), (x + 3.75, y + 1, z + 3.75), "band",
+                          skip=("up", "down"))]
+            tip = {"wall": housing((8, 8, 24)), "top": housing((8, -8, 8)), "bottom": housing((8, 24, 8))}
+            stem = {"wall": E("stem", (7, 7, 9.4), (9, 9, 20.5), "steel"),
+                    "top": E("stem", (7, -4.5, 7.5), (9, 1.6, 9.5), "steel"),
+                    "bottom": E("stem", (7, 14.4, 7.5), (9, 20.5, 9.5), "steel")}
         for v in (1, 2, 3, 4):
             for w in ("wall", "top", "bottom"):
                 extra = []

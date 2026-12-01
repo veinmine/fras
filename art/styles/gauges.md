@@ -112,3 +112,18 @@ tachometer's friction roller is now bigger (5 texels across, with spokes) so it 
 Shots: `gauges_v3_bb_front.png`, `gauges_v3_bb_back.png`, `gauges_v3_bb_three_quarter.png` (Blockbench);
 `gauges_v3_pipe_low.png` (on a hot-water pipe at 0 bar), `gauges_v3_boiler_high.png` (on the boiler near its
 red line), `gauges_v3_shaft_high.png` (tachometer at 100 RPM on a shaft).
+
+## Tachometer: clamped onto the shaft
+
+The tachometer sits in the block next to the shaft, and its stem used to stop at that block's face (or a
+little past it), while the shaft runs through the middle of its own block: a gap of about 6 texels. Now the
+stem runs on into the shaft's block and ends in a riveted brass bearing housing (7×7×7 texels, with a dark
+band) centred on the shaft, so the shaft passes through it on whichever axis it runs. It is part of the
+block model, so it lines up for every mounting (side, top, bottom) and turn. The friction roller drawn in
+code is gone (it would have poked out of the housing).
+
+Limits: if the shaft is removed the housing stays (hanging on the stem); on a shaft block carrying another
+part (a bearing, pulley or clutch) the housing overlaps it.
+
+Shots: `gauges_v4_tacho_x_shaft.png` (side and top mounts on an X shaft), `gauges_v4_tacho_z_shaft_top.png`,
+`gauges_v4_tacho_y_shaft_side.png`.

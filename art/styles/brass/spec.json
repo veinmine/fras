@@ -14872,7 +14872,7 @@
      "to": [
       9,
       9,
-      16.5
+      20.5
      ],
      "faces": {
       "north": "steel",
@@ -14884,16 +14884,16 @@
      }
     },
     {
-     "name": "bearing",
+     "name": "housing",
      "from": [
-      6,
-      6,
-      16.5
+      4.5,
+      4.5,
+      20.5
      ],
      "to": [
-      10,
-      10,
-      18.5
+      11.5,
+      11.5,
+      27.5
      ],
      "faces": {
       "north": "brass_rivets",
@@ -14902,6 +14902,25 @@
       "west": "brass_rivets",
       "up": "brass_rivets",
       "down": "brass_rivets"
+     }
+    },
+    {
+     "name": "housing_band",
+     "from": [
+      4.25,
+      7,
+      20.25
+     ],
+     "to": [
+      11.75,
+      9,
+      27.75
+     ],
+     "faces": {
+      "north": "band",
+      "south": "band",
+      "east": "band",
+      "west": "band"
      }
     }
    ],
@@ -14980,7 +14999,7 @@
      "name": "stem",
      "from": [
       7,
-      -0.5,
+      -4.5,
       7.5
      ],
      "to": [
@@ -14998,16 +15017,16 @@
      }
     },
     {
-     "name": "bearing",
+     "name": "housing",
      "from": [
-      6,
-      -2.5,
-      6.5
+      4.5,
+      -11.5,
+      4.5
      ],
      "to": [
-      10,
-      -0.5,
-      10.5
+      11.5,
+      -4.5,
+      11.5
      ],
      "faces": {
       "north": "brass_rivets",
@@ -15016,6 +15035,25 @@
       "west": "brass_rivets",
       "up": "brass_rivets",
       "down": "brass_rivets"
+     }
+    },
+    {
+     "name": "housing_band",
+     "from": [
+      4.25,
+      -9,
+      4.25
+     ],
+     "to": [
+      11.75,
+      -7,
+      11.75
+     ],
+     "faces": {
+      "north": "band",
+      "south": "band",
+      "east": "band",
+      "west": "band"
      }
     }
    ],
@@ -15099,7 +15137,7 @@
      ],
      "to": [
       9,
-      16.5,
+      20.5,
       9.5
      ],
      "faces": {
@@ -15112,16 +15150,16 @@
      }
     },
     {
-     "name": "bearing",
+     "name": "housing",
      "from": [
-      6,
-      16.5,
-      6.5
+      4.5,
+      20.5,
+      4.5
      ],
      "to": [
-      10,
-      18.5,
-      10.5
+      11.5,
+      27.5,
+      11.5
      ],
      "faces": {
       "north": "brass_rivets",
@@ -15130,6 +15168,25 @@
       "west": "brass_rivets",
       "up": "brass_rivets",
       "down": "brass_rivets"
+     }
+    },
+    {
+     "name": "housing_band",
+     "from": [
+      4.25,
+      23,
+      4.25
+     ],
+     "to": [
+      11.75,
+      25,
+      11.75
+     ],
+     "faces": {
+      "north": "band",
+      "south": "band",
+      "east": "band",
+      "west": "band"
      }
     }
    ],
@@ -15504,7 +15561,7 @@
      "to": [
       9,
       9,
-      16.5
+      20.5
      ],
      "faces": {
       "north": "steel",
@@ -15516,16 +15573,16 @@
      }
     },
     {
-     "name": "bearing",
+     "name": "housing",
      "from": [
-      6,
-      6,
-      16.5
+      4.5,
+      4.5,
+      20.5
      ],
      "to": [
-      10,
-      10,
-      18.5
+      11.5,
+      11.5,
+      27.5
      ],
      "faces": {
       "north": "brass_rivets",
@@ -15534,6 +15591,25 @@
       "west": "brass_rivets",
       "up": "brass_rivets",
       "down": "brass_rivets"
+     }
+    },
+    {
+     "name": "housing_band",
+     "from": [
+      4.25,
+      7,
+      20.25
+     ],
+     "to": [
+      11.75,
+      9,
+      27.75
+     ],
+     "faces": {
+      "north": "band",
+      "south": "band",
+      "east": "band",
+      "west": "band"
      }
     }
    ],
@@ -15902,7 +15978,7 @@
      "name": "stem",
      "from": [
       7,
-      -0.5,
+      -4.5,
       7.5
      ],
      "to": [
@@ -15920,16 +15996,16 @@
      }
     },
     {
-     "name": "bearing",
+     "name": "housing",
      "from": [
-      6,
-      -2.5,
-      6.5
+      4.5,
+      -11.5,
+      4.5
      ],
      "to": [
-      10,
-      -0.5,
-      10.5
+      11.5,
+      -4.5,
+      11.5
      ],
      "faces": {
       "north": "brass_rivets",
@@ -15938,6 +16014,25 @@
       "west": "brass_rivets",
       "up": "brass_rivets",
       "down": "brass_rivets"
+     }
+    },
+    {
+     "name": "housing_band",
+     "from": [
+      4.25,
+      -9,
+      4.25
+     ],
+     "to": [
+      11.75,
+      -7,
+      11.75
+     ],
+     "faces": {
+      "north": "band",
+      "south": "band",
+      "east": "band",
+      "west": "band"
      }
     }
    ],
@@ -16311,7 +16406,7 @@
      ],
      "to": [
       9,
-      16.5,
+      20.5,
       9.5
      ],
      "faces": {
@@ -16324,16 +16419,16 @@
      }
     },
     {
-     "name": "bearing",
+     "name": "housing",
      "from": [
-      6,
-      16.5,
-      6.5
+      4.5,
+      20.5,
+      4.5
      ],
      "to": [
-      10,
-      18.5,
-      10.5
+      11.5,
+      27.5,
+      11.5
      ],
      "faces": {
       "north": "brass_rivets",
@@ -16342,6 +16437,25 @@
       "west": "brass_rivets",
       "up": "brass_rivets",
       "down": "brass_rivets"
+     }
+    },
+    {
+     "name": "housing_band",
+     "from": [
+      4.25,
+      23,
+      4.25
+     ],
+     "to": [
+      11.75,
+      25,
+      11.75
+     ],
+     "faces": {
+      "north": "band",
+      "south": "band",
+      "east": "band",
+      "west": "band"
      }
     }
    ],
@@ -16754,7 +16868,7 @@
      "to": [
       9,
       9,
-      16.5
+      20.5
      ],
      "faces": {
       "north": "steel",
@@ -16766,16 +16880,16 @@
      }
     },
     {
-     "name": "bearing",
+     "name": "housing",
      "from": [
-      6,
-      6,
-      16.5
+      4.5,
+      4.5,
+      20.5
      ],
      "to": [
-      10,
-      10,
-      18.5
+      11.5,
+      11.5,
+      27.5
      ],
      "faces": {
       "north": "brass_rivets",
@@ -16784,6 +16898,25 @@
       "west": "brass_rivets",
       "up": "brass_rivets",
       "down": "brass_rivets"
+     }
+    },
+    {
+     "name": "housing_band",
+     "from": [
+      4.25,
+      7,
+      20.25
+     ],
+     "to": [
+      11.75,
+      9,
+      27.75
+     ],
+     "faces": {
+      "north": "band",
+      "south": "band",
+      "east": "band",
+      "west": "band"
      }
     },
     {
@@ -17211,7 +17344,7 @@
      "name": "stem",
      "from": [
       7,
-      -0.5,
+      -4.5,
       7.5
      ],
      "to": [
@@ -17229,16 +17362,16 @@
      }
     },
     {
-     "name": "bearing",
+     "name": "housing",
      "from": [
-      6,
-      -2.5,
-      6.5
+      4.5,
+      -11.5,
+      4.5
      ],
      "to": [
-      10,
-      -0.5,
-      10.5
+      11.5,
+      -4.5,
+      11.5
      ],
      "faces": {
       "north": "brass_rivets",
@@ -17247,6 +17380,25 @@
       "west": "brass_rivets",
       "up": "brass_rivets",
       "down": "brass_rivets"
+     }
+    },
+    {
+     "name": "housing_band",
+     "from": [
+      4.25,
+      -9,
+      4.25
+     ],
+     "to": [
+      11.75,
+      -7,
+      11.75
+     ],
+     "faces": {
+      "north": "band",
+      "south": "band",
+      "east": "band",
+      "west": "band"
      }
     },
     {
@@ -17679,7 +17831,7 @@
      ],
      "to": [
       9,
-      16.5,
+      20.5,
       9.5
      ],
      "faces": {
@@ -17692,16 +17844,16 @@
      }
     },
     {
-     "name": "bearing",
+     "name": "housing",
      "from": [
-      6,
-      16.5,
-      6.5
+      4.5,
+      20.5,
+      4.5
      ],
      "to": [
-      10,
-      18.5,
-      10.5
+      11.5,
+      27.5,
+      11.5
      ],
      "faces": {
       "north": "brass_rivets",
@@ -17710,6 +17862,25 @@
       "west": "brass_rivets",
       "up": "brass_rivets",
       "down": "brass_rivets"
+     }
+    },
+    {
+     "name": "housing_band",
+     "from": [
+      4.25,
+      23,
+      4.25
+     ],
+     "to": [
+      11.75,
+      25,
+      11.75
+     ],
+     "faces": {
+      "north": "band",
+      "south": "band",
+      "east": "band",
+      "west": "band"
      }
     },
     {
@@ -18023,7 +18194,7 @@
      "to": [
       9,
       9,
-      16.5
+      20.5
      ],
      "faces": {
       "north": "steel",
@@ -18035,16 +18206,16 @@
      }
     },
     {
-     "name": "bearing",
+     "name": "housing",
      "from": [
-      6,
-      6,
-      16.5
+      4.5,
+      4.5,
+      20.5
      ],
      "to": [
-      10,
-      10,
-      18.5
+      11.5,
+      11.5,
+      27.5
      ],
      "faces": {
       "north": "brass_rivets",
@@ -18053,6 +18224,25 @@
       "west": "brass_rivets",
       "up": "brass_rivets",
       "down": "brass_rivets"
+     }
+    },
+    {
+     "name": "housing_band",
+     "from": [
+      4.25,
+      7,
+      20.25
+     ],
+     "to": [
+      11.75,
+      9,
+      27.75
+     ],
+     "faces": {
+      "north": "band",
+      "south": "band",
+      "east": "band",
+      "west": "band"
      }
     }
    ],
@@ -18339,7 +18529,7 @@
      "name": "stem",
      "from": [
       7,
-      -0.5,
+      -4.5,
       7.5
      ],
      "to": [
@@ -18357,16 +18547,16 @@
      }
     },
     {
-     "name": "bearing",
+     "name": "housing",
      "from": [
-      6,
-      -2.5,
-      6.5
+      4.5,
+      -11.5,
+      4.5
      ],
      "to": [
-      10,
-      -0.5,
-      10.5
+      11.5,
+      -4.5,
+      11.5
      ],
      "faces": {
       "north": "brass_rivets",
@@ -18375,6 +18565,25 @@
       "west": "brass_rivets",
       "up": "brass_rivets",
       "down": "brass_rivets"
+     }
+    },
+    {
+     "name": "housing_band",
+     "from": [
+      4.25,
+      -9,
+      4.25
+     ],
+     "to": [
+      11.75,
+      -7,
+      11.75
+     ],
+     "faces": {
+      "north": "band",
+      "south": "band",
+      "east": "band",
+      "west": "band"
      }
     }
    ],
@@ -18666,7 +18875,7 @@
      ],
      "to": [
       9,
-      16.5,
+      20.5,
       9.5
      ],
      "faces": {
@@ -18679,16 +18888,16 @@
      }
     },
     {
-     "name": "bearing",
+     "name": "housing",
      "from": [
-      6,
-      16.5,
-      6.5
+      4.5,
+      20.5,
+      4.5
      ],
      "to": [
-      10,
-      18.5,
-      10.5
+      11.5,
+      27.5,
+      11.5
      ],
      "faces": {
       "north": "brass_rivets",
@@ -18697,6 +18906,25 @@
       "west": "brass_rivets",
       "up": "brass_rivets",
       "down": "brass_rivets"
+     }
+    },
+    {
+     "name": "housing_band",
+     "from": [
+      4.25,
+      23,
+      4.25
+     ],
+     "to": [
+      11.75,
+      25,
+      11.75
+     ],
+     "faces": {
+      "north": "band",
+      "south": "band",
+      "east": "band",
+      "west": "band"
      }
     }
    ],

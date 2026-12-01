@@ -512,16 +512,6 @@ pub fn submit(block: Block, host: &dyn ClientHost, event: &mut BlockEntitySubmit
             let scale = if red > 0.0 { red * 1.25 } else { 128.0 };
             let (variant, turn) = dial_state(host, state);
             super::dial::needle(draw, variant, facing, turn, (needle / scale) as f32);
-            // The friction roller on the shaft it reads (its axis synced).
-            let shaft = match blocks::get_i32(nbt, "shaft") {
-                Some(1) => Some(Axis::X),
-                Some(2) => Some(Axis::Y),
-                Some(3) => Some(Axis::Z),
-                _ => None,
-            };
-            if let Some(shaft) = shaft {
-                super::dial::roller(draw, pos, facing, shaft, needle);
-            }
         }
         _ => {}
     }
