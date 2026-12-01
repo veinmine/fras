@@ -1,5 +1,8 @@
 // Blockbench build for styles: run with the execute_script tool, params
-// {specs: ["<abs path>/art/styles/<style>/spec.json", ...], keep_last: true}.
+// {specs: ["<abs path>/art/styles/<style>/spec.json", ...], keep_last: true,
+//  only: ["tachometer_wall", "part/tachometer_housing_wall"]} (only: optional, the
+// models to build; all of them without it). Paths inside a spec are relative
+// to the spec's folder.
 // For each model in the spec: a new java_block project, its textures loaded
 // from file (id = the model's texture key), the cubes with relative auto UVs
 // (autouv 2), saved as .bbmodel, compiled with Codecs.java_block.compile()
@@ -10,14 +13,17 @@ return (async () => {
   const report = [];
   for (let n = 0; n < params.specs.length; n++) {
   const spec = JSON.parse(await (await fetch('file://' + params.specs[n])).text());
-  for (let i = 0; i < spec.specs.length; i++) {
-    const s = spec.specs[i];
+  const base = params.specs[n].replace(/[^/]*$/, '');
+  const abs = (p) => (p.startsWith('/') ? p : base + p);
+  const todo = spec.specs.filter((s) => !params.only || params.only.includes(s.out));
+  for (let i = 0; i < todo.length; i++) {
+    const s = todo[i];
     while (Project) { await Project.close(true); await sleep(50); }
     newProject(Formats.java_block);
     Project.name = s.out.replace('/', '_');
     const tex = {};
     for (const [k, t] of Object.entries(s.textures)) {
-      tex[k] = new Texture({ name: k }).fromPath(t.file).add(false);
+      tex[k] = new Texture({ name: k }).fromPath(abs(t.file)).add(false);
     }
     await sleep(400);
     for (const [k, t] of Object.entries(tex)) { t.id = k; t.name = k; }
@@ -42,12 +48,12 @@ return (async () => {
     for (const [k, t] of Object.entries(s.textures)) out.textures[k] = t.res;
     out.textures.particle = s.textures[s.particle].res;
     out.elements = j.elements.map((e) => { delete e.name; return e; });
-    Blockbench.writeFile(s.model, { content: JSON.stringify(out, null, 1) + '\n' });
+    Blockbench.writeFile(abs(s.model), { content: JSON.stringify(out, null, 1) + '\n' });
     let bb = Codecs.project.compile();
     if (typeof bb !== 'string') bb = JSON.stringify(bb);
-    Blockbench.writeFile(s.bbmodel, { content: bb });
+    Blockbench.writeFile(abs(s.bbmodel), { content: bb });
     report.push(`${spec.style} ${s.out}: ${out.elements.length} cubes`);
-    if (params.keep_last && n === params.specs.length - 1 && i === spec.specs.length - 1) break;
+    if (params.keep_last && n === params.specs.length - 1 && i === todo.length - 1) break;
   }
   }
   return report;

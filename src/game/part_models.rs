@@ -2,7 +2,8 @@
 //! art/styles/brass/models/part): shafts, the bearing's housing, the
 //! clutch's collar, pulley hubs, the crank, the stubs of cased parts, the
 //! flywheel, the water wheel, the handwheel, the governor's flyballs (one
-//! model per step out), the grinder's gear and the gauges' needle.
+//! model per step out), the grinder's gear, the gauges' needle and the
+//! tachometer's housing on the shaft it reads.
 //! The code still decides where each goes and spins it; a model only gives
 //! its look. A part with no model (resources that lack it) falls back to
 //! the boxes `draw.rs` used before.
@@ -35,6 +36,9 @@ pub const PARTS: &[(&str, bool)] = &[
     ("handwheel", false),
     ("grinder_gear", false),
     ("gauge_needle", false),
+    ("tachometer_housing_wall", false),
+    ("tachometer_housing_top", false),
+    ("tachometer_housing_bottom", false),
     ("flyballs_0", true),
     ("flyballs_1", true),
     ("flyballs_2", true),

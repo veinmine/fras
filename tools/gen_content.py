@@ -1898,8 +1898,15 @@ def main():
         models[path] = model
     brass_look(models)
     models.update(art_models())
-    for name in ["pressure_gauge", "tachometer"]:
-        models[f"item/{name}"] = {"parent": f"{NS}:block/{name}_top"}
+    models["item/pressure_gauge"] = {"parent": f"{NS}:block/pressure_gauge_top"}
+    # The tachometer's housing is a part the code draws on a plain shaft;
+    # the item shows it with the dial.
+    tacho, housing = models["block/tachometer_top"], models["part/tachometer_housing_top"]
+    models["item/tachometer"] = {
+        **tacho,
+        "textures": {**housing.get("textures", {}), **tacho.get("textures", {})},
+        "elements": tacho["elements"] + housing["elements"],
+    }
     # The shaft line's iron parts drawn from standalone models rust with
     # their blocks: one model per stage (game/part_models.rs).
     for part in ["part/iron_shaft", "part/bearing_housing", "part/clutch_collar", "part/flywheel"] + [f"part/flyballs_{i}" for i in range(8)]:

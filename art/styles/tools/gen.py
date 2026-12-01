@@ -17,6 +17,7 @@ rust variants keeps a `band` texture key, the one the rust stages replace.
 import json
 import math
 import os
+import glob
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -25,7 +26,19 @@ import brass_rest
 from tex import Rng, dial, dot, frame, grid, hx, noise, png, rect, rivet
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
-VANILLA = sys.argv[1] if len(sys.argv) > 1 else ""
+
+
+def vanilla_dir():
+    """The vanilla textures/block directory: the argument, else the newest game the Horizon
+    launcher has prepared (only the redstone sprite is taken from it)."""
+    if len(sys.argv) > 1:
+        return os.path.abspath(sys.argv[1])
+    found = sorted(glob.glob(os.path.expanduser(
+        "~/.local/share/horizon-launcher/versions/*/.local/horizon-client/*/assets/minecraft/textures/block")))
+    return found[-1] if found else ""
+
+
+VANILLA = vanilla_dir()
 DIRS = ("north", "south", "east", "west", "up", "down")
 RUST = ("spotty", "rusty", "leaking", "painted")
 
@@ -117,7 +130,9 @@ def tex_brass(d):
 
 def own(style, names):
     ns = "brass" if style == "brass" else f"style_{style}"
-    return {n: {"res": f"fras:block/{ns}/{n}", "file": f"{ROOT}/{style}/textures/{n}.png"} for n in names}
+    # Paths in spec.json are relative to the spec's folder (bb_build.js resolves them), so the
+    # spec doesn't depend on where the repository is checked out.
+    return {n: {"res": f"fras:block/{ns}/{n}", "file": f"textures/{n}.png"} for n in names}
 
 
 def brass():
@@ -255,8 +270,8 @@ def main():
                 "particle": particle[out],
                 "textures": {k: tex[k] for k in used},
                 "elements": elements,
-                "bbmodel": f"{sd}/bbmodel/{out.replace('/', '_')}.bbmodel",
-                "model": f"{sd}/models/{out}.json" if out.startswith("part/") else f"{models}/{out}.json",
+                "bbmodel": f"bbmodel/{out.replace('/', '_')}.bbmodel",
+                "model": f"models/{out}.json" if out.startswith("part/") else f"models/block/{out}.json",
             })
         write(f"{sd}/spec.json", {"style": style, "specs": specs})
         # Derived models: a parent and a texture swap.

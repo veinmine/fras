@@ -17,11 +17,14 @@ sources the mod builds from.
 ## Rebuilding
 
 ```sh
-python3 -I art/styles/tools/gen.py <vanilla textures/block dir>   # textures, spec.json, derived models
+python3 -I art/styles/tools/gen.py [<vanilla textures/block dir>] # textures, spec.json, derived models
 # in Blockbench, run tools/bb_build.js with execute_script, params {specs: ["<abs>/art/styles/brass/spec.json"]}
+# (add only: ["tachometer_wall", ...] to rebuild just those models)
 python3 tools/gen_content.py                                        # the mod's models and blockstates
 ```
 
-The vanilla textures directory is only needed for the few models that keep a vanilla sprite (redstone).
+The vanilla textures directory is only needed for the few models that keep a vanilla sprite (redstone); without
+the argument `gen.py` takes the newest game the Horizon launcher has prepared. The paths inside `spec.json` are
+relative to its folder, so it works from any checkout.
 How the look is applied (the `BRASS_LOOK` table, `IRONISH`, `game::skin`, `game::part_models`) is
 described in `docs/development.md`.

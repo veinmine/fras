@@ -6,7 +6,8 @@
 //! away from the block it reads), and `turn` when the gauge sits on top of or
 //! under that block (`turn` is set at placement to face the player). The code
 //! turns the same way and draws the needle (`part/gauge_needle`) about the
-//! dial's centre. The tachometer's model clamps round the shaft it reads.
+//! dial's centre. The tachometer's housing, clamped round the shaft it reads,
+//! is a part drawn in the same frame, only while a plain shaft is there.
 
 use mod_api::BlockEntityDrawContext;
 
@@ -51,6 +52,22 @@ pub fn needle(draw: &mut dyn BlockEntityDrawContext, facing: Dir, turn: Dir, fra
     draw.rotate_about([0.0, 1.0, 0.0], y_turn(looks(facing, turn)), CENTER);
     draw.rotate_about([0.0, 0.0, 1.0], needle_angle(frac), CENTER);
     part_models::draw_plain(draw, "gauge_needle");
+    draw.pop();
+}
+
+/// The tachometer's housing on the shaft it reads, with the end of its
+/// stem: the part for its place (`wall` behind a horizontal dial, `top`
+/// below a dial on top of the shaft, `bottom` above one under it), in the
+/// block model's frame.
+pub fn housing(draw: &mut dyn BlockEntityDrawContext, facing: Dir, turn: Dir) {
+    let name = match facing {
+        Dir::Up => "tachometer_housing_top",
+        Dir::Down => "tachometer_housing_bottom",
+        _ => "tachometer_housing_wall",
+    };
+    draw.push();
+    draw.rotate_about([0.0, 1.0, 0.0], y_turn(looks(facing, turn)), CENTER);
+    part_models::draw_plain(draw, name);
     draw.pop();
 }
 

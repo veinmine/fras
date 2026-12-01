@@ -8,7 +8,7 @@
    "textures": {
     "copper": {
      "res": "fras:block/brass/copper",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/copper.png"
+     "file": "textures/copper.png"
     }
    },
    "elements": [
@@ -34,8 +34,8 @@
      }
     }
    ],
-   "bbmodel": "/home/zyla/git/fras-styles/art/styles/tools/../brass/bbmodel/copper_pipe_core.bbmodel",
-   "model": "/home/zyla/git/fras-styles/art/styles/tools/../brass/models/block/copper_pipe/core.json"
+   "bbmodel": "bbmodel/copper_pipe_core.bbmodel",
+   "model": "models/block/copper_pipe/core.json"
   },
   {
    "out": "copper_pipe/arm",
@@ -44,7 +44,7 @@
    "textures": {
     "copper": {
      "res": "fras:block/brass/copper",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/copper.png"
+     "file": "textures/copper.png"
     }
    },
    "elements": [
@@ -68,8 +68,8 @@
      }
     }
    ],
-   "bbmodel": "/home/zyla/git/fras-styles/art/styles/tools/../brass/bbmodel/copper_pipe_arm.bbmodel",
-   "model": "/home/zyla/git/fras-styles/art/styles/tools/../brass/models/block/copper_pipe/arm.json"
+   "bbmodel": "bbmodel/copper_pipe_arm.bbmodel",
+   "model": "models/block/copper_pipe/arm.json"
   },
   {
    "out": "copper_pipe/cap",
@@ -78,11 +78,11 @@
    "textures": {
     "brass": {
      "res": "fras:block/brass/brass",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/brass.png"
+     "file": "textures/brass.png"
     },
     "brass_rivets": {
      "res": "fras:block/brass/brass_rivets",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/brass_rivets.png"
+     "file": "textures/brass_rivets.png"
     }
    },
    "elements": [
@@ -128,8 +128,8 @@
      }
     }
    ],
-   "bbmodel": "/home/zyla/git/fras-styles/art/styles/tools/../brass/bbmodel/copper_pipe_cap.bbmodel",
-   "model": "/home/zyla/git/fras-styles/art/styles/tools/../brass/models/block/copper_pipe/cap.json"
+   "bbmodel": "bbmodel/copper_pipe_cap.bbmodel",
+   "model": "models/block/copper_pipe/cap.json"
   },
   {
    "out": "copper_pipe/collar",
@@ -138,11 +138,11 @@
    "textures": {
     "brass": {
      "res": "fras:block/brass/brass",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/brass.png"
+     "file": "textures/brass.png"
     },
     "trim": {
      "res": "fras:block/brass/trim",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/trim.png"
+     "file": "textures/trim.png"
     }
    },
    "elements": [
@@ -187,8 +187,8 @@
      }
     }
    ],
-   "bbmodel": "/home/zyla/git/fras-styles/art/styles/tools/../brass/bbmodel/copper_pipe_collar.bbmodel",
-   "model": "/home/zyla/git/fras-styles/art/styles/tools/../brass/models/block/copper_pipe/collar.json"
+   "bbmodel": "bbmodel/copper_pipe_collar.bbmodel",
+   "model": "models/block/copper_pipe/collar.json"
   },
   {
    "out": "firebox",
@@ -197,19 +197,19 @@
    "textures": {
     "band": {
      "res": "fras:block/brass/trim_rivets",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/trim_rivets.png"
+     "file": "textures/trim_rivets.png"
     },
     "brass": {
      "res": "fras:block/brass/brass",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/brass.png"
+     "file": "textures/brass.png"
     },
     "door": {
      "res": "fras:block/brass/door",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/door.png"
+     "file": "textures/door.png"
     },
     "trim": {
      "res": "fras:block/brass/trim",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/trim.png"
+     "file": "textures/trim.png"
     }
    },
    "elements": [
@@ -355,8 +355,8 @@
      }
     }
    ],
-   "bbmodel": "/home/zyla/git/fras-styles/art/styles/tools/../brass/bbmodel/firebox.bbmodel",
-   "model": "/home/zyla/git/fras-styles/art/styles/tools/../brass/models/block/firebox.json"
+   "bbmodel": "bbmodel/firebox.bbmodel",
+   "model": "models/block/firebox.json"
   },
   {
    "out": "firebox_brick",
@@ -365,11 +365,11 @@
    "textures": {
     "band": {
      "res": "fras:block/brass/trim_rivets",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/trim_rivets.png"
+     "file": "textures/trim_rivets.png"
     },
     "trim": {
      "res": "fras:block/brass/trim",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/trim.png"
+     "file": "textures/trim.png"
     }
    },
    "elements": [
@@ -395,8 +395,8 @@
      }
     }
    ],
-   "bbmodel": "/home/zyla/git/fras-styles/art/styles/tools/../brass/bbmodel/firebox_brick.bbmodel",
-   "model": "/home/zyla/git/fras-styles/art/styles/tools/../brass/models/block/firebox_brick.json"
+   "bbmodel": "bbmodel/firebox_brick.bbmodel",
+   "model": "models/block/firebox_brick.json"
   },
   {
    "out": "heat_exchanger",
@@ -405,31 +405,31 @@
    "textures": {
     "arrow": {
      "res": "fras:block/brass/arrow",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/arrow.png"
+     "file": "textures/arrow.png"
     },
     "band": {
      "res": "fras:block/brass/trim_rivets",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/trim_rivets.png"
+     "file": "textures/trim_rivets.png"
     },
     "brass": {
      "res": "fras:block/brass/brass",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/brass.png"
+     "file": "textures/brass.png"
     },
     "brass_rivets": {
      "res": "fras:block/brass/brass_rivets",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/brass_rivets.png"
+     "file": "textures/brass_rivets.png"
     },
     "cool": {
      "res": "fras:block/brass/cool",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/cool.png"
+     "file": "textures/cool.png"
     },
     "copper": {
      "res": "fras:block/brass/copper",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/copper.png"
+     "file": "textures/copper.png"
     },
     "hot": {
      "res": "fras:block/brass/hot",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/hot.png"
+     "file": "textures/hot.png"
     }
    },
    "elements": [
@@ -1031,8 +1031,8 @@
      }
     }
    ],
-   "bbmodel": "/home/zyla/git/fras-styles/art/styles/tools/../brass/bbmodel/heat_exchanger.bbmodel",
-   "model": "/home/zyla/git/fras-styles/art/styles/tools/../brass/models/block/heat_exchanger.json"
+   "bbmodel": "bbmodel/heat_exchanger.bbmodel",
+   "model": "models/block/heat_exchanger.json"
   },
   {
    "out": "gearbox",
@@ -1041,15 +1041,15 @@
    "textures": {
     "band": {
      "res": "fras:block/brass/trim_rivets",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/trim_rivets.png"
+     "file": "textures/trim_rivets.png"
     },
     "brass": {
      "res": "fras:block/brass/brass",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/brass.png"
+     "file": "textures/brass.png"
     },
     "brass_rivets": {
      "res": "fras:block/brass/brass_rivets",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/brass_rivets.png"
+     "file": "textures/brass_rivets.png"
     }
    },
    "elements": [
@@ -1220,8 +1220,8 @@
      }
     }
    ],
-   "bbmodel": "/home/zyla/git/fras-styles/art/styles/tools/../brass/bbmodel/gearbox.bbmodel",
-   "model": "/home/zyla/git/fras-styles/art/styles/tools/../brass/models/block/gearbox.json"
+   "bbmodel": "bbmodel/gearbox.bbmodel",
+   "model": "models/block/gearbox.json"
   },
   {
    "out": "manual_valve",
@@ -1230,11 +1230,11 @@
    "textures": {
     "band": {
      "res": "fras:block/brass/trim_rivets",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/trim_rivets.png"
+     "file": "textures/trim_rivets.png"
     },
     "brass": {
      "res": "fras:block/brass/brass",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/brass.png"
+     "file": "textures/brass.png"
     }
    },
    "elements": [
@@ -1360,8 +1360,8 @@
      }
     }
    ],
-   "bbmodel": "/home/zyla/git/fras-styles/art/styles/tools/../brass/bbmodel/manual_valve.bbmodel",
-   "model": "/home/zyla/git/fras-styles/art/styles/tools/../brass/models/block/manual_valve.json"
+   "bbmodel": "bbmodel/manual_valve.bbmodel",
+   "model": "models/block/manual_valve.json"
   },
   {
    "out": "steam_dome",
@@ -1370,19 +1370,19 @@
    "textures": {
     "band": {
      "res": "fras:block/brass/trim_rivets",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/trim_rivets.png"
+     "file": "textures/trim_rivets.png"
     },
     "brass": {
      "res": "fras:block/brass/brass",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/brass.png"
+     "file": "textures/brass.png"
     },
     "brass_rivets": {
      "res": "fras:block/brass/brass_rivets",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/brass_rivets.png"
+     "file": "textures/brass_rivets.png"
     },
     "copper": {
      "res": "fras:block/brass/copper",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/copper.png"
+     "file": "textures/copper.png"
     }
    },
    "elements": [
@@ -1526,8 +1526,8 @@
      }
     }
    ],
-   "bbmodel": "/home/zyla/git/fras-styles/art/styles/tools/../brass/bbmodel/steam_dome.bbmodel",
-   "model": "/home/zyla/git/fras-styles/art/styles/tools/../brass/models/block/steam_dome.json"
+   "bbmodel": "bbmodel/steam_dome.bbmodel",
+   "model": "models/block/steam_dome.json"
   },
   {
    "out": "iron_steam_dome",
@@ -1536,19 +1536,19 @@
    "textures": {
     "band": {
      "res": "fras:block/brass/trim_rivets",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/trim_rivets.png"
+     "file": "textures/trim_rivets.png"
     },
     "brass": {
      "res": "fras:block/brass/brass",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/brass.png"
+     "file": "textures/brass.png"
     },
     "brass_rivets": {
      "res": "fras:block/brass/brass_rivets",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/brass_rivets.png"
+     "file": "textures/brass_rivets.png"
     },
     "copper": {
      "res": "fras:block/brass/copper",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/copper.png"
+     "file": "textures/copper.png"
     }
    },
    "elements": [
@@ -1692,8 +1692,8 @@
      }
     }
    ],
-   "bbmodel": "/home/zyla/git/fras-styles/art/styles/tools/../brass/bbmodel/iron_steam_dome.bbmodel",
-   "model": "/home/zyla/git/fras-styles/art/styles/tools/../brass/models/block/iron_steam_dome.json"
+   "bbmodel": "bbmodel/iron_steam_dome.bbmodel",
+   "model": "models/block/iron_steam_dome.json"
   },
   {
    "out": "steam_cylinder",
@@ -1702,23 +1702,23 @@
    "textures": {
     "band": {
      "res": "fras:block/brass/trim_rivets",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/trim_rivets.png"
+     "file": "textures/trim_rivets.png"
     },
     "brass": {
      "res": "fras:block/brass/brass",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/brass.png"
+     "file": "textures/brass.png"
     },
     "brass_rivets": {
      "res": "fras:block/brass/brass_rivets",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/brass_rivets.png"
+     "file": "textures/brass_rivets.png"
     },
     "copper": {
      "res": "fras:block/brass/copper",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/copper.png"
+     "file": "textures/copper.png"
     },
     "lagging": {
      "res": "fras:block/brass/lagging",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/lagging.png"
+     "file": "textures/lagging.png"
     }
    },
    "elements": [
@@ -1922,8 +1922,8 @@
      }
     }
    ],
-   "bbmodel": "/home/zyla/git/fras-styles/art/styles/tools/../brass/bbmodel/steam_cylinder.bbmodel",
-   "model": "/home/zyla/git/fras-styles/art/styles/tools/../brass/models/block/steam_cylinder.json"
+   "bbmodel": "bbmodel/steam_cylinder.bbmodel",
+   "model": "models/block/steam_cylinder.json"
   },
   {
    "out": "emergency_valve",
@@ -1932,15 +1932,15 @@
    "textures": {
     "band": {
      "res": "fras:block/brass/trim_rivets",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/trim_rivets.png"
+     "file": "textures/trim_rivets.png"
     },
     "brass": {
      "res": "fras:block/brass/brass",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/brass.png"
+     "file": "textures/brass.png"
     },
     "brass_rivets": {
      "res": "fras:block/brass/brass_rivets",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/brass_rivets.png"
+     "file": "textures/brass_rivets.png"
     }
    },
    "elements": [
@@ -2088,8 +2088,8 @@
      }
     }
    ],
-   "bbmodel": "/home/zyla/git/fras-styles/art/styles/tools/../brass/bbmodel/emergency_valve.bbmodel",
-   "model": "/home/zyla/git/fras-styles/art/styles/tools/../brass/models/block/emergency_valve.json"
+   "bbmodel": "bbmodel/emergency_valve.bbmodel",
+   "model": "models/block/emergency_valve.json"
   },
   {
    "out": "steam_release",
@@ -2098,15 +2098,15 @@
    "textures": {
     "band": {
      "res": "fras:block/brass/trim_rivets",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/trim_rivets.png"
+     "file": "textures/trim_rivets.png"
     },
     "brass": {
      "res": "fras:block/brass/brass",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/brass.png"
+     "file": "textures/brass.png"
     },
     "brass_rivets": {
      "res": "fras:block/brass/brass_rivets",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/brass_rivets.png"
+     "file": "textures/brass_rivets.png"
     }
    },
    "elements": [
@@ -2213,8 +2213,8 @@
      }
     }
    ],
-   "bbmodel": "/home/zyla/git/fras-styles/art/styles/tools/../brass/bbmodel/steam_release.bbmodel",
-   "model": "/home/zyla/git/fras-styles/art/styles/tools/../brass/models/block/steam_release.json"
+   "bbmodel": "bbmodel/steam_release.bbmodel",
+   "model": "models/block/steam_release.json"
   },
   {
    "out": "iron_pipe/core",
@@ -2223,7 +2223,7 @@
    "textures": {
     "band": {
      "res": "fras:block/brass/trim_rivets",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/trim_rivets.png"
+     "file": "textures/trim_rivets.png"
     }
    },
    "elements": [
@@ -2249,8 +2249,8 @@
      }
     }
    ],
-   "bbmodel": "/home/zyla/git/fras-styles/art/styles/tools/../brass/bbmodel/iron_pipe_core.bbmodel",
-   "model": "/home/zyla/git/fras-styles/art/styles/tools/../brass/models/block/iron_pipe/core.json"
+   "bbmodel": "bbmodel/iron_pipe_core.bbmodel",
+   "model": "models/block/iron_pipe/core.json"
   },
   {
    "out": "iron_pipe/arm",
@@ -2259,7 +2259,7 @@
    "textures": {
     "band": {
      "res": "fras:block/brass/trim_rivets",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/trim_rivets.png"
+     "file": "textures/trim_rivets.png"
     }
    },
    "elements": [
@@ -2283,8 +2283,8 @@
      }
     }
    ],
-   "bbmodel": "/home/zyla/git/fras-styles/art/styles/tools/../brass/bbmodel/iron_pipe_arm.bbmodel",
-   "model": "/home/zyla/git/fras-styles/art/styles/tools/../brass/models/block/iron_pipe/arm.json"
+   "bbmodel": "bbmodel/iron_pipe_arm.bbmodel",
+   "model": "models/block/iron_pipe/arm.json"
   },
   {
    "out": "iron_pipe/cap",
@@ -2293,11 +2293,11 @@
    "textures": {
     "brass": {
      "res": "fras:block/brass/brass",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/brass.png"
+     "file": "textures/brass.png"
     },
     "brass_rivets": {
      "res": "fras:block/brass/brass_rivets",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/brass_rivets.png"
+     "file": "textures/brass_rivets.png"
     }
    },
    "elements": [
@@ -2343,8 +2343,8 @@
      }
     }
    ],
-   "bbmodel": "/home/zyla/git/fras-styles/art/styles/tools/../brass/bbmodel/iron_pipe_cap.bbmodel",
-   "model": "/home/zyla/git/fras-styles/art/styles/tools/../brass/models/block/iron_pipe/cap.json"
+   "bbmodel": "bbmodel/iron_pipe_cap.bbmodel",
+   "model": "models/block/iron_pipe/cap.json"
   },
   {
    "out": "iron_pipe/collar",
@@ -2353,11 +2353,11 @@
    "textures": {
     "brass": {
      "res": "fras:block/brass/brass",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/brass.png"
+     "file": "textures/brass.png"
     },
     "brass_rivets": {
      "res": "fras:block/brass/brass_rivets",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/brass_rivets.png"
+     "file": "textures/brass_rivets.png"
     }
    },
    "elements": [
@@ -2402,8 +2402,8 @@
      }
     }
    ],
-   "bbmodel": "/home/zyla/git/fras-styles/art/styles/tools/../brass/bbmodel/iron_pipe_collar.bbmodel",
-   "model": "/home/zyla/git/fras-styles/art/styles/tools/../brass/models/block/iron_pipe/collar.json"
+   "bbmodel": "bbmodel/iron_pipe_collar.bbmodel",
+   "model": "models/block/iron_pipe/collar.json"
   },
   {
    "out": "chimney",
@@ -2412,11 +2412,11 @@
    "textures": {
     "brass_rivets": {
      "res": "fras:block/brass/brass_rivets",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/brass_rivets.png"
+     "file": "textures/brass_rivets.png"
     },
     "trim": {
      "res": "fras:block/brass/trim",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/trim.png"
+     "file": "textures/trim.png"
     }
    },
    "elements": [
@@ -2461,8 +2461,8 @@
      }
     }
    ],
-   "bbmodel": "/home/zyla/git/fras-styles/art/styles/tools/../brass/bbmodel/chimney.bbmodel",
-   "model": "/home/zyla/git/fras-styles/art/styles/tools/../brass/models/block/chimney.json"
+   "bbmodel": "bbmodel/chimney.bbmodel",
+   "model": "models/block/chimney.json"
   },
   {
    "out": "pump",
@@ -2471,19 +2471,19 @@
    "textures": {
     "band": {
      "res": "fras:block/brass/trim_rivets",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/trim_rivets.png"
+     "file": "textures/trim_rivets.png"
     },
     "brass": {
      "res": "fras:block/brass/brass",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/brass.png"
+     "file": "textures/brass.png"
     },
     "copper": {
      "res": "fras:block/brass/copper",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/copper.png"
+     "file": "textures/copper.png"
     },
     "trim": {
      "res": "fras:block/brass/trim",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/trim.png"
+     "file": "textures/trim.png"
     }
    },
    "elements": [
@@ -2570,8 +2570,8 @@
      }
     }
    ],
-   "bbmodel": "/home/zyla/git/fras-styles/art/styles/tools/../brass/bbmodel/pump.bbmodel",
-   "model": "/home/zyla/git/fras-styles/art/styles/tools/../brass/models/block/pump.json"
+   "bbmodel": "bbmodel/pump.bbmodel",
+   "model": "models/block/pump.json"
   },
   {
    "out": "redstone_valve",
@@ -2580,11 +2580,11 @@
    "textures": {
     "band": {
      "res": "fras:block/brass/trim_rivets",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/trim_rivets.png"
+     "file": "textures/trim_rivets.png"
     },
     "brass": {
      "res": "fras:block/brass/brass",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/brass.png"
+     "file": "textures/brass.png"
     },
     "redstone": {
      "res": "minecraft:block/redstone_block",
@@ -2694,8 +2694,8 @@
      }
     }
    ],
-   "bbmodel": "/home/zyla/git/fras-styles/art/styles/tools/../brass/bbmodel/redstone_valve.bbmodel",
-   "model": "/home/zyla/git/fras-styles/art/styles/tools/../brass/models/block/redstone_valve.json"
+   "bbmodel": "bbmodel/redstone_valve.bbmodel",
+   "model": "models/block/redstone_valve.json"
   },
   {
    "out": "governor",
@@ -2704,15 +2704,15 @@
    "textures": {
     "band": {
      "res": "fras:block/brass/trim_rivets",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/trim_rivets.png"
+     "file": "textures/trim_rivets.png"
     },
     "brass": {
      "res": "fras:block/brass/brass",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/brass.png"
+     "file": "textures/brass.png"
     },
     "brass_rivets": {
      "res": "fras:block/brass/brass_rivets",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/brass_rivets.png"
+     "file": "textures/brass_rivets.png"
     }
    },
    "elements": [
@@ -2797,8 +2797,8 @@
      }
     }
    ],
-   "bbmodel": "/home/zyla/git/fras-styles/art/styles/tools/../brass/bbmodel/governor.bbmodel",
-   "model": "/home/zyla/git/fras-styles/art/styles/tools/../brass/models/block/governor.json"
+   "bbmodel": "bbmodel/governor.bbmodel",
+   "model": "models/block/governor.json"
   },
   {
    "out": "iron_bevel_gear",
@@ -2807,11 +2807,11 @@
    "textures": {
     "band": {
      "res": "fras:block/brass/trim_rivets",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/trim_rivets.png"
+     "file": "textures/trim_rivets.png"
     },
     "brass": {
      "res": "fras:block/brass/brass",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/brass.png"
+     "file": "textures/brass.png"
     }
    },
    "elements": [
@@ -2921,8 +2921,8 @@
      }
     }
    ],
-   "bbmodel": "/home/zyla/git/fras-styles/art/styles/tools/../brass/bbmodel/iron_bevel_gear.bbmodel",
-   "model": "/home/zyla/git/fras-styles/art/styles/tools/../brass/models/block/iron_bevel_gear.json"
+   "bbmodel": "bbmodel/iron_bevel_gear.bbmodel",
+   "model": "models/block/iron_bevel_gear.json"
   },
   {
    "out": "wooden_bevel_gear",
@@ -2931,11 +2931,11 @@
    "textures": {
     "band": {
      "res": "fras:block/brass/trim_rivets",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/trim_rivets.png"
+     "file": "textures/trim_rivets.png"
     },
     "planks": {
      "res": "fras:block/brass/planks",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/planks.png"
+     "file": "textures/planks.png"
     }
    },
    "elements": [
@@ -2999,8 +2999,8 @@
      }
     }
    ],
-   "bbmodel": "/home/zyla/git/fras-styles/art/styles/tools/../brass/bbmodel/wooden_bevel_gear.bbmodel",
-   "model": "/home/zyla/git/fras-styles/art/styles/tools/../brass/models/block/wooden_bevel_gear.json"
+   "bbmodel": "bbmodel/wooden_bevel_gear.bbmodel",
+   "model": "models/block/wooden_bevel_gear.json"
   },
   {
    "out": "part/wooden_shaft",
@@ -3009,15 +3009,15 @@
    "textures": {
     "brass": {
      "res": "fras:block/brass/brass",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/brass.png"
+     "file": "textures/brass.png"
     },
     "wood_axle": {
      "res": "fras:block/brass/wood_axle",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/wood_axle.png"
+     "file": "textures/wood_axle.png"
     },
     "wood_axle_end": {
      "res": "fras:block/brass/wood_axle_end",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/wood_axle_end.png"
+     "file": "textures/wood_axle_end.png"
     }
    },
    "elements": [
@@ -3083,8 +3083,8 @@
      }
     }
    ],
-   "bbmodel": "/home/zyla/git/fras-styles/art/styles/tools/../brass/bbmodel/part_wooden_shaft.bbmodel",
-   "model": "/home/zyla/git/fras-styles/art/styles/tools/../brass/models/part/wooden_shaft.json"
+   "bbmodel": "bbmodel/part_wooden_shaft.bbmodel",
+   "model": "models/part/wooden_shaft.json"
   },
   {
    "out": "part/iron_shaft",
@@ -3093,11 +3093,11 @@
    "textures": {
     "brass": {
      "res": "fras:block/brass/brass",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/brass.png"
+     "file": "textures/brass.png"
     },
     "iron_dark": {
      "res": "fras:block/brass/iron_dark",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/iron_dark.png"
+     "file": "textures/iron_dark.png"
     }
    },
    "elements": [
@@ -3163,8 +3163,8 @@
      }
     }
    ],
-   "bbmodel": "/home/zyla/git/fras-styles/art/styles/tools/../brass/bbmodel/part_iron_shaft.bbmodel",
-   "model": "/home/zyla/git/fras-styles/art/styles/tools/../brass/models/part/iron_shaft.json"
+   "bbmodel": "bbmodel/part_iron_shaft.bbmodel",
+   "model": "models/part/iron_shaft.json"
   },
   {
    "out": "part/bearing_housing",
@@ -3173,15 +3173,15 @@
    "textures": {
     "band": {
      "res": "fras:block/brass/trim_rivets",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/trim_rivets.png"
+     "file": "textures/trim_rivets.png"
     },
     "brass": {
      "res": "fras:block/brass/brass",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/brass.png"
+     "file": "textures/brass.png"
     },
     "brass_rivets": {
      "res": "fras:block/brass/brass_rivets",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/brass_rivets.png"
+     "file": "textures/brass_rivets.png"
     }
    },
    "elements": [
@@ -3266,8 +3266,8 @@
      }
     }
    ],
-   "bbmodel": "/home/zyla/git/fras-styles/art/styles/tools/../brass/bbmodel/part_bearing_housing.bbmodel",
-   "model": "/home/zyla/git/fras-styles/art/styles/tools/../brass/models/part/bearing_housing.json"
+   "bbmodel": "bbmodel/part_bearing_housing.bbmodel",
+   "model": "models/part/bearing_housing.json"
   },
   {
    "out": "part/clutch_collar",
@@ -3276,11 +3276,11 @@
    "textures": {
     "band": {
      "res": "fras:block/brass/trim_rivets",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/trim_rivets.png"
+     "file": "textures/trim_rivets.png"
     },
     "brass": {
      "res": "fras:block/brass/brass",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/brass.png"
+     "file": "textures/brass.png"
     }
    },
    "elements": [
@@ -3344,8 +3344,8 @@
      }
     }
    ],
-   "bbmodel": "/home/zyla/git/fras-styles/art/styles/tools/../brass/bbmodel/part_clutch_collar.bbmodel",
-   "model": "/home/zyla/git/fras-styles/art/styles/tools/../brass/models/part/clutch_collar.json"
+   "bbmodel": "bbmodel/part_clutch_collar.bbmodel",
+   "model": "models/part/clutch_collar.json"
   },
   {
    "out": "part/clutch_collar_on",
@@ -3354,7 +3354,7 @@
    "textures": {
     "brass": {
      "res": "fras:block/brass/brass",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/brass.png"
+     "file": "textures/brass.png"
     },
     "redstone": {
      "res": "minecraft:block/redstone_block",
@@ -3422,8 +3422,8 @@
      }
     }
    ],
-   "bbmodel": "/home/zyla/git/fras-styles/art/styles/tools/../brass/bbmodel/part_clutch_collar_on.bbmodel",
-   "model": "/home/zyla/git/fras-styles/art/styles/tools/../brass/models/part/clutch_collar_on.json"
+   "bbmodel": "bbmodel/part_clutch_collar_on.bbmodel",
+   "model": "models/part/clutch_collar_on.json"
   },
   {
    "out": "part/pulley_hub",
@@ -3432,11 +3432,11 @@
    "textures": {
     "brass": {
      "res": "fras:block/brass/brass",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/brass.png"
+     "file": "textures/brass.png"
     },
     "brass_rivets": {
      "res": "fras:block/brass/brass_rivets",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/brass_rivets.png"
+     "file": "textures/brass_rivets.png"
     }
    },
    "elements": [
@@ -3502,8 +3502,8 @@
      }
     }
    ],
-   "bbmodel": "/home/zyla/git/fras-styles/art/styles/tools/../brass/bbmodel/part_pulley_hub.bbmodel",
-   "model": "/home/zyla/git/fras-styles/art/styles/tools/../brass/models/part/pulley_hub.json"
+   "bbmodel": "bbmodel/part_pulley_hub.bbmodel",
+   "model": "models/part/pulley_hub.json"
   },
   {
    "out": "part/crank",
@@ -3512,23 +3512,23 @@
    "textures": {
     "brass": {
      "res": "fras:block/brass/brass",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/brass.png"
+     "file": "textures/brass.png"
     },
     "lagging": {
      "res": "fras:block/brass/lagging",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/lagging.png"
+     "file": "textures/lagging.png"
     },
     "planks": {
      "res": "fras:block/brass/planks",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/planks.png"
+     "file": "textures/planks.png"
     },
     "wood_axle": {
      "res": "fras:block/brass/wood_axle",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/wood_axle.png"
+     "file": "textures/wood_axle.png"
     },
     "wood_axle_end": {
      "res": "fras:block/brass/wood_axle_end",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/wood_axle_end.png"
+     "file": "textures/wood_axle_end.png"
     }
    },
    "elements": [
@@ -3637,8 +3637,8 @@
      }
     }
    ],
-   "bbmodel": "/home/zyla/git/fras-styles/art/styles/tools/../brass/bbmodel/part_crank.bbmodel",
-   "model": "/home/zyla/git/fras-styles/art/styles/tools/../brass/models/part/crank.json"
+   "bbmodel": "bbmodel/part_crank.bbmodel",
+   "model": "models/part/crank.json"
   },
   {
    "out": "part/stub",
@@ -3647,15 +3647,15 @@
    "textures": {
     "brass": {
      "res": "fras:block/brass/brass",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/brass.png"
+     "file": "textures/brass.png"
     },
     "wood_axle": {
      "res": "fras:block/brass/wood_axle",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/wood_axle.png"
+     "file": "textures/wood_axle.png"
     },
     "wood_axle_end": {
      "res": "fras:block/brass/wood_axle_end",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/wood_axle_end.png"
+     "file": "textures/wood_axle_end.png"
     }
    },
    "elements": [
@@ -3699,8 +3699,8 @@
      }
     }
    ],
-   "bbmodel": "/home/zyla/git/fras-styles/art/styles/tools/../brass/bbmodel/part_stub.bbmodel",
-   "model": "/home/zyla/git/fras-styles/art/styles/tools/../brass/models/part/stub.json"
+   "bbmodel": "bbmodel/part_stub.bbmodel",
+   "model": "models/part/stub.json"
   },
   {
    "out": "part/stub_big",
@@ -3709,15 +3709,15 @@
    "textures": {
     "brass": {
      "res": "fras:block/brass/brass",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/brass.png"
+     "file": "textures/brass.png"
     },
     "wood_axle": {
      "res": "fras:block/brass/wood_axle",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/wood_axle.png"
+     "file": "textures/wood_axle.png"
     },
     "wood_axle_end": {
      "res": "fras:block/brass/wood_axle_end",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/wood_axle_end.png"
+     "file": "textures/wood_axle_end.png"
     }
    },
    "elements": [
@@ -3761,8 +3761,8 @@
      }
     }
    ],
-   "bbmodel": "/home/zyla/git/fras-styles/art/styles/tools/../brass/bbmodel/part_stub_big.bbmodel",
-   "model": "/home/zyla/git/fras-styles/art/styles/tools/../brass/models/part/stub_big.json"
+   "bbmodel": "bbmodel/part_stub_big.bbmodel",
+   "model": "models/part/stub_big.json"
   },
   {
    "out": "part/flywheel",
@@ -3771,19 +3771,19 @@
    "textures": {
     "brass": {
      "res": "fras:block/brass/brass",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/brass.png"
+     "file": "textures/brass.png"
     },
     "flywheel": {
      "res": "fras:block/brass/flywheel",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/flywheel.png"
+     "file": "textures/flywheel.png"
     },
     "iron_dark": {
      "res": "fras:block/brass/iron_dark",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/iron_dark.png"
+     "file": "textures/iron_dark.png"
     },
     "steel": {
      "res": "fras:block/brass/steel",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/steel.png"
+     "file": "textures/steel.png"
     }
    },
    "elements": [
@@ -6205,8 +6205,8 @@
      }
     }
    ],
-   "bbmodel": "/home/zyla/git/fras-styles/art/styles/tools/../brass/bbmodel/part_flywheel.bbmodel",
-   "model": "/home/zyla/git/fras-styles/art/styles/tools/../brass/models/part/flywheel.json"
+   "bbmodel": "bbmodel/part_flywheel.bbmodel",
+   "model": "models/part/flywheel.json"
   },
   {
    "out": "part/water_wheel",
@@ -6215,27 +6215,27 @@
    "textures": {
     "brass": {
      "res": "fras:block/brass/brass",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/brass.png"
+     "file": "textures/brass.png"
     },
     "iron_dark": {
      "res": "fras:block/brass/iron_dark",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/iron_dark.png"
+     "file": "textures/iron_dark.png"
     },
     "lagging": {
      "res": "fras:block/brass/lagging",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/lagging.png"
+     "file": "textures/lagging.png"
     },
     "planks": {
      "res": "fras:block/brass/planks",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/planks.png"
+     "file": "textures/planks.png"
     },
     "wood_axle": {
      "res": "fras:block/brass/wood_axle",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/wood_axle.png"
+     "file": "textures/wood_axle.png"
     },
     "wood_axle_end": {
      "res": "fras:block/brass/wood_axle_end",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/wood_axle_end.png"
+     "file": "textures/wood_axle_end.png"
     }
    },
    "elements": [
@@ -9042,8 +9042,8 @@
      }
     }
    ],
-   "bbmodel": "/home/zyla/git/fras-styles/art/styles/tools/../brass/bbmodel/part_water_wheel.bbmodel",
-   "model": "/home/zyla/git/fras-styles/art/styles/tools/../brass/models/part/water_wheel.json"
+   "bbmodel": "bbmodel/part_water_wheel.bbmodel",
+   "model": "models/part/water_wheel.json"
   },
   {
    "out": "part/handwheel",
@@ -9052,15 +9052,15 @@
    "textures": {
     "brass": {
      "res": "fras:block/brass/brass",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/brass.png"
+     "file": "textures/brass.png"
     },
     "brass_rivets": {
      "res": "fras:block/brass/brass_rivets",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/brass_rivets.png"
+     "file": "textures/brass_rivets.png"
     },
     "steel": {
      "res": "fras:block/brass/steel",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/steel.png"
+     "file": "textures/steel.png"
     }
    },
    "elements": [
@@ -9352,8 +9352,8 @@
      }
     }
    ],
-   "bbmodel": "/home/zyla/git/fras-styles/art/styles/tools/../brass/bbmodel/part_handwheel.bbmodel",
-   "model": "/home/zyla/git/fras-styles/art/styles/tools/../brass/models/part/handwheel.json"
+   "bbmodel": "bbmodel/part_handwheel.bbmodel",
+   "model": "models/part/handwheel.json"
   },
   {
    "out": "part/flyballs_0",
@@ -9362,15 +9362,15 @@
    "textures": {
     "brass": {
      "res": "fras:block/brass/brass",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/brass.png"
+     "file": "textures/brass.png"
     },
     "iron_dark": {
      "res": "fras:block/brass/iron_dark",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/iron_dark.png"
+     "file": "textures/iron_dark.png"
     },
     "steel": {
      "res": "fras:block/brass/steel",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/steel.png"
+     "file": "textures/steel.png"
     }
    },
    "elements": [
@@ -9480,8 +9480,8 @@
      }
     }
    ],
-   "bbmodel": "/home/zyla/git/fras-styles/art/styles/tools/../brass/bbmodel/part_flyballs_0.bbmodel",
-   "model": "/home/zyla/git/fras-styles/art/styles/tools/../brass/models/part/flyballs_0.json"
+   "bbmodel": "bbmodel/part_flyballs_0.bbmodel",
+   "model": "models/part/flyballs_0.json"
   },
   {
    "out": "part/flyballs_1",
@@ -9490,15 +9490,15 @@
    "textures": {
     "brass": {
      "res": "fras:block/brass/brass",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/brass.png"
+     "file": "textures/brass.png"
     },
     "iron_dark": {
      "res": "fras:block/brass/iron_dark",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/iron_dark.png"
+     "file": "textures/iron_dark.png"
     },
     "steel": {
      "res": "fras:block/brass/steel",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/steel.png"
+     "file": "textures/steel.png"
     }
    },
    "elements": [
@@ -9608,8 +9608,8 @@
      }
     }
    ],
-   "bbmodel": "/home/zyla/git/fras-styles/art/styles/tools/../brass/bbmodel/part_flyballs_1.bbmodel",
-   "model": "/home/zyla/git/fras-styles/art/styles/tools/../brass/models/part/flyballs_1.json"
+   "bbmodel": "bbmodel/part_flyballs_1.bbmodel",
+   "model": "models/part/flyballs_1.json"
   },
   {
    "out": "part/flyballs_2",
@@ -9618,15 +9618,15 @@
    "textures": {
     "brass": {
      "res": "fras:block/brass/brass",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/brass.png"
+     "file": "textures/brass.png"
     },
     "iron_dark": {
      "res": "fras:block/brass/iron_dark",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/iron_dark.png"
+     "file": "textures/iron_dark.png"
     },
     "steel": {
      "res": "fras:block/brass/steel",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/steel.png"
+     "file": "textures/steel.png"
     }
    },
    "elements": [
@@ -9736,8 +9736,8 @@
      }
     }
    ],
-   "bbmodel": "/home/zyla/git/fras-styles/art/styles/tools/../brass/bbmodel/part_flyballs_2.bbmodel",
-   "model": "/home/zyla/git/fras-styles/art/styles/tools/../brass/models/part/flyballs_2.json"
+   "bbmodel": "bbmodel/part_flyballs_2.bbmodel",
+   "model": "models/part/flyballs_2.json"
   },
   {
    "out": "part/flyballs_3",
@@ -9746,15 +9746,15 @@
    "textures": {
     "brass": {
      "res": "fras:block/brass/brass",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/brass.png"
+     "file": "textures/brass.png"
     },
     "iron_dark": {
      "res": "fras:block/brass/iron_dark",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/iron_dark.png"
+     "file": "textures/iron_dark.png"
     },
     "steel": {
      "res": "fras:block/brass/steel",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/steel.png"
+     "file": "textures/steel.png"
     }
    },
    "elements": [
@@ -9864,8 +9864,8 @@
      }
     }
    ],
-   "bbmodel": "/home/zyla/git/fras-styles/art/styles/tools/../brass/bbmodel/part_flyballs_3.bbmodel",
-   "model": "/home/zyla/git/fras-styles/art/styles/tools/../brass/models/part/flyballs_3.json"
+   "bbmodel": "bbmodel/part_flyballs_3.bbmodel",
+   "model": "models/part/flyballs_3.json"
   },
   {
    "out": "part/flyballs_4",
@@ -9874,15 +9874,15 @@
    "textures": {
     "brass": {
      "res": "fras:block/brass/brass",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/brass.png"
+     "file": "textures/brass.png"
     },
     "iron_dark": {
      "res": "fras:block/brass/iron_dark",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/iron_dark.png"
+     "file": "textures/iron_dark.png"
     },
     "steel": {
      "res": "fras:block/brass/steel",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/steel.png"
+     "file": "textures/steel.png"
     }
    },
    "elements": [
@@ -9992,8 +9992,8 @@
      }
     }
    ],
-   "bbmodel": "/home/zyla/git/fras-styles/art/styles/tools/../brass/bbmodel/part_flyballs_4.bbmodel",
-   "model": "/home/zyla/git/fras-styles/art/styles/tools/../brass/models/part/flyballs_4.json"
+   "bbmodel": "bbmodel/part_flyballs_4.bbmodel",
+   "model": "models/part/flyballs_4.json"
   },
   {
    "out": "part/flyballs_5",
@@ -10002,15 +10002,15 @@
    "textures": {
     "brass": {
      "res": "fras:block/brass/brass",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/brass.png"
+     "file": "textures/brass.png"
     },
     "iron_dark": {
      "res": "fras:block/brass/iron_dark",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/iron_dark.png"
+     "file": "textures/iron_dark.png"
     },
     "steel": {
      "res": "fras:block/brass/steel",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/steel.png"
+     "file": "textures/steel.png"
     }
    },
    "elements": [
@@ -10120,8 +10120,8 @@
      }
     }
    ],
-   "bbmodel": "/home/zyla/git/fras-styles/art/styles/tools/../brass/bbmodel/part_flyballs_5.bbmodel",
-   "model": "/home/zyla/git/fras-styles/art/styles/tools/../brass/models/part/flyballs_5.json"
+   "bbmodel": "bbmodel/part_flyballs_5.bbmodel",
+   "model": "models/part/flyballs_5.json"
   },
   {
    "out": "part/flyballs_6",
@@ -10130,15 +10130,15 @@
    "textures": {
     "brass": {
      "res": "fras:block/brass/brass",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/brass.png"
+     "file": "textures/brass.png"
     },
     "iron_dark": {
      "res": "fras:block/brass/iron_dark",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/iron_dark.png"
+     "file": "textures/iron_dark.png"
     },
     "steel": {
      "res": "fras:block/brass/steel",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/steel.png"
+     "file": "textures/steel.png"
     }
    },
    "elements": [
@@ -10248,8 +10248,8 @@
      }
     }
    ],
-   "bbmodel": "/home/zyla/git/fras-styles/art/styles/tools/../brass/bbmodel/part_flyballs_6.bbmodel",
-   "model": "/home/zyla/git/fras-styles/art/styles/tools/../brass/models/part/flyballs_6.json"
+   "bbmodel": "bbmodel/part_flyballs_6.bbmodel",
+   "model": "models/part/flyballs_6.json"
   },
   {
    "out": "part/flyballs_7",
@@ -10258,15 +10258,15 @@
    "textures": {
     "brass": {
      "res": "fras:block/brass/brass",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/brass.png"
+     "file": "textures/brass.png"
     },
     "iron_dark": {
      "res": "fras:block/brass/iron_dark",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/iron_dark.png"
+     "file": "textures/iron_dark.png"
     },
     "steel": {
      "res": "fras:block/brass/steel",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/steel.png"
+     "file": "textures/steel.png"
     }
    },
    "elements": [
@@ -10376,8 +10376,8 @@
      }
     }
    ],
-   "bbmodel": "/home/zyla/git/fras-styles/art/styles/tools/../brass/bbmodel/part_flyballs_7.bbmodel",
-   "model": "/home/zyla/git/fras-styles/art/styles/tools/../brass/models/part/flyballs_7.json"
+   "bbmodel": "bbmodel/part_flyballs_7.bbmodel",
+   "model": "models/part/flyballs_7.json"
   },
   {
    "out": "part/grinder_gear",
@@ -10386,11 +10386,11 @@
    "textures": {
     "brass": {
      "res": "fras:block/brass/brass",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/brass.png"
+     "file": "textures/brass.png"
     },
     "iron_dark": {
      "res": "fras:block/brass/iron_dark",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/iron_dark.png"
+     "file": "textures/iron_dark.png"
     }
    },
    "elements": [
@@ -10466,8 +10466,8 @@
      }
     }
    ],
-   "bbmodel": "/home/zyla/git/fras-styles/art/styles/tools/../brass/bbmodel/part_grinder_gear.bbmodel",
-   "model": "/home/zyla/git/fras-styles/art/styles/tools/../brass/models/part/grinder_gear.json"
+   "bbmodel": "bbmodel/part_grinder_gear.bbmodel",
+   "model": "models/part/grinder_gear.json"
   },
   {
    "out": "pressure_gauge_wall",
@@ -10476,27 +10476,27 @@
    "textures": {
     "band": {
      "res": "fras:block/brass/trim_rivets",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/trim_rivets.png"
+     "file": "textures/trim_rivets.png"
     },
     "brass": {
      "res": "fras:block/brass/brass",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/brass.png"
+     "file": "textures/brass.png"
     },
     "brass_rivets": {
      "res": "fras:block/brass/brass_rivets",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/brass_rivets.png"
+     "file": "textures/brass_rivets.png"
     },
     "gauge_dial": {
      "res": "fras:block/brass/gauge_dial",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/gauge_dial.png"
+     "file": "textures/gauge_dial.png"
     },
     "steel": {
      "res": "fras:block/brass/steel",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/steel.png"
+     "file": "textures/steel.png"
     },
     "trim": {
      "res": "fras:block/brass/trim",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/trim.png"
+     "file": "textures/trim.png"
     }
    },
    "elements": [
@@ -10872,8 +10872,8 @@
      }
     }
    ],
-   "bbmodel": "/home/zyla/git/fras-styles/art/styles/tools/../brass/bbmodel/pressure_gauge_wall.bbmodel",
-   "model": "/home/zyla/git/fras-styles/art/styles/tools/../brass/models/block/pressure_gauge_wall.json"
+   "bbmodel": "bbmodel/pressure_gauge_wall.bbmodel",
+   "model": "models/block/pressure_gauge_wall.json"
   },
   {
    "out": "pressure_gauge_top",
@@ -10882,27 +10882,27 @@
    "textures": {
     "band": {
      "res": "fras:block/brass/trim_rivets",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/trim_rivets.png"
+     "file": "textures/trim_rivets.png"
     },
     "brass": {
      "res": "fras:block/brass/brass",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/brass.png"
+     "file": "textures/brass.png"
     },
     "brass_rivets": {
      "res": "fras:block/brass/brass_rivets",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/brass_rivets.png"
+     "file": "textures/brass_rivets.png"
     },
     "gauge_dial": {
      "res": "fras:block/brass/gauge_dial",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/gauge_dial.png"
+     "file": "textures/gauge_dial.png"
     },
     "steel": {
      "res": "fras:block/brass/steel",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/steel.png"
+     "file": "textures/steel.png"
     },
     "trim": {
      "res": "fras:block/brass/trim",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/trim.png"
+     "file": "textures/trim.png"
     }
    },
    "elements": [
@@ -11278,8 +11278,8 @@
      }
     }
    ],
-   "bbmodel": "/home/zyla/git/fras-styles/art/styles/tools/../brass/bbmodel/pressure_gauge_top.bbmodel",
-   "model": "/home/zyla/git/fras-styles/art/styles/tools/../brass/models/block/pressure_gauge_top.json"
+   "bbmodel": "bbmodel/pressure_gauge_top.bbmodel",
+   "model": "models/block/pressure_gauge_top.json"
   },
   {
    "out": "pressure_gauge_bottom",
@@ -11288,27 +11288,27 @@
    "textures": {
     "band": {
      "res": "fras:block/brass/trim_rivets",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/trim_rivets.png"
+     "file": "textures/trim_rivets.png"
     },
     "brass": {
      "res": "fras:block/brass/brass",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/brass.png"
+     "file": "textures/brass.png"
     },
     "brass_rivets": {
      "res": "fras:block/brass/brass_rivets",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/brass_rivets.png"
+     "file": "textures/brass_rivets.png"
     },
     "gauge_dial": {
      "res": "fras:block/brass/gauge_dial",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/gauge_dial.png"
+     "file": "textures/gauge_dial.png"
     },
     "steel": {
      "res": "fras:block/brass/steel",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/steel.png"
+     "file": "textures/steel.png"
     },
     "trim": {
      "res": "fras:block/brass/trim",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/trim.png"
+     "file": "textures/trim.png"
     }
    },
    "elements": [
@@ -11684,376 +11684,34 @@
      }
     }
    ],
-   "bbmodel": "/home/zyla/git/fras-styles/art/styles/tools/../brass/bbmodel/pressure_gauge_bottom.bbmodel",
-   "model": "/home/zyla/git/fras-styles/art/styles/tools/../brass/models/block/pressure_gauge_bottom.json"
+   "bbmodel": "bbmodel/pressure_gauge_bottom.bbmodel",
+   "model": "models/block/pressure_gauge_bottom.json"
   },
   {
-   "out": "tachometer_wall",
-   "parent": "minecraft:block/block",
-   "particle": "band",
+   "out": "part/tachometer_housing_wall",
+   "parent": null,
+   "particle": "brass_rivets",
    "textures": {
     "band": {
      "res": "fras:block/brass/trim_rivets",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/trim_rivets.png"
-    },
-    "brass": {
-     "res": "fras:block/brass/brass",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/brass.png"
+     "file": "textures/trim_rivets.png"
     },
     "brass_rivets": {
      "res": "fras:block/brass/brass_rivets",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/brass_rivets.png"
-    },
-    "gauge_dial": {
-     "res": "fras:block/brass/gauge_dial",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/gauge_dial.png"
+     "file": "textures/brass_rivets.png"
     },
     "steel": {
      "res": "fras:block/brass/steel",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/steel.png"
-    },
-    "trim": {
-     "res": "fras:block/brass/trim",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/trim.png"
+     "file": "textures/steel.png"
     }
    },
    "elements": [
     {
-     "name": "face_h",
-     "from": [
-      1.5,
-      4.6,
-      7.0
-     ],
-     "to": [
-      14.5,
-      11.4,
-      7.6
-     ],
-     "faces": {
-      "north": "gauge_dial",
-      "south": "band",
-      "east": "trim",
-      "west": "trim",
-      "up": "trim",
-      "down": "trim"
-     }
-    },
-    {
-     "name": "face_v",
-     "from": [
-      4.6,
-      1.5,
-      7.0
-     ],
-     "to": [
-      11.4,
-      14.5,
-      7.6
-     ],
-     "faces": {
-      "north": "gauge_dial",
-      "south": "band",
-      "east": "trim",
-      "west": "trim",
-      "up": "trim",
-      "down": "trim"
-     }
-    },
-    {
-     "name": "face_d",
-     "from": [
-      2.8,
-      2.8,
-      7.0
-     ],
-     "to": [
-      13.2,
-      13.2,
-      7.6
-     ],
-     "faces": {
-      "north": "gauge_dial",
-      "south": "band",
-      "east": "trim",
-      "west": "trim",
-      "up": "trim",
-      "down": "trim"
-     }
-    },
-    {
-     "name": "back_h",
-     "from": [
-      2.2,
-      4.8,
-      7.6
-     ],
-     "to": [
-      13.8,
-      11.2,
-      9.4
-     ],
-     "faces": {
-      "north": "band",
-      "south": "band",
-      "east": "band",
-      "west": "band",
-      "up": "band",
-      "down": "band"
-     }
-    },
-    {
-     "name": "back_v",
-     "from": [
-      4.8,
-      2.2,
-      7.62
-     ],
-     "to": [
-      11.2,
-      13.8,
-      9.38
-     ],
-     "faces": {
-      "north": "band",
-      "south": "band",
-      "east": "band",
-      "west": "band",
-      "up": "band",
-      "down": "band"
-     }
-    },
-    {
-     "name": "back_d",
-     "from": [
-      3.2,
-      3.2,
-      7.64
-     ],
-     "to": [
-      12.8,
-      12.8,
-      9.36
-     ],
-     "faces": {
-      "north": "band",
-      "south": "band",
-      "east": "band",
-      "west": "band",
-      "up": "band",
-      "down": "band"
-     }
-    },
-    {
-     "name": "bezel_0",
-     "from": [
-      4.934819638439096,
-      14.2,
-      6.4
-     ],
-     "to": [
-      11.065180361560904,
-      15.4,
-      7.6
-     ],
-     "faces": {
-      "north": "brass",
-      "south": "brass",
-      "east": "brass",
-      "west": "brass",
-      "up": "brass",
-      "down": "brass"
-     }
-    },
-    {
-     "name": "bezel_1",
-     "from": [
-      4.934819638439096,
-      14.2,
-      6.45
-     ],
-     "to": [
-      11.065180361560904,
-      15.4,
-      7.55
-     ],
-     "faces": {
-      "north": "brass",
-      "south": "brass",
-      "east": "brass",
-      "west": "brass",
-      "up": "brass",
-      "down": "brass"
-     },
-     "rotation": {
-      "axis": "z",
-      "angle": -45,
-      "origin": [
-       8,
-       8,
-       7
-      ]
-     }
-    },
-    {
-     "name": "bezel_2",
-     "from": [
-      14.2,
-      4.934819638439096,
-      6.4
-     ],
-     "to": [
-      15.4,
-      11.065180361560904,
-      7.6
-     ],
-     "faces": {
-      "north": "brass",
-      "south": "brass",
-      "east": "brass",
-      "west": "brass",
-      "up": "brass",
-      "down": "brass"
-     }
-    },
-    {
-     "name": "bezel_3",
-     "from": [
-      14.2,
-      4.934819638439096,
-      6.45
-     ],
-     "to": [
-      15.4,
-      11.065180361560904,
-      7.55
-     ],
-     "faces": {
-      "north": "brass",
-      "south": "brass",
-      "east": "brass",
-      "west": "brass",
-      "up": "brass",
-      "down": "brass"
-     },
-     "rotation": {
-      "axis": "z",
-      "angle": -45,
-      "origin": [
-       8,
-       8,
-       7
-      ]
-     }
-    },
-    {
-     "name": "bezel_4",
-     "from": [
-      4.934819638439096,
-      0.5999999999999996,
-      6.4
-     ],
-     "to": [
-      11.065180361560904,
-      1.7999999999999998,
-      7.6
-     ],
-     "faces": {
-      "north": "brass",
-      "south": "brass",
-      "east": "brass",
-      "west": "brass",
-      "up": "brass",
-      "down": "brass"
-     }
-    },
-    {
-     "name": "bezel_5",
-     "from": [
-      4.934819638439096,
-      0.5999999999999996,
-      6.45
-     ],
-     "to": [
-      11.065180361560904,
-      1.7999999999999998,
-      7.55
-     ],
-     "faces": {
-      "north": "brass",
-      "south": "brass",
-      "east": "brass",
-      "west": "brass",
-      "up": "brass",
-      "down": "brass"
-     },
-     "rotation": {
-      "axis": "z",
-      "angle": -45,
-      "origin": [
-       8,
-       8,
-       7
-      ]
-     }
-    },
-    {
-     "name": "bezel_6",
-     "from": [
-      0.5999999999999996,
-      4.934819638439096,
-      6.4
-     ],
-     "to": [
-      1.7999999999999998,
-      11.065180361560904,
-      7.6
-     ],
-     "faces": {
-      "north": "brass",
-      "south": "brass",
-      "east": "brass",
-      "west": "brass",
-      "up": "brass",
-      "down": "brass"
-     }
-    },
-    {
-     "name": "bezel_7",
-     "from": [
-      0.5999999999999996,
-      4.934819638439096,
-      6.45
-     ],
-     "to": [
-      1.7999999999999998,
-      11.065180361560904,
-      7.55
-     ],
-     "faces": {
-      "north": "brass",
-      "south": "brass",
-      "east": "brass",
-      "west": "brass",
-      "up": "brass",
-      "down": "brass"
-     },
-     "rotation": {
-      "axis": "z",
-      "angle": -45,
-      "origin": [
-       8,
-       8,
-       7
-      ]
-     }
-    },
-    {
-     "name": "stem",
+     "name": "stem_end",
      "from": [
       7,
       7,
-      9.4
+      16
      ],
      "to": [
       9,
@@ -12110,37 +11768,201 @@
      }
     }
    ],
-   "bbmodel": "/home/zyla/git/fras-styles/art/styles/tools/../brass/bbmodel/tachometer_wall.bbmodel",
-   "model": "/home/zyla/git/fras-styles/art/styles/tools/../brass/models/block/tachometer_wall.json"
+   "bbmodel": "bbmodel/part_tachometer_housing_wall.bbmodel",
+   "model": "models/part/tachometer_housing_wall.json"
   },
   {
-   "out": "tachometer_top",
+   "out": "part/tachometer_housing_top",
+   "parent": null,
+   "particle": "brass_rivets",
+   "textures": {
+    "band": {
+     "res": "fras:block/brass/trim_rivets",
+     "file": "textures/trim_rivets.png"
+    },
+    "brass_rivets": {
+     "res": "fras:block/brass/brass_rivets",
+     "file": "textures/brass_rivets.png"
+    },
+    "steel": {
+     "res": "fras:block/brass/steel",
+     "file": "textures/steel.png"
+    }
+   },
+   "elements": [
+    {
+     "name": "stem_end",
+     "from": [
+      7,
+      -4.5,
+      7.5
+     ],
+     "to": [
+      9,
+      0,
+      9.5
+     ],
+     "faces": {
+      "north": "steel",
+      "south": "steel",
+      "east": "steel",
+      "west": "steel",
+      "up": "steel",
+      "down": "steel"
+     }
+    },
+    {
+     "name": "housing",
+     "from": [
+      4.5,
+      -11.5,
+      4.5
+     ],
+     "to": [
+      11.5,
+      -4.5,
+      11.5
+     ],
+     "faces": {
+      "north": "brass_rivets",
+      "south": "brass_rivets",
+      "east": "brass_rivets",
+      "west": "brass_rivets",
+      "up": "brass_rivets",
+      "down": "brass_rivets"
+     }
+    },
+    {
+     "name": "housing_band",
+     "from": [
+      4.25,
+      -9,
+      4.25
+     ],
+     "to": [
+      11.75,
+      -7,
+      11.75
+     ],
+     "faces": {
+      "north": "band",
+      "south": "band",
+      "east": "band",
+      "west": "band"
+     }
+    }
+   ],
+   "bbmodel": "bbmodel/part_tachometer_housing_top.bbmodel",
+   "model": "models/part/tachometer_housing_top.json"
+  },
+  {
+   "out": "part/tachometer_housing_bottom",
+   "parent": null,
+   "particle": "brass_rivets",
+   "textures": {
+    "band": {
+     "res": "fras:block/brass/trim_rivets",
+     "file": "textures/trim_rivets.png"
+    },
+    "brass_rivets": {
+     "res": "fras:block/brass/brass_rivets",
+     "file": "textures/brass_rivets.png"
+    },
+    "steel": {
+     "res": "fras:block/brass/steel",
+     "file": "textures/steel.png"
+    }
+   },
+   "elements": [
+    {
+     "name": "stem_end",
+     "from": [
+      7,
+      16,
+      7.5
+     ],
+     "to": [
+      9,
+      20.5,
+      9.5
+     ],
+     "faces": {
+      "north": "steel",
+      "south": "steel",
+      "east": "steel",
+      "west": "steel",
+      "up": "steel",
+      "down": "steel"
+     }
+    },
+    {
+     "name": "housing",
+     "from": [
+      4.5,
+      20.5,
+      4.5
+     ],
+     "to": [
+      11.5,
+      27.5,
+      11.5
+     ],
+     "faces": {
+      "north": "brass_rivets",
+      "south": "brass_rivets",
+      "east": "brass_rivets",
+      "west": "brass_rivets",
+      "up": "brass_rivets",
+      "down": "brass_rivets"
+     }
+    },
+    {
+     "name": "housing_band",
+     "from": [
+      4.25,
+      23,
+      4.25
+     ],
+     "to": [
+      11.75,
+      25,
+      11.75
+     ],
+     "faces": {
+      "north": "band",
+      "south": "band",
+      "east": "band",
+      "west": "band"
+     }
+    }
+   ],
+   "bbmodel": "bbmodel/part_tachometer_housing_bottom.bbmodel",
+   "model": "models/part/tachometer_housing_bottom.json"
+  },
+  {
+   "out": "tachometer_wall",
    "parent": "minecraft:block/block",
    "particle": "band",
    "textures": {
     "band": {
      "res": "fras:block/brass/trim_rivets",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/trim_rivets.png"
+     "file": "textures/trim_rivets.png"
     },
     "brass": {
      "res": "fras:block/brass/brass",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/brass.png"
-    },
-    "brass_rivets": {
-     "res": "fras:block/brass/brass_rivets",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/brass_rivets.png"
+     "file": "textures/brass.png"
     },
     "gauge_dial": {
      "res": "fras:block/brass/gauge_dial",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/gauge_dial.png"
+     "file": "textures/gauge_dial.png"
     },
     "steel": {
      "res": "fras:block/brass/steel",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/steel.png"
+     "file": "textures/steel.png"
     },
     "trim": {
      "res": "fras:block/brass/trim",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/trim.png"
+     "file": "textures/trim.png"
     }
    },
    "elements": [
@@ -12478,7 +12300,389 @@
      "name": "stem",
      "from": [
       7,
-      -4.5,
+      7,
+      9.4
+     ],
+     "to": [
+      9,
+      9,
+      16
+     ],
+     "faces": {
+      "north": "steel",
+      "south": "steel",
+      "east": "steel",
+      "west": "steel",
+      "up": "steel",
+      "down": "steel"
+     }
+    }
+   ],
+   "bbmodel": "bbmodel/tachometer_wall.bbmodel",
+   "model": "models/block/tachometer_wall.json"
+  },
+  {
+   "out": "tachometer_top",
+   "parent": "minecraft:block/block",
+   "particle": "band",
+   "textures": {
+    "band": {
+     "res": "fras:block/brass/trim_rivets",
+     "file": "textures/trim_rivets.png"
+    },
+    "brass": {
+     "res": "fras:block/brass/brass",
+     "file": "textures/brass.png"
+    },
+    "gauge_dial": {
+     "res": "fras:block/brass/gauge_dial",
+     "file": "textures/gauge_dial.png"
+    },
+    "steel": {
+     "res": "fras:block/brass/steel",
+     "file": "textures/steel.png"
+    },
+    "trim": {
+     "res": "fras:block/brass/trim",
+     "file": "textures/trim.png"
+    }
+   },
+   "elements": [
+    {
+     "name": "face_h",
+     "from": [
+      1.5,
+      4.6,
+      7.0
+     ],
+     "to": [
+      14.5,
+      11.4,
+      7.6
+     ],
+     "faces": {
+      "north": "gauge_dial",
+      "south": "band",
+      "east": "trim",
+      "west": "trim",
+      "up": "trim",
+      "down": "trim"
+     }
+    },
+    {
+     "name": "face_v",
+     "from": [
+      4.6,
+      1.5,
+      7.0
+     ],
+     "to": [
+      11.4,
+      14.5,
+      7.6
+     ],
+     "faces": {
+      "north": "gauge_dial",
+      "south": "band",
+      "east": "trim",
+      "west": "trim",
+      "up": "trim",
+      "down": "trim"
+     }
+    },
+    {
+     "name": "face_d",
+     "from": [
+      2.8,
+      2.8,
+      7.0
+     ],
+     "to": [
+      13.2,
+      13.2,
+      7.6
+     ],
+     "faces": {
+      "north": "gauge_dial",
+      "south": "band",
+      "east": "trim",
+      "west": "trim",
+      "up": "trim",
+      "down": "trim"
+     }
+    },
+    {
+     "name": "back_h",
+     "from": [
+      2.2,
+      4.8,
+      7.6
+     ],
+     "to": [
+      13.8,
+      11.2,
+      9.4
+     ],
+     "faces": {
+      "north": "band",
+      "south": "band",
+      "east": "band",
+      "west": "band",
+      "up": "band",
+      "down": "band"
+     }
+    },
+    {
+     "name": "back_v",
+     "from": [
+      4.8,
+      2.2,
+      7.62
+     ],
+     "to": [
+      11.2,
+      13.8,
+      9.38
+     ],
+     "faces": {
+      "north": "band",
+      "south": "band",
+      "east": "band",
+      "west": "band",
+      "up": "band",
+      "down": "band"
+     }
+    },
+    {
+     "name": "back_d",
+     "from": [
+      3.2,
+      3.2,
+      7.64
+     ],
+     "to": [
+      12.8,
+      12.8,
+      9.36
+     ],
+     "faces": {
+      "north": "band",
+      "south": "band",
+      "east": "band",
+      "west": "band",
+      "up": "band",
+      "down": "band"
+     }
+    },
+    {
+     "name": "bezel_0",
+     "from": [
+      4.934819638439096,
+      14.2,
+      6.4
+     ],
+     "to": [
+      11.065180361560904,
+      15.4,
+      7.6
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     }
+    },
+    {
+     "name": "bezel_1",
+     "from": [
+      4.934819638439096,
+      14.2,
+      6.45
+     ],
+     "to": [
+      11.065180361560904,
+      15.4,
+      7.55
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     },
+     "rotation": {
+      "axis": "z",
+      "angle": -45,
+      "origin": [
+       8,
+       8,
+       7
+      ]
+     }
+    },
+    {
+     "name": "bezel_2",
+     "from": [
+      14.2,
+      4.934819638439096,
+      6.4
+     ],
+     "to": [
+      15.4,
+      11.065180361560904,
+      7.6
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     }
+    },
+    {
+     "name": "bezel_3",
+     "from": [
+      14.2,
+      4.934819638439096,
+      6.45
+     ],
+     "to": [
+      15.4,
+      11.065180361560904,
+      7.55
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     },
+     "rotation": {
+      "axis": "z",
+      "angle": -45,
+      "origin": [
+       8,
+       8,
+       7
+      ]
+     }
+    },
+    {
+     "name": "bezel_4",
+     "from": [
+      4.934819638439096,
+      0.5999999999999996,
+      6.4
+     ],
+     "to": [
+      11.065180361560904,
+      1.7999999999999998,
+      7.6
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     }
+    },
+    {
+     "name": "bezel_5",
+     "from": [
+      4.934819638439096,
+      0.5999999999999996,
+      6.45
+     ],
+     "to": [
+      11.065180361560904,
+      1.7999999999999998,
+      7.55
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     },
+     "rotation": {
+      "axis": "z",
+      "angle": -45,
+      "origin": [
+       8,
+       8,
+       7
+      ]
+     }
+    },
+    {
+     "name": "bezel_6",
+     "from": [
+      0.5999999999999996,
+      4.934819638439096,
+      6.4
+     ],
+     "to": [
+      1.7999999999999998,
+      11.065180361560904,
+      7.6
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     }
+    },
+    {
+     "name": "bezel_7",
+     "from": [
+      0.5999999999999996,
+      4.934819638439096,
+      6.45
+     ],
+     "to": [
+      1.7999999999999998,
+      11.065180361560904,
+      7.55
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     },
+     "rotation": {
+      "axis": "z",
+      "angle": -45,
+      "origin": [
+       8,
+       8,
+       7
+      ]
+     }
+    },
+    {
+     "name": "stem",
+     "from": [
+      7,
+      0,
       7.5
      ],
      "to": [
@@ -12494,50 +12698,10 @@
       "up": "steel",
       "down": "steel"
      }
-    },
-    {
-     "name": "housing",
-     "from": [
-      4.5,
-      -11.5,
-      4.5
-     ],
-     "to": [
-      11.5,
-      -4.5,
-      11.5
-     ],
-     "faces": {
-      "north": "brass_rivets",
-      "south": "brass_rivets",
-      "east": "brass_rivets",
-      "west": "brass_rivets",
-      "up": "brass_rivets",
-      "down": "brass_rivets"
-     }
-    },
-    {
-     "name": "housing_band",
-     "from": [
-      4.25,
-      -9,
-      4.25
-     ],
-     "to": [
-      11.75,
-      -7,
-      11.75
-     ],
-     "faces": {
-      "north": "band",
-      "south": "band",
-      "east": "band",
-      "west": "band"
-     }
     }
    ],
-   "bbmodel": "/home/zyla/git/fras-styles/art/styles/tools/../brass/bbmodel/tachometer_top.bbmodel",
-   "model": "/home/zyla/git/fras-styles/art/styles/tools/../brass/models/block/tachometer_top.json"
+   "bbmodel": "bbmodel/tachometer_top.bbmodel",
+   "model": "models/block/tachometer_top.json"
   },
   {
    "out": "tachometer_bottom",
@@ -12546,27 +12710,23 @@
    "textures": {
     "band": {
      "res": "fras:block/brass/trim_rivets",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/trim_rivets.png"
+     "file": "textures/trim_rivets.png"
     },
     "brass": {
      "res": "fras:block/brass/brass",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/brass.png"
-    },
-    "brass_rivets": {
-     "res": "fras:block/brass/brass_rivets",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/brass_rivets.png"
+     "file": "textures/brass.png"
     },
     "gauge_dial": {
      "res": "fras:block/brass/gauge_dial",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/gauge_dial.png"
+     "file": "textures/gauge_dial.png"
     },
     "steel": {
      "res": "fras:block/brass/steel",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/steel.png"
+     "file": "textures/steel.png"
     },
     "trim": {
      "res": "fras:block/brass/trim",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/trim.png"
+     "file": "textures/trim.png"
     }
    },
    "elements": [
@@ -12909,7 +13069,7 @@
      ],
      "to": [
       9,
-      20.5,
+      16,
       9.5
      ],
      "faces": {
@@ -12920,50 +13080,10 @@
       "up": "steel",
       "down": "steel"
      }
-    },
-    {
-     "name": "housing",
-     "from": [
-      4.5,
-      20.5,
-      4.5
-     ],
-     "to": [
-      11.5,
-      27.5,
-      11.5
-     ],
-     "faces": {
-      "north": "brass_rivets",
-      "south": "brass_rivets",
-      "east": "brass_rivets",
-      "west": "brass_rivets",
-      "up": "brass_rivets",
-      "down": "brass_rivets"
-     }
-    },
-    {
-     "name": "housing_band",
-     "from": [
-      4.25,
-      23,
-      4.25
-     ],
-     "to": [
-      11.75,
-      25,
-      11.75
-     ],
-     "faces": {
-      "north": "band",
-      "south": "band",
-      "east": "band",
-      "west": "band"
-     }
     }
    ],
-   "bbmodel": "/home/zyla/git/fras-styles/art/styles/tools/../brass/bbmodel/tachometer_bottom.bbmodel",
-   "model": "/home/zyla/git/fras-styles/art/styles/tools/../brass/models/block/tachometer_bottom.json"
+   "bbmodel": "bbmodel/tachometer_bottom.bbmodel",
+   "model": "models/block/tachometer_bottom.json"
   },
   {
    "out": "part/gauge_needle",
@@ -12972,11 +13092,11 @@
    "textures": {
     "brass": {
      "res": "fras:block/brass/brass",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/brass.png"
+     "file": "textures/brass.png"
     },
     "needle": {
      "res": "fras:block/brass/needle",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/needle.png"
+     "file": "textures/needle.png"
     }
    },
    "elements": [
@@ -13043,8 +13163,8 @@
      }
     }
    ],
-   "bbmodel": "/home/zyla/git/fras-styles/art/styles/tools/../brass/bbmodel/part_gauge_needle.bbmodel",
-   "model": "/home/zyla/git/fras-styles/art/styles/tools/../brass/models/part/gauge_needle.json"
+   "bbmodel": "bbmodel/part_gauge_needle.bbmodel",
+   "model": "models/part/gauge_needle.json"
   },
   {
    "out": "furnace_damper_0",
@@ -13053,15 +13173,15 @@
    "textures": {
     "band": {
      "res": "fras:block/brass/trim_rivets",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/trim_rivets.png"
+     "file": "textures/trim_rivets.png"
     },
     "brass": {
      "res": "fras:block/brass/brass",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/brass.png"
+     "file": "textures/brass.png"
     },
     "iron_dark": {
      "res": "fras:block/brass/iron_dark",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/iron_dark.png"
+     "file": "textures/iron_dark.png"
     }
    },
    "elements": [
@@ -13144,8 +13264,8 @@
      }
     }
    ],
-   "bbmodel": "/home/zyla/git/fras-styles/art/styles/tools/../brass/bbmodel/furnace_damper_0.bbmodel",
-   "model": "/home/zyla/git/fras-styles/art/styles/tools/../brass/models/block/furnace_damper_0.json"
+   "bbmodel": "bbmodel/furnace_damper_0.bbmodel",
+   "model": "models/block/furnace_damper_0.json"
   },
   {
    "out": "furnace_damper_1",
@@ -13154,15 +13274,15 @@
    "textures": {
     "band": {
      "res": "fras:block/brass/trim_rivets",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/trim_rivets.png"
+     "file": "textures/trim_rivets.png"
     },
     "brass": {
      "res": "fras:block/brass/brass",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/brass.png"
+     "file": "textures/brass.png"
     },
     "iron_dark": {
      "res": "fras:block/brass/iron_dark",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/iron_dark.png"
+     "file": "textures/iron_dark.png"
     }
    },
    "elements": [
@@ -13254,8 +13374,8 @@
      }
     }
    ],
-   "bbmodel": "/home/zyla/git/fras-styles/art/styles/tools/../brass/bbmodel/furnace_damper_1.bbmodel",
-   "model": "/home/zyla/git/fras-styles/art/styles/tools/../brass/models/block/furnace_damper_1.json"
+   "bbmodel": "bbmodel/furnace_damper_1.bbmodel",
+   "model": "models/block/furnace_damper_1.json"
   },
   {
    "out": "furnace_damper_2",
@@ -13264,15 +13384,15 @@
    "textures": {
     "band": {
      "res": "fras:block/brass/trim_rivets",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/trim_rivets.png"
+     "file": "textures/trim_rivets.png"
     },
     "brass": {
      "res": "fras:block/brass/brass",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/brass.png"
+     "file": "textures/brass.png"
     },
     "iron_dark": {
      "res": "fras:block/brass/iron_dark",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/iron_dark.png"
+     "file": "textures/iron_dark.png"
     }
    },
    "elements": [
@@ -13355,8 +13475,8 @@
      }
     }
    ],
-   "bbmodel": "/home/zyla/git/fras-styles/art/styles/tools/../brass/bbmodel/furnace_damper_2.bbmodel",
-   "model": "/home/zyla/git/fras-styles/art/styles/tools/../brass/models/block/furnace_damper_2.json"
+   "bbmodel": "bbmodel/furnace_damper_2.bbmodel",
+   "model": "models/block/furnace_damper_2.json"
   },
   {
    "out": "furnace_damper_3",
@@ -13365,15 +13485,15 @@
    "textures": {
     "band": {
      "res": "fras:block/brass/trim_rivets",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/trim_rivets.png"
+     "file": "textures/trim_rivets.png"
     },
     "brass": {
      "res": "fras:block/brass/brass",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/brass.png"
+     "file": "textures/brass.png"
     },
     "iron_dark": {
      "res": "fras:block/brass/iron_dark",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/iron_dark.png"
+     "file": "textures/iron_dark.png"
     }
    },
    "elements": [
@@ -13456,8 +13576,8 @@
      }
     }
    ],
-   "bbmodel": "/home/zyla/git/fras-styles/art/styles/tools/../brass/bbmodel/furnace_damper_3.bbmodel",
-   "model": "/home/zyla/git/fras-styles/art/styles/tools/../brass/models/block/furnace_damper_3.json"
+   "bbmodel": "bbmodel/furnace_damper_3.bbmodel",
+   "model": "models/block/furnace_damper_3.json"
   },
   {
    "out": "sight_glass",
@@ -13466,19 +13586,19 @@
    "textures": {
     "band": {
      "res": "fras:block/brass/trim_rivets",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/trim_rivets.png"
+     "file": "textures/trim_rivets.png"
     },
     "brass": {
      "res": "fras:block/brass/brass",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/brass.png"
+     "file": "textures/brass.png"
     },
     "brass_rivets": {
      "res": "fras:block/brass/brass_rivets",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/brass_rivets.png"
+     "file": "textures/brass_rivets.png"
     },
     "cream": {
      "res": "fras:block/brass/cream",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/cream.png"
+     "file": "textures/cream.png"
     }
    },
    "elements": [
@@ -13602,8 +13722,8 @@
      }
     }
    ],
-   "bbmodel": "/home/zyla/git/fras-styles/art/styles/tools/../brass/bbmodel/sight_glass.bbmodel",
-   "model": "/home/zyla/git/fras-styles/art/styles/tools/../brass/models/block/sight_glass.json"
+   "bbmodel": "bbmodel/sight_glass.bbmodel",
+   "model": "models/block/sight_glass.json"
   },
   {
    "out": "conveyor_belt",
@@ -13612,15 +13732,15 @@
    "textures": {
     "band": {
      "res": "fras:block/brass/trim_rivets",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/trim_rivets.png"
+     "file": "textures/trim_rivets.png"
     },
     "brass": {
      "res": "fras:block/brass/brass",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/brass.png"
+     "file": "textures/brass.png"
     },
     "leather": {
      "res": "fras:block/brass/leather",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/leather.png"
+     "file": "textures/leather.png"
     }
    },
    "elements": [
@@ -13894,8 +14014,8 @@
      }
     }
    ],
-   "bbmodel": "/home/zyla/git/fras-styles/art/styles/tools/../brass/bbmodel/conveyor_belt.bbmodel",
-   "model": "/home/zyla/git/fras-styles/art/styles/tools/../brass/models/block/conveyor_belt.json"
+   "bbmodel": "bbmodel/conveyor_belt.bbmodel",
+   "model": "models/block/conveyor_belt.json"
   },
   {
    "out": "diverter",
@@ -13904,19 +14024,19 @@
    "textures": {
     "band": {
      "res": "fras:block/brass/trim_rivets",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/trim_rivets.png"
+     "file": "textures/trim_rivets.png"
     },
     "brass": {
      "res": "fras:block/brass/brass",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/brass.png"
+     "file": "textures/brass.png"
     },
     "leather": {
      "res": "fras:block/brass/leather",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/leather.png"
+     "file": "textures/leather.png"
     },
     "trim": {
      "res": "fras:block/brass/trim",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/trim.png"
+     "file": "textures/trim.png"
     }
    },
    "elements": [
@@ -14211,8 +14331,8 @@
      }
     }
    ],
-   "bbmodel": "/home/zyla/git/fras-styles/art/styles/tools/../brass/bbmodel/diverter.bbmodel",
-   "model": "/home/zyla/git/fras-styles/art/styles/tools/../brass/models/block/diverter.json"
+   "bbmodel": "bbmodel/diverter.bbmodel",
+   "model": "models/block/diverter.json"
   },
   {
    "out": "diverter_right",
@@ -14221,19 +14341,19 @@
    "textures": {
     "band": {
      "res": "fras:block/brass/trim_rivets",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/trim_rivets.png"
+     "file": "textures/trim_rivets.png"
     },
     "brass": {
      "res": "fras:block/brass/brass",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/brass.png"
+     "file": "textures/brass.png"
     },
     "leather": {
      "res": "fras:block/brass/leather",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/leather.png"
+     "file": "textures/leather.png"
     },
     "trim": {
      "res": "fras:block/brass/trim",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/trim.png"
+     "file": "textures/trim.png"
     }
    },
    "elements": [
@@ -14528,8 +14648,8 @@
      }
     }
    ],
-   "bbmodel": "/home/zyla/git/fras-styles/art/styles/tools/../brass/bbmodel/diverter_right.bbmodel",
-   "model": "/home/zyla/git/fras-styles/art/styles/tools/../brass/models/block/diverter_right.json"
+   "bbmodel": "bbmodel/diverter_right.bbmodel",
+   "model": "models/block/diverter_right.json"
   },
   {
    "out": "conveyor_belt_rising",
@@ -14538,15 +14658,15 @@
    "textures": {
     "band": {
      "res": "fras:block/brass/trim_rivets",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/trim_rivets.png"
+     "file": "textures/trim_rivets.png"
     },
     "brass": {
      "res": "fras:block/brass/brass",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/brass.png"
+     "file": "textures/brass.png"
     },
     "leather": {
      "res": "fras:block/brass/leather",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/leather.png"
+     "file": "textures/leather.png"
     }
    },
    "elements": [
@@ -14789,8 +14909,8 @@
      }
     }
    ],
-   "bbmodel": "/home/zyla/git/fras-styles/art/styles/tools/../brass/bbmodel/conveyor_belt_rising.bbmodel",
-   "model": "/home/zyla/git/fras-styles/art/styles/tools/../brass/models/block/conveyor_belt_rising.json"
+   "bbmodel": "bbmodel/conveyor_belt_rising.bbmodel",
+   "model": "models/block/conveyor_belt_rising.json"
   },
   {
    "out": "conveyor_belt_falling",
@@ -14799,15 +14919,15 @@
    "textures": {
     "band": {
      "res": "fras:block/brass/trim_rivets",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/trim_rivets.png"
+     "file": "textures/trim_rivets.png"
     },
     "brass": {
      "res": "fras:block/brass/brass",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/brass.png"
+     "file": "textures/brass.png"
     },
     "leather": {
      "res": "fras:block/brass/leather",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/leather.png"
+     "file": "textures/leather.png"
     }
    },
    "elements": [
@@ -15050,8 +15170,8 @@
      }
     }
    ],
-   "bbmodel": "/home/zyla/git/fras-styles/art/styles/tools/../brass/bbmodel/conveyor_belt_falling.bbmodel",
-   "model": "/home/zyla/git/fras-styles/art/styles/tools/../brass/models/block/conveyor_belt_falling.json"
+   "bbmodel": "bbmodel/conveyor_belt_falling.bbmodel",
+   "model": "models/block/conveyor_belt_falling.json"
   },
   {
    "out": "bucket_elevator",
@@ -15060,15 +15180,15 @@
    "textures": {
     "brass": {
      "res": "fras:block/brass/brass",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/brass.png"
+     "file": "textures/brass.png"
     },
     "brass_rivets": {
      "res": "fras:block/brass/brass_rivets",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/brass_rivets.png"
+     "file": "textures/brass_rivets.png"
     },
     "planks": {
      "res": "fras:block/brass/planks",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/planks.png"
+     "file": "textures/planks.png"
     },
     "x_block_iron_chain": {
      "res": "minecraft:block/iron_chain",
@@ -15285,8 +15405,8 @@
      }
     }
    ],
-   "bbmodel": "/home/zyla/git/fras-styles/art/styles/tools/../brass/bbmodel/bucket_elevator.bbmodel",
-   "model": "/home/zyla/git/fras-styles/art/styles/tools/../brass/models/block/bucket_elevator.json"
+   "bbmodel": "bbmodel/bucket_elevator.bbmodel",
+   "model": "models/block/bucket_elevator.json"
   },
   {
    "out": "bucket_elevator_boot",
@@ -15295,15 +15415,15 @@
    "textures": {
     "brass": {
      "res": "fras:block/brass/brass",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/brass.png"
+     "file": "textures/brass.png"
     },
     "brass_rivets": {
      "res": "fras:block/brass/brass_rivets",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/brass_rivets.png"
+     "file": "textures/brass_rivets.png"
     },
     "planks": {
      "res": "fras:block/brass/planks",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/planks.png"
+     "file": "textures/planks.png"
     },
     "x_block_iron_chain": {
      "res": "minecraft:block/iron_chain",
@@ -15541,8 +15661,8 @@
      }
     }
    ],
-   "bbmodel": "/home/zyla/git/fras-styles/art/styles/tools/../brass/bbmodel/bucket_elevator_boot.bbmodel",
-   "model": "/home/zyla/git/fras-styles/art/styles/tools/../brass/models/block/bucket_elevator_boot.json"
+   "bbmodel": "bbmodel/bucket_elevator_boot.bbmodel",
+   "model": "models/block/bucket_elevator_boot.json"
   },
   {
    "out": "bucket_elevator_head",
@@ -15551,19 +15671,19 @@
    "textures": {
     "brass": {
      "res": "fras:block/brass/brass",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/brass.png"
+     "file": "textures/brass.png"
     },
     "brass_rivets": {
      "res": "fras:block/brass/brass_rivets",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/brass_rivets.png"
+     "file": "textures/brass_rivets.png"
     },
     "planks": {
      "res": "fras:block/brass/planks",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/planks.png"
+     "file": "textures/planks.png"
     },
     "trim": {
      "res": "fras:block/brass/trim",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/trim.png"
+     "file": "textures/trim.png"
     },
     "x_block_iron_chain": {
      "res": "minecraft:block/iron_chain",
@@ -15822,8 +15942,8 @@
      }
     }
    ],
-   "bbmodel": "/home/zyla/git/fras-styles/art/styles/tools/../brass/bbmodel/bucket_elevator_head.bbmodel",
-   "model": "/home/zyla/git/fras-styles/art/styles/tools/../brass/models/block/bucket_elevator_head.json"
+   "bbmodel": "bbmodel/bucket_elevator_head.bbmodel",
+   "model": "models/block/bucket_elevator_head.json"
   },
   {
    "out": "washer",
@@ -15832,23 +15952,23 @@
    "textures": {
     "band": {
      "res": "fras:block/brass/trim_rivets",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/trim_rivets.png"
+     "file": "textures/trim_rivets.png"
     },
     "brass": {
      "res": "fras:block/brass/brass",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/brass.png"
+     "file": "textures/brass.png"
     },
     "lagging": {
      "res": "fras:block/brass/lagging",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/lagging.png"
+     "file": "textures/lagging.png"
     },
     "leather": {
      "res": "fras:block/brass/leather",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/leather.png"
+     "file": "textures/leather.png"
     },
     "trim": {
      "res": "fras:block/brass/trim",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/trim.png"
+     "file": "textures/trim.png"
     }
    },
    "elements": [
@@ -16078,8 +16198,8 @@
      }
     }
    ],
-   "bbmodel": "/home/zyla/git/fras-styles/art/styles/tools/../brass/bbmodel/washer.bbmodel",
-   "model": "/home/zyla/git/fras-styles/art/styles/tools/../brass/models/block/washer.json"
+   "bbmodel": "bbmodel/washer.bbmodel",
+   "model": "models/block/washer.json"
   },
   {
    "out": "trip_hammer",
@@ -16088,19 +16208,19 @@
    "textures": {
     "band": {
      "res": "fras:block/brass/trim_rivets",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/trim_rivets.png"
+     "file": "textures/trim_rivets.png"
     },
     "brass": {
      "res": "fras:block/brass/brass",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/brass.png"
+     "file": "textures/brass.png"
     },
     "brass_rivets": {
      "res": "fras:block/brass/brass_rivets",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/brass_rivets.png"
+     "file": "textures/brass_rivets.png"
     },
     "leather": {
      "res": "fras:block/brass/leather",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/leather.png"
+     "file": "textures/leather.png"
     }
    },
    "elements": [
@@ -16333,8 +16453,8 @@
      }
     }
    ],
-   "bbmodel": "/home/zyla/git/fras-styles/art/styles/tools/../brass/bbmodel/trip_hammer.bbmodel",
-   "model": "/home/zyla/git/fras-styles/art/styles/tools/../brass/models/block/trip_hammer.json"
+   "bbmodel": "bbmodel/trip_hammer.bbmodel",
+   "model": "models/block/trip_hammer.json"
   },
   {
    "out": "lathe",
@@ -16343,23 +16463,23 @@
    "textures": {
     "band": {
      "res": "fras:block/brass/trim_rivets",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/trim_rivets.png"
+     "file": "textures/trim_rivets.png"
     },
     "brass": {
      "res": "fras:block/brass/brass",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/brass.png"
+     "file": "textures/brass.png"
     },
     "leather": {
      "res": "fras:block/brass/leather",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/leather.png"
+     "file": "textures/leather.png"
     },
     "steel": {
      "res": "fras:block/brass/steel",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/steel.png"
+     "file": "textures/steel.png"
     },
     "trim": {
      "res": "fras:block/brass/trim",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/trim.png"
+     "file": "textures/trim.png"
     }
    },
    "elements": [
@@ -16590,8 +16710,8 @@
      }
     }
    ],
-   "bbmodel": "/home/zyla/git/fras-styles/art/styles/tools/../brass/bbmodel/lathe.bbmodel",
-   "model": "/home/zyla/git/fras-styles/art/styles/tools/../brass/models/block/lathe.json"
+   "bbmodel": "bbmodel/lathe.bbmodel",
+   "model": "models/block/lathe.json"
   },
   {
    "out": "sawmill",
@@ -16600,23 +16720,23 @@
    "textures": {
     "band": {
      "res": "fras:block/brass/trim_rivets",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/trim_rivets.png"
+     "file": "textures/trim_rivets.png"
     },
     "brass": {
      "res": "fras:block/brass/brass",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/brass.png"
+     "file": "textures/brass.png"
     },
     "brass_rivets": {
      "res": "fras:block/brass/brass_rivets",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/brass_rivets.png"
+     "file": "textures/brass_rivets.png"
     },
     "leather": {
      "res": "fras:block/brass/leather",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/leather.png"
+     "file": "textures/leather.png"
     },
     "planks": {
      "res": "fras:block/brass/planks",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/planks.png"
+     "file": "textures/planks.png"
     }
    },
    "elements": [
@@ -16848,8 +16968,8 @@
      }
     }
    ],
-   "bbmodel": "/home/zyla/git/fras-styles/art/styles/tools/../brass/bbmodel/sawmill.bbmodel",
-   "model": "/home/zyla/git/fras-styles/art/styles/tools/../brass/models/block/sawmill.json"
+   "bbmodel": "bbmodel/sawmill.bbmodel",
+   "model": "models/block/sawmill.json"
   },
   {
    "out": "inline_grinder",
@@ -16858,19 +16978,19 @@
    "textures": {
     "band": {
      "res": "fras:block/brass/trim_rivets",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/trim_rivets.png"
+     "file": "textures/trim_rivets.png"
     },
     "brass": {
      "res": "fras:block/brass/brass",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/brass.png"
+     "file": "textures/brass.png"
     },
     "leather": {
      "res": "fras:block/brass/leather",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/leather.png"
+     "file": "textures/leather.png"
     },
     "steel": {
      "res": "fras:block/brass/steel",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/steel.png"
+     "file": "textures/steel.png"
     }
    },
    "elements": [
@@ -17083,8 +17203,8 @@
      }
     }
    ],
-   "bbmodel": "/home/zyla/git/fras-styles/art/styles/tools/../brass/bbmodel/inline_grinder.bbmodel",
-   "model": "/home/zyla/git/fras-styles/art/styles/tools/../brass/models/block/inline_grinder.json"
+   "bbmodel": "bbmodel/inline_grinder.bbmodel",
+   "model": "models/block/inline_grinder.json"
   },
   {
    "out": "machine_drive",
@@ -17093,23 +17213,23 @@
    "textures": {
     "band": {
      "res": "fras:block/brass/trim_rivets",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/trim_rivets.png"
+     "file": "textures/trim_rivets.png"
     },
     "brass": {
      "res": "fras:block/brass/brass",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/brass.png"
+     "file": "textures/brass.png"
     },
     "planks": {
      "res": "fras:block/brass/planks",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/planks.png"
+     "file": "textures/planks.png"
     },
     "trim": {
      "res": "fras:block/brass/trim",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/trim.png"
+     "file": "textures/trim.png"
     },
     "wood_axle": {
      "res": "fras:block/brass/wood_axle",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/wood_axle.png"
+     "file": "textures/wood_axle.png"
     }
    },
    "elements": [
@@ -17413,8 +17533,8 @@
      }
     }
    ],
-   "bbmodel": "/home/zyla/git/fras-styles/art/styles/tools/../brass/bbmodel/machine_drive.bbmodel",
-   "model": "/home/zyla/git/fras-styles/art/styles/tools/../brass/models/block/machine_drive.json"
+   "bbmodel": "bbmodel/machine_drive.bbmodel",
+   "model": "models/block/machine_drive.json"
   },
   {
    "out": "machine_drive_down",
@@ -17423,23 +17543,23 @@
    "textures": {
     "band": {
      "res": "fras:block/brass/trim_rivets",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/trim_rivets.png"
+     "file": "textures/trim_rivets.png"
     },
     "brass": {
      "res": "fras:block/brass/brass",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/brass.png"
+     "file": "textures/brass.png"
     },
     "planks": {
      "res": "fras:block/brass/planks",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/planks.png"
+     "file": "textures/planks.png"
     },
     "trim": {
      "res": "fras:block/brass/trim",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/trim.png"
+     "file": "textures/trim.png"
     },
     "wood_axle": {
      "res": "fras:block/brass/wood_axle",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/wood_axle.png"
+     "file": "textures/wood_axle.png"
     }
    },
    "elements": [
@@ -17743,8 +17863,8 @@
      }
     }
    ],
-   "bbmodel": "/home/zyla/git/fras-styles/art/styles/tools/../brass/bbmodel/machine_drive_down.bbmodel",
-   "model": "/home/zyla/git/fras-styles/art/styles/tools/../brass/models/block/machine_drive_down.json"
+   "bbmodel": "bbmodel/machine_drive_down.bbmodel",
+   "model": "models/block/machine_drive_down.json"
   },
   {
    "out": "trommel",
@@ -17753,15 +17873,15 @@
    "textures": {
     "brass": {
      "res": "fras:block/brass/brass",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/brass.png"
+     "file": "textures/brass.png"
     },
     "grille": {
      "res": "fras:block/brass/grille",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/grille.png"
+     "file": "textures/grille.png"
     },
     "wood_axle": {
      "res": "fras:block/brass/wood_axle",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/wood_axle.png"
+     "file": "textures/wood_axle.png"
     }
    },
    "elements": [
@@ -17934,8 +18054,8 @@
      }
     }
    ],
-   "bbmodel": "/home/zyla/git/fras-styles/art/styles/tools/../brass/bbmodel/trommel.bbmodel",
-   "model": "/home/zyla/git/fras-styles/art/styles/tools/../brass/models/block/trommel.json"
+   "bbmodel": "bbmodel/trommel.bbmodel",
+   "model": "models/block/trommel.json"
   },
   {
    "out": "trommel_end",
@@ -17944,19 +18064,19 @@
    "textures": {
     "brass": {
      "res": "fras:block/brass/brass",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/brass.png"
+     "file": "textures/brass.png"
     },
     "grille": {
      "res": "fras:block/brass/grille",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/grille.png"
+     "file": "textures/grille.png"
     },
     "trim": {
      "res": "fras:block/brass/trim",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/trim.png"
+     "file": "textures/trim.png"
     },
     "wood_axle": {
      "res": "fras:block/brass/wood_axle",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/wood_axle.png"
+     "file": "textures/wood_axle.png"
     }
    },
    "elements": [
@@ -18213,8 +18333,8 @@
      }
     }
    ],
-   "bbmodel": "/home/zyla/git/fras-styles/art/styles/tools/../brass/bbmodel/trommel_end.bbmodel",
-   "model": "/home/zyla/git/fras-styles/art/styles/tools/../brass/models/block/trommel_end.json"
+   "bbmodel": "bbmodel/trommel_end.bbmodel",
+   "model": "models/block/trommel_end.json"
   },
   {
    "out": "trommel_middle",
@@ -18223,15 +18343,15 @@
    "textures": {
     "brass": {
      "res": "fras:block/brass/brass",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/brass.png"
+     "file": "textures/brass.png"
     },
     "grille": {
      "res": "fras:block/brass/grille",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/grille.png"
+     "file": "textures/grille.png"
     },
     "wood_axle": {
      "res": "fras:block/brass/wood_axle",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/wood_axle.png"
+     "file": "textures/wood_axle.png"
     }
    },
    "elements": [
@@ -18467,8 +18587,8 @@
      }
     }
    ],
-   "bbmodel": "/home/zyla/git/fras-styles/art/styles/tools/../brass/bbmodel/trommel_middle.bbmodel",
-   "model": "/home/zyla/git/fras-styles/art/styles/tools/../brass/models/block/trommel_middle.json"
+   "bbmodel": "bbmodel/trommel_middle.bbmodel",
+   "model": "models/block/trommel_middle.json"
   },
   {
    "out": "trommel_end_socket",
@@ -18477,23 +18597,23 @@
    "textures": {
     "band": {
      "res": "fras:block/brass/trim_rivets",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/trim_rivets.png"
+     "file": "textures/trim_rivets.png"
     },
     "brass": {
      "res": "fras:block/brass/brass",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/brass.png"
+     "file": "textures/brass.png"
     },
     "grille": {
      "res": "fras:block/brass/grille",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/grille.png"
+     "file": "textures/grille.png"
     },
     "trim": {
      "res": "fras:block/brass/trim",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/trim.png"
+     "file": "textures/trim.png"
     },
     "wood_axle": {
      "res": "fras:block/brass/wood_axle",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/wood_axle.png"
+     "file": "textures/wood_axle.png"
     }
    },
    "elements": [
@@ -18771,8 +18891,8 @@
      }
     }
    ],
-   "bbmodel": "/home/zyla/git/fras-styles/art/styles/tools/../brass/bbmodel/trommel_end_socket.bbmodel",
-   "model": "/home/zyla/git/fras-styles/art/styles/tools/../brass/models/block/trommel_end_socket.json"
+   "bbmodel": "bbmodel/trommel_end_socket.bbmodel",
+   "model": "models/block/trommel_end_socket.json"
   },
   {
    "out": "trommel_middle_socket",
@@ -18781,19 +18901,19 @@
    "textures": {
     "band": {
      "res": "fras:block/brass/trim_rivets",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/trim_rivets.png"
+     "file": "textures/trim_rivets.png"
     },
     "brass": {
      "res": "fras:block/brass/brass",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/brass.png"
+     "file": "textures/brass.png"
     },
     "grille": {
      "res": "fras:block/brass/grille",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/grille.png"
+     "file": "textures/grille.png"
     },
     "wood_axle": {
      "res": "fras:block/brass/wood_axle",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/wood_axle.png"
+     "file": "textures/wood_axle.png"
     }
    },
    "elements": [
@@ -19050,8 +19170,8 @@
      }
     }
    ],
-   "bbmodel": "/home/zyla/git/fras-styles/art/styles/tools/../brass/bbmodel/trommel_middle_socket.bbmodel",
-   "model": "/home/zyla/git/fras-styles/art/styles/tools/../brass/models/block/trommel_middle_socket.json"
+   "bbmodel": "bbmodel/trommel_middle_socket.bbmodel",
+   "model": "models/block/trommel_middle_socket.json"
   },
   {
    "out": "copper_radiator",
@@ -19060,15 +19180,15 @@
    "textures": {
     "brass": {
      "res": "fras:block/brass/brass",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/brass.png"
+     "file": "textures/brass.png"
     },
     "brass_rivets": {
      "res": "fras:block/brass/brass_rivets",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/brass_rivets.png"
+     "file": "textures/brass_rivets.png"
     },
     "copper": {
      "res": "fras:block/brass/copper",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/copper.png"
+     "file": "textures/copper.png"
     }
    },
    "elements": [
@@ -19239,8 +19359,8 @@
      }
     }
    ],
-   "bbmodel": "/home/zyla/git/fras-styles/art/styles/tools/../brass/bbmodel/copper_radiator.bbmodel",
-   "model": "/home/zyla/git/fras-styles/art/styles/tools/../brass/models/block/copper_radiator.json"
+   "bbmodel": "bbmodel/copper_radiator.bbmodel",
+   "model": "models/block/copper_radiator.json"
   },
   {
    "out": "iron_radiator",
@@ -19249,15 +19369,15 @@
    "textures": {
     "brass": {
      "res": "fras:block/brass/brass",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/brass.png"
+     "file": "textures/brass.png"
     },
     "brass_rivets": {
      "res": "fras:block/brass/brass_rivets",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/brass_rivets.png"
+     "file": "textures/brass_rivets.png"
     },
     "trim": {
      "res": "fras:block/brass/trim",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/trim.png"
+     "file": "textures/trim.png"
     }
    },
    "elements": [
@@ -19428,8 +19548,8 @@
      }
     }
    ],
-   "bbmodel": "/home/zyla/git/fras-styles/art/styles/tools/../brass/bbmodel/iron_radiator.bbmodel",
-   "model": "/home/zyla/git/fras-styles/art/styles/tools/../brass/models/block/iron_radiator.json"
+   "bbmodel": "bbmodel/iron_radiator.bbmodel",
+   "model": "models/block/iron_radiator.json"
   },
   {
    "out": "drain",
@@ -19438,15 +19558,15 @@
    "textures": {
     "brass": {
      "res": "fras:block/brass/brass",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/brass.png"
+     "file": "textures/brass.png"
     },
     "copper": {
      "res": "fras:block/brass/copper",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/copper.png"
+     "file": "textures/copper.png"
     },
     "grille": {
      "res": "fras:block/brass/grille",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/grille.png"
+     "file": "textures/grille.png"
     }
    },
    "elements": [
@@ -19532,8 +19652,8 @@
      }
     }
    ],
-   "bbmodel": "/home/zyla/git/fras-styles/art/styles/tools/../brass/bbmodel/drain.bbmodel",
-   "model": "/home/zyla/git/fras-styles/art/styles/tools/../brass/models/block/drain.json"
+   "bbmodel": "bbmodel/drain.bbmodel",
+   "model": "models/block/drain.json"
   },
   {
    "out": "grinder",
@@ -19542,19 +19662,19 @@
    "textures": {
     "brass": {
      "res": "fras:block/brass/brass",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/brass.png"
+     "file": "textures/brass.png"
     },
     "lagging": {
      "res": "fras:block/brass/lagging",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/lagging.png"
+     "file": "textures/lagging.png"
     },
     "steel": {
      "res": "fras:block/brass/steel",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/steel.png"
+     "file": "textures/steel.png"
     },
     "wood_axle": {
      "res": "fras:block/brass/wood_axle",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/wood_axle.png"
+     "file": "textures/wood_axle.png"
     }
    },
    "elements": [
@@ -19786,8 +19906,8 @@
      }
     }
    ],
-   "bbmodel": "/home/zyla/git/fras-styles/art/styles/tools/../brass/bbmodel/grinder.bbmodel",
-   "model": "/home/zyla/git/fras-styles/art/styles/tools/../brass/models/block/grinder.json"
+   "bbmodel": "bbmodel/grinder.bbmodel",
+   "model": "models/block/grinder.json"
   },
   {
    "out": "creative_engine",
@@ -19796,11 +19916,11 @@
    "textures": {
     "brass_rivets": {
      "res": "fras:block/brass/brass_rivets",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/brass_rivets.png"
+     "file": "textures/brass_rivets.png"
     },
     "x_block_creative_engine": {
      "res": "fras:block/creative_engine",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../../../assets/fras/textures/block/creative_engine.png"
+     "file": "/home/zyla/git/fras-061/art/styles/tools/../../../assets/fras/textures/block/creative_engine.png"
     }
    },
    "elements": [
@@ -20078,8 +20198,8 @@
      }
     }
    ],
-   "bbmodel": "/home/zyla/git/fras-styles/art/styles/tools/../brass/bbmodel/creative_engine.bbmodel",
-   "model": "/home/zyla/git/fras-styles/art/styles/tools/../brass/models/block/creative_engine.json"
+   "bbmodel": "bbmodel/creative_engine.bbmodel",
+   "model": "models/block/creative_engine.json"
   },
   {
    "out": "load_bank",
@@ -20088,11 +20208,11 @@
    "textures": {
     "brass_rivets": {
      "res": "fras:block/brass/brass_rivets",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../brass/textures/brass_rivets.png"
+     "file": "textures/brass_rivets.png"
     },
     "x_block_creative_load": {
      "res": "fras:block/creative_load",
-     "file": "/home/zyla/git/fras-styles/art/styles/tools/../../../assets/fras/textures/block/creative_load.png"
+     "file": "/home/zyla/git/fras-061/art/styles/tools/../../../assets/fras/textures/block/creative_load.png"
     }
    },
    "elements": [
@@ -20370,8 +20490,8 @@
      }
     }
    ],
-   "bbmodel": "/home/zyla/git/fras-styles/art/styles/tools/../brass/bbmodel/load_bank.bbmodel",
-   "model": "/home/zyla/git/fras-styles/art/styles/tools/../brass/models/block/load_bank.json"
+   "bbmodel": "bbmodel/load_bank.bbmodel",
+   "model": "models/block/load_bank.json"
   }
  ]
 }

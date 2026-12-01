@@ -14,6 +14,13 @@ horizon-launcher native-build . --trust-native-code      # build it into the sel
 cargo horizon-mod build                                  # the package: target/horizon-mod/fras.hmod
 ```
 
+The package holds only what the packager picks: `assets/`, `data/`, `horizon-mod.toml` and the crate's
+sources (`Cargo.toml`, `src/**/*.rs`, README, LICENSE). The art sources (`art/`, Blockbench projects and the
+style generator), `tools/`, `specs/` and the docs are never packed, so nothing needs excluding; most of the
+package (about 2.5 MB) is the generated `assets/`. The packager refuses a `.rs`, or a `.toml` other than
+`Cargo.toml` and `horizon-mod.toml`, anywhere outside `src/`, and a test (`package::no_stray_sources_outside_src`)
+fails first.
+
 CI (`.github/workflows/ci.yml`) runs `cargo fmt --check`, clippy with `-D warnings` and the tests against
 the pinned SDK. The Horizon watch is described in [watch.md](watch.md).
 
@@ -193,7 +200,7 @@ The spec is `specs/waterworks.md`; its exit criteria are in section 10.
 | A bank's outlet buffer is held by its outlet block (3.2) | Held by its first block, which keys the bank, sized 100 mB per block | One key for the bank's state, routing and buffer. The buffer isn't saved per block, so nothing a player sees changes. |
 | A leaking block drips "its leak" from the bank's intake (3.2) | Each leaking block drips 10 mB/s of the bank's intake, shown at that block | One leak rate per rusted-through block, as for other parts. |
 | Placement fix: "the placement fluid is a water source" (2.2) | The event's fluid is a source and the block being replaced is water or a bubble column | The hook gives the fluid as a key; reading the block there needs no key lookup. |
-| Bubble column at soul sand's strength (2.6) | Each tick an entity in the column gains up to 0.06 blocks a tick of upward speed, up to 0.7, both scaled by the vent's flow; not in the top block of water, and no surface launch | Soul sand's in-water numbers. The column is refreshed with the plant step (every 4 ticks). In game a player rose 5 blocks in about 5 ticks (faster than soul sand: a player's speed reads as its client's last move) and bobbed ±0.3 blocks at the surface; the top block was left out for that, not yet retested. |
+| Bubble column at soul sand's strength (2.6) | Each tick an entity in the column gains up to 0.06 blocks a tick of upward speed, up to 0.7, both scaled by the vent's flow; over the last 2 blocks before the surface that speed tapers to nothing (feet 0.4 under) and a faster riser is braked by up to 0.15 a tick, so there is no surface launch | Soul sand's in-water numbers down low. The column is refreshed with the plant step (every 4 ticks). Soul sand's hard top edge made a swimmer bob (±0.3, then ±0.12 with the top block left out) and threw items 1.6 blocks out of the water (0.6.1 retest); the taper lands both at rest. |
 | Every waterloggable part takes a bucket (2.3) | Parts that use a right-click (emergency valve, sight glass, pressure gauge, tachometer, crank) take one only while sneaking | As a vanilla chest: the click goes to the part first. |
 | Gauge face, needle colours (fluids 10.1, regulation) | An upright dial with painted green / amber / red zones and a black needle, the red line at 80 % of the scale; the readout screen is unchanged | Readable at a glance from a few blocks; the old flat plate turned its needle yellow or red. |
 | Templates: heavy core for the parts that had no waterloggable one (2.4) | Heavy core for 17 parts, with their old template's sounds declared; parts whose template gave their shape get a full cube; the wooden bevel gear and crank no longer burn | The W8 spike passed in game. Heavy core isn't flammable. |

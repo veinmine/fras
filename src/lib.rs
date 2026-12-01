@@ -390,3 +390,42 @@ impl Hooks for Fras {
         }
     }
 }
+
+#[cfg(test)]
+mod package {
+    use std::path::Path;
+
+    /// `cargo horizon-mod build` packs `assets/`, `data/`, `horizon-mod.toml`
+    /// and the crate's own sources (Cargo.toml, `src/**/*.rs`, README,
+    /// LICENSE) and skips the rest, so the art sources in `art/` and the
+    /// tools stay out of the `.hmod`. It refuses to pack at all if a `.rs`,
+    /// or a `.toml` other than those two, sits outside `src/`: keep them
+    /// out of `art/`, `tools/`, `spike/` and the rest.
+    #[test]
+    fn no_stray_sources_outside_src() {
+        fn walk(dir: &Path, root: &Path, bad: &mut Vec<String>) {
+            for entry in std::fs::read_dir(dir).unwrap().flatten() {
+                let path = entry.path();
+                let rel = path
+                    .strip_prefix(root)
+                    .unwrap()
+                    .to_string_lossy()
+                    .replace('\\', "/");
+                if [".git", "target", ".horizon", "src"].contains(&rel.as_str()) {
+                    continue;
+                }
+                if path.is_dir() {
+                    walk(&path, root, bad);
+                } else if rel.ends_with(".rs")
+                    || (rel.ends_with(".toml") && rel != "Cargo.toml" && rel != "horizon-mod.toml")
+                {
+                    bad.push(rel);
+                }
+            }
+        }
+        let root = Path::new(env!("CARGO_MANIFEST_DIR"));
+        let mut bad = Vec::new();
+        walk(root, root, &mut bad);
+        assert!(bad.is_empty(), "the package refuses these: {bad:?}");
+    }
+}

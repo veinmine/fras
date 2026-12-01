@@ -96,6 +96,20 @@ pub fn wrench(
         for line in inspect(&*host, level, dim, pos, block) {
             tell(host, player, line);
         }
+        // A radiator also reports the exchanger it is on: with one on every
+        // face, a bank's exchangers have no face left for the wrench.
+        if matches!(block, Block::CopperRadiator | Block::IronRadiator)
+            && let Some(facing) = server::property(&*host, level, pos, "facing")
+                .as_deref()
+                .and_then(Dir::from_name)
+        {
+            let on = pos.offset(facing.opposite());
+            if block_at(&*host, level, on) == Some(Block::HeatExchanger) {
+                for line in inspect(&*host, level, dim, on, Block::HeatExchanger) {
+                    tell(host, player, line);
+                }
+            }
+        }
         return Some(InteractionResult::Success);
     }
     // A rusted part is scraped first (rust spec 8).
