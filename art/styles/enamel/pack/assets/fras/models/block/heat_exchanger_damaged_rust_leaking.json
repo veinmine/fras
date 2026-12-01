@@ -1,6 +1,0 @@
-{
- "parent": "fras:block/heat_exchanger_damaged",
- "textures": {
-  "band": "fras:block/rust_leaking"
- }
-}

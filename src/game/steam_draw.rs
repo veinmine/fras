@@ -251,8 +251,8 @@ pub fn submit(block: Block, host: &dyn ClientHost, event: &mut BlockEntitySubmit
             // The red line sits at 80 % of the scale, where the painted red
             // zone begins (gauges.md); 0 to 8 bar on a part without one.
             let scale = if red > 0.0 { red * 1.25 } else { 8.0 };
-            let (variant, turn) = super::draw::dial_state(host, state);
-            super::dial::needle(draw, variant, f, turn, (bar / scale) as f32);
+            let turn = super::draw::dial_turn(host, state);
+            super::dial::needle(draw, f, turn, (bar / scale) as f32);
             draw.keep();
         }
         Block::SightGlass => {

@@ -510,25 +510,20 @@ pub fn submit(block: Block, host: &dyn ClientHost, event: &mut BlockEntitySubmit
             let needle = blocks::get_f64(nbt, "needle").unwrap_or(0.0);
             let red = blocks::get_f64(nbt, "red").unwrap_or(0.0);
             let scale = if red > 0.0 { red * 1.25 } else { 128.0 };
-            let (variant, turn) = dial_state(host, state);
-            super::dial::needle(draw, variant, facing, turn, (needle / scale) as f32);
+            let turn = dial_turn(host, state);
+            super::dial::needle(draw, facing, turn, (needle / scale) as f32);
         }
         _ => {}
     }
     draw.keep();
 }
 
-/// A dial's variant (1 to 4) and its turn, from its block state.
-pub fn dial_state(host: &dyn ClientHost, state: BlockState) -> (u8, Dir) {
-    let variant = prop(host, state, "variant")
-        .and_then(|v| v.parse::<u8>().ok())
-        .filter(|v| (1..=super::dial::VARIANTS).contains(v))
-        .unwrap_or(super::dial::DEFAULT_VARIANT);
-    let turn = prop(host, state, "turn")
+/// The direction a dial on top of or under its part looks (`turn`).
+pub fn dial_turn(host: &dyn ClientHost, state: BlockState) -> Dir {
+    prop(host, state, "turn")
         .as_deref()
         .and_then(Dir::from_name)
-        .unwrap_or(Dir::North);
-    (variant, turn)
+        .unwrap_or(Dir::North)
 }
 
 /// Radius of a pulley's rim (to the middle of its flat sides), texels.

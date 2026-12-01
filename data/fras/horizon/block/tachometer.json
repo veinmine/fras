@@ -27,21 +27,11 @@
         "west",
         "east"
       ]
-    },
-    "variant": {
-      "type": "enum",
-      "values": [
-        "1",
-        "2",
-        "3",
-        "4"
-      ]
     }
   },
   "default_state": {
     "facing": "up",
-    "turn": "north",
-    "variant": "2"
+    "turn": "north"
   },
   "shapes": {
     "default": [

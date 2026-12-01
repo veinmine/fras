@@ -5,30 +5,24 @@
 //! direction is the gauge's `facing` when it is horizontal (the face looks
 //! away from the block it reads), and `turn` when the gauge sits on top of or
 //! under that block (`turn` is set at placement to face the player). The code
-//! turns the same way and draws the needle (`part/gauge_needle_v<n>`) about the
-//! dial's centre, and for the tachometer a friction roller on the shaft.
+//! turns the same way and draws the needle (`part/gauge_needle`) about the
+//! dial's centre. The tachometer's model clamps round the shaft it reads.
 
 use mod_api::BlockEntityDrawContext;
 
 use super::draw::CENTER;
 use super::part_models;
-use crate::sim::geom::{Axis, Dir, Pos};
+use crate::sim::geom::{Axis, Dir};
 
-/// The dial variants (gauges.md); the default for blocks saved before them.
-pub const VARIANTS: u8 = 4;
-pub const DEFAULT_VARIANT: u8 = 2;
-
-/// The scale each variant sweeps, degrees (V4 is a half dial).
-pub fn sweep(variant: u8) -> f32 {
-    if variant == 4 { 180.0 } else { 270.0 }
-}
+/// The scale the needle sweeps, degrees, from the lower left over the top
+/// to the lower right.
+pub const SWEEP: f32 = 270.0;
 
 /// The needle's turn about the dial's normal (degrees, counterclockwise
 /// seen from behind) for a reading `frac` of the scale: 0 at the left end
 /// as you face the dial, 1 at the right end, over the top.
-pub fn needle_angle(variant: u8, frac: f32) -> f32 {
-    let s = sweep(variant);
-    -s / 2.0 + s * frac.clamp(0.0, 1.0)
+pub fn needle_angle(frac: f32) -> f32 {
+    -SWEEP / 2.0 + SWEEP * frac.clamp(0.0, 1.0)
 }
 
 /// The direction the dial looks.
@@ -52,42 +46,11 @@ fn y_turn(d: Dir) -> f32 {
 }
 
 /// Draw the needle of a dial reading `frac` of its scale.
-pub fn needle(
-    draw: &mut dyn BlockEntityDrawContext,
-    variant: u8,
-    facing: Dir,
-    turn: Dir,
-    frac: f32,
-) {
+pub fn needle(draw: &mut dyn BlockEntityDrawContext, facing: Dir, turn: Dir, frac: f32) {
     draw.push();
     draw.rotate_about([0.0, 1.0, 0.0], y_turn(looks(facing, turn)), CENTER);
-    draw.rotate_about([0.0, 0.0, 1.0], needle_angle(variant, frac), CENTER);
-    let name = format!("gauge_needle_v{}", variant.clamp(1, VARIANTS));
-    part_models::draw_plain(draw, &name);
-    draw.pop();
-}
-
-/// The tachometer's friction roller, pressed on the shaft it reads (the
-/// block behind `facing`) and turning with it. `shaft` is that shaft's axis.
-pub fn roller(draw: &mut dyn BlockEntityDrawContext, pos: Pos, facing: Dir, shaft: Axis, rpm: f64) {
-    if shaft == facing.axis() {
-        return;
-    }
-    // The shaft's centre is one block behind; the roller (2.5 texels round)
-    // rides on a 2-texel shaft, 4.5 texels out toward the dial.
-    let s = facing.step();
-    let back = (16.0 - 4.5) / 16.0;
-    let off = [
-        -(s[0] as f32) * back,
-        -(s[1] as f32) * back,
-        -(s[2] as f32) * back,
-    ];
-    let pivot = [0.5 + off[0], 0.5 + off[1], 0.5 + off[2]];
-    draw.push();
-    draw.translate(off);
-    super::draw::spin(draw, pos, 30, shaft, pivot, -rpm * 2.0 / 2.5, 0.0);
-    part_models::draw(draw, "tach_roller", None, shaft, true);
-    draw.still();
+    draw.rotate_about([0.0, 0.0, 1.0], needle_angle(frac), CENTER);
+    part_models::draw_plain(draw, "gauge_needle");
     draw.pop();
 }
 
@@ -97,11 +60,9 @@ mod tests {
 
     #[test]
     fn needle_sweeps_from_left_over_the_top_to_right() {
-        assert_eq!(needle_angle(2, 0.0), -135.0);
-        assert_eq!(needle_angle(2, 0.5), 0.0);
-        assert_eq!(needle_angle(2, 1.0), 135.0);
-        assert_eq!(needle_angle(4, 0.0), -90.0);
-        assert_eq!(needle_angle(4, 2.0), 90.0);
+        assert_eq!(needle_angle(0.0), -135.0);
+        assert_eq!(needle_angle(0.5), 0.0);
+        assert_eq!(needle_angle(2.0), 135.0);
     }
 
     #[test]
