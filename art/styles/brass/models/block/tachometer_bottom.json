@@ -3,7 +3,6 @@
  "textures": {
   "band": "fras:block/brass/trim_rivets",
   "brass": "fras:block/brass/brass",
-  "brass_rivets": "fras:block/brass/brass_rivets",
   "gauge_dial": "fras:block/brass/gauge_dial",
   "steel": "fras:block/brass/steel",
   "trim": "fras:block/brass/trim",
@@ -1006,7 +1005,7 @@
    ],
    "to": [
     9,
-    20.5,
+    16,
     9.5
    ],
    "faces": {
@@ -1015,7 +1014,7 @@
       7,
       0,
       9,
-      6.1
+      1.6
      ],
      "texture": "#steel"
     },
@@ -1024,7 +1023,7 @@
       6.5,
       0,
       8.5,
-      6.1
+      1.6
      ],
      "texture": "#steel"
     },
@@ -1033,7 +1032,7 @@
       7,
       0,
       9,
-      6.1
+      1.6
      ],
      "texture": "#steel"
     },
@@ -1042,7 +1041,7 @@
       7.5,
       0,
       9.5,
-      6.1
+      1.6
      ],
      "texture": "#steel"
     },
@@ -1063,124 +1062,6 @@
       8.5
      ],
      "texture": "#steel"
-    }
-   }
-  },
-  {
-   "from": [
-    4.5,
-    20.5,
-    4.5
-   ],
-   "to": [
-    11.5,
-    27.5,
-    11.5
-   ],
-   "faces": {
-    "north": {
-     "uv": [
-      4.5,
-      0,
-      11.5,
-      7
-     ],
-     "texture": "#brass_rivets"
-    },
-    "east": {
-     "uv": [
-      4.5,
-      0,
-      11.5,
-      7
-     ],
-     "texture": "#brass_rivets"
-    },
-    "south": {
-     "uv": [
-      4.5,
-      0,
-      11.5,
-      7
-     ],
-     "texture": "#brass_rivets"
-    },
-    "west": {
-     "uv": [
-      4.5,
-      0,
-      11.5,
-      7
-     ],
-     "texture": "#brass_rivets"
-    },
-    "up": {
-     "uv": [
-      4.5,
-      4.5,
-      11.5,
-      11.5
-     ],
-     "texture": "#brass_rivets"
-    },
-    "down": {
-     "uv": [
-      4.5,
-      4.5,
-      11.5,
-      11.5
-     ],
-     "texture": "#brass_rivets"
-    }
-   }
-  },
-  {
-   "from": [
-    4.25,
-    23,
-    4.25
-   ],
-   "to": [
-    11.75,
-    25,
-    11.75
-   ],
-   "faces": {
-    "north": {
-     "uv": [
-      4.25,
-      0,
-      11.75,
-      2
-     ],
-     "texture": "#band"
-    },
-    "east": {
-     "uv": [
-      4.25,
-      0,
-      11.75,
-      2
-     ],
-     "texture": "#band"
-    },
-    "south": {
-     "uv": [
-      4.25,
-      0,
-      11.75,
-      2
-     ],
-     "texture": "#band"
-    },
-    "west": {
-     "uv": [
-      4.25,
-      0,
-      11.75,
-      2
-     ],
-     "texture": "#band"
     }
    }
   }
