@@ -820,8 +820,14 @@ impl Works {
             }
         }
         for ni in 0..n {
+            // A boiler's feed on a steam or exhaust line (a pipe run up the
+            // boiler's side, as a damper's pressure line is) takes nothing
+            // from it and doesn't make the line inert.
             if let Some(c) = content[ni]
-                && self.nets[ni].ends.iter().any(|(e, _)| !e.accepts(c))
+                && self.nets[ni]
+                    .ends
+                    .iter()
+                    .any(|(e, _)| !e.accepts(c) && !(matches!(e, End::Feed(_)) && !c.is_liquid()))
             {
                 mixed[ni] = true;
             }

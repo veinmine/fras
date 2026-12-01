@@ -130,6 +130,16 @@ fn try_connect(
     if !agree(*content, theirs) {
         return false;
     }
+    // A boiler's side takes water or hot water: a steam or exhaust pipe
+    // passing it doesn't join it.
+    if content.is_some_and(|c| !c.is_liquid())
+        && matches!(
+            block_at(&*host, level, q),
+            Some(Block::CopperBoiler | Block::IronBoiler)
+        )
+    {
+        return false;
+    }
     *content = content.or(theirs);
     set_property(host, level, p, face.name(), "true");
     if block_at(&*host, level, q).is_some_and(Block::is_pipe) {

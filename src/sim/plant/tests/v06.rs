@@ -397,3 +397,26 @@ fn the_pressure_line_ties_the_damper_into_the_firebox_plant() {
     assert_eq!(w.plant_of(d), w.plant_of(p(0, -1, 0)));
     assert_eq!(w.plant_of(p(-1, 1, 0)), w.plant_of(p(0, -1, 0)));
 }
+
+#[test]
+fn a_pressure_line_joined_to_the_boiler_side_keeps_it_fed() {
+    let world = World::default();
+    let mut w = Works::new();
+    let d = air_door(&mut w, 3.0, true);
+    // The line's pipes also joined to the boiler's west face, as placing
+    // them beside it does in game.
+    pipe(&mut w, p(-1, 0, 0), &[Dir::Down, Dir::Up, Dir::East]);
+    pipe(&mut w, p(-1, 1, 0), &[Dir::Down, Dir::Up, Dir::East]);
+    let mut src = Spec::new(Kind::Source);
+    src.fluid = Some(Content::Water);
+    src.amount = 500.0;
+    w.insert(p(2, 0, 0), src, None);
+    for _ in 0..(120.0 / DT) as usize {
+        w.step(&world);
+    }
+    let s = &w.shells[0];
+    assert!(!s.damaged, "burst");
+    assert!(s.water > 0.2 * s.water_capacity(), "water {}", s.water);
+    let bar = w.damper_info(d).unwrap().bar.unwrap();
+    assert!(bar > 2.0 && bar < 3.1, "reads {bar}");
+}
