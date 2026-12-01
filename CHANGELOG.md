@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.6.1 — Polish
+
+- The tachometer's housing clamps a plain shaft only: it no longer hangs in the air over a broken shaft
+  or shows through a bearing, pulley or clutch.
+- Bubble columns ease off near the surface: a swimmer rests there with their head out instead of bobbing,
+  and dropped items are no longer thrown out of the water.
+- Sneak-wrenching a radiator also shows its heat exchanger and bank, so a bank with radiators on every face
+  can still be read.
+- The 0.4 line machines now show their station items and the speed of their tops and the trommel's middle
+  (those values never reached the client).
+
 ## 0.6 — Waterworks
 
 No migration, and nothing to rebuild: parts that newly take water load dry, every steam dome is now a
