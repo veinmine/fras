@@ -597,22 +597,15 @@ def blocks(E):
         "arm": ((7.4, 2.35, 9.6), (8.6, 4.9, 10.4), "iron_dark"),
         "pointer": ((13.9, 1.9, 7.0), (14.2, 2.5, 10.3), "needle"),
     }
-    # Fully open: the same parts turned 90 degrees, as plain boxes.
-    wide = {
-        "flap": ((3.5, 1.8, 9.3), (12.5, 9.4, 10.1), "iron_dark"),
-        "arm": ((7.4, 1.85, 9.8), (8.6, 2.65, 12.7), "iron_dark"),
-        "pointer": ((13.9, 1.9, 9.7), (14.2, 5.2, 10.3), "needle"),
-    }
-    # The rod from the arm's end up to the capsule, for each opening.
-    rods = {0: (4.3, 10.3), 1: (4.11, 11.0), 2: (3.57, 11.8), 3: (1.8, 12.5)}
-    for n, angle in ((0, 0.0), (1, 22.5), (2, 45.0), (3, 90.0)):
-        moving = []
-        for name, (f, t, tex) in (wide if n == 3 else closed).items():
-            rot = ("x", angle, pin) if n in (1, 2) else None
-            moving.append(E(name, f, t, tex, rot=rot))
-        y0, z0 = rods[n]
-        moving.append(E("rod", (7.6, y0 + 0.1, z0), (8.4, y0 + 0.7, 13), "steel"))
-        b[f"furnace_damper_{n}"] = frame_parts + moving
+    # The block model is the still frame; the flap, its crank arm and the
+    # plate's pointer are parts the code turns about the pin by the opening
+    # (game/damper_draw.rs), and draws the push rod from the arm's end up to
+    # the capsule. The item shows it shut.
+    b["furnace_damper"] = frame_parts
+    for name, (f, t, tex) in closed.items():
+        b[f"part/damper_{name}"] = [E(name, f, t, tex)]
+    b["furnace_damper_item"] = frame_parts + [E(n, f, t, tex) for n, (f, t, tex) in closed.items()] + [
+        E("rod", (7.6, 4.4, 10.3), (8.4, 5.0, 13), "steel")]
     # The sight glass, on the boiler's face (north): brass caps and rods, a
     # cream scale behind the water the code draws between the rods.
     b["sight_glass"] = [
@@ -637,8 +630,8 @@ def blocks(E):
         "part/crank": "planks", "part/stub": "wood_axle", "part/stub_big": "wood_axle",
         "part/flywheel": "flywheel", "part/water_wheel": "planks", "part/handwheel": "brass",
         "part/grinder_gear": "brass", **{f"part/flyballs_{i}": "brass" for i in range(8)},
-        "furnace_damper_0": "band", "furnace_damper_1": "band", "furnace_damper_2": "band",
-        "furnace_damper_3": "band", "sight_glass": "brass",
+        "furnace_damper": "band", "furnace_damper_item": "band", "part/damper_flap": "iron_dark",
+        "part/damper_arm": "iron_dark", "part/damper_pointer": "needle", "sight_glass": "brass",
     }
     # The bellows (B1, smithy bellows): two teardrop boards meeting at the
     # nozzle, hinged there, the leather between them, low on two sleepers;

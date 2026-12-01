@@ -26,15 +26,6 @@
         "east"
       ]
     },
-    "flap": {
-      "type": "enum",
-      "values": [
-        "0",
-        "1",
-        "2",
-        "3"
-      ]
-    },
     "powered": {
       "type": "boolean"
     },
@@ -51,7 +42,6 @@
   },
   "default_state": {
     "facing": "north",
-    "flap": "3",
     "powered": "false",
     "rust": "clean"
   },

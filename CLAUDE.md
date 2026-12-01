@@ -42,7 +42,7 @@ CI runs fmt, clippy with `-D warnings` and the tests, so all three must pass.
   (`parts.rs`) only queue work; `server::level_tick` (from `level_tick_post`) drains the queues into the
   per-dimension sim state, applies inputs (cranks, wheels, loads), steps the network, plant and belts,
   then plays effects and syncs block entities. Client drawing is in `draw.rs`, `steam_draw.rs`,
-  `belt_draw.rs`, `bellows_draw.rs`, `dial.rs` (gauges) and the `fras:shell` model loader (`shell_model.rs`);
+  `belt_draw.rs`, `bellows_draw.rs`, `damper_draw.rs`, `dial.rs` (gauges) and the `fras:shell` model loader (`shell_model.rs`);
   turning parts are standalone models (`part_models.rs`) and code-drawn sprites come from `skin.rs`.
 - **`src/lib.rs`**: registration. `game::blocks::Block::ALL` is the block list; `ITEMS` and `PAINTED`
   (rusting blocks that get a `painted_<name>` item) are here too.

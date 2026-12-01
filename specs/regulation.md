@@ -206,7 +206,8 @@ loop of `specs/cooling.md`): without a damper a firebox burns at full rate whate
 ### 4.5 Look and sound
 
 An upright air door on the firebox's face: a riveted frame round a grille, the flap hinged at its top and swinging
-out as it opens, its angle following `h` (4 positions in the block state). On one side the brass diaphragm capsule,
+out as it opens, its angle following `h` (drawn by the block entity, which gets `h` when it moves by more than
+0.02 and eases between, so the flap swings smoothly; 0.6.1). On one side the brass diaphragm capsule,
 its pipe port on top and a crank arm from its push rod onto the hinge pin; on the pin's other end a small cream
 plate reading OPEN and SHUT with a pointer. A creak when it moves. The firebox's own glow and roar follow `h` (4.3).
 

@@ -10,7 +10,8 @@
   can still be read.
 - **The furnace damper moved to the firebox**: it is the firebox's air door, on any of its side faces, and
   reads the boiler's pressure through a pipe from the port on its top. With no pipe it stays open (the
-  wrench says why). **Dampers on boilers do nothing now: move them to the firebox.**
+  wrench says why). **Dampers on boilers do nothing now: move them to the firebox.** Its flap swings smoothly
+  with the opening instead of jumping between three positions, and creaks as it moves.
 - The bellows are smithy bellows now: teardrop boards hinged at a brass nozzle, an accordion of leather,
   the crank on a riveted pedestal.
 - The 0.4 line machines now show their station items and the speed of their tops and the trommel's middle

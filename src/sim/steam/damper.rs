@@ -68,11 +68,6 @@ fn snap(v: f64) -> f64 {
     ((v / SET_STEP).round() * SET_STEP).clamp(SET_MIN, SET_MAX)
 }
 
-/// The flap's look, 0 (shut) to 3 (open).
-pub fn flap(h: f64) -> u8 {
-    (h * 3.0).round().clamp(0.0, 3.0) as u8
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -97,7 +92,6 @@ mod tests {
         assert_eq!(default_set(None), DEFAULT_SET);
         assert_eq!(next_set(7.5), 8.0);
         assert_eq!(next_set(8.0), 1.0);
-        assert_eq!(flap(0.5), 2);
     }
 
     #[test]
