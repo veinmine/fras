@@ -207,6 +207,20 @@ def tex_materials(d):
     # V2 zoned: wide green / amber / red bands over the outer third.
     dial_tex("gauge_dial", cream, None, 270, (4.0, 99, [(0, 0.72, green), (0.72, 0.8, amber), (0.8, 1.0, red)]),
              ([0, 0.5, 1], 2.6, 3.6, ink))
+    # The damper's opening plate (regulation spec 4.5): cream, a red SHUT
+    # mark where the pointer hangs when shut and a green OPEN mark where it
+    # stands when open. Drawn where the plate's east face samples it (auto
+    # UVs: u 6..10, v 10..14, the pin at about u 6, v 14).
+    px = grid(cream)
+    for x in range(5, 11):
+        px[9][x] = px[14][x] = BR[2]
+    for y in range(9, 15):
+        px[y][5] = px[y][10] = BR[2]
+    for x in (7, 8, 9):
+        px[13][x] = red
+    for y in (10, 11):
+        px[y][6] = green
+    png(f"{d}/damper_plate.png", px)
 
 
 def blocks(E):
@@ -553,21 +567,52 @@ def blocks(E):
         E("tail", (7.4, 5.6, 5.8), (8.6, 7.4, 6.3), "needle"),
         E("hub", (7, 7, 5.3), (9, 9, 6.4), "brass", skip=("south",)),
     ]
-    # The furnace damper: a riveted box with a brass rim, its flap at each
-    # of the four openings (the flap's place and turn as before).
-    flaps = {
-        0: ((3, 6, 3), (13, 7, 13), None),
-        1: ((3, 6, 7.5), (13, 15, 8.5), ("x", -22.5, (8, 6, 8))),
-        2: ((3, 6, 7.5), (13, 15, 8.5), None),
-        3: ((3, 6, 7.5), (13, 15, 8.5), None),
+    # The furnace damper (regulation spec 4.5, 0.6.1): a firebox's air door.
+    # Model space as the blockstate turns it (END_ROD): y is out of the
+    # firebox's face and, on a side face, +z is up. A riveted frame round a
+    # grille; the flap hangs from a hinge pin near the top and swings out
+    # (positive turn about x through the pin); a crank arm on the pin, a push
+    # rod up to the brass diaphragm capsule over the door, whose port meets
+    # the pipe from above at the top face's centre; on the pin's end a plate,
+    # red for shut and green for open, with a pointer that turns with the flap.
+    pin = (8, 2.2, 10)
+    frame_parts = [
+        E("bar_low", (2, 0, 2), (14, 1.5, 3.5), "band"),
+        E("bar_high", (2, 0, 12.5), (14, 1.5, 14), "band"),
+        E("bar_w", (2, 0, 3.5), (3.5, 1.5, 12.5), "band"),
+        E("bar_e", (12.5, 0, 3.5), (14, 1.5, 12.5), "band"),
+        E("grille", (3.5, 0, 3.5), (12.5, 0.5, 12.5), "grille", only=("up",)),
+        E("pin", (2.5, 1.6, 9.4), (14, 2.8, 10.6), "steel"),
+        E("knuckle_w", (3, 1.4, 9.2), (4.5, 3, 10.8), "brass"),
+        E("knuckle_e", (11.5, 1.4, 9.2), (13, 3, 10.8), "brass"),
+        E("bracket", (6, 1.5, 13.2), (10, 4, 14.2), "band"),
+        E("capsule", (5.25, 4, 13), (10.75, 9.5, 14.4), "brass"),
+        E("capsule_45", (5.5, 4.25, 13.05), (10.5, 9.25, 14.35), "brass", rot=("z", 45, (8, 6.75, 13.7))),
+        E("capsule_rim", (4.9, 3.65, 13.55), (11.1, 9.85, 13.85), "brass_rivets"),
+        E("port", (7, 7, 14.4), (9, 9, 16), "brass"),
+        E("plate", (13.6, 1.5, 6), (13.9, 6, 10.2), "damper_plate"),
+    ]
+    closed = {
+        "flap": ((3.5, 1.5, 2.8), (12.5, 2.3, 10.4), "iron_dark"),
+        "arm": ((7.4, 2.35, 9.6), (8.6, 4.9, 10.4), "iron_dark"),
+        "pointer": ((13.9, 1.9, 7.0), (14.2, 2.5, 10.3), "needle"),
     }
-    for n, (f, t, rot) in flaps.items():
-        b[f"furnace_damper_{n}"] = [
-            E("box", (2, 0, 2), (14, 5.25, 14), "band"),
-            E("rim", (1.75, 5.25, 1.75), (14.25, 6, 14.25), "brass", skip=("down",)),
-            E("throat", (3.5, 5.5, 3.5), (12.5, 6.05, 12.5), "iron_dark", only=("up",)),
-            E("flap", f, t, "iron_dark", rot=rot),
-        ]
+    # Fully open: the same parts turned 90 degrees, as plain boxes.
+    wide = {
+        "flap": ((3.5, 1.8, 9.3), (12.5, 9.4, 10.1), "iron_dark"),
+        "arm": ((7.4, 1.85, 9.8), (8.6, 2.65, 12.7), "iron_dark"),
+        "pointer": ((13.9, 1.9, 9.7), (14.2, 5.2, 10.3), "needle"),
+    }
+    # The rod from the arm's end up to the capsule, for each opening.
+    rods = {0: (4.3, 10.3), 1: (4.11, 11.0), 2: (3.57, 11.8), 3: (1.8, 12.5)}
+    for n, angle in ((0, 0.0), (1, 22.5), (2, 45.0), (3, 90.0)):
+        moving = []
+        for name, (f, t, tex) in (wide if n == 3 else closed).items():
+            rot = ("x", angle, pin) if n in (1, 2) else None
+            moving.append(E(name, f, t, tex, rot=rot))
+        y0, z0 = rods[n]
+        moving.append(E("rod", (7.6, y0 + 0.1, z0), (8.4, y0 + 0.7, 13), "steel"))
+        b[f"furnace_damper_{n}"] = frame_parts + moving
     # The sight glass, on the boiler's face (north): brass caps and rods, a
     # cream scale behind the water the code draws between the rods.
     b["sight_glass"] = [

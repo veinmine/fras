@@ -983,8 +983,9 @@ REGULATION_BLOCKS = {
             "properties": {"hardness": 2.5, "occludes": False},
             "state_properties": {"facing": DIR_ENUM, "flap": FLAP_ENUM, "powered": BOOL},
             "default_state": {"facing": "north", "flap": "3", "powered": "false"},
-            "shapes": facing_boxes([[2, 0, 2, 14, 6, 14]]),
-            "collision_shapes": facing_boxes([[2, 0, 2, 14, 6, 14]]),
+            # The air door's frame and flap, the capsule over it and its port.
+            "shapes": facing_boxes([[2, 0, 2, 14, 3, 14], [5, 1.5, 12.5, 11, 9.5, 16]]),
+            "collision_shapes": facing_boxes([[2, 0, 2, 14, 3, 14], [5, 1.5, 12.5, 11, 9.5, 16]]),
         },
         "pickaxe",
         "minecraft:block/iron_block",

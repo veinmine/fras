@@ -13179,14 +13179,34 @@
      "res": "fras:block/brass/brass",
      "file": "textures/brass.png"
     },
+    "brass_rivets": {
+     "res": "fras:block/brass/brass_rivets",
+     "file": "textures/brass_rivets.png"
+    },
+    "damper_plate": {
+     "res": "fras:block/brass/damper_plate",
+     "file": "textures/damper_plate.png"
+    },
+    "grille": {
+     "res": "fras:block/brass/grille",
+     "file": "textures/grille.png"
+    },
     "iron_dark": {
      "res": "fras:block/brass/iron_dark",
      "file": "textures/iron_dark.png"
+    },
+    "needle": {
+     "res": "fras:block/brass/needle",
+     "file": "textures/needle.png"
+    },
+    "steel": {
+     "res": "fras:block/brass/steel",
+     "file": "textures/steel.png"
     }
    },
    "elements": [
     {
-     "name": "box",
+     "name": "bar_low",
      "from": [
       2,
       0,
@@ -13194,7 +13214,28 @@
      ],
      "to": [
       14,
-      5.25,
+      1.5,
+      3.5
+     ],
+     "faces": {
+      "north": "band",
+      "south": "band",
+      "east": "band",
+      "west": "band",
+      "up": "band",
+      "down": "band"
+     }
+    },
+    {
+     "name": "bar_high",
+     "from": [
+      2,
+      0,
+      12.5
+     ],
+     "to": [
+      14,
+      1.5,
       14
      ],
      "faces": {
@@ -13207,52 +13248,272 @@
      }
     },
     {
-     "name": "rim",
+     "name": "bar_w",
      "from": [
-      1.75,
-      5.25,
-      1.75
+      2,
+      0,
+      3.5
      ],
      "to": [
-      14.25,
-      6,
-      14.25
+      3.5,
+      1.5,
+      12.5
+     ],
+     "faces": {
+      "north": "band",
+      "south": "band",
+      "east": "band",
+      "west": "band",
+      "up": "band",
+      "down": "band"
+     }
+    },
+    {
+     "name": "bar_e",
+     "from": [
+      12.5,
+      0,
+      3.5
+     ],
+     "to": [
+      14,
+      1.5,
+      12.5
+     ],
+     "faces": {
+      "north": "band",
+      "south": "band",
+      "east": "band",
+      "west": "band",
+      "up": "band",
+      "down": "band"
+     }
+    },
+    {
+     "name": "grille",
+     "from": [
+      3.5,
+      0,
+      3.5
+     ],
+     "to": [
+      12.5,
+      0.5,
+      12.5
+     ],
+     "faces": {
+      "up": "grille"
+     }
+    },
+    {
+     "name": "pin",
+     "from": [
+      2.5,
+      1.6,
+      9.4
+     ],
+     "to": [
+      14,
+      2.8,
+      10.6
+     ],
+     "faces": {
+      "north": "steel",
+      "south": "steel",
+      "east": "steel",
+      "west": "steel",
+      "up": "steel",
+      "down": "steel"
+     }
+    },
+    {
+     "name": "knuckle_w",
+     "from": [
+      3,
+      1.4,
+      9.2
+     ],
+     "to": [
+      4.5,
+      3,
+      10.8
      ],
      "faces": {
       "north": "brass",
       "south": "brass",
       "east": "brass",
       "west": "brass",
-      "up": "brass"
+      "up": "brass",
+      "down": "brass"
      }
     },
     {
-     "name": "throat",
+     "name": "knuckle_e",
      "from": [
-      3.5,
-      5.5,
-      3.5
+      11.5,
+      1.4,
+      9.2
      ],
      "to": [
-      12.5,
-      6.05,
-      12.5
+      13,
+      3,
+      10.8
      ],
      "faces": {
-      "up": "iron_dark"
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     }
+    },
+    {
+     "name": "bracket",
+     "from": [
+      6,
+      1.5,
+      13.2
+     ],
+     "to": [
+      10,
+      4,
+      14.2
+     ],
+     "faces": {
+      "north": "band",
+      "south": "band",
+      "east": "band",
+      "west": "band",
+      "up": "band",
+      "down": "band"
+     }
+    },
+    {
+     "name": "capsule",
+     "from": [
+      5.25,
+      4,
+      13
+     ],
+     "to": [
+      10.75,
+      9.5,
+      14.4
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     }
+    },
+    {
+     "name": "capsule_45",
+     "from": [
+      5.5,
+      4.25,
+      13.05
+     ],
+     "to": [
+      10.5,
+      9.25,
+      14.35
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     },
+     "rotation": {
+      "axis": "z",
+      "angle": 45,
+      "origin": [
+       8,
+       6.75,
+       13.7
+      ]
+     }
+    },
+    {
+     "name": "capsule_rim",
+     "from": [
+      4.9,
+      3.65,
+      13.55
+     ],
+     "to": [
+      11.1,
+      9.85,
+      13.85
+     ],
+     "faces": {
+      "north": "brass_rivets",
+      "south": "brass_rivets",
+      "east": "brass_rivets",
+      "west": "brass_rivets",
+      "up": "brass_rivets",
+      "down": "brass_rivets"
+     }
+    },
+    {
+     "name": "port",
+     "from": [
+      7,
+      7,
+      14.4
+     ],
+     "to": [
+      9,
+      9,
+      16
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     }
+    },
+    {
+     "name": "plate",
+     "from": [
+      13.6,
+      1.5,
+      6
+     ],
+     "to": [
+      13.9,
+      6,
+      10.2
+     ],
+     "faces": {
+      "north": "damper_plate",
+      "south": "damper_plate",
+      "east": "damper_plate",
+      "west": "damper_plate",
+      "up": "damper_plate",
+      "down": "damper_plate"
      }
     },
     {
      "name": "flap",
      "from": [
-      3,
-      6,
-      3
+      3.5,
+      1.5,
+      2.8
      ],
      "to": [
-      13,
-      7,
-      13
+      12.5,
+      2.3,
+      10.4
      ],
      "faces": {
       "north": "iron_dark",
@@ -13261,6 +13522,69 @@
       "west": "iron_dark",
       "up": "iron_dark",
       "down": "iron_dark"
+     }
+    },
+    {
+     "name": "arm",
+     "from": [
+      7.4,
+      2.35,
+      9.6
+     ],
+     "to": [
+      8.6,
+      4.9,
+      10.4
+     ],
+     "faces": {
+      "north": "iron_dark",
+      "south": "iron_dark",
+      "east": "iron_dark",
+      "west": "iron_dark",
+      "up": "iron_dark",
+      "down": "iron_dark"
+     }
+    },
+    {
+     "name": "pointer",
+     "from": [
+      13.9,
+      1.9,
+      7.0
+     ],
+     "to": [
+      14.2,
+      2.5,
+      10.3
+     ],
+     "faces": {
+      "north": "needle",
+      "south": "needle",
+      "east": "needle",
+      "west": "needle",
+      "up": "needle",
+      "down": "needle"
+     }
+    },
+    {
+     "name": "rod",
+     "from": [
+      7.6,
+      4.3999999999999995,
+      10.3
+     ],
+     "to": [
+      8.4,
+      5.0,
+      13
+     ],
+     "faces": {
+      "north": "steel",
+      "south": "steel",
+      "east": "steel",
+      "west": "steel",
+      "up": "steel",
+      "down": "steel"
      }
     }
    ],
@@ -13280,14 +13604,34 @@
      "res": "fras:block/brass/brass",
      "file": "textures/brass.png"
     },
+    "brass_rivets": {
+     "res": "fras:block/brass/brass_rivets",
+     "file": "textures/brass_rivets.png"
+    },
+    "damper_plate": {
+     "res": "fras:block/brass/damper_plate",
+     "file": "textures/damper_plate.png"
+    },
+    "grille": {
+     "res": "fras:block/brass/grille",
+     "file": "textures/grille.png"
+    },
     "iron_dark": {
      "res": "fras:block/brass/iron_dark",
      "file": "textures/iron_dark.png"
+    },
+    "needle": {
+     "res": "fras:block/brass/needle",
+     "file": "textures/needle.png"
+    },
+    "steel": {
+     "res": "fras:block/brass/steel",
+     "file": "textures/steel.png"
     }
    },
    "elements": [
     {
-     "name": "box",
+     "name": "bar_low",
      "from": [
       2,
       0,
@@ -13295,7 +13639,28 @@
      ],
      "to": [
       14,
-      5.25,
+      1.5,
+      3.5
+     ],
+     "faces": {
+      "north": "band",
+      "south": "band",
+      "east": "band",
+      "west": "band",
+      "up": "band",
+      "down": "band"
+     }
+    },
+    {
+     "name": "bar_high",
+     "from": [
+      2,
+      0,
+      12.5
+     ],
+     "to": [
+      14,
+      1.5,
       14
      ],
      "faces": {
@@ -13308,52 +13673,272 @@
      }
     },
     {
-     "name": "rim",
+     "name": "bar_w",
      "from": [
-      1.75,
-      5.25,
-      1.75
+      2,
+      0,
+      3.5
      ],
      "to": [
-      14.25,
-      6,
-      14.25
+      3.5,
+      1.5,
+      12.5
+     ],
+     "faces": {
+      "north": "band",
+      "south": "band",
+      "east": "band",
+      "west": "band",
+      "up": "band",
+      "down": "band"
+     }
+    },
+    {
+     "name": "bar_e",
+     "from": [
+      12.5,
+      0,
+      3.5
+     ],
+     "to": [
+      14,
+      1.5,
+      12.5
+     ],
+     "faces": {
+      "north": "band",
+      "south": "band",
+      "east": "band",
+      "west": "band",
+      "up": "band",
+      "down": "band"
+     }
+    },
+    {
+     "name": "grille",
+     "from": [
+      3.5,
+      0,
+      3.5
+     ],
+     "to": [
+      12.5,
+      0.5,
+      12.5
+     ],
+     "faces": {
+      "up": "grille"
+     }
+    },
+    {
+     "name": "pin",
+     "from": [
+      2.5,
+      1.6,
+      9.4
+     ],
+     "to": [
+      14,
+      2.8,
+      10.6
+     ],
+     "faces": {
+      "north": "steel",
+      "south": "steel",
+      "east": "steel",
+      "west": "steel",
+      "up": "steel",
+      "down": "steel"
+     }
+    },
+    {
+     "name": "knuckle_w",
+     "from": [
+      3,
+      1.4,
+      9.2
+     ],
+     "to": [
+      4.5,
+      3,
+      10.8
      ],
      "faces": {
       "north": "brass",
       "south": "brass",
       "east": "brass",
       "west": "brass",
-      "up": "brass"
+      "up": "brass",
+      "down": "brass"
      }
     },
     {
-     "name": "throat",
+     "name": "knuckle_e",
      "from": [
-      3.5,
-      5.5,
-      3.5
+      11.5,
+      1.4,
+      9.2
      ],
      "to": [
-      12.5,
-      6.05,
-      12.5
+      13,
+      3,
+      10.8
      ],
      "faces": {
-      "up": "iron_dark"
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     }
+    },
+    {
+     "name": "bracket",
+     "from": [
+      6,
+      1.5,
+      13.2
+     ],
+     "to": [
+      10,
+      4,
+      14.2
+     ],
+     "faces": {
+      "north": "band",
+      "south": "band",
+      "east": "band",
+      "west": "band",
+      "up": "band",
+      "down": "band"
+     }
+    },
+    {
+     "name": "capsule",
+     "from": [
+      5.25,
+      4,
+      13
+     ],
+     "to": [
+      10.75,
+      9.5,
+      14.4
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     }
+    },
+    {
+     "name": "capsule_45",
+     "from": [
+      5.5,
+      4.25,
+      13.05
+     ],
+     "to": [
+      10.5,
+      9.25,
+      14.35
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     },
+     "rotation": {
+      "axis": "z",
+      "angle": 45,
+      "origin": [
+       8,
+       6.75,
+       13.7
+      ]
+     }
+    },
+    {
+     "name": "capsule_rim",
+     "from": [
+      4.9,
+      3.65,
+      13.55
+     ],
+     "to": [
+      11.1,
+      9.85,
+      13.85
+     ],
+     "faces": {
+      "north": "brass_rivets",
+      "south": "brass_rivets",
+      "east": "brass_rivets",
+      "west": "brass_rivets",
+      "up": "brass_rivets",
+      "down": "brass_rivets"
+     }
+    },
+    {
+     "name": "port",
+     "from": [
+      7,
+      7,
+      14.4
+     ],
+     "to": [
+      9,
+      9,
+      16
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     }
+    },
+    {
+     "name": "plate",
+     "from": [
+      13.6,
+      1.5,
+      6
+     ],
+     "to": [
+      13.9,
+      6,
+      10.2
+     ],
+     "faces": {
+      "north": "damper_plate",
+      "south": "damper_plate",
+      "east": "damper_plate",
+      "west": "damper_plate",
+      "up": "damper_plate",
+      "down": "damper_plate"
      }
     },
     {
      "name": "flap",
      "from": [
-      3,
-      6,
-      7.5
+      3.5,
+      1.5,
+      2.8
      ],
      "to": [
-      13,
-      15,
-      8.5
+      12.5,
+      2.3,
+      10.4
      ],
      "faces": {
       "north": "iron_dark",
@@ -13365,12 +13950,93 @@
      },
      "rotation": {
       "axis": "x",
-      "angle": -22.5,
+      "angle": 22.5,
       "origin": [
        8,
-       6,
-       8
+       2.2,
+       10
       ]
+     }
+    },
+    {
+     "name": "arm",
+     "from": [
+      7.4,
+      2.35,
+      9.6
+     ],
+     "to": [
+      8.6,
+      4.9,
+      10.4
+     ],
+     "faces": {
+      "north": "iron_dark",
+      "south": "iron_dark",
+      "east": "iron_dark",
+      "west": "iron_dark",
+      "up": "iron_dark",
+      "down": "iron_dark"
+     },
+     "rotation": {
+      "axis": "x",
+      "angle": 22.5,
+      "origin": [
+       8,
+       2.2,
+       10
+      ]
+     }
+    },
+    {
+     "name": "pointer",
+     "from": [
+      13.9,
+      1.9,
+      7.0
+     ],
+     "to": [
+      14.2,
+      2.5,
+      10.3
+     ],
+     "faces": {
+      "north": "needle",
+      "south": "needle",
+      "east": "needle",
+      "west": "needle",
+      "up": "needle",
+      "down": "needle"
+     },
+     "rotation": {
+      "axis": "x",
+      "angle": 22.5,
+      "origin": [
+       8,
+       2.2,
+       10
+      ]
+     }
+    },
+    {
+     "name": "rod",
+     "from": [
+      7.6,
+      4.21,
+      11.0
+     ],
+     "to": [
+      8.4,
+      4.8100000000000005,
+      13
+     ],
+     "faces": {
+      "north": "steel",
+      "south": "steel",
+      "east": "steel",
+      "west": "steel",
+      "up": "steel",
+      "down": "steel"
      }
     }
    ],
@@ -13390,14 +14056,34 @@
      "res": "fras:block/brass/brass",
      "file": "textures/brass.png"
     },
+    "brass_rivets": {
+     "res": "fras:block/brass/brass_rivets",
+     "file": "textures/brass_rivets.png"
+    },
+    "damper_plate": {
+     "res": "fras:block/brass/damper_plate",
+     "file": "textures/damper_plate.png"
+    },
+    "grille": {
+     "res": "fras:block/brass/grille",
+     "file": "textures/grille.png"
+    },
     "iron_dark": {
      "res": "fras:block/brass/iron_dark",
      "file": "textures/iron_dark.png"
+    },
+    "needle": {
+     "res": "fras:block/brass/needle",
+     "file": "textures/needle.png"
+    },
+    "steel": {
+     "res": "fras:block/brass/steel",
+     "file": "textures/steel.png"
     }
    },
    "elements": [
     {
-     "name": "box",
+     "name": "bar_low",
      "from": [
       2,
       0,
@@ -13405,7 +14091,28 @@
      ],
      "to": [
       14,
-      5.25,
+      1.5,
+      3.5
+     ],
+     "faces": {
+      "north": "band",
+      "south": "band",
+      "east": "band",
+      "west": "band",
+      "up": "band",
+      "down": "band"
+     }
+    },
+    {
+     "name": "bar_high",
+     "from": [
+      2,
+      0,
+      12.5
+     ],
+     "to": [
+      14,
+      1.5,
       14
      ],
      "faces": {
@@ -13418,52 +14125,272 @@
      }
     },
     {
-     "name": "rim",
+     "name": "bar_w",
      "from": [
-      1.75,
-      5.25,
-      1.75
+      2,
+      0,
+      3.5
      ],
      "to": [
-      14.25,
-      6,
-      14.25
+      3.5,
+      1.5,
+      12.5
+     ],
+     "faces": {
+      "north": "band",
+      "south": "band",
+      "east": "band",
+      "west": "band",
+      "up": "band",
+      "down": "band"
+     }
+    },
+    {
+     "name": "bar_e",
+     "from": [
+      12.5,
+      0,
+      3.5
+     ],
+     "to": [
+      14,
+      1.5,
+      12.5
+     ],
+     "faces": {
+      "north": "band",
+      "south": "band",
+      "east": "band",
+      "west": "band",
+      "up": "band",
+      "down": "band"
+     }
+    },
+    {
+     "name": "grille",
+     "from": [
+      3.5,
+      0,
+      3.5
+     ],
+     "to": [
+      12.5,
+      0.5,
+      12.5
+     ],
+     "faces": {
+      "up": "grille"
+     }
+    },
+    {
+     "name": "pin",
+     "from": [
+      2.5,
+      1.6,
+      9.4
+     ],
+     "to": [
+      14,
+      2.8,
+      10.6
+     ],
+     "faces": {
+      "north": "steel",
+      "south": "steel",
+      "east": "steel",
+      "west": "steel",
+      "up": "steel",
+      "down": "steel"
+     }
+    },
+    {
+     "name": "knuckle_w",
+     "from": [
+      3,
+      1.4,
+      9.2
+     ],
+     "to": [
+      4.5,
+      3,
+      10.8
      ],
      "faces": {
       "north": "brass",
       "south": "brass",
       "east": "brass",
       "west": "brass",
-      "up": "brass"
+      "up": "brass",
+      "down": "brass"
      }
     },
     {
-     "name": "throat",
+     "name": "knuckle_e",
      "from": [
-      3.5,
-      5.5,
-      3.5
+      11.5,
+      1.4,
+      9.2
      ],
      "to": [
-      12.5,
-      6.05,
-      12.5
+      13,
+      3,
+      10.8
      ],
      "faces": {
-      "up": "iron_dark"
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     }
+    },
+    {
+     "name": "bracket",
+     "from": [
+      6,
+      1.5,
+      13.2
+     ],
+     "to": [
+      10,
+      4,
+      14.2
+     ],
+     "faces": {
+      "north": "band",
+      "south": "band",
+      "east": "band",
+      "west": "band",
+      "up": "band",
+      "down": "band"
+     }
+    },
+    {
+     "name": "capsule",
+     "from": [
+      5.25,
+      4,
+      13
+     ],
+     "to": [
+      10.75,
+      9.5,
+      14.4
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     }
+    },
+    {
+     "name": "capsule_45",
+     "from": [
+      5.5,
+      4.25,
+      13.05
+     ],
+     "to": [
+      10.5,
+      9.25,
+      14.35
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     },
+     "rotation": {
+      "axis": "z",
+      "angle": 45,
+      "origin": [
+       8,
+       6.75,
+       13.7
+      ]
+     }
+    },
+    {
+     "name": "capsule_rim",
+     "from": [
+      4.9,
+      3.65,
+      13.55
+     ],
+     "to": [
+      11.1,
+      9.85,
+      13.85
+     ],
+     "faces": {
+      "north": "brass_rivets",
+      "south": "brass_rivets",
+      "east": "brass_rivets",
+      "west": "brass_rivets",
+      "up": "brass_rivets",
+      "down": "brass_rivets"
+     }
+    },
+    {
+     "name": "port",
+     "from": [
+      7,
+      7,
+      14.4
+     ],
+     "to": [
+      9,
+      9,
+      16
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     }
+    },
+    {
+     "name": "plate",
+     "from": [
+      13.6,
+      1.5,
+      6
+     ],
+     "to": [
+      13.9,
+      6,
+      10.2
+     ],
+     "faces": {
+      "north": "damper_plate",
+      "south": "damper_plate",
+      "east": "damper_plate",
+      "west": "damper_plate",
+      "up": "damper_plate",
+      "down": "damper_plate"
      }
     },
     {
      "name": "flap",
      "from": [
-      3,
-      6,
-      7.5
+      3.5,
+      1.5,
+      2.8
      ],
      "to": [
-      13,
-      15,
-      8.5
+      12.5,
+      2.3,
+      10.4
      ],
      "faces": {
       "north": "iron_dark",
@@ -13472,6 +14399,96 @@
       "west": "iron_dark",
       "up": "iron_dark",
       "down": "iron_dark"
+     },
+     "rotation": {
+      "axis": "x",
+      "angle": 45.0,
+      "origin": [
+       8,
+       2.2,
+       10
+      ]
+     }
+    },
+    {
+     "name": "arm",
+     "from": [
+      7.4,
+      2.35,
+      9.6
+     ],
+     "to": [
+      8.6,
+      4.9,
+      10.4
+     ],
+     "faces": {
+      "north": "iron_dark",
+      "south": "iron_dark",
+      "east": "iron_dark",
+      "west": "iron_dark",
+      "up": "iron_dark",
+      "down": "iron_dark"
+     },
+     "rotation": {
+      "axis": "x",
+      "angle": 45.0,
+      "origin": [
+       8,
+       2.2,
+       10
+      ]
+     }
+    },
+    {
+     "name": "pointer",
+     "from": [
+      13.9,
+      1.9,
+      7.0
+     ],
+     "to": [
+      14.2,
+      2.5,
+      10.3
+     ],
+     "faces": {
+      "north": "needle",
+      "south": "needle",
+      "east": "needle",
+      "west": "needle",
+      "up": "needle",
+      "down": "needle"
+     },
+     "rotation": {
+      "axis": "x",
+      "angle": 45.0,
+      "origin": [
+       8,
+       2.2,
+       10
+      ]
+     }
+    },
+    {
+     "name": "rod",
+     "from": [
+      7.6,
+      3.67,
+      11.8
+     ],
+     "to": [
+      8.4,
+      4.27,
+      13
+     ],
+     "faces": {
+      "north": "steel",
+      "south": "steel",
+      "east": "steel",
+      "west": "steel",
+      "up": "steel",
+      "down": "steel"
      }
     }
    ],
@@ -13491,14 +14508,34 @@
      "res": "fras:block/brass/brass",
      "file": "textures/brass.png"
     },
+    "brass_rivets": {
+     "res": "fras:block/brass/brass_rivets",
+     "file": "textures/brass_rivets.png"
+    },
+    "damper_plate": {
+     "res": "fras:block/brass/damper_plate",
+     "file": "textures/damper_plate.png"
+    },
+    "grille": {
+     "res": "fras:block/brass/grille",
+     "file": "textures/grille.png"
+    },
     "iron_dark": {
      "res": "fras:block/brass/iron_dark",
      "file": "textures/iron_dark.png"
+    },
+    "needle": {
+     "res": "fras:block/brass/needle",
+     "file": "textures/needle.png"
+    },
+    "steel": {
+     "res": "fras:block/brass/steel",
+     "file": "textures/steel.png"
     }
    },
    "elements": [
     {
-     "name": "box",
+     "name": "bar_low",
      "from": [
       2,
       0,
@@ -13506,7 +14543,28 @@
      ],
      "to": [
       14,
-      5.25,
+      1.5,
+      3.5
+     ],
+     "faces": {
+      "north": "band",
+      "south": "band",
+      "east": "band",
+      "west": "band",
+      "up": "band",
+      "down": "band"
+     }
+    },
+    {
+     "name": "bar_high",
+     "from": [
+      2,
+      0,
+      12.5
+     ],
+     "to": [
+      14,
+      1.5,
       14
      ],
      "faces": {
@@ -13519,52 +14577,272 @@
      }
     },
     {
-     "name": "rim",
+     "name": "bar_w",
      "from": [
-      1.75,
-      5.25,
-      1.75
+      2,
+      0,
+      3.5
      ],
      "to": [
-      14.25,
-      6,
-      14.25
+      3.5,
+      1.5,
+      12.5
+     ],
+     "faces": {
+      "north": "band",
+      "south": "band",
+      "east": "band",
+      "west": "band",
+      "up": "band",
+      "down": "band"
+     }
+    },
+    {
+     "name": "bar_e",
+     "from": [
+      12.5,
+      0,
+      3.5
+     ],
+     "to": [
+      14,
+      1.5,
+      12.5
+     ],
+     "faces": {
+      "north": "band",
+      "south": "band",
+      "east": "band",
+      "west": "band",
+      "up": "band",
+      "down": "band"
+     }
+    },
+    {
+     "name": "grille",
+     "from": [
+      3.5,
+      0,
+      3.5
+     ],
+     "to": [
+      12.5,
+      0.5,
+      12.5
+     ],
+     "faces": {
+      "up": "grille"
+     }
+    },
+    {
+     "name": "pin",
+     "from": [
+      2.5,
+      1.6,
+      9.4
+     ],
+     "to": [
+      14,
+      2.8,
+      10.6
+     ],
+     "faces": {
+      "north": "steel",
+      "south": "steel",
+      "east": "steel",
+      "west": "steel",
+      "up": "steel",
+      "down": "steel"
+     }
+    },
+    {
+     "name": "knuckle_w",
+     "from": [
+      3,
+      1.4,
+      9.2
+     ],
+     "to": [
+      4.5,
+      3,
+      10.8
      ],
      "faces": {
       "north": "brass",
       "south": "brass",
       "east": "brass",
       "west": "brass",
-      "up": "brass"
+      "up": "brass",
+      "down": "brass"
      }
     },
     {
-     "name": "throat",
+     "name": "knuckle_e",
      "from": [
-      3.5,
-      5.5,
-      3.5
+      11.5,
+      1.4,
+      9.2
      ],
      "to": [
-      12.5,
-      6.05,
-      12.5
+      13,
+      3,
+      10.8
      ],
      "faces": {
-      "up": "iron_dark"
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     }
+    },
+    {
+     "name": "bracket",
+     "from": [
+      6,
+      1.5,
+      13.2
+     ],
+     "to": [
+      10,
+      4,
+      14.2
+     ],
+     "faces": {
+      "north": "band",
+      "south": "band",
+      "east": "band",
+      "west": "band",
+      "up": "band",
+      "down": "band"
+     }
+    },
+    {
+     "name": "capsule",
+     "from": [
+      5.25,
+      4,
+      13
+     ],
+     "to": [
+      10.75,
+      9.5,
+      14.4
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     }
+    },
+    {
+     "name": "capsule_45",
+     "from": [
+      5.5,
+      4.25,
+      13.05
+     ],
+     "to": [
+      10.5,
+      9.25,
+      14.35
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     },
+     "rotation": {
+      "axis": "z",
+      "angle": 45,
+      "origin": [
+       8,
+       6.75,
+       13.7
+      ]
+     }
+    },
+    {
+     "name": "capsule_rim",
+     "from": [
+      4.9,
+      3.65,
+      13.55
+     ],
+     "to": [
+      11.1,
+      9.85,
+      13.85
+     ],
+     "faces": {
+      "north": "brass_rivets",
+      "south": "brass_rivets",
+      "east": "brass_rivets",
+      "west": "brass_rivets",
+      "up": "brass_rivets",
+      "down": "brass_rivets"
+     }
+    },
+    {
+     "name": "port",
+     "from": [
+      7,
+      7,
+      14.4
+     ],
+     "to": [
+      9,
+      9,
+      16
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     }
+    },
+    {
+     "name": "plate",
+     "from": [
+      13.6,
+      1.5,
+      6
+     ],
+     "to": [
+      13.9,
+      6,
+      10.2
+     ],
+     "faces": {
+      "north": "damper_plate",
+      "south": "damper_plate",
+      "east": "damper_plate",
+      "west": "damper_plate",
+      "up": "damper_plate",
+      "down": "damper_plate"
      }
     },
     {
      "name": "flap",
      "from": [
-      3,
-      6,
-      7.5
+      3.5,
+      1.8,
+      9.3
      ],
      "to": [
-      13,
-      15,
-      8.5
+      12.5,
+      9.4,
+      10.1
      ],
      "faces": {
       "north": "iron_dark",
@@ -13573,6 +14851,69 @@
       "west": "iron_dark",
       "up": "iron_dark",
       "down": "iron_dark"
+     }
+    },
+    {
+     "name": "arm",
+     "from": [
+      7.4,
+      1.85,
+      9.8
+     ],
+     "to": [
+      8.6,
+      2.65,
+      12.7
+     ],
+     "faces": {
+      "north": "iron_dark",
+      "south": "iron_dark",
+      "east": "iron_dark",
+      "west": "iron_dark",
+      "up": "iron_dark",
+      "down": "iron_dark"
+     }
+    },
+    {
+     "name": "pointer",
+     "from": [
+      13.9,
+      1.9,
+      9.7
+     ],
+     "to": [
+      14.2,
+      5.2,
+      10.3
+     ],
+     "faces": {
+      "north": "needle",
+      "south": "needle",
+      "east": "needle",
+      "west": "needle",
+      "up": "needle",
+      "down": "needle"
+     }
+    },
+    {
+     "name": "rod",
+     "from": [
+      7.6,
+      1.9000000000000001,
+      12.5
+     ],
+     "to": [
+      8.4,
+      2.5,
+      13
+     ],
+     "faces": {
+      "north": "steel",
+      "south": "steel",
+      "east": "steel",
+      "west": "steel",
+      "up": "steel",
+      "down": "steel"
      }
     }
    ],
