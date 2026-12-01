@@ -2,12 +2,14 @@
 //!
 //! No mixins: everything here goes through the mod API's hooks and parts.
 
+pub mod bellows_draw;
 pub mod belt_draw;
 pub mod belts;
 pub mod blocks;
 pub mod boiler_house;
 pub mod creative;
 pub mod debug;
+pub mod dial;
 pub mod draw;
 pub mod effects;
 pub mod firebox;
@@ -15,6 +17,7 @@ pub mod golem;
 pub mod governor;
 pub mod grinder;
 pub mod machines;
+pub mod part_models;
 pub mod parts;
 pub mod pipes;
 pub mod readout;
@@ -25,6 +28,7 @@ pub mod scenario;
 pub mod server;
 pub mod setpoint;
 pub mod shell_model;
+pub mod skin;
 pub mod steam;
 pub mod steam_draw;
 pub mod steam_inspect;

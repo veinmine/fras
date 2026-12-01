@@ -1,9 +1,9 @@
 {
   "parent": "minecraft:block/block",
   "textures": {
-    "side": "minecraft:block/stripped_oak_log",
-    "end": "minecraft:block/stripped_oak_log_top",
-    "particle": "minecraft:block/stripped_oak_log"
+    "side": "fras:block/brass/wood_axle",
+    "end": "fras:block/brass/wood_axle_end",
+    "particle": "fras:block/brass/wood_axle"
   },
   "elements": [
     {

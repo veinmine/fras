@@ -1,65 +1,56 @@
 {
   "textures": {
-    "pipe": "minecraft:block/copper_block",
-    "flange": "minecraft:block/cut_copper",
-    "particle": "minecraft:block/copper_block"
+    "copper": "fras:block/brass/copper",
+    "particle": "fras:block/brass/copper"
   },
   "elements": [
     {
       "from": [
-        5,
-        5,
-        2
-      ],
-      "to": [
-        11,
-        11,
-        5
-      ],
-      "faces": {
-        "east": {
-          "texture": "#pipe"
-        },
-        "west": {
-          "texture": "#pipe"
-        },
-        "up": {
-          "texture": "#pipe"
-        },
-        "down": {
-          "texture": "#pipe"
-        }
-      }
-    },
-    {
-      "from": [
-        4,
-        4,
+        6,
+        6,
         0
       ],
       "to": [
-        12,
-        12,
-        2
+        10,
+        10,
+        6
       ],
       "faces": {
-        "north": {
-          "texture": "#flange"
-        },
-        "south": {
-          "texture": "#flange"
-        },
         "east": {
-          "texture": "#flange"
+          "uv": [
+            10,
+            6,
+            16,
+            10
+          ],
+          "texture": "#copper"
         },
         "west": {
-          "texture": "#flange"
+          "uv": [
+            0,
+            6,
+            6,
+            10
+          ],
+          "texture": "#copper"
         },
         "up": {
-          "texture": "#flange"
+          "uv": [
+            6,
+            0,
+            10,
+            6
+          ],
+          "texture": "#copper"
         },
         "down": {
-          "texture": "#flange"
+          "uv": [
+            6,
+            10,
+            10,
+            16
+          ],
+          "texture": "#copper"
         }
       }
     }

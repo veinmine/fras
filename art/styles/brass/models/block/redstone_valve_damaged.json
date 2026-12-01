@@ -1,0 +1,6 @@
+{
+ "parent": "fras:block/redstone_valve",
+ "textures": {
+  "band": "minecraft:block/cracked_deepslate_tiles"
+ }
+}

@@ -1,9 +1,9 @@
 {
   "parent": "minecraft:block/block",
   "textures": {
-    "side": "minecraft:block/copper_block",
-    "face": "minecraft:block/quartz_block_top",
-    "particle": "minecraft:block/copper_block"
+    "side": "fras:block/brass/copper",
+    "face": "fras:block/brass/dial",
+    "particle": "fras:block/brass/copper"
   },
   "elements": [
     {

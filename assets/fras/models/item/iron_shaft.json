@@ -1,8 +1,8 @@
 {
   "parent": "minecraft:block/block",
   "textures": {
-    "side": "minecraft:block/iron_block",
-    "particle": "minecraft:block/iron_block"
+    "side": "fras:block/brass/trim",
+    "particle": "fras:block/brass/trim"
   },
   "elements": [
     {

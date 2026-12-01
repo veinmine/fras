@@ -1,72 +1,146 @@
 {
   "parent": "minecraft:block/block",
   "textures": {
-    "rod": "minecraft:block/copper_block",
-    "back": "minecraft:block/white_concrete",
-    "particle": "minecraft:block/copper_block"
+    "band": "fras:block/brass/trim_rivets",
+    "brass": "fras:block/brass/brass",
+    "brass_rivets": "fras:block/brass/brass_rivets",
+    "cream": "fras:block/brass/cream",
+    "particle": "fras:block/brass/brass"
   },
   "elements": [
     {
       "from": [
-        5.5,
+        5,
         0,
-        13.5
+        13
       ],
       "to": [
-        10.5,
+        11,
         1,
         16
       ],
       "faces": {
         "north": {
-          "texture": "#rod"
-        },
-        "south": {
-          "texture": "#rod"
+          "uv": [
+            5,
+            15,
+            11,
+            16
+          ],
+          "texture": "#brass_rivets"
         },
         "east": {
-          "texture": "#rod"
+          "uv": [
+            0,
+            15,
+            3,
+            16
+          ],
+          "texture": "#brass_rivets"
+        },
+        "south": {
+          "uv": [
+            5,
+            15,
+            11,
+            16
+          ],
+          "texture": "#brass_rivets"
         },
         "west": {
-          "texture": "#rod"
+          "uv": [
+            13,
+            15,
+            16,
+            16
+          ],
+          "texture": "#brass_rivets"
         },
         "up": {
-          "texture": "#rod"
+          "uv": [
+            5,
+            13,
+            11,
+            16
+          ],
+          "texture": "#brass_rivets"
         },
         "down": {
-          "texture": "#rod"
+          "uv": [
+            5,
+            0,
+            11,
+            3
+          ],
+          "texture": "#brass_rivets"
         }
       }
     },
     {
       "from": [
-        5.5,
+        5,
         15,
-        13.5
+        13
       ],
       "to": [
-        10.5,
+        11,
         16,
         16
       ],
       "faces": {
         "north": {
-          "texture": "#rod"
-        },
-        "south": {
-          "texture": "#rod"
+          "uv": [
+            5,
+            0,
+            11,
+            1
+          ],
+          "texture": "#brass_rivets"
         },
         "east": {
-          "texture": "#rod"
+          "uv": [
+            0,
+            0,
+            3,
+            1
+          ],
+          "texture": "#brass_rivets"
+        },
+        "south": {
+          "uv": [
+            5,
+            0,
+            11,
+            1
+          ],
+          "texture": "#brass_rivets"
         },
         "west": {
-          "texture": "#rod"
+          "uv": [
+            13,
+            0,
+            16,
+            1
+          ],
+          "texture": "#brass_rivets"
         },
         "up": {
-          "texture": "#rod"
+          "uv": [
+            5,
+            13,
+            11,
+            16
+          ],
+          "texture": "#brass_rivets"
         },
         "down": {
-          "texture": "#rod"
+          "uv": [
+            5,
+            0,
+            11,
+            3
+          ],
+          "texture": "#brass_rivets"
         }
       }
     },
@@ -83,16 +157,58 @@
       ],
       "faces": {
         "north": {
-          "texture": "#rod"
-        },
-        "south": {
-          "texture": "#rod"
+          "uv": [
+            9.5,
+            1,
+            10.5,
+            15
+          ],
+          "texture": "#brass"
         },
         "east": {
-          "texture": "#rod"
+          "uv": [
+            1,
+            1,
+            2,
+            15
+          ],
+          "texture": "#brass"
+        },
+        "south": {
+          "uv": [
+            5.5,
+            1,
+            6.5,
+            15
+          ],
+          "texture": "#brass"
         },
         "west": {
-          "texture": "#rod"
+          "uv": [
+            14,
+            1,
+            15,
+            15
+          ],
+          "texture": "#brass"
+        },
+        "up": {
+          "uv": [
+            5.5,
+            14,
+            6.5,
+            15
+          ],
+          "texture": "#brass"
+        },
+        "down": {
+          "uv": [
+            5.5,
+            1,
+            6.5,
+            2
+          ],
+          "texture": "#brass"
         }
       }
     },
@@ -109,16 +225,58 @@
       ],
       "faces": {
         "north": {
-          "texture": "#rod"
-        },
-        "south": {
-          "texture": "#rod"
+          "uv": [
+            5.5,
+            1,
+            6.5,
+            15
+          ],
+          "texture": "#brass"
         },
         "east": {
-          "texture": "#rod"
+          "uv": [
+            1,
+            1,
+            2,
+            15
+          ],
+          "texture": "#brass"
+        },
+        "south": {
+          "uv": [
+            9.5,
+            1,
+            10.5,
+            15
+          ],
+          "texture": "#brass"
         },
         "west": {
-          "texture": "#rod"
+          "uv": [
+            14,
+            1,
+            15,
+            15
+          ],
+          "texture": "#brass"
+        },
+        "up": {
+          "uv": [
+            9.5,
+            14,
+            10.5,
+            15
+          ],
+          "texture": "#brass"
+        },
+        "down": {
+          "uv": [
+            9.5,
+            1,
+            10.5,
+            2
+          ],
+          "texture": "#brass"
         }
       }
     },
@@ -131,14 +289,67 @@
       "to": [
         9.5,
         15,
+        15.75
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            6.5,
+            1,
+            9.5,
+            15
+          ],
+          "texture": "#cream"
+        }
+      }
+    },
+    {
+      "from": [
+        4.5,
+        1,
+        15.75
+      ],
+      "to": [
+        11.5,
+        15,
         16
       ],
       "faces": {
         "north": {
-          "texture": "#back"
+          "uv": [
+            4.5,
+            1,
+            11.5,
+            15
+          ],
+          "texture": "#band"
+        },
+        "east": {
+          "uv": [
+            0,
+            1,
+            0.25,
+            15
+          ],
+          "texture": "#band"
         },
         "south": {
-          "texture": "#back"
+          "uv": [
+            4.5,
+            1,
+            11.5,
+            15
+          ],
+          "texture": "#band"
+        },
+        "west": {
+          "uv": [
+            15.75,
+            1,
+            16,
+            15
+          ],
+          "texture": "#band"
         }
       }
     }

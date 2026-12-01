@@ -114,7 +114,12 @@ impl BlockPart for BlockHooks {
                 state = set(state, "facing", slow.name());
             }
             Block::Crank => state = set(state, "facing", face.opposite().name()),
-            Block::Tachometer => state = set(state, "facing", face.name()),
+            // The dial looks away from the part it reads; on top of or under
+            // it, toward the player (dial.rs).
+            Block::Tachometer => {
+                state = set(state, "facing", face.name());
+                state = set(state, "turn", facing.opposite().name());
+            }
             Block::Washer
             | Block::TripHammer
             | Block::Lathe
@@ -217,7 +222,10 @@ impl BlockPart for BlockHooks {
                 state = set(state, "facing", face.opposite().name());
             }
             Block::Pump => state = set(state, "facing", face.opposite().name()),
-            Block::PressureGauge => state = set(state, "facing", face.name()),
+            Block::PressureGauge => {
+                state = set(state, "facing", face.name());
+                state = set(state, "turn", facing.opposite().name());
+            }
             Block::SightGlass => {
                 let f = if face.axis() != Axis::Y {
                     face
@@ -421,6 +429,11 @@ impl BlockPart for BlockHooks {
         }
         if self.0.is_line_machine() || self.0 == Block::Trommel {
             super::machines::neighbour(dim, pos);
+        }
+        if self.0.is_pipe() {
+            with_level(dim, |l| {
+                l.steam.loose.insert(pos);
+            });
         }
         with_level(dim, |l| match self.0 {
             Block::Bearing => {

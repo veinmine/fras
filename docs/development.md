@@ -61,6 +61,28 @@ GitHub, which no mirror carries.
   blockstates, models, loot, tags, recipes, creative tab) and `tools/gen_textures.py` (the placeholder
   item textures, own work). Run both from the repository root after changing them; the language files are
   hand-written.
+- The look (Brass and Rivets, [art/styles/README.md](../art/styles/README.md)): `gen_content.py` draws its
+  models with placeholder vanilla sprites and `brass_look` swaps each for its brass texture (`BRASS_LOOK`,
+  textures in `assets/fras/textures/block/brass/`); the hand-made Blockbench models in
+  `art/styles/brass/models` replace the generated ones (`art_models`); rust stages follow, since `IRONISH`
+  lists the brass iron textures. Those models and textures come from `art/styles/tools/gen.py` and
+  `brass_more.py` built in Blockbench with `bb_build.js`. Parts drawn in code take their sprites from
+  `game::skin` (built-in brass defaults, overridable by a resource pack's `fras_skin/*.json`).
+- Turning parts drawn from models (`game/part_models.rs`): shafts, the bearing housing, clutch collar,
+  pulley hubs, crank, cased parts' stubs, flywheel, water wheel, handwheel, the governor's flyballs (one
+  model per step) and the grinder's gear are standalone models (`part/…`, registered in
+  `standalone_models`, resolved in `client_setup` and after each reload) that the code places, turns to
+  their axis (`orient`) and spins as before; the iron ones have a model per rust stage. Without a model
+  the old boxes are drawn. The bellows' moving parts are its own standalone models (`bellows_draw.rs`).
+- Gauges (`game/dial.rs`): the pressure gauge and tachometer are an upright dial. On the side of the block
+  they read the face looks away from it (`facing`); on top of or under it, toward the player who placed
+  it (`turn`, set at placement). The block model is the case and a stem into the block read (a riveted pad
+  on a pipe or vessel; for the tachometer a bearing housing round the shaft); the needle is
+  `part/gauge_needle`, turned over a 270° scale with the red line at 80 % of it.
+- Pipes: a straight run (two opposite arms only) is plain tube; any other pipe has a collar on each arm,
+  and a pipe with one arm a cap on its open side, chosen by multipart conditions on the six face flags.
+  A pipe whose neighbour changes drops each connected face whose neighbour no longer takes a pipe
+  (`pipes::drop_loose`, from the pipe's `neighbor_changed`), so a broken run ends capped.
 - `tools/data/vanilla-crafting.json`: vanilla's crafting recipes and item tags for the clash test, written by
   `tools/vanilla_recipes.py` from misode/mcmeta's data dump of the game version in `horizon-mod.toml`. Rerun
   it when that version changes.
@@ -173,6 +195,7 @@ The spec is `specs/waterworks.md`; its exit criteria are in section 10.
 | Placement fix: "the placement fluid is a water source" (2.2) | The event's fluid is a source and the block being replaced is water or a bubble column | The hook gives the fluid as a key; reading the block there needs no key lookup. |
 | Bubble column at soul sand's strength (2.6) | Each tick an entity in the column gains up to 0.06 blocks a tick of upward speed, up to 0.7, both scaled by the vent's flow; not in the top block of water, and no surface launch | Soul sand's in-water numbers. The column is refreshed with the plant step (every 4 ticks). In game a player rose 5 blocks in about 5 ticks (faster than soul sand: a player's speed reads as its client's last move) and bobbed ±0.3 blocks at the surface; the top block was left out for that, not yet retested. |
 | Every waterloggable part takes a bucket (2.3) | Parts that use a right-click (emergency valve, sight glass, pressure gauge, tachometer, crank) take one only while sneaking | As a vanilla chest: the click goes to the part first. |
+| Gauge face, needle colours (fluids 10.1, regulation) | An upright dial with painted green / amber / red zones and a black needle, the red line at 80 % of the scale; the readout screen is unchanged | Readable at a glance from a few blocks; the old flat plate turned its needle yellow or red. |
 | Templates: heavy core for the parts that had no waterloggable one (2.4) | Heavy core for 17 parts, with their old template's sounds declared; parts whose template gave their shape get a full cube; the wooden bevel gear and crank no longer burn | The W8 spike passed in game. Heavy core isn't flammable. |
 
 ## Testing in a game

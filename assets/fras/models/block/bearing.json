@@ -1,6 +1,6 @@
 {
   "textures": {
-    "particle": "minecraft:block/polished_andesite"
+    "particle": "fras:block/brass/trim_rivets"
   },
   "elements": []
 }

@@ -10,8 +10,10 @@ use super::blocks::{self, Block};
 use super::draw::{CENTER, angle, axle, boxed, faces, iron, prop, span, spin};
 use crate::sim::geom::{Axis, Dir, Pos};
 
-const DARK: &str = "block/anvil";
-const STEEL: &str = "block/smooth_stone";
+/// Polished steel, from the resource-pack skin (`skin.rs`).
+fn steel() -> &'static str {
+    super::skin::get("steel")
+}
 const BRASS: &str = "block/gold_block";
 const WHITE: &str = "block/white_concrete";
 
@@ -246,7 +248,11 @@ pub fn submit(block: Block, host: &dyn ClientHost, event: &mut BlockEntitySubmit
             let f = facing(host, state, Dir::Up);
             let bar = blocks::get_f64(nbt, "bar").unwrap_or(0.0);
             let red = blocks::get_f64(nbt, "red").unwrap_or(0.0);
-            gauge(draw, f, bar, red);
+            // The red line sits at 80 % of the scale, where the painted red
+            // zone begins (gauges.md); 0 to 8 bar on a part without one.
+            let scale = if red > 0.0 { red * 1.25 } else { 8.0 };
+            let turn = super::draw::dial_turn(host, state);
+            super::dial::needle(draw, f, turn, (bar / scale) as f32);
             draw.keep();
         }
         Block::SightGlass => {
@@ -272,29 +278,15 @@ pub fn submit(block: Block, host: &dyn ClientHost, event: &mut BlockEntitySubmit
             draw.keep();
         }
         Block::Bellows => {
-            let socket = facing(host, state, Dir::North).opposite();
+            // Every frame: the crank, board, bag and rod (bellows_draw.rs).
+            let f = facing(host, state, Dir::North);
             let jammed = blocks::get_str(nbt, "jam").is_some_and(|j| !j.is_empty());
             let rpm = if jammed {
                 0.0
             } else {
                 blocks::get_f64(nbt, "rpm").unwrap_or(0.0)
             };
-            let axis = socket.axis();
-            spin(draw, pos, 1, axis, CENTER, rpm, 0.0);
-            let range = if socket.is_positive() {
-                [12.0, 16.0]
-            } else {
-                [0.0, 4.0]
-            };
-            axle(
-                draw,
-                axis,
-                range,
-                2.0,
-                "block/stripped_oak_log",
-                "block/stripped_oak_log_top",
-            );
-            draw.keep();
+            super::bellows_draw::submit(draw, pos, f, rpm);
         }
         _ => {}
     }
@@ -312,8 +304,14 @@ fn flyballs(draw: &mut dyn BlockEntityDrawContext, pos: Pos, socket: Dir, rpm: f
         }
     };
     spin(draw, pos, 1, axis, CENTER, rpm, 0.0);
+    let model = format!("flyballs_{}", step.clamp(0, 7));
+    let stage = super::draw::stage();
+    if super::part_models::draw(draw, &model, stage, axis, socket.is_positive()) {
+        draw.still();
+        return;
+    }
     // Spindle from the body to the socket face.
-    axle(draw, axis, out(11.0, 16.0), 1.0, STEEL, STEEL);
+    axle(draw, axis, out(11.0, 16.0), 1.0, steel(), steel());
     // Balls: out from the spindle by 1.5 to 5 texels, near the socket end.
     let r = 1.5 + step as f32 * 0.5;
     let along = out(12.0, 14.5);
@@ -329,7 +327,7 @@ fn flyballs(draw: &mut dyn BlockEntityDrawContext, pos: Pos, socket: Dir, rpm: f
         boxed(
             draw,
             span(axis, along, [c - 1.25, c + 1.25], [6.75, 9.25]),
-            faces(axis, BRASS, BRASS),
+            faces(axis, super::skin::get("brass"), super::skin::get("brass")),
         );
     }
     draw.still();
@@ -341,10 +339,15 @@ fn flywheel(draw: &mut dyn BlockEntityDrawContext, pos: Pos, axis: Axis, rpm: f6
     let a = unit(axis);
     let (e1, e2) = across(axis);
     spin(draw, pos, 0, axis, CENTER, rpm, 0.0);
+    let stage = super::draw::stage();
+    if super::part_models::draw(draw, "flywheel", stage, axis, true) {
+        draw.still();
+        return;
+    }
     axle(draw, axis, [0.0, 16.0], 2.0, iron(), iron());
     // The rim: 24 texels out, 4 deep, 3 thick across.
     // Dark iron, rusted or painted with the part (rust spec 7.3).
-    let dark = super::draw::rusted_or(DARK);
+    let dark = super::draw::rusted_or(super::skin::get("flywheel.rim"));
     ring(
         draw,
         dark,
@@ -381,7 +384,7 @@ fn flywheel(draw: &mut dyn BlockEntityDrawContext, pos: Pos, axis: Axis, rpm: f6
     let pin = add(CENTER, scale(e1, PIN_R));
     beam(
         draw,
-        STEEL,
+        steel(),
         add(pin, scale(a, 1.5 / 16.0)),
         add(pin, scale(a, ROD_W - 0.5 + 1.5 / 16.0)),
         e2,
@@ -438,7 +441,7 @@ fn rod(draw: &mut dyn BlockEntityDrawContext, pos: Pos, f: Dir) {
     let cross_head = sub(add(hub_c, plane), scale(toward, x));
     let front = add(add(CENTER, plane), scale(toward, 0.5));
     // Piston rod from the cylinder's front gland to the crosshead.
-    beam(draw, STEEL, front, cross_head, [0.0, 1.0, 0.0], 1.5, 1.5);
+    beam(draw, steel(), front, cross_head, [0.0, 1.0, 0.0], 1.5, 1.5);
     // The crosshead block.
     let up = [0.0, 1.0, 0.0];
     beam(
@@ -462,9 +465,13 @@ fn handwheel(draw: &mut dyn BlockEntityDrawContext, axis: Axis, opening: i32) {
     let top = add(CENTER, scale(s, 6.0 / 16.0));
     draw.push();
     draw.rotate_about(s, opening as f32 * 27.0, CENTER);
+    if super::part_models::draw(draw, "handwheel", None, stem, true) {
+        draw.pop();
+        return;
+    }
     beam(
         draw,
-        STEEL,
+        steel(),
         add(CENTER, scale(s, 3.0 / 16.0)),
         top,
         unit(axis),
@@ -473,7 +480,7 @@ fn handwheel(draw: &mut dyn BlockEntityDrawContext, axis: Axis, opening: i32) {
     );
     ring(
         draw,
-        "block/red_concrete",
+        super::skin::get("handwheel"),
         top,
         stem,
         4.5,
@@ -489,7 +496,7 @@ fn handwheel(draw: &mut dyn BlockEntityDrawContext, axis: Axis, opening: i32) {
         let side = add(scale(e1, -t.sin()), scale(e2, t.cos()));
         beam(
             draw,
-            "block/red_concrete",
+            super::skin::get("handwheel"),
             top,
             add(top, scale(dir, 5.0 / 16.0)),
             side,
@@ -497,57 +504,6 @@ fn handwheel(draw: &mut dyn BlockEntityDrawContext, axis: Axis, opening: i32) {
             1.0,
         );
     }
-    draw.pop();
-}
-
-/// Turn a face-up drawing to `f` (as the blockstates turn the models).
-fn face_to(draw: &mut dyn BlockEntityDrawContext, f: Dir) {
-    match f {
-        Dir::Up => {}
-        Dir::Down => draw.rotate_about([1.0, 0.0, 0.0], 180.0, CENTER),
-        d => {
-            let y = match d {
-                Dir::South => 180.0,
-                Dir::East => -90.0,
-                Dir::West => 90.0,
-                _ => 0.0,
-            };
-            draw.rotate_about([0.0, 1.0, 0.0], y, CENTER);
-            draw.rotate_about([1.0, 0.0, 0.0], -90.0, CENTER);
-        }
-    }
-}
-
-/// The pressure gauge's dial: 0 to 8 bar over 270°, the needle red above
-/// the red line and yellow from 90% of it (spec 2, 10.1).
-fn gauge(draw: &mut dyn BlockEntityDrawContext, f: Dir, bar: f64, red: f64) {
-    draw.push();
-    face_to(draw, f);
-    // The red arc of the dial from the red line up.
-    if red > 0.0 {
-        let frac = (red / 8.0).clamp(0.0, 1.0) as f32;
-        let a0 = 135.0 - 270.0 * frac;
-        let mark = Some(CubeFace::new("block/redstone_block"));
-        draw.push();
-        draw.rotate_about([0.0, 1.0, 0.0], a0, CENTER);
-        boxed(
-            draw,
-            ([7.6, 2.05, 2.5], [8.4, 2.3, 4.0]),
-            [mark, mark, mark, mark, mark, mark],
-        );
-        draw.pop();
-    }
-    let frac = (bar / 8.0).clamp(0.0, 1.0) as f32;
-    let sprite = if red > 0.0 && bar > red {
-        "block/redstone_block"
-    } else if red > 0.0 && bar >= red * 0.9 {
-        BRASS
-    } else {
-        "block/black_concrete"
-    };
-    draw.rotate_about([0.0, 1.0, 0.0], 135.0 - 270.0 * frac, CENTER);
-    let n = Some(CubeFace::new(sprite));
-    boxed(draw, ([7.5, 2.3, 3.5], [8.5, 2.8, 8.5]), [n, n, n, n, n, n]);
     draw.pop();
 }
 
@@ -611,6 +567,10 @@ pub fn bounds(block: Block, b: &mut [f32; 6]) {
         }
         Block::Governor => {
             *b = [-0.5, -0.5, -0.5, 1.5, 1.5, 1.5];
+        }
+        // The stem and the tachometer's roller reach into the block read.
+        Block::PressureGauge | Block::Tachometer => {
+            *b = [-1.0, -1.0, -1.0, 2.0, 2.0, 2.0];
         }
         _ => {}
     }

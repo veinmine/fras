@@ -41,6 +41,8 @@ HORIZONTAL = ["north", "south", "west", "east"]
 DIR_ENUM = {"type": "enum", "values": DIRS}
 
 WOOD = "minecraft:oak_planks"
+DIAL_HORIZ = {"type": "enum", "values": ["north", "south", "west", "east"]}
+DIAL_SHAPE = {"default": [[2 / 16, 2 / 16, 2 / 16, 14 / 16, 14 / 16, 14 / 16]]}
 IRON = "minecraft:iron_block"
 CHAIN = "minecraft:iron_chain"
 ANIMATED = "ENTITYBLOCK_ANIMATED"
@@ -167,10 +169,10 @@ BLOCKS = {
         {
             "template": "minecraft:stone",
             "properties": {"hardness": 1.0, "sounds": "minecraft:iron_block", "occludes": False, "requires_tool": False},
-            "state_properties": {"facing": DIR_ENUM},
-            "default_state": {"facing": "up"},
-            "shapes": tach_shapes(),
-            "collision_shapes": tach_shapes(),
+            "state_properties": {"facing": DIR_ENUM, "turn": DIAL_HORIZ},
+            "default_state": {"facing": "up", "turn": "north"},
+            "shapes": DIAL_SHAPE,
+            "collision_shapes": DIAL_SHAPE,
         },
         "pickaxe",
         "minecraft:block/iron_block",
@@ -289,13 +291,26 @@ def models():
     return m
 
 
+def dial_blockstate(name):
+    """The upright dial (game/dial.rs): it looks along `facing` when that is
+    horizontal, else along `turn`; the wall, top or bottom model by where the
+    block it reads lies, turned about Y to that direction."""
+    yrot = {"north": {}, "east": {"y": 90}, "south": {"y": 180}, "west": {"y": 270}}
+    v = {}
+    for f in DIRS:
+        for t in HORIZONTAL:
+            form = "top" if f == "up" else "bottom" if f == "down" else "wall"
+            d = t if f in ("up", "down") else f
+            v[f"facing={f},turn={t}"] = dict({"model": f"{NS}:block/{name}_{form}"}, **yrot[d])
+    return {"variants": v}
+
+
 def blockstate(name):
     if name == "gearbox":
         rot = {"north": {}, "south": {"y": 180}, "east": {"y": 90}, "west": {"y": 270}, "up": {"x": 270}, "down": {"x": 90}}
         return {"variants": {f"facing={d}": dict({"model": f"{NS}:block/gearbox"}, **r) for d, r in rot.items()}}
     if name == "tachometer":
-        rot = {"up": {}, "down": {"x": 180}, "north": {"x": 90}, "south": {"x": 90, "y": 180}, "east": {"x": 90, "y": 90}, "west": {"x": 90, "y": 270}}
-        return {"variants": {f"facing={d}": dict({"model": f"{NS}:block/tachometer"}, **r) for d, r in rot.items()}}
+        return dial_blockstate(name)
     return {"variants": {"": {"model": f"{NS}:block/{name}"}}}
 
 
@@ -402,6 +417,8 @@ PIPES = {
     "iron_pipe": ("minecraft:block/iron_block", "minecraft:block/polished_andesite", "minecraft:block/cracked_deepslate_tiles"),
 }
 END_ROD = {"up": {}, "down": {"x": 180}, "north": {"x": 90}, "south": {"x": 90, "y": 180}, "east": {"x": 90, "y": 90}, "west": {"x": 90, "y": 270}}
+# A model whose front is on north, turned to each facing (vanilla's dispenser).
+FRONT_NORTH = {"north": {}, "east": {"y": 90}, "south": {"y": 180}, "west": {"y": 270}, "up": {"x": 270}, "down": {"x": 90}}
 NORTH_Y = {"north": {}, "east": {"y": 90}, "south": {"y": 180}, "west": {"y": 270}}
 AXIS_ROT = {"y": {}, "z": {"x": 90}, "x": {"x": 90, "y": 90}}
 
@@ -428,6 +445,13 @@ def facing_boxes(boxes_up):
             return [16 - n[5], n[1], n[0], 16 - n[2], n[4], n[3]]
         return [n[2], n[1], 16 - n[3], n[5], n[4], 16 - n[0]]
     return {"properties": ["facing"], "values": {d: [[px(v) for v in turn(b, d)] for b in boxes_up] for d in DIRS}}
+
+
+def north_boxes(boxes_north):
+    """Shapes for a block drawn facing north (front on -z, as a dispenser),
+    turned to each facing as FRONT_NORTH turns the models."""
+    # North-facing (x, y, z) is up-facing (x, 16 - z, y): then turn as facing_boxes does.
+    return facing_boxes([[x0, 16 - z1, y0, x1, 16 - z0, y1] for x0, y0, z0, x1, y1, z1 in boxes_north])
 
 
 def pipe_shapes():
@@ -545,10 +569,10 @@ STEAM_BLOCKS = {
         {
             "template": "minecraft:stone",
             "properties": {"hardness": 1.0, "sounds": "minecraft:iron_block", "occludes": False},
-            "state_properties": {"facing": DIR_ENUM},
-            "default_state": {"facing": "up"},
-            "shapes": facing_boxes(GAUGE_UP),
-            "collision_shapes": facing_boxes(GAUGE_UP),
+            "state_properties": {"facing": DIR_ENUM, "turn": DIAL_HORIZ},
+            "default_state": {"facing": "up", "turn": "north"},
+            "shapes": DIAL_SHAPE,
+            "collision_shapes": DIAL_SHAPE,
         },
         "pickaxe",
         "minecraft:block/iron_block",
@@ -619,18 +643,18 @@ def steam_models():
         for mask in range(64):
             for suffix in ["", "_damaged"]:
                 m[f"block/{name}/f_{mask}_flat{suffix}"] = {"parent": f"{NS}:block/{name}/shell{suffix}", "loader": f"{NS}:shell", "mask": mask, "axis": "y", "flat": 1}
-    # Pipes: a core and a flanged arm per connected face (drawn as north,
-    # turned by the multipart).
+    # Pipes: a core, an arm per connected face and, off straight runs, a
+    # collar where each arm meets the next block (drawn as north, turned by
+    # the multipart).
     for name, (mat, flange, broken) in PIPES.items():
         t = {"pipe": mat, "flange": flange, "particle": mat}
         m[f"block/{name}/core"] = {"textures": dict(t), "elements": [el([5, 5, 5], [11, 11, 11], "#pipe")]}
         m[f"block/{name}/core_damaged"] = {"textures": dict(t, broken=broken), "elements": [el([5, 5, 5], [11, 11, 11], "#broken")]}
+        m[f"block/{name}/collar"] = {"textures": dict(t), "elements": [el([4, 4, 0], [12, 12, 2], "#flange")]}
+        m[f"block/{name}/cap"] = {"textures": dict(t), "elements": [el([4.5, 4.5, 4.5], [11.5, 11.5, 6], "#flange")]}
         m[f"block/{name}/arm"] = {
             "textures": dict(t),
-            "elements": [
-                el([5, 5, 2], [11, 11, 5], "#pipe", skip=("north", "south")),
-                el([4, 4, 0], [12, 12, 2], "#flange"),
-            ],
+            "elements": [el([5, 5, 0], [11, 11, 5], "#pipe", skip=("north", "south"))],
         }
         m[f"item/{name}"] = {
             "parent": "minecraft:block/block",
@@ -778,12 +802,22 @@ def steam_blockstate(name):
     if name in PIPES:
         # The arm model points north; turn it to each face.
         turn = {"north": {}, "south": {"y": 180}, "east": {"y": 90}, "west": {"y": 270}, "up": {"x": 270}, "down": {"x": 90}}
+        # A straight run (two opposite arms, nothing else) is plain tube. At a
+        # bend, tee or cross every arm has a collar where it meets the next
+        # block; an end (one arm) has a cap on its open side. So couplings show
+        # only where a run turns, branches or stops.
+        opposite = {"north": "south", "south": "north", "east": "west", "west": "east", "up": "down", "down": "up"}
+        across = {d: [p for p in DIRS if p not in (d, opposite[d])] for d in DIRS}
         parts = [
             {"when": {"damaged": "false"}, "apply": {"model": f"{NS}:block/{name}/core"}},
             {"when": {"damaged": "true"}, "apply": {"model": f"{NS}:block/{name}/core_damaged"}},
         ]
         for d in DIRS:
             parts.append({"when": {d: "true"}, "apply": dict({"model": f"{NS}:block/{name}/arm"}, **turn[d])})
+            collared = [{d: "true", p: "true"} for p in across[d]]
+            parts.append({"when": {"OR": collared}, "apply": dict({"model": f"{NS}:block/{name}/collar"}, **turn[d])})
+            capped = dict({d: "false", opposite[d]: "true"}, **{p: "false" for p in across[d]})
+            parts.append({"when": capped, "apply": dict({"model": f"{NS}:block/{name}/cap"}, **turn[d])})
         return {"multipart": parts}
     if name == "firebox":
         # Banked keeps the lit door; the light level is what dims. Only the
@@ -797,7 +831,9 @@ def steam_blockstate(name):
         return {"variants": {f"axis={a},damaged={b}": dict({"model": f"{NS}:block/{name}{'_damaged' if b == 'true' else ''}"}, **r) for a, r in AXIS_ROT.items() for b in ["false", "true"]}}
     if name in ("steam_release", "emergency_valve", "steam_cylinder"):
         return {"variants": {f"facing={d},damaged={b}": dict({"model": f"{NS}:block/{name}{'_damaged' if b == 'true' else ''}"}, **r) for d, r in END_ROD.items() for b in ["false", "true"]}}
-    if name in ("pump", "pressure_gauge"):
+    if name == "pressure_gauge":
+        return dial_blockstate(name)
+    if name == "pump":
         return {"variants": {f"facing={d}": dict({"model": f"{NS}:block/{name}"}, **r) for d, r in END_ROD.items()}}
     if name == "sight_glass":
         return {"variants": {f"facing={d}": dict({"model": f"{NS}:block/sight_glass"}, **r) for d, r in NORTH_Y.items()}}
@@ -864,7 +900,70 @@ RUSTING = [
 IRONISH = {
     "minecraft:block/iron_block", "minecraft:block/polished_andesite", "minecraft:block/anvil",
     "minecraft:block/polished_basalt_top",
+    # The Brass and Rivets look's iron (brass_look below).
+    "fras:block/brass/trim", "fras:block/brass/trim_rivets", "fras:block/brass/iron_dark",
+    "fras:block/brass/boiler_iron", "fras:block/brass/boiler_iron_end", "fras:block/brass/tank",
+    "fras:block/brass/flywheel",
 }
+
+# The Brass and Rivets look (art/styles/README.md): the models above are drawn
+# with placeholder vanilla sprites; each is shown with its brass counterpart.
+# Signals (redstone, damage cracks, rust) and the chain keep theirs.
+BRASS_LOOK = {
+    "minecraft:block/copper_block": "copper",
+    "minecraft:block/cut_copper": "brass",
+    "minecraft:block/iron_block": "trim",
+    "minecraft:block/polished_andesite": "trim_rivets",
+    "minecraft:block/anvil": "iron_dark",
+    "minecraft:block/polished_basalt_top": "boiler_iron_end",
+    "minecraft:block/gold_block": "brass",
+    "minecraft:block/smooth_stone": "steel",
+    "minecraft:block/stripped_spruce_log": "wood_axle",
+    "minecraft:block/stripped_oak_log": "wood_axle",
+    "minecraft:block/stripped_oak_log_top": "wood_axle_end",
+    "minecraft:block/spruce_planks": "planks",
+    "minecraft:block/oak_planks": "planks",
+    "minecraft:block/dark_oak_planks": "lagging",
+    "minecraft:block/dark_oak_log": "lagging",
+    "minecraft:block/brown_wool": "leather",
+    "minecraft:block/brown_terracotta": "leather",
+    "minecraft:block/red_terracotta": "brass_rivets",
+    "minecraft:block/bricks": "firebrick",
+    "minecraft:block/quartz_block_top": "dial",
+    "minecraft:block/white_concrete": "cream",
+    "minecraft:block/iron_bars": "grille",
+    "minecraft:block/iron_trapdoor": "grille",
+    # The bellows' own textures (art/bellows, from its proof of concept).
+    "fras:block/bellows_wood": "planks",
+    "fras:block/bellows_frame": "lagging",
+    "fras:block/bellows_leather": "leather",
+    "fras:block/bellows_iron": "iron_dark",
+    "fras:block/bellows_brass": "brass",
+}
+# Hand-made models (Blockbench, art/styles/brass) replacing generated ones.
+ART_MODELS = os.path.join(ROOT, "art", "styles", "brass", "models")
+
+
+def brass_look(models):
+    """Every model's placeholder sprites swapped for the brass textures."""
+    for model in models.values():
+        tex = model.get("textures", {})
+        for k, v in list(tex.items()):
+            if v in BRASS_LOOK:
+                tex[k] = f"{NS}:block/brass/{BRASS_LOOK[v]}"
+
+
+def art_models():
+    """The hand-made models by path (`block/...`), read from ART_MODELS."""
+    out = {}
+    for base, _, files in os.walk(ART_MODELS):
+        for f in sorted(files):
+            if f.endswith(".json"):
+                full = os.path.join(base, f)
+                path = os.path.relpath(full, ART_MODELS)[:-5].replace(os.sep, "/")
+                with open(full) as fh:
+                    out[path] = json.load(fh)
+    return out
 
 REGULATION_BLOCKS = {
     "governor": (
@@ -896,10 +995,11 @@ REGULATION_BLOCKS = {
             "properties": {"hardness": 2.0, "occludes": False},
             "state_properties": {"facing": DIR_ENUM},
             "default_state": {"facing": "north"},
-            "shapes": facing_boxes([[2, 0, 2, 14, 13, 14], [6, 13, 6, 10, 16, 10]]),
+            # Base, frame and boards, the rear crossbar, the nozzle (art/bellows).
+            "shapes": north_boxes([[1, 0, 1, 15, 2, 16], [1, 2, 1.5, 15, 12, 16], [1, 12, 14, 15, 13.5, 16], [6, 4.5, 0, 10, 8.5, 1.5]]),
         },
         "axe",
-        "minecraft:block/oak_planks",
+        "fras:block/brass/lagging",
     ),
     "heat_exchanger": (
         {
@@ -1182,18 +1282,13 @@ def regulation_models():
             [el([2, 0, 2], [14, 6, 14], "#box"), flap],
             iron,
         )
-    # Bellows, nozzle up: a wooden frame, leather folds, an iron nozzle.
-    m["block/bellows"] = block_model(
-        {"wood": "minecraft:block/oak_planks", "leather": "minecraft:block/brown_terracotta", "nozzle": iron},
-        [
-            el([2, 0, 2], [14, 2, 14], "#wood"),
-            el([3, 2, 3], [13, 10, 13], "#leather"),
-            el([2, 10, 2], [14, 12, 14], "#wood"),
-            el([5, 12, 5], [11, 13, 11], "#wood"),
-            el([6, 13, 6], [10, 16, 10], "#nozzle", skip=("down",)),
-        ],
-        "minecraft:block/oak_planks",
-    )
+    # Bellows, nozzle north, shaft socket south: the Blockbench model in
+    # art/bellows. The block model is the frame; the moving parts are
+    # standalone models the block entity draws (steam_draw.rs), the bag also
+    # as its five pleats so they can fan with the board.
+    for name, model in bellows_models().items():
+        m[f"block/{name}"] = model
+    m["item/bellows"] = {"parent": f"{NS}:block/bellows_assembled"}
     # The heat exchanger, outlet up: a copper shell with iron bands.
     for b in ["", "_damaged"]:
         m[f"block/heat_exchanger{b}"] = block_model(
@@ -1221,12 +1316,33 @@ def regulation_models():
             [el([5, 6, 5], [11, 16, 11], "#pipe", skip=("down",)), el([3, 0, 3], [13, 6, 13], {"side": "#pipe", "down": "#grate", "up": "#pipe"})],
             copper,
         )
-    for name in ["governor", "bellows", "heat_exchanger", "copper_radiator", "iron_radiator", "drain"]:
+    for name in ["governor", "heat_exchanger", "copper_radiator", "iron_radiator", "drain"]:
         m[f"item/{name}"] = {"parent": f"{NS}:block/{name}"}
     m["item/furnace_damper"] = {"parent": f"{NS}:block/furnace_damper_3"}
     for name in ["rust_flakes", "red_oxide_pigment", "red_oxide_paint"]:
         m[f"item/{name}"] = {"parent": "minecraft:item/generated", "textures": {"layer0": f"{NS}:item/{name}"}}
     return m
+
+
+BELLOWS_ART = os.path.join(ROOT, "art", "bellows", "models")
+# The moving parts the block entity draws, as standalone models.
+BELLOWS_PARTS = ["board", "crank", "rod"] + [f"bag_{k}" for k in range(1, 6)]
+
+
+def bellows_models():
+    """The bellows' models from art/bellows: `bellows` (the static frame),
+    `bellows_assembled` (everything at rest, for the item), `bellows_board`,
+    `bellows_crank`, `bellows_rod`, `bellows_bag` and its pleats `bellows_bag_1`..`5`."""
+    def load(name):
+        with open(os.path.join(BELLOWS_ART, f"bellows_{name}.json")) as f:
+            return json.load(f)
+    out = {"bellows": load("static"), "bellows_assembled": load("assembled_rest")}
+    for name in ["board", "crank", "rod", "bag"]:
+        out[f"bellows_{name}"] = load(name)
+    bag = out["bellows_bag"]
+    for k, e in enumerate(bag["elements"], 1):
+        out[f"bellows_bag_{k}"] = {"textures": bag["textures"], "elements": [e]}
+    return out
 
 
 def regulation_blockstate(name):
@@ -1237,6 +1353,8 @@ def regulation_blockstate(name):
         return {"variants": {f"facing={d},flap={f}": dict({"model": f"{NS}:block/furnace_damper_{f}"}, **r) for d, r in END_ROD.items() for f in "0123"}}
     if name in ("heat_exchanger", "drain"):
         return {"variants": {f"facing={d},damaged={b}": dict({"model": f"{NS}:block/{name}{dmg(b)}"}, **r) for d, r in END_ROD.items() for b in ["false", "true"]}}
+    if name == "bellows":
+        return {"variants": {f"facing={d}": dict({"model": f"{NS}:block/{name}"}, **r) for d, r in FRONT_NORTH.items()}}
     return {"variants": {f"facing={d}": dict({"model": f"{NS}:block/{name}"}, **r) for d, r in END_ROD.items()}}
 
 
@@ -1299,7 +1417,12 @@ def rust_everything(models, states):
                 need(path)
                 for st in RUST_STAGES:
                     pp = json.loads(json.dumps(part))
-                    pp.setdefault("when", {})["rust"] = st
+                    when = pp.setdefault("when", {})
+                    if "OR" in when:
+                        for c in when["OR"]:
+                            c["rust"] = st
+                    else:
+                        when["rust"] = st
                     if st != "clean":
                         pp["apply"]["model"] = f"{part['apply']['model']}_rust_{st}"
                     parts.append(pp)
@@ -1773,6 +1896,15 @@ def main():
     models = {}
     for path, model in list(models_all()):
         models[path] = model
+    brass_look(models)
+    models.update(art_models())
+    for name in ["pressure_gauge", "tachometer"]:
+        models[f"item/{name}"] = {"parent": f"{NS}:block/{name}_top"}
+    # The shaft line's iron parts drawn from standalone models rust with
+    # their blocks: one model per stage (game/part_models.rs).
+    for part in ["part/iron_shaft", "part/bearing_housing", "part/clutch_collar", "part/flywheel"] + [f"part/flyballs_{i}" for i in range(8)]:
+        for st in RUST_STAGES[1:]:
+            models[f"{part}_rust_{st}"] = rusted_model(models[part], st, models)
     rust_everything(models, states)
     for name, bs in states.items():
         write(f"assets/{NS}/blockstates/{name}.json", bs)

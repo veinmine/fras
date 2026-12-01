@@ -1,9 +1,9 @@
 {
   "parent": "minecraft:block/block",
   "textures": {
-    "pipe": "minecraft:block/iron_block",
-    "flange": "minecraft:block/polished_andesite",
-    "particle": "minecraft:block/iron_block"
+    "pipe": "fras:block/brass/trim",
+    "flange": "fras:block/brass/trim_rivets",
+    "particle": "fras:block/brass/trim"
   },
   "elements": [
     {

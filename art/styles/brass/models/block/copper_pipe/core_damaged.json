@@ -1,0 +1,6 @@
+{
+ "parent": "fras:block/copper_pipe/core",
+ "textures": {
+  "copper": "minecraft:block/weathered_copper"
+ }
+}

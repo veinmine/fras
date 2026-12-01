@@ -1,0 +1,6 @@
+{
+ "parent": "fras:block/steam_cylinder",
+ "textures": {
+  "lagging": "minecraft:block/cracked_deepslate_tiles"
+ }
+}

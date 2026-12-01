@@ -1,0 +1,6 @@
+{
+ "parent": "fras:block/governor",
+ "textures": {
+  "brass_rivets": "minecraft:block/cracked_deepslate_tiles"
+ }
+}

@@ -39,6 +39,9 @@ pub struct Steam {
     pub pending: BTreeMap<Pos, bool>,
     /// Blocks just placed: connect the pipes around them (fluids spec 3.3).
     pub connect: BTreeSet<Pos>,
+    /// Pipes whose neighbours changed: a face whose neighbour is gone is
+    /// disconnected, so a broken run ends closed.
+    pub loose: BTreeSet<Pos>,
     /// Pumps whose water sources may have changed.
     pub pumps: BTreeSet<Pos>,
     /// Flywheels whose plane may have changed.
@@ -167,6 +170,10 @@ pub fn queued(host: &mut dyn ServerHost, level: LevelRef, dim: Dim) {
                 if powered { "true" } else { "false" },
             );
         }
+    }
+    let loose = with_level(dim, |l| std::mem::take(&mut l.steam.loose));
+    for pos in loose {
+        super::pipes::drop_loose(host, level, dim, pos);
     }
     for (pos, on) in lit {
         if block_at(&*host, level, pos) == Some(Block::Firebox) {

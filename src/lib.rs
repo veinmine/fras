@@ -224,6 +224,49 @@ impl Hooks for Fras {
         game::golem::clear();
     }
 
+    /// Resource-pack skins for the parts drawn in code (`game::skin`).
+    fn add_client_reload_listeners(
+        &self,
+        _: &dyn mod_api::ClientHost,
+        event: &mut mod_api::AddClientReloadListenersEvent<'_>,
+    ) {
+        let converter = mod_api::FileToIdConverter::json("fras_skin");
+        let id = mod_api::Identifier::parse("fras:skin");
+        if let (Ok(converter), Ok(id)) = (converter, id)
+            && let Err(e) = event
+                .listeners
+                .add_listener(id, converter, game::skin::listener())
+        {
+            eprintln!("[fras] skin listener refused: {e:?}");
+        }
+    }
+
+    /// The bellows' moving parts, drawn by its block entity.
+    fn standalone_models(
+        &self,
+        _: &RegistrationContext,
+        event: &mut mod_api::StandaloneModelsEvent<'_>,
+    ) {
+        event
+            .models
+            .extend(game::bellows_draw::MODELS.map(str::to_string));
+        event.models.extend(game::part_models::ids());
+    }
+
+    fn client_setup(&self, host: &mut dyn mod_api::ClientHost, _: &mut mod_api::ClientSetupEvent) {
+        game::bellows_draw::resolve(&*host);
+        game::part_models::resolve(&*host);
+    }
+
+    fn client_resources_reloaded(
+        &self,
+        host: &mut dyn mod_api::ClientHost,
+        _: &mut mod_api::ClientResourcesReloadedEvent,
+    ) {
+        game::bellows_draw::resolve(&*host);
+        game::part_models::resolve(&*host);
+    }
+
     /// The boiler and tank shells' model loader (multiblocks spec 6.1).
     fn register_model_loaders(
         &self,

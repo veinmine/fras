@@ -1,0 +1,246 @@
+{
+  "textures": {
+    "band": "fras:block/rust_rusty",
+    "brass": "fras:block/brass/brass",
+    "brass_rivets": "fras:block/brass/brass_rivets",
+    "particle": "fras:block/rust_rusty"
+  },
+  "elements": [
+    {
+      "from": [
+        3,
+        4,
+        3
+      ],
+      "to": [
+        13,
+        12,
+        13
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3,
+            4,
+            13,
+            12
+          ],
+          "texture": "#band"
+        },
+        "east": {
+          "uv": [
+            3,
+            4,
+            13,
+            12
+          ],
+          "texture": "#band"
+        },
+        "south": {
+          "uv": [
+            3,
+            4,
+            13,
+            12
+          ],
+          "texture": "#band"
+        },
+        "west": {
+          "uv": [
+            3,
+            4,
+            13,
+            12
+          ],
+          "texture": "#band"
+        },
+        "up": {
+          "uv": [
+            3,
+            3,
+            13,
+            13
+          ],
+          "texture": "#band"
+        },
+        "down": {
+          "uv": [
+            3,
+            3,
+            13,
+            13
+          ],
+          "texture": "#band"
+        }
+      }
+    },
+    {
+      "from": [
+        4.5,
+        3.25,
+        4.5
+      ],
+      "to": [
+        11.5,
+        4,
+        11.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4.5,
+            12,
+            11.5,
+            12.75
+          ],
+          "texture": "#brass"
+        },
+        "east": {
+          "uv": [
+            4.5,
+            12,
+            11.5,
+            12.75
+          ],
+          "texture": "#brass"
+        },
+        "south": {
+          "uv": [
+            4.5,
+            12,
+            11.5,
+            12.75
+          ],
+          "texture": "#brass"
+        },
+        "west": {
+          "uv": [
+            4.5,
+            12,
+            11.5,
+            12.75
+          ],
+          "texture": "#brass"
+        },
+        "down": {
+          "uv": [
+            4.5,
+            4.5,
+            11.5,
+            11.5
+          ],
+          "texture": "#brass"
+        }
+      }
+    },
+    {
+      "from": [
+        4.5,
+        12,
+        4.5
+      ],
+      "to": [
+        11.5,
+        12.75,
+        11.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4.5,
+            3.25,
+            11.5,
+            4
+          ],
+          "texture": "#brass"
+        },
+        "east": {
+          "uv": [
+            4.5,
+            3.25,
+            11.5,
+            4
+          ],
+          "texture": "#brass"
+        },
+        "south": {
+          "uv": [
+            4.5,
+            3.25,
+            11.5,
+            4
+          ],
+          "texture": "#brass"
+        },
+        "west": {
+          "uv": [
+            4.5,
+            3.25,
+            11.5,
+            4
+          ],
+          "texture": "#brass"
+        },
+        "up": {
+          "uv": [
+            4.5,
+            4.5,
+            11.5,
+            11.5
+          ],
+          "texture": "#brass"
+        }
+      }
+    },
+    {
+      "from": [
+        2.75,
+        7.25,
+        2.75
+      ],
+      "to": [
+        13.25,
+        8.75,
+        13.25
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2.75,
+            7.25,
+            13.25,
+            8.75
+          ],
+          "texture": "#brass_rivets"
+        },
+        "east": {
+          "uv": [
+            2.75,
+            7.25,
+            13.25,
+            8.75
+          ],
+          "texture": "#brass_rivets"
+        },
+        "south": {
+          "uv": [
+            2.75,
+            7.25,
+            13.25,
+            8.75
+          ],
+          "texture": "#brass_rivets"
+        },
+        "west": {
+          "uv": [
+            2.75,
+            7.25,
+            13.25,
+            8.75
+          ],
+          "texture": "#brass_rivets"
+        }
+      }
+    }
+  ]
+}

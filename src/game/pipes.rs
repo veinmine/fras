@@ -160,6 +160,22 @@ pub fn connect_around(host: &mut dyn ServerHost, level: LevelRef, dim: Dim, pos:
     }
 }
 
+/// A neighbour of the pipe at `pos` changed: every connected face whose
+/// neighbour no longer takes a pipe (it was broken or replaced) is
+/// disconnected, so the pipe ends closed instead of with an arm into nothing.
+pub fn drop_loose(host: &mut dyn ServerHost, level: LevelRef, dim: Dim, pos: Pos) {
+    if !block_at(&*host, level, pos).is_some_and(Block::is_pipe) {
+        return;
+    }
+    for d in Dir::ALL {
+        if flag(&*host, level, pos, d.name())
+            && offers(&*host, level, dim, pos.offset(d), d.opposite()).is_none()
+        {
+            set_property(host, level, pos, d.name(), "false");
+        }
+    }
+}
+
 /// The wrench on a pipe's face: connect it, or disconnect it on both sides.
 /// Returns the translation key of what happened.
 pub fn toggle(

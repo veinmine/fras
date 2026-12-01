@@ -1,0 +1,77 @@
+{
+  "textures": {
+    "leather": "fras:block/brass/leather",
+    "particle": "fras:block/brass/lagging"
+  },
+  "elements": [
+    {
+      "name": "bag_pleat_3",
+      "from": [
+        3,
+        5.9,
+        4.4
+      ],
+      "to": [
+        13,
+        7.1,
+        11.6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3,
+            8.9,
+            13,
+            10.1
+          ],
+          "texture": "#leather"
+        },
+        "east": {
+          "uv": [
+            4.4,
+            8.9,
+            11.6,
+            10.1
+          ],
+          "texture": "#leather"
+        },
+        "south": {
+          "uv": [
+            3,
+            8.9,
+            13,
+            10.1
+          ],
+          "texture": "#leather"
+        },
+        "west": {
+          "uv": [
+            4.4,
+            8.9,
+            11.6,
+            10.1
+          ],
+          "texture": "#leather"
+        },
+        "up": {
+          "uv": [
+            3,
+            4.4,
+            13,
+            11.6
+          ],
+          "texture": "#leather"
+        },
+        "down": {
+          "uv": [
+            3,
+            4.4,
+            13,
+            11.6
+          ],
+          "texture": "#leather"
+        }
+      }
+    }
+  ]
+}

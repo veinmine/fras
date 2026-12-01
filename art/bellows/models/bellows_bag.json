@@ -1,0 +1,353 @@
+{
+  "textures": {
+    "leather": "fras:block/bellows_leather",
+    "particle": "fras:block/bellows_frame"
+  },
+  "elements": [
+    {
+      "name": "bag_pleat_1",
+      "from": [
+        3,
+        3.5,
+        4.4
+      ],
+      "to": [
+        13,
+        4.7,
+        11.6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3,
+            11.3,
+            13,
+            12.5
+          ],
+          "texture": "#leather"
+        },
+        "east": {
+          "uv": [
+            4.4,
+            11.3,
+            11.6,
+            12.5
+          ],
+          "texture": "#leather"
+        },
+        "south": {
+          "uv": [
+            3,
+            11.3,
+            13,
+            12.5
+          ],
+          "texture": "#leather"
+        },
+        "west": {
+          "uv": [
+            4.4,
+            11.3,
+            11.6,
+            12.5
+          ],
+          "texture": "#leather"
+        },
+        "up": {
+          "uv": [
+            3,
+            4.4,
+            13,
+            11.6
+          ],
+          "texture": "#leather"
+        },
+        "down": {
+          "uv": [
+            3,
+            4.4,
+            13,
+            11.6
+          ],
+          "texture": "#leather"
+        }
+      }
+    },
+    {
+      "name": "bag_pleat_2",
+      "from": [
+        2.2,
+        4.7,
+        4
+      ],
+      "to": [
+        13.8,
+        5.9,
+        12
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2.2,
+            10.1,
+            13.8,
+            11.3
+          ],
+          "texture": "#leather"
+        },
+        "east": {
+          "uv": [
+            4,
+            10.1,
+            12,
+            11.3
+          ],
+          "texture": "#leather"
+        },
+        "south": {
+          "uv": [
+            2.2,
+            10.1,
+            13.8,
+            11.3
+          ],
+          "texture": "#leather"
+        },
+        "west": {
+          "uv": [
+            4,
+            10.1,
+            12,
+            11.3
+          ],
+          "texture": "#leather"
+        },
+        "up": {
+          "uv": [
+            2.2,
+            4,
+            13.8,
+            12
+          ],
+          "texture": "#leather"
+        },
+        "down": {
+          "uv": [
+            2.2,
+            4,
+            13.8,
+            12
+          ],
+          "texture": "#leather"
+        }
+      }
+    },
+    {
+      "name": "bag_pleat_3",
+      "from": [
+        3,
+        5.9,
+        4.4
+      ],
+      "to": [
+        13,
+        7.1,
+        11.6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3,
+            8.9,
+            13,
+            10.1
+          ],
+          "texture": "#leather"
+        },
+        "east": {
+          "uv": [
+            4.4,
+            8.9,
+            11.6,
+            10.1
+          ],
+          "texture": "#leather"
+        },
+        "south": {
+          "uv": [
+            3,
+            8.9,
+            13,
+            10.1
+          ],
+          "texture": "#leather"
+        },
+        "west": {
+          "uv": [
+            4.4,
+            8.9,
+            11.6,
+            10.1
+          ],
+          "texture": "#leather"
+        },
+        "up": {
+          "uv": [
+            3,
+            4.4,
+            13,
+            11.6
+          ],
+          "texture": "#leather"
+        },
+        "down": {
+          "uv": [
+            3,
+            4.4,
+            13,
+            11.6
+          ],
+          "texture": "#leather"
+        }
+      }
+    },
+    {
+      "name": "bag_pleat_4",
+      "from": [
+        2.2,
+        7.1,
+        4
+      ],
+      "to": [
+        13.8,
+        8.3,
+        12
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2.2,
+            7.7,
+            13.8,
+            8.9
+          ],
+          "texture": "#leather"
+        },
+        "east": {
+          "uv": [
+            4,
+            7.7,
+            12,
+            8.9
+          ],
+          "texture": "#leather"
+        },
+        "south": {
+          "uv": [
+            2.2,
+            7.7,
+            13.8,
+            8.9
+          ],
+          "texture": "#leather"
+        },
+        "west": {
+          "uv": [
+            4,
+            7.7,
+            12,
+            8.9
+          ],
+          "texture": "#leather"
+        },
+        "up": {
+          "uv": [
+            2.2,
+            4,
+            13.8,
+            12
+          ],
+          "texture": "#leather"
+        },
+        "down": {
+          "uv": [
+            2.2,
+            4,
+            13.8,
+            12
+          ],
+          "texture": "#leather"
+        }
+      }
+    },
+    {
+      "name": "bag_pleat_5",
+      "from": [
+        3,
+        8.3,
+        4.4
+      ],
+      "to": [
+        13,
+        9.5,
+        11.6
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3,
+            6.5,
+            13,
+            7.7
+          ],
+          "texture": "#leather"
+        },
+        "east": {
+          "uv": [
+            4.4,
+            6.5,
+            11.6,
+            7.7
+          ],
+          "texture": "#leather"
+        },
+        "south": {
+          "uv": [
+            3,
+            6.5,
+            13,
+            7.7
+          ],
+          "texture": "#leather"
+        },
+        "west": {
+          "uv": [
+            4.4,
+            6.5,
+            11.6,
+            7.7
+          ],
+          "texture": "#leather"
+        },
+        "up": {
+          "uv": [
+            3,
+            4.4,
+            13,
+            11.6
+          ],
+          "texture": "#leather"
+        },
+        "down": {
+          "uv": [
+            3,
+            4.4,
+            13,
+            11.6
+          ],
+          "texture": "#leather"
+        }
+      }
+    }
+  ]
+}

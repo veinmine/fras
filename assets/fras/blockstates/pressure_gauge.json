@@ -1,30 +1,94 @@
 {
   "variants": {
-    "facing=up": {
-      "model": "fras:block/pressure_gauge"
+    "facing=down,turn=north": {
+      "model": "fras:block/pressure_gauge_bottom"
     },
-    "facing=down": {
-      "model": "fras:block/pressure_gauge",
-      "x": 180
-    },
-    "facing=north": {
-      "model": "fras:block/pressure_gauge",
-      "x": 90
-    },
-    "facing=south": {
-      "model": "fras:block/pressure_gauge",
-      "x": 90,
+    "facing=down,turn=south": {
+      "model": "fras:block/pressure_gauge_bottom",
       "y": 180
     },
-    "facing=east": {
-      "model": "fras:block/pressure_gauge",
-      "x": 90,
+    "facing=down,turn=west": {
+      "model": "fras:block/pressure_gauge_bottom",
+      "y": 270
+    },
+    "facing=down,turn=east": {
+      "model": "fras:block/pressure_gauge_bottom",
       "y": 90
     },
-    "facing=west": {
-      "model": "fras:block/pressure_gauge",
-      "x": 90,
+    "facing=up,turn=north": {
+      "model": "fras:block/pressure_gauge_top"
+    },
+    "facing=up,turn=south": {
+      "model": "fras:block/pressure_gauge_top",
+      "y": 180
+    },
+    "facing=up,turn=west": {
+      "model": "fras:block/pressure_gauge_top",
       "y": 270
+    },
+    "facing=up,turn=east": {
+      "model": "fras:block/pressure_gauge_top",
+      "y": 90
+    },
+    "facing=north,turn=north": {
+      "model": "fras:block/pressure_gauge_wall"
+    },
+    "facing=north,turn=south": {
+      "model": "fras:block/pressure_gauge_wall"
+    },
+    "facing=north,turn=west": {
+      "model": "fras:block/pressure_gauge_wall"
+    },
+    "facing=north,turn=east": {
+      "model": "fras:block/pressure_gauge_wall"
+    },
+    "facing=south,turn=north": {
+      "model": "fras:block/pressure_gauge_wall",
+      "y": 180
+    },
+    "facing=south,turn=south": {
+      "model": "fras:block/pressure_gauge_wall",
+      "y": 180
+    },
+    "facing=south,turn=west": {
+      "model": "fras:block/pressure_gauge_wall",
+      "y": 180
+    },
+    "facing=south,turn=east": {
+      "model": "fras:block/pressure_gauge_wall",
+      "y": 180
+    },
+    "facing=west,turn=north": {
+      "model": "fras:block/pressure_gauge_wall",
+      "y": 270
+    },
+    "facing=west,turn=south": {
+      "model": "fras:block/pressure_gauge_wall",
+      "y": 270
+    },
+    "facing=west,turn=west": {
+      "model": "fras:block/pressure_gauge_wall",
+      "y": 270
+    },
+    "facing=west,turn=east": {
+      "model": "fras:block/pressure_gauge_wall",
+      "y": 270
+    },
+    "facing=east,turn=north": {
+      "model": "fras:block/pressure_gauge_wall",
+      "y": 90
+    },
+    "facing=east,turn=south": {
+      "model": "fras:block/pressure_gauge_wall",
+      "y": 90
+    },
+    "facing=east,turn=west": {
+      "model": "fras:block/pressure_gauge_wall",
+      "y": 90
+    },
+    "facing=east,turn=east": {
+      "model": "fras:block/pressure_gauge_wall",
+      "y": 90
     }
   }
 }

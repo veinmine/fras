@@ -12,18 +12,29 @@ use mod_api::{
 };
 
 use super::blocks::{self, Block};
+use super::part_models;
 use crate::sim::geom::{Axis, Dir, Pos};
 use crate::sim::rot::{Shape, Spec};
 
-const LOG: &str = "block/stripped_oak_log";
-const LOG_END: &str = "block/stripped_oak_log_top";
-const PLANKS: &str = "block/spruce_planks";
-const OAK: &str = "block/oak_planks";
-const BELT: &str = "block/brown_wool";
+/// Wooden axles, from the resource-pack skin (`skin.rs`).
+fn log() -> &'static str {
+    super::skin::get("wood_axle.side")
+}
+
+fn log_end() -> &'static str {
+    super::skin::get("wood_axle.end")
+}
 
 thread_local! {
     /// The iron sprite of the part being drawn: its rust stage (rust spec 7).
     static RUST: std::cell::Cell<Option<&'static str>> = const { std::cell::Cell::new(None) };
+    /// The same stage's name, for the parts drawn from models.
+    static STAGE: std::cell::Cell<Option<&'static str>> = const { std::cell::Cell::new(None) };
+}
+
+/// The rust stage of the part being drawn (`None` when clean).
+pub fn stage() -> Option<&'static str> {
+    STAGE.with(|s| s.get())
 }
 
 /// Set the rust look for the part about to be drawn, from its `rust` state.
@@ -36,11 +47,13 @@ pub fn set_rust(host: &dyn ClientHost, state: BlockState) {
         _ => None,
     };
     RUST.with(|r| r.set(sprite));
+    STAGE.with(|s| s.set(sprite.and_then(|p| p.strip_prefix("fras:block/rust_"))));
 }
 
 /// Iron, as rusted as the part being drawn.
 pub fn iron() -> &'static str {
-    RUST.with(|r| r.get()).unwrap_or("block/iron_block")
+    RUST.with(|r| r.get())
+        .unwrap_or_else(|| super::skin::get("iron"))
 }
 
 /// `default`, or the part's rust sprite once it has rusted or been painted.
@@ -49,7 +62,8 @@ pub fn rusted_or(default: &'static str) -> &'static str {
 }
 
 fn housing() -> &'static str {
-    RUST.with(|r| r.get()).unwrap_or("block/polished_andesite")
+    RUST.with(|r| r.get())
+        .unwrap_or_else(|| super::skin::get("housing"))
 }
 
 pub fn prop(host: &dyn ClientHost, state: BlockState, key: &str) -> Option<String> {
@@ -77,19 +91,7 @@ pub fn spin(
 ) {
     let speed = (rpm * 0.3) as f32;
     let now = draw.animation_time();
-    let phase = {
-        let mut guard = SPINS.lock().unwrap_or_else(|e| e.into_inner());
-        let map = guard.get_or_insert_with(HashMap::new);
-        if map.len() > 100_000 {
-            map.clear();
-        }
-        let entry = map.entry((pos, layer)).or_insert((speed, 0.0));
-        if entry.0 != speed {
-            let angle = now * entry.0 as f64 + entry.1;
-            *entry = (speed, angle - now * speed as f64);
-        }
-        (entry.1 % 360.0) as f32
-    };
+    let phase = (track(pos, layer, rpm, now) % 360.0) as f32;
     let u = axis.unit();
     draw.spin(
         [u[0] as f32, u[1] as f32, u[2] as f32],
@@ -97,6 +99,25 @@ pub fn spin(
         speed,
         phase + offset,
     );
+}
+
+/// Record a spinning layer's speed at animation time `now` (keeping its
+/// angle where it was when the speed changes) and give its phase: the angle
+/// is `now * rpm * 0.3 + phase` degrees. What `spin` turns a part by, for a
+/// part drawn every frame from its angle instead.
+pub fn track(pos: Pos, layer: u8, rpm: f64, now: f64) -> f64 {
+    let speed = (rpm * 0.3) as f32;
+    let mut guard = SPINS.lock().unwrap_or_else(|e| e.into_inner());
+    let map = guard.get_or_insert_with(HashMap::new);
+    if map.len() > 100_000 {
+        map.clear();
+    }
+    let entry = map.entry((pos, layer)).or_insert((speed, 0.0));
+    if entry.0 != speed {
+        let angle = now * entry.0 as f64 + entry.1;
+        *entry = (speed, angle - now * speed as f64);
+    }
+    entry.1
 }
 
 /// The angle (degrees) a spinning layer has turned to at animation time
@@ -200,7 +221,10 @@ fn stubs(draw: &mut dyn BlockEntityDrawContext, pos: Pos, spec: &Spec, rpm: f64,
         let axis = face.axis();
         let w = if Some(face) == big { 3.0 } else { 2.0 };
         spin(draw, pos, 10 + i as u8, axis, CENTER, rpm * gain, 0.0);
-        axle(draw, axis, stub_range(face, 2.5), w, LOG, LOG_END);
+        let name = if w > 2.0 { "stub_big" } else { "stub" };
+        if !part_models::draw(draw, name, None, axis, face.is_positive()) {
+            axle(draw, axis, stub_range(face, 2.5), w, log(), log_end());
+        }
         draw.still();
     }
 }
@@ -234,7 +258,7 @@ pub fn submit(block: Block, host: &dyn ClientHost, event: &mut BlockEntitySubmit
             let (w, side, end) = if block == Block::ShaftIron {
                 (1.5, iron(), iron())
             } else {
-                (2.0, LOG, LOG_END)
+                (2.0, log(), log_end())
             };
             draw.push();
             if sag {
@@ -246,19 +270,30 @@ pub fn submit(block: Block, host: &dyn ClientHost, event: &mut BlockEntitySubmit
                 }
             }
             spin(draw, pos, 0, axis, CENTER, rpm, 0.0);
-            axle(draw, axis, [0.0, 16.0], w, side, end);
+            let name = if block == Block::ShaftIron {
+                "iron_shaft"
+            } else {
+                "wooden_shaft"
+            };
+            if !part_models::draw(draw, name, stage(), axis, true) {
+                axle(draw, axis, [0.0, 16.0], w, side, end);
+            }
             draw.still();
             draw.pop();
         }
         Block::Bearing => {
             spin(draw, pos, 0, axis, CENTER, rpm, 0.0);
-            axle(draw, axis, [0.0, 16.0], 1.5, iron(), iron());
+            if !part_models::draw(draw, "iron_shaft", stage(), axis, true) {
+                axle(draw, axis, [0.0, 16.0], 1.5, iron(), iron());
+            }
             draw.still();
-            boxed(
-                draw,
-                span(axis, [4.0, 12.0], [3.0, 13.0], [3.0, 13.0]),
-                faces(axis, housing(), housing()),
-            );
+            if !part_models::draw(draw, "bearing_housing", stage(), axis, true) {
+                boxed(
+                    draw,
+                    span(axis, [4.0, 12.0], [3.0, 13.0], [3.0, 13.0]),
+                    faces(axis, housing(), housing()),
+                );
+            }
             if let Some(mount) = get("mount").as_deref().and_then(Dir::from_name) {
                 let range = |c: Axis| -> [f32; 2] {
                     if c == axis {
@@ -283,32 +318,57 @@ pub fn submit(block: Block, host: &dyn ClientHost, event: &mut BlockEntitySubmit
         }
         Block::Clutch => {
             spin(draw, pos, 0, axis, CENTER, rpm, 0.0);
-            axle(draw, axis, [0.0, 16.0], 2.0, LOG, LOG_END);
+            if !part_models::draw(draw, "wooden_shaft", None, axis, true) {
+                axle(draw, axis, [0.0, 16.0], 2.0, log(), log_end());
+            }
             draw.still();
-            let collar = if get("powered").as_deref() == Some("true") {
-                "block/redstone_block"
+            let powered = get("powered").as_deref() == Some("true");
+            let name = if powered {
+                "clutch_collar_on"
             } else {
-                iron()
+                "clutch_collar"
             };
-            boxed(
-                draw,
-                span(axis, [6.0, 10.0], [4.0, 12.0], [4.0, 12.0]),
-                faces(axis, collar, collar),
-            );
+            if !part_models::draw(draw, name, stage(), axis, true) {
+                let collar = if powered {
+                    "block/redstone_block"
+                } else {
+                    iron()
+                };
+                boxed(
+                    draw,
+                    span(axis, [6.0, 10.0], [4.0, 12.0], [4.0, 12.0]),
+                    faces(axis, collar, collar),
+                );
+            }
         }
         b if b.is_pulley() => {
             let large = b.is_large_pulley();
-            let (wood, end) = if matches!(b, Block::IronPulley | Block::LargeIronPulley) {
+            let is_iron = matches!(b, Block::IronPulley | Block::LargeIronPulley);
+            let (wood, end) = if is_iron {
                 (iron(), iron())
             } else {
-                (LOG, LOG_END)
+                (log(), log_end())
             };
             let r = pulley_radius(large);
             spin(draw, pos, 0, axis, CENTER, rpm, 0.0);
-            axle(draw, axis, [0.0, 16.0], 2.0, wood, end);
+            let (shaft, st) = if is_iron {
+                ("iron_shaft", stage())
+            } else {
+                ("wooden_shaft", None)
+            };
+            if part_models::draw(draw, shaft, st, axis, true) {
+                part_models::draw(draw, "pulley_hub", None, axis, true);
+            } else {
+                axle(draw, axis, [0.0, 16.0], 2.0, wood, end);
+            }
             draw.still();
             let sides = pulley_sides(large);
-            disc(draw, pos, axis, rpm, r, sides, [5.0, 11.0]);
+            let face = if is_iron {
+                iron()
+            } else {
+                super::skin::get("planks")
+            };
+            disc(draw, pos, axis, rpm, r, sides, face);
             if let Some(belt) = blocks::belt(nbt)
                 && (belt.partner.x, belt.partner.y, belt.partner.z) > (pos.x, pos.y, pos.z)
             {
@@ -346,44 +406,51 @@ pub fn submit(block: Block, host: &dyn ClientHost, event: &mut BlockEntitySubmit
             let p = face.is_positive();
             super::golem::note(pos, face, nbt);
             spin(draw, pos, 0, axis, CENTER, rpm, 0.0);
-            axle(
-                draw,
-                axis,
-                if p { [6.0, 16.0] } else { [0.0, 10.0] },
-                1.5,
-                LOG,
-                LOG_END,
-            );
-            boxed(
-                draw,
-                span(
+            if !part_models::draw(draw, "crank", None, axis, p) {
+                axle(
+                    draw,
                     axis,
-                    if p { [3.0, 6.0] } else { [10.0, 13.0] },
-                    [6.5, 15.0],
-                    [6.5, 9.5],
-                ),
-                faces(axis, OAK, OAK),
-            );
-            boxed(
-                draw,
-                span(
-                    axis,
-                    if p { [0.0, 3.0] } else { [13.0, 16.0] },
-                    [12.0, 15.0],
-                    [6.5, 9.5],
-                ),
-                faces(axis, LOG, LOG_END),
-            );
+                    if p { [6.0, 16.0] } else { [0.0, 10.0] },
+                    1.5,
+                    log(),
+                    log_end(),
+                );
+                boxed(
+                    draw,
+                    span(
+                        axis,
+                        if p { [3.0, 6.0] } else { [10.0, 13.0] },
+                        [6.5, 15.0],
+                        [6.5, 9.5],
+                    ),
+                    faces(axis, super::skin::get("oak"), super::skin::get("oak")),
+                );
+                boxed(
+                    draw,
+                    span(
+                        axis,
+                        if p { [0.0, 3.0] } else { [13.0, 16.0] },
+                        [12.0, 15.0],
+                        [6.5, 9.5],
+                    ),
+                    faces(axis, log(), log_end()),
+                );
+            }
             draw.still();
         }
         Block::WaterWheel => {
             spin(draw, pos, 0, axis, CENTER, rpm, 0.0);
-            axle(draw, axis, [0.0, 16.0], 2.0, LOG, LOG_END);
+            if part_models::draw(draw, "water_wheel", None, axis, true) {
+                draw.still();
+                draw.keep();
+                return;
+            }
+            axle(draw, axis, [0.0, 16.0], 2.0, log(), log_end());
             // The hub, a little wider than the spokes so their ends hide in it.
             boxed(
                 draw,
                 span(axis, [4.5, 11.5], [3.5, 12.5], [3.5, 12.5]),
-                faces(axis, LOG, LOG_END),
+                faces(axis, log(), log_end()),
             );
             wheel_arms(draw, axis, 0.0);
             draw.still();
@@ -399,16 +466,18 @@ pub fn submit(block: Block, host: &dyn ClientHost, event: &mut BlockEntitySubmit
             };
             // The gear on its socket.
             spin(draw, pos, 0, axis, CENTER, rpm, 0.0);
-            let range = if face.is_positive() {
-                [16.0, 16.5]
-            } else {
-                [-0.5, 0.0]
-            };
-            boxed(
-                draw,
-                span(axis, range, [3.0, 13.0], [3.0, 13.0]),
-                faces(axis, iron(), iron()),
-            );
+            if !part_models::draw(draw, "grinder_gear", None, axis, face.is_positive()) {
+                let range = if face.is_positive() {
+                    [16.0, 16.5]
+                } else {
+                    [-0.5, 0.0]
+                };
+                boxed(
+                    draw,
+                    span(axis, range, [3.0, 13.0], [3.0, 13.0]),
+                    faces(axis, iron(), iron()),
+                );
+            }
             draw.still();
             // Two rollers in the mouth turning toward each other.
             let across = match axis {
@@ -429,7 +498,7 @@ pub fn submit(block: Block, host: &dyn ClientHost, event: &mut BlockEntitySubmit
                     Axis::X => ([3.0, lo[1], lo[0]], [13.0, hi[1], hi[0]]),
                     _ => ([lo[0], lo[1], 3.0], [hi[0], hi[1], 13.0]),
                 };
-                boxed(draw, b, faces(axis, iron(), "block/smooth_stone"));
+                boxed(draw, b, faces(axis, iron(), super::skin::get("steel")));
                 draw.still();
             }
         }
@@ -440,40 +509,21 @@ pub fn submit(block: Block, host: &dyn ClientHost, event: &mut BlockEntitySubmit
                 .unwrap_or(Dir::Up);
             let needle = blocks::get_f64(nbt, "needle").unwrap_or(0.0);
             let red = blocks::get_f64(nbt, "red").unwrap_or(0.0);
-            let yellow = blocks::get_f64(nbt, "yellow").unwrap_or(0.0);
             let scale = if red > 0.0 { red * 1.25 } else { 128.0 };
-            let frac = (needle / scale).clamp(0.0, 1.0) as f32;
-            let sprite = if red > 0.0 && needle >= red {
-                "block/redstone_block"
-            } else if yellow > 0.0 && needle > 0.05 && needle < yellow {
-                "block/gold_block"
-            } else {
-                "block/black_concrete"
-            };
-            draw.push();
-            // Turn the face-up dial to its facing (as the blockstate turns the model).
-            match facing {
-                Dir::Up => {}
-                Dir::Down => draw.rotate_about([1.0, 0.0, 0.0], 180.0, CENTER),
-                d => {
-                    let y = match d {
-                        Dir::South => 180.0,
-                        Dir::East => -90.0,
-                        Dir::West => 90.0,
-                        _ => 0.0,
-                    };
-                    draw.rotate_about([0.0, 1.0, 0.0], y, CENTER);
-                    draw.rotate_about([1.0, 0.0, 0.0], -90.0, CENTER);
-                }
-            }
-            draw.rotate_about([0.0, 1.0, 0.0], 135.0 - 270.0 * frac, CENTER);
-            let n = Some(CubeFace::new(sprite));
-            boxed(draw, ([7.5, 2.0, 3.5], [8.5, 2.6, 8.5]), [n, n, n, n, n, n]);
-            draw.pop();
+            let turn = dial_turn(host, state);
+            super::dial::needle(draw, facing, turn, (needle / scale) as f32);
         }
         _ => {}
     }
     draw.keep();
+}
+
+/// The direction a dial on top of or under its part looks (`turn`).
+pub fn dial_turn(host: &dyn ClientHost, state: BlockState) -> Dir {
+    prop(host, state, "turn")
+        .as_deref()
+        .and_then(Dir::from_name)
+        .unwrap_or(Dir::North)
 }
 
 /// Radius of a pulley's rim (to the middle of its flat sides), texels.
@@ -492,7 +542,7 @@ fn pulley_corner(large: bool) -> f32 {
 }
 
 /// A pulley's disc: a regular polygon (`sides`) whose flat sides sit at
-/// radius `r` texels, `along` the axle, drawn as quads so its rim is a true
+/// radius `r` texels, 5 to 11 texels along the axle, drawn as quads so its rim is a true
 /// polygon rather than overlapping squares.
 fn disc(
     draw: &mut dyn BlockEntityDrawContext,
@@ -501,8 +551,10 @@ fn disc(
     rpm: f64,
     r: f32,
     sides: usize,
-    along: [f32; 2],
+    face: &str,
 ) {
+    // Along the axle, texels.
+    let along = [5.0f32, 11.0];
     // The two axes across the axle, ordered so e1 × e2 = the axle.
     let (e1, e2) = match axis {
         Axis::X => (Axis::Y, Axis::Z),
@@ -524,44 +576,27 @@ fn disc(
             (corner * a.cos(), corner * a.sin())
         })
         .collect();
-    let face_uv = [0.0, 0.0, (2.0 * r).min(16.0), (2.0 * r).min(16.0)];
     let edge = 2.0 * corner * (std::f32::consts::PI / sides as f32).sin();
     let rim_uv = [0.0, 0.0, edge.min(16.0), (along[1] - along[0]).min(16.0)];
+    // Each face as one triangle per side (a quad with its last corner
+    // doubled), the side's edge across the sprite and the centre at its top:
+    // the boards run parallel to each side, in rings, never skewed.
+    let face_uv = [0.0, 0.0, edge.min(16.0), r.min(16.0)];
     spin(draw, pos, 20, axis, CENTER, rpm, 0.0);
-    // The two faces, as fans of quads round the centre (each over three
-    // corners of the polygon); counterclockwise seen from the front.
-    for k in (0..sides).step_by(2) {
-        let (a, b, c) = (ring[k], ring[(k + 1) % sides], ring[(k + 2) % sides]);
+    for k in 0..sides {
+        let (a, b) = (ring[k], ring[(k + 1) % sides]);
         let w = along[1];
-        draw.quad(
-            PLANKS,
-            [
-                point(0.0, 0.0, w),
-                point(a.0, a.1, w),
-                point(b.0, b.1, w),
-                point(c.0, c.1, w),
-            ],
-            face_uv,
-            0xFFFFFF,
-        );
+        let (c, pa, pb) = (point(0.0, 0.0, w), point(a.0, a.1, w), point(b.0, b.1, w));
+        draw.quad(face, [c, pa, pb, pb], face_uv, 0xFFFFFF);
         let w = along[0];
-        draw.quad(
-            PLANKS,
-            [
-                point(0.0, 0.0, w),
-                point(c.0, c.1, w),
-                point(b.0, b.1, w),
-                point(a.0, a.1, w),
-            ],
-            face_uv,
-            0xFFFFFF,
-        );
+        let (c, pa, pb) = (point(0.0, 0.0, w), point(a.0, a.1, w), point(b.0, b.1, w));
+        draw.quad(face, [c, pb, pa, pa], face_uv, 0xFFFFFF);
     }
     // The rim.
     for k in 0..sides {
         let (a, b) = (ring[k], ring[(k + 1) % sides]);
         draw.quad(
-            PLANKS,
+            super::skin::get("brass"),
             [
                 point(a.0, a.1, along[1]),
                 point(a.0, a.1, along[0]),
@@ -590,7 +625,7 @@ fn wheel_arms(draw: &mut dyn BlockEntityDrawContext, axis: Axis, t: f32) {
         boxed(
             draw,
             span(axis, [6.5 + t, 9.5 - t], u, v),
-            faces(axis, LOG, LOG),
+            faces(axis, log(), log()),
         );
     }
     for (u, v) in [
@@ -604,7 +639,7 @@ fn wheel_arms(draw: &mut dyn BlockEntityDrawContext, axis: Axis, t: f32) {
         boxed(
             draw,
             span(axis, [2.0 + t, 14.0 - t], u, v),
-            faces(axis, OAK, OAK),
+            faces(axis, super::skin::get("oak"), super::skin::get("oak")),
         );
     }
 }
@@ -662,7 +697,7 @@ fn draw_belt(
             let (q1, q2) = (lerp(f0), lerp(f1));
             let uv = [0.0, 0.0, 5.0, (16.0 * length / pieces as f32).min(16.0)];
             draw.quad(
-                BELT,
+                super::skin::get("belt"),
                 [edge(q1, 1.0), edge(q1, -1.0), edge(q2, -1.0), edge(q2, 1.0)],
                 uv,
                 0xFFFFFF,

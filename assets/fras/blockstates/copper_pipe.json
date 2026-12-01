@@ -27,10 +27,90 @@
     },
     {
       "when": {
+        "OR": [
+          {
+            "down": "true",
+            "north": "true"
+          },
+          {
+            "down": "true",
+            "south": "true"
+          },
+          {
+            "down": "true",
+            "west": "true"
+          },
+          {
+            "down": "true",
+            "east": "true"
+          }
+        ]
+      },
+      "apply": {
+        "model": "fras:block/copper_pipe/collar",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "down": "false",
+        "up": "true",
+        "north": "false",
+        "south": "false",
+        "west": "false",
+        "east": "false"
+      },
+      "apply": {
+        "model": "fras:block/copper_pipe/cap",
+        "x": 90
+      }
+    },
+    {
+      "when": {
         "up": "true"
       },
       "apply": {
         "model": "fras:block/copper_pipe/arm",
+        "x": 270
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "up": "true",
+            "north": "true"
+          },
+          {
+            "up": "true",
+            "south": "true"
+          },
+          {
+            "up": "true",
+            "west": "true"
+          },
+          {
+            "up": "true",
+            "east": "true"
+          }
+        ]
+      },
+      "apply": {
+        "model": "fras:block/copper_pipe/collar",
+        "x": 270
+      }
+    },
+    {
+      "when": {
+        "up": "false",
+        "down": "true",
+        "north": "false",
+        "south": "false",
+        "west": "false",
+        "east": "false"
+      },
+      "apply": {
+        "model": "fras:block/copper_pipe/cap",
         "x": 270
       }
     },
@@ -44,10 +124,88 @@
     },
     {
       "when": {
+        "OR": [
+          {
+            "north": "true",
+            "down": "true"
+          },
+          {
+            "north": "true",
+            "up": "true"
+          },
+          {
+            "north": "true",
+            "west": "true"
+          },
+          {
+            "north": "true",
+            "east": "true"
+          }
+        ]
+      },
+      "apply": {
+        "model": "fras:block/copper_pipe/collar"
+      }
+    },
+    {
+      "when": {
+        "north": "false",
+        "south": "true",
+        "down": "false",
+        "up": "false",
+        "west": "false",
+        "east": "false"
+      },
+      "apply": {
+        "model": "fras:block/copper_pipe/cap"
+      }
+    },
+    {
+      "when": {
         "south": "true"
       },
       "apply": {
         "model": "fras:block/copper_pipe/arm",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "south": "true",
+            "down": "true"
+          },
+          {
+            "south": "true",
+            "up": "true"
+          },
+          {
+            "south": "true",
+            "west": "true"
+          },
+          {
+            "south": "true",
+            "east": "true"
+          }
+        ]
+      },
+      "apply": {
+        "model": "fras:block/copper_pipe/collar",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "south": "false",
+        "north": "true",
+        "down": "false",
+        "up": "false",
+        "west": "false",
+        "east": "false"
+      },
+      "apply": {
+        "model": "fras:block/copper_pipe/cap",
         "y": 180
       }
     },
@@ -62,10 +220,90 @@
     },
     {
       "when": {
+        "OR": [
+          {
+            "west": "true",
+            "down": "true"
+          },
+          {
+            "west": "true",
+            "up": "true"
+          },
+          {
+            "west": "true",
+            "north": "true"
+          },
+          {
+            "west": "true",
+            "south": "true"
+          }
+        ]
+      },
+      "apply": {
+        "model": "fras:block/copper_pipe/collar",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "west": "false",
+        "east": "true",
+        "down": "false",
+        "up": "false",
+        "north": "false",
+        "south": "false"
+      },
+      "apply": {
+        "model": "fras:block/copper_pipe/cap",
+        "y": 270
+      }
+    },
+    {
+      "when": {
         "east": "true"
       },
       "apply": {
         "model": "fras:block/copper_pipe/arm",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "east": "true",
+            "down": "true"
+          },
+          {
+            "east": "true",
+            "up": "true"
+          },
+          {
+            "east": "true",
+            "north": "true"
+          },
+          {
+            "east": "true",
+            "south": "true"
+          }
+        ]
+      },
+      "apply": {
+        "model": "fras:block/copper_pipe/collar",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "west": "true",
+        "down": "false",
+        "up": "false",
+        "north": "false",
+        "south": "false"
+      },
+      "apply": {
+        "model": "fras:block/copper_pipe/cap",
         "y": 90
       }
     }

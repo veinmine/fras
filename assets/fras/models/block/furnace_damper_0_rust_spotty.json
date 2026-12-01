@@ -1,8 +1,9 @@
 {
   "parent": "minecraft:block/block",
   "textures": {
-    "box": "fras:block/rust_spotty",
-    "flap": "fras:block/rust_spotty",
+    "band": "fras:block/rust_spotty",
+    "brass": "fras:block/brass/brass",
+    "iron_dark": "fras:block/rust_spotty",
     "particle": "fras:block/rust_spotty"
   },
   "elements": [
@@ -14,27 +15,145 @@
       ],
       "to": [
         14,
-        6,
+        5.25,
         14
       ],
       "faces": {
         "north": {
-          "texture": "#box"
-        },
-        "south": {
-          "texture": "#box"
+          "uv": [
+            2,
+            10.75,
+            14,
+            16
+          ],
+          "texture": "#band"
         },
         "east": {
-          "texture": "#box"
+          "uv": [
+            2,
+            10.75,
+            14,
+            16
+          ],
+          "texture": "#band"
+        },
+        "south": {
+          "uv": [
+            2,
+            10.75,
+            14,
+            16
+          ],
+          "texture": "#band"
         },
         "west": {
-          "texture": "#box"
+          "uv": [
+            2,
+            10.75,
+            14,
+            16
+          ],
+          "texture": "#band"
         },
         "up": {
-          "texture": "#box"
+          "uv": [
+            2,
+            2,
+            14,
+            14
+          ],
+          "texture": "#band"
         },
         "down": {
-          "texture": "#box"
+          "uv": [
+            2,
+            2,
+            14,
+            14
+          ],
+          "texture": "#band"
+        }
+      }
+    },
+    {
+      "from": [
+        1.75,
+        5.25,
+        1.75
+      ],
+      "to": [
+        14.25,
+        6,
+        14.25
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            1.75,
+            10,
+            14.25,
+            10.75
+          ],
+          "texture": "#brass"
+        },
+        "east": {
+          "uv": [
+            1.75,
+            10,
+            14.25,
+            10.75
+          ],
+          "texture": "#brass"
+        },
+        "south": {
+          "uv": [
+            1.75,
+            10,
+            14.25,
+            10.75
+          ],
+          "texture": "#brass"
+        },
+        "west": {
+          "uv": [
+            1.75,
+            10,
+            14.25,
+            10.75
+          ],
+          "texture": "#brass"
+        },
+        "up": {
+          "uv": [
+            1.75,
+            1.75,
+            14.25,
+            14.25
+          ],
+          "texture": "#brass"
+        }
+      }
+    },
+    {
+      "from": [
+        3.5,
+        5.5,
+        3.5
+      ],
+      "to": [
+        12.5,
+        6.05,
+        12.5
+      ],
+      "faces": {
+        "up": {
+          "uv": [
+            3.5,
+            3.5,
+            12.5,
+            12.5
+          ],
+          "texture": "#iron_dark"
         }
       }
     },
@@ -51,22 +170,58 @@
       ],
       "faces": {
         "north": {
-          "texture": "#flap"
-        },
-        "south": {
-          "texture": "#flap"
+          "uv": [
+            3,
+            9,
+            13,
+            10
+          ],
+          "texture": "#iron_dark"
         },
         "east": {
-          "texture": "#flap"
+          "uv": [
+            3,
+            9,
+            13,
+            10
+          ],
+          "texture": "#iron_dark"
+        },
+        "south": {
+          "uv": [
+            3,
+            9,
+            13,
+            10
+          ],
+          "texture": "#iron_dark"
         },
         "west": {
-          "texture": "#flap"
+          "uv": [
+            3,
+            9,
+            13,
+            10
+          ],
+          "texture": "#iron_dark"
         },
         "up": {
-          "texture": "#flap"
+          "uv": [
+            3,
+            3,
+            13,
+            13
+          ],
+          "texture": "#iron_dark"
         },
         "down": {
-          "texture": "#flap"
+          "uv": [
+            3,
+            3,
+            13,
+            13
+          ],
+          "texture": "#iron_dark"
         }
       }
     }

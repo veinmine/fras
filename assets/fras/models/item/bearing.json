@@ -1,9 +1,9 @@
 {
   "parent": "minecraft:block/block",
   "textures": {
-    "axle": "minecraft:block/iron_block",
-    "housing": "minecraft:block/polished_andesite",
-    "particle": "minecraft:block/polished_andesite"
+    "axle": "fras:block/brass/trim",
+    "housing": "fras:block/brass/trim_rivets",
+    "particle": "fras:block/brass/trim_rivets"
   },
   "elements": [
     {

@@ -1,0 +1,58 @@
+{
+ "textures": {
+  "copper": "fras:block/brass/copper",
+  "particle": "fras:block/brass/copper"
+ },
+ "elements": [
+  {
+   "from": [
+    6,
+    6,
+    0
+   ],
+   "to": [
+    10,
+    10,
+    6
+   ],
+   "faces": {
+    "east": {
+     "uv": [
+      10,
+      6,
+      16,
+      10
+     ],
+     "texture": "#copper"
+    },
+    "west": {
+     "uv": [
+      0,
+      6,
+      6,
+      10
+     ],
+     "texture": "#copper"
+    },
+    "up": {
+     "uv": [
+      6,
+      0,
+      10,
+      6
+     ],
+     "texture": "#copper"
+    },
+    "down": {
+     "uv": [
+      6,
+      10,
+      10,
+      16
+     ],
+     "texture": "#copper"
+    }
+   }
+  }
+ ]
+}

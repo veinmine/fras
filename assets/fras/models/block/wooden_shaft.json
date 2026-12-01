@@ -1,6 +1,6 @@
 {
   "textures": {
-    "particle": "minecraft:block/stripped_oak_log"
+    "particle": "fras:block/brass/wood_axle"
   },
   "elements": []
 }

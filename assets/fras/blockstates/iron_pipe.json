@@ -142,6 +142,231 @@
     },
     {
       "when": {
+        "OR": [
+          {
+            "down": "true",
+            "north": "true",
+            "rust": "clean"
+          },
+          {
+            "down": "true",
+            "south": "true",
+            "rust": "clean"
+          },
+          {
+            "down": "true",
+            "west": "true",
+            "rust": "clean"
+          },
+          {
+            "down": "true",
+            "east": "true",
+            "rust": "clean"
+          }
+        ]
+      },
+      "apply": {
+        "model": "fras:block/iron_pipe/collar",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "down": "true",
+            "north": "true",
+            "rust": "spotty"
+          },
+          {
+            "down": "true",
+            "south": "true",
+            "rust": "spotty"
+          },
+          {
+            "down": "true",
+            "west": "true",
+            "rust": "spotty"
+          },
+          {
+            "down": "true",
+            "east": "true",
+            "rust": "spotty"
+          }
+        ]
+      },
+      "apply": {
+        "model": "fras:block/iron_pipe/collar_rust_spotty",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "down": "true",
+            "north": "true",
+            "rust": "rusty"
+          },
+          {
+            "down": "true",
+            "south": "true",
+            "rust": "rusty"
+          },
+          {
+            "down": "true",
+            "west": "true",
+            "rust": "rusty"
+          },
+          {
+            "down": "true",
+            "east": "true",
+            "rust": "rusty"
+          }
+        ]
+      },
+      "apply": {
+        "model": "fras:block/iron_pipe/collar_rust_rusty",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "down": "true",
+            "north": "true",
+            "rust": "leaking"
+          },
+          {
+            "down": "true",
+            "south": "true",
+            "rust": "leaking"
+          },
+          {
+            "down": "true",
+            "west": "true",
+            "rust": "leaking"
+          },
+          {
+            "down": "true",
+            "east": "true",
+            "rust": "leaking"
+          }
+        ]
+      },
+      "apply": {
+        "model": "fras:block/iron_pipe/collar_rust_leaking",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "down": "true",
+            "north": "true",
+            "rust": "painted"
+          },
+          {
+            "down": "true",
+            "south": "true",
+            "rust": "painted"
+          },
+          {
+            "down": "true",
+            "west": "true",
+            "rust": "painted"
+          },
+          {
+            "down": "true",
+            "east": "true",
+            "rust": "painted"
+          }
+        ]
+      },
+      "apply": {
+        "model": "fras:block/iron_pipe/collar_rust_painted",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "down": "false",
+        "up": "true",
+        "north": "false",
+        "south": "false",
+        "west": "false",
+        "east": "false",
+        "rust": "clean"
+      },
+      "apply": {
+        "model": "fras:block/iron_pipe/cap",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "down": "false",
+        "up": "true",
+        "north": "false",
+        "south": "false",
+        "west": "false",
+        "east": "false",
+        "rust": "spotty"
+      },
+      "apply": {
+        "model": "fras:block/iron_pipe/cap_rust_spotty",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "down": "false",
+        "up": "true",
+        "north": "false",
+        "south": "false",
+        "west": "false",
+        "east": "false",
+        "rust": "rusty"
+      },
+      "apply": {
+        "model": "fras:block/iron_pipe/cap_rust_rusty",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "down": "false",
+        "up": "true",
+        "north": "false",
+        "south": "false",
+        "west": "false",
+        "east": "false",
+        "rust": "leaking"
+      },
+      "apply": {
+        "model": "fras:block/iron_pipe/cap_rust_leaking",
+        "x": 90
+      }
+    },
+    {
+      "when": {
+        "down": "false",
+        "up": "true",
+        "north": "false",
+        "south": "false",
+        "west": "false",
+        "east": "false",
+        "rust": "painted"
+      },
+      "apply": {
+        "model": "fras:block/iron_pipe/cap_rust_painted",
+        "x": 90
+      }
+    },
+    {
+      "when": {
         "up": "true",
         "rust": "clean"
       },
@@ -187,6 +412,231 @@
       },
       "apply": {
         "model": "fras:block/iron_pipe/arm_rust_painted",
+        "x": 270
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "up": "true",
+            "north": "true",
+            "rust": "clean"
+          },
+          {
+            "up": "true",
+            "south": "true",
+            "rust": "clean"
+          },
+          {
+            "up": "true",
+            "west": "true",
+            "rust": "clean"
+          },
+          {
+            "up": "true",
+            "east": "true",
+            "rust": "clean"
+          }
+        ]
+      },
+      "apply": {
+        "model": "fras:block/iron_pipe/collar",
+        "x": 270
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "up": "true",
+            "north": "true",
+            "rust": "spotty"
+          },
+          {
+            "up": "true",
+            "south": "true",
+            "rust": "spotty"
+          },
+          {
+            "up": "true",
+            "west": "true",
+            "rust": "spotty"
+          },
+          {
+            "up": "true",
+            "east": "true",
+            "rust": "spotty"
+          }
+        ]
+      },
+      "apply": {
+        "model": "fras:block/iron_pipe/collar_rust_spotty",
+        "x": 270
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "up": "true",
+            "north": "true",
+            "rust": "rusty"
+          },
+          {
+            "up": "true",
+            "south": "true",
+            "rust": "rusty"
+          },
+          {
+            "up": "true",
+            "west": "true",
+            "rust": "rusty"
+          },
+          {
+            "up": "true",
+            "east": "true",
+            "rust": "rusty"
+          }
+        ]
+      },
+      "apply": {
+        "model": "fras:block/iron_pipe/collar_rust_rusty",
+        "x": 270
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "up": "true",
+            "north": "true",
+            "rust": "leaking"
+          },
+          {
+            "up": "true",
+            "south": "true",
+            "rust": "leaking"
+          },
+          {
+            "up": "true",
+            "west": "true",
+            "rust": "leaking"
+          },
+          {
+            "up": "true",
+            "east": "true",
+            "rust": "leaking"
+          }
+        ]
+      },
+      "apply": {
+        "model": "fras:block/iron_pipe/collar_rust_leaking",
+        "x": 270
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "up": "true",
+            "north": "true",
+            "rust": "painted"
+          },
+          {
+            "up": "true",
+            "south": "true",
+            "rust": "painted"
+          },
+          {
+            "up": "true",
+            "west": "true",
+            "rust": "painted"
+          },
+          {
+            "up": "true",
+            "east": "true",
+            "rust": "painted"
+          }
+        ]
+      },
+      "apply": {
+        "model": "fras:block/iron_pipe/collar_rust_painted",
+        "x": 270
+      }
+    },
+    {
+      "when": {
+        "up": "false",
+        "down": "true",
+        "north": "false",
+        "south": "false",
+        "west": "false",
+        "east": "false",
+        "rust": "clean"
+      },
+      "apply": {
+        "model": "fras:block/iron_pipe/cap",
+        "x": 270
+      }
+    },
+    {
+      "when": {
+        "up": "false",
+        "down": "true",
+        "north": "false",
+        "south": "false",
+        "west": "false",
+        "east": "false",
+        "rust": "spotty"
+      },
+      "apply": {
+        "model": "fras:block/iron_pipe/cap_rust_spotty",
+        "x": 270
+      }
+    },
+    {
+      "when": {
+        "up": "false",
+        "down": "true",
+        "north": "false",
+        "south": "false",
+        "west": "false",
+        "east": "false",
+        "rust": "rusty"
+      },
+      "apply": {
+        "model": "fras:block/iron_pipe/cap_rust_rusty",
+        "x": 270
+      }
+    },
+    {
+      "when": {
+        "up": "false",
+        "down": "true",
+        "north": "false",
+        "south": "false",
+        "west": "false",
+        "east": "false",
+        "rust": "leaking"
+      },
+      "apply": {
+        "model": "fras:block/iron_pipe/cap_rust_leaking",
+        "x": 270
+      }
+    },
+    {
+      "when": {
+        "up": "false",
+        "down": "true",
+        "north": "false",
+        "south": "false",
+        "west": "false",
+        "east": "false",
+        "rust": "painted"
+      },
+      "apply": {
+        "model": "fras:block/iron_pipe/cap_rust_painted",
         "x": 270
       }
     },
@@ -237,6 +687,221 @@
     },
     {
       "when": {
+        "OR": [
+          {
+            "north": "true",
+            "down": "true",
+            "rust": "clean"
+          },
+          {
+            "north": "true",
+            "up": "true",
+            "rust": "clean"
+          },
+          {
+            "north": "true",
+            "west": "true",
+            "rust": "clean"
+          },
+          {
+            "north": "true",
+            "east": "true",
+            "rust": "clean"
+          }
+        ]
+      },
+      "apply": {
+        "model": "fras:block/iron_pipe/collar"
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "north": "true",
+            "down": "true",
+            "rust": "spotty"
+          },
+          {
+            "north": "true",
+            "up": "true",
+            "rust": "spotty"
+          },
+          {
+            "north": "true",
+            "west": "true",
+            "rust": "spotty"
+          },
+          {
+            "north": "true",
+            "east": "true",
+            "rust": "spotty"
+          }
+        ]
+      },
+      "apply": {
+        "model": "fras:block/iron_pipe/collar_rust_spotty"
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "north": "true",
+            "down": "true",
+            "rust": "rusty"
+          },
+          {
+            "north": "true",
+            "up": "true",
+            "rust": "rusty"
+          },
+          {
+            "north": "true",
+            "west": "true",
+            "rust": "rusty"
+          },
+          {
+            "north": "true",
+            "east": "true",
+            "rust": "rusty"
+          }
+        ]
+      },
+      "apply": {
+        "model": "fras:block/iron_pipe/collar_rust_rusty"
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "north": "true",
+            "down": "true",
+            "rust": "leaking"
+          },
+          {
+            "north": "true",
+            "up": "true",
+            "rust": "leaking"
+          },
+          {
+            "north": "true",
+            "west": "true",
+            "rust": "leaking"
+          },
+          {
+            "north": "true",
+            "east": "true",
+            "rust": "leaking"
+          }
+        ]
+      },
+      "apply": {
+        "model": "fras:block/iron_pipe/collar_rust_leaking"
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "north": "true",
+            "down": "true",
+            "rust": "painted"
+          },
+          {
+            "north": "true",
+            "up": "true",
+            "rust": "painted"
+          },
+          {
+            "north": "true",
+            "west": "true",
+            "rust": "painted"
+          },
+          {
+            "north": "true",
+            "east": "true",
+            "rust": "painted"
+          }
+        ]
+      },
+      "apply": {
+        "model": "fras:block/iron_pipe/collar_rust_painted"
+      }
+    },
+    {
+      "when": {
+        "north": "false",
+        "south": "true",
+        "down": "false",
+        "up": "false",
+        "west": "false",
+        "east": "false",
+        "rust": "clean"
+      },
+      "apply": {
+        "model": "fras:block/iron_pipe/cap"
+      }
+    },
+    {
+      "when": {
+        "north": "false",
+        "south": "true",
+        "down": "false",
+        "up": "false",
+        "west": "false",
+        "east": "false",
+        "rust": "spotty"
+      },
+      "apply": {
+        "model": "fras:block/iron_pipe/cap_rust_spotty"
+      }
+    },
+    {
+      "when": {
+        "north": "false",
+        "south": "true",
+        "down": "false",
+        "up": "false",
+        "west": "false",
+        "east": "false",
+        "rust": "rusty"
+      },
+      "apply": {
+        "model": "fras:block/iron_pipe/cap_rust_rusty"
+      }
+    },
+    {
+      "when": {
+        "north": "false",
+        "south": "true",
+        "down": "false",
+        "up": "false",
+        "west": "false",
+        "east": "false",
+        "rust": "leaking"
+      },
+      "apply": {
+        "model": "fras:block/iron_pipe/cap_rust_leaking"
+      }
+    },
+    {
+      "when": {
+        "north": "false",
+        "south": "true",
+        "down": "false",
+        "up": "false",
+        "west": "false",
+        "east": "false",
+        "rust": "painted"
+      },
+      "apply": {
+        "model": "fras:block/iron_pipe/cap_rust_painted"
+      }
+    },
+    {
+      "when": {
         "south": "true",
         "rust": "clean"
       },
@@ -287,6 +952,231 @@
     },
     {
       "when": {
+        "OR": [
+          {
+            "south": "true",
+            "down": "true",
+            "rust": "clean"
+          },
+          {
+            "south": "true",
+            "up": "true",
+            "rust": "clean"
+          },
+          {
+            "south": "true",
+            "west": "true",
+            "rust": "clean"
+          },
+          {
+            "south": "true",
+            "east": "true",
+            "rust": "clean"
+          }
+        ]
+      },
+      "apply": {
+        "model": "fras:block/iron_pipe/collar",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "south": "true",
+            "down": "true",
+            "rust": "spotty"
+          },
+          {
+            "south": "true",
+            "up": "true",
+            "rust": "spotty"
+          },
+          {
+            "south": "true",
+            "west": "true",
+            "rust": "spotty"
+          },
+          {
+            "south": "true",
+            "east": "true",
+            "rust": "spotty"
+          }
+        ]
+      },
+      "apply": {
+        "model": "fras:block/iron_pipe/collar_rust_spotty",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "south": "true",
+            "down": "true",
+            "rust": "rusty"
+          },
+          {
+            "south": "true",
+            "up": "true",
+            "rust": "rusty"
+          },
+          {
+            "south": "true",
+            "west": "true",
+            "rust": "rusty"
+          },
+          {
+            "south": "true",
+            "east": "true",
+            "rust": "rusty"
+          }
+        ]
+      },
+      "apply": {
+        "model": "fras:block/iron_pipe/collar_rust_rusty",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "south": "true",
+            "down": "true",
+            "rust": "leaking"
+          },
+          {
+            "south": "true",
+            "up": "true",
+            "rust": "leaking"
+          },
+          {
+            "south": "true",
+            "west": "true",
+            "rust": "leaking"
+          },
+          {
+            "south": "true",
+            "east": "true",
+            "rust": "leaking"
+          }
+        ]
+      },
+      "apply": {
+        "model": "fras:block/iron_pipe/collar_rust_leaking",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "south": "true",
+            "down": "true",
+            "rust": "painted"
+          },
+          {
+            "south": "true",
+            "up": "true",
+            "rust": "painted"
+          },
+          {
+            "south": "true",
+            "west": "true",
+            "rust": "painted"
+          },
+          {
+            "south": "true",
+            "east": "true",
+            "rust": "painted"
+          }
+        ]
+      },
+      "apply": {
+        "model": "fras:block/iron_pipe/collar_rust_painted",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "south": "false",
+        "north": "true",
+        "down": "false",
+        "up": "false",
+        "west": "false",
+        "east": "false",
+        "rust": "clean"
+      },
+      "apply": {
+        "model": "fras:block/iron_pipe/cap",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "south": "false",
+        "north": "true",
+        "down": "false",
+        "up": "false",
+        "west": "false",
+        "east": "false",
+        "rust": "spotty"
+      },
+      "apply": {
+        "model": "fras:block/iron_pipe/cap_rust_spotty",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "south": "false",
+        "north": "true",
+        "down": "false",
+        "up": "false",
+        "west": "false",
+        "east": "false",
+        "rust": "rusty"
+      },
+      "apply": {
+        "model": "fras:block/iron_pipe/cap_rust_rusty",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "south": "false",
+        "north": "true",
+        "down": "false",
+        "up": "false",
+        "west": "false",
+        "east": "false",
+        "rust": "leaking"
+      },
+      "apply": {
+        "model": "fras:block/iron_pipe/cap_rust_leaking",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "south": "false",
+        "north": "true",
+        "down": "false",
+        "up": "false",
+        "west": "false",
+        "east": "false",
+        "rust": "painted"
+      },
+      "apply": {
+        "model": "fras:block/iron_pipe/cap_rust_painted",
+        "y": 180
+      }
+    },
+    {
+      "when": {
         "west": "true",
         "rust": "clean"
       },
@@ -337,6 +1227,231 @@
     },
     {
       "when": {
+        "OR": [
+          {
+            "west": "true",
+            "down": "true",
+            "rust": "clean"
+          },
+          {
+            "west": "true",
+            "up": "true",
+            "rust": "clean"
+          },
+          {
+            "west": "true",
+            "north": "true",
+            "rust": "clean"
+          },
+          {
+            "west": "true",
+            "south": "true",
+            "rust": "clean"
+          }
+        ]
+      },
+      "apply": {
+        "model": "fras:block/iron_pipe/collar",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "west": "true",
+            "down": "true",
+            "rust": "spotty"
+          },
+          {
+            "west": "true",
+            "up": "true",
+            "rust": "spotty"
+          },
+          {
+            "west": "true",
+            "north": "true",
+            "rust": "spotty"
+          },
+          {
+            "west": "true",
+            "south": "true",
+            "rust": "spotty"
+          }
+        ]
+      },
+      "apply": {
+        "model": "fras:block/iron_pipe/collar_rust_spotty",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "west": "true",
+            "down": "true",
+            "rust": "rusty"
+          },
+          {
+            "west": "true",
+            "up": "true",
+            "rust": "rusty"
+          },
+          {
+            "west": "true",
+            "north": "true",
+            "rust": "rusty"
+          },
+          {
+            "west": "true",
+            "south": "true",
+            "rust": "rusty"
+          }
+        ]
+      },
+      "apply": {
+        "model": "fras:block/iron_pipe/collar_rust_rusty",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "west": "true",
+            "down": "true",
+            "rust": "leaking"
+          },
+          {
+            "west": "true",
+            "up": "true",
+            "rust": "leaking"
+          },
+          {
+            "west": "true",
+            "north": "true",
+            "rust": "leaking"
+          },
+          {
+            "west": "true",
+            "south": "true",
+            "rust": "leaking"
+          }
+        ]
+      },
+      "apply": {
+        "model": "fras:block/iron_pipe/collar_rust_leaking",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "west": "true",
+            "down": "true",
+            "rust": "painted"
+          },
+          {
+            "west": "true",
+            "up": "true",
+            "rust": "painted"
+          },
+          {
+            "west": "true",
+            "north": "true",
+            "rust": "painted"
+          },
+          {
+            "west": "true",
+            "south": "true",
+            "rust": "painted"
+          }
+        ]
+      },
+      "apply": {
+        "model": "fras:block/iron_pipe/collar_rust_painted",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "west": "false",
+        "east": "true",
+        "down": "false",
+        "up": "false",
+        "north": "false",
+        "south": "false",
+        "rust": "clean"
+      },
+      "apply": {
+        "model": "fras:block/iron_pipe/cap",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "west": "false",
+        "east": "true",
+        "down": "false",
+        "up": "false",
+        "north": "false",
+        "south": "false",
+        "rust": "spotty"
+      },
+      "apply": {
+        "model": "fras:block/iron_pipe/cap_rust_spotty",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "west": "false",
+        "east": "true",
+        "down": "false",
+        "up": "false",
+        "north": "false",
+        "south": "false",
+        "rust": "rusty"
+      },
+      "apply": {
+        "model": "fras:block/iron_pipe/cap_rust_rusty",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "west": "false",
+        "east": "true",
+        "down": "false",
+        "up": "false",
+        "north": "false",
+        "south": "false",
+        "rust": "leaking"
+      },
+      "apply": {
+        "model": "fras:block/iron_pipe/cap_rust_leaking",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "west": "false",
+        "east": "true",
+        "down": "false",
+        "up": "false",
+        "north": "false",
+        "south": "false",
+        "rust": "painted"
+      },
+      "apply": {
+        "model": "fras:block/iron_pipe/cap_rust_painted",
+        "y": 270
+      }
+    },
+    {
+      "when": {
         "east": "true",
         "rust": "clean"
       },
@@ -382,6 +1497,231 @@
       },
       "apply": {
         "model": "fras:block/iron_pipe/arm_rust_painted",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "east": "true",
+            "down": "true",
+            "rust": "clean"
+          },
+          {
+            "east": "true",
+            "up": "true",
+            "rust": "clean"
+          },
+          {
+            "east": "true",
+            "north": "true",
+            "rust": "clean"
+          },
+          {
+            "east": "true",
+            "south": "true",
+            "rust": "clean"
+          }
+        ]
+      },
+      "apply": {
+        "model": "fras:block/iron_pipe/collar",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "east": "true",
+            "down": "true",
+            "rust": "spotty"
+          },
+          {
+            "east": "true",
+            "up": "true",
+            "rust": "spotty"
+          },
+          {
+            "east": "true",
+            "north": "true",
+            "rust": "spotty"
+          },
+          {
+            "east": "true",
+            "south": "true",
+            "rust": "spotty"
+          }
+        ]
+      },
+      "apply": {
+        "model": "fras:block/iron_pipe/collar_rust_spotty",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "east": "true",
+            "down": "true",
+            "rust": "rusty"
+          },
+          {
+            "east": "true",
+            "up": "true",
+            "rust": "rusty"
+          },
+          {
+            "east": "true",
+            "north": "true",
+            "rust": "rusty"
+          },
+          {
+            "east": "true",
+            "south": "true",
+            "rust": "rusty"
+          }
+        ]
+      },
+      "apply": {
+        "model": "fras:block/iron_pipe/collar_rust_rusty",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "east": "true",
+            "down": "true",
+            "rust": "leaking"
+          },
+          {
+            "east": "true",
+            "up": "true",
+            "rust": "leaking"
+          },
+          {
+            "east": "true",
+            "north": "true",
+            "rust": "leaking"
+          },
+          {
+            "east": "true",
+            "south": "true",
+            "rust": "leaking"
+          }
+        ]
+      },
+      "apply": {
+        "model": "fras:block/iron_pipe/collar_rust_leaking",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "east": "true",
+            "down": "true",
+            "rust": "painted"
+          },
+          {
+            "east": "true",
+            "up": "true",
+            "rust": "painted"
+          },
+          {
+            "east": "true",
+            "north": "true",
+            "rust": "painted"
+          },
+          {
+            "east": "true",
+            "south": "true",
+            "rust": "painted"
+          }
+        ]
+      },
+      "apply": {
+        "model": "fras:block/iron_pipe/collar_rust_painted",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "west": "true",
+        "down": "false",
+        "up": "false",
+        "north": "false",
+        "south": "false",
+        "rust": "clean"
+      },
+      "apply": {
+        "model": "fras:block/iron_pipe/cap",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "west": "true",
+        "down": "false",
+        "up": "false",
+        "north": "false",
+        "south": "false",
+        "rust": "spotty"
+      },
+      "apply": {
+        "model": "fras:block/iron_pipe/cap_rust_spotty",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "west": "true",
+        "down": "false",
+        "up": "false",
+        "north": "false",
+        "south": "false",
+        "rust": "rusty"
+      },
+      "apply": {
+        "model": "fras:block/iron_pipe/cap_rust_rusty",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "west": "true",
+        "down": "false",
+        "up": "false",
+        "north": "false",
+        "south": "false",
+        "rust": "leaking"
+      },
+      "apply": {
+        "model": "fras:block/iron_pipe/cap_rust_leaking",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "west": "true",
+        "down": "false",
+        "up": "false",
+        "north": "false",
+        "south": "false",
+        "rust": "painted"
+      },
+      "apply": {
+        "model": "fras:block/iron_pipe/cap_rust_painted",
         "y": 90
       }
     }
