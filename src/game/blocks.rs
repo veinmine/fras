@@ -857,6 +857,8 @@ pub const CLIENT_KEYS: &[&str] = &[
     "needle",
     "red",
     "yellow",
+    // The tachometer's housing on a plain shaft
+    "housing",
     // 0.2
     "opening",
     "set",
@@ -889,11 +891,44 @@ pub const CLIENT_KEYS: &[&str] = &[
     "m_hit",
     "drum",
     "tank",
+    // A machine's top and a trommel's middle turn at their part's speed;
+    // the items at a machine's station (spec 2.3)
+    "m_rpm",
+    "st",
+    "st_t",
+    "st_v",
 ];
 
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// Every key the client drawing reads from a block entity is one the
+    /// server sends: one left out of `CLIENT_KEYS` never arrives, and the
+    /// part draws as if it were unset.
+    #[test]
+    fn keys_the_client_draws_from_are_sent() {
+        let sources = [
+            include_str!("draw.rs"),
+            include_str!("steam_draw.rs"),
+            include_str!("belt_draw.rs"),
+            include_str!("bellows_draw.rs"),
+            include_str!("dial.rs"),
+        ];
+        let mut missing = Vec::new();
+        for src in sources {
+            for opener in ["(nbt, \"", "(&nbt, \"", "nbt.get(&\""] {
+                for (at, _) in src.match_indices(opener) {
+                    let rest = &src[at + opener.len()..];
+                    let key = &rest[..rest.find('"').unwrap()];
+                    if !CLIENT_KEYS.contains(&key) && !missing.contains(&key) {
+                        missing.push(key);
+                    }
+                }
+            }
+        }
+        assert!(missing.is_empty(), "not in CLIENT_KEYS: {missing:?}");
+    }
 
     #[test]
     fn ids_round_trip() {
