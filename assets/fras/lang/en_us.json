@@ -310,7 +310,6 @@
   "fras.inspect.governor_steam_only": "Only throttles steam: this pipe carries something else",
   "fras.inspect.damper": "Pressure %s bar, open %s%%",
   "fras.inspect.damper_alone": "Not on a firebox",
-  "fras.inspect.damper_old": "Old placement: works, but belongs on the firebox",
   "fras.inspect.damper_no_steam": "Its pressure line reaches no steam. Open until then",
   "fras.inspect.damper_no_line": "No pressure line: connect a pipe from the port on top to the boiler's steam. Open until then",
   "fras.inspect.damper_stuck": "Stuck where it is: rusted through",

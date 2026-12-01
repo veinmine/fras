@@ -310,7 +310,6 @@
   "fras.inspect.governor_steam_only": "Dławi tylko parę: ta rura niesie coś innego",
   "fras.inspect.damper": "Ciśnienie %s bar, otwarty %s%%",
   "fras.inspect.damper_alone": "Nie stoi na palenisku",
-  "fras.inspect.damper_old": "Stare miejsce: działa, ale powinien stać na palenisku",
   "fras.inspect.damper_no_steam": "Przewód impulsowy nie sięga pary. Do tego czasu otwarty",
   "fras.inspect.damper_no_line": "Brak przewodu impulsowego: poprowadź rurę z króćca na górze do pary kotła. Do tego czasu otwarty",
   "fras.inspect.damper_stuck": "Zablokowany: przerdzewiały",

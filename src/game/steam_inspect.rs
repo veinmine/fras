@@ -449,9 +449,6 @@ pub fn lines(
                         )),
                         (_, None) => out.push(red(tr("fras.inspect.damper_no_steam", vec![]))),
                     }
-                    if d.on == DamperOn::Boiler {
-                        out.push(tr("fras.inspect.damper_old", vec![]));
-                    }
                     if d.stuck {
                         out.push(red(tr("fras.inspect.damper_stuck", vec![])));
                     } else if d.powered {

@@ -121,23 +121,6 @@ impl Works {
     }
 
     fn update_dampers(&mut self) {
-        for si in 0..self.shells.len() {
-            let s = &self.shells[si];
-            if s.dampers.is_empty() || s.partial || self.plant_paused(s.plant) {
-                continue;
-            }
-            let p = s.pool.map_or(0.0, |i| self.steam[i].pool.pressure());
-            let mut least: f64 = 1.0;
-            for d in s.dampers.clone() {
-                let part = self.parts.get_mut(&d).unwrap();
-                if !part.spec.leaking() {
-                    let target = damper::target(p, part.spec.set, part.spec.powered);
-                    part.saved.opening = damper::travel(part.saved.opening, target, DT);
-                }
-                least = least.min(part.saved.opening);
-            }
-            self.shells[si].opening = least;
-        }
         // A firebox's air doors read their pressure lines; with none, or a
         // line to no steam, they open (regulation spec 4.1, 0.6.1).
         for fi in 0..self.fireboxes.len() {
@@ -289,13 +272,8 @@ impl Works {
             // A creative firebox may ignore the damper.
             let free = self.parts.get(&h).is_some_and(|p| p.spec.free);
             let boiler = f.boiler.as_ref().ok().copied();
-            let opening = boiler.map(|b| self.shells[b].opening);
-            // Its own air doors and an old boiler damper: the more closed.
-            let damper = if free {
-                1.0
-            } else {
-                damper::burn_factor(&opening.into_iter().collect::<Vec<_>>()).min(f.opening)
-            };
+            // Its air doors (regulation spec 4.3).
+            let damper = if free { 1.0 } else { f.opening };
             let (factor, econ) = if f.creative {
                 (1.0, 1.0)
             } else {

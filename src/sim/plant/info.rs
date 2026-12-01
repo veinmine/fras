@@ -536,16 +536,6 @@ impl Works {
                 ..base
             });
         }
-        if let Some(s) = self.shells.iter().find(|s| s.dampers.contains(&pos)) {
-            return Some(DamperInfo {
-                bar: s.pool.map(|i| self.steam[i].pool.pressure()),
-                red: Some(s.rating()),
-                boiler_opening: Some(s.opening),
-                on: DamperOn::Boiler,
-                line: true,
-                ..base
-            });
-        }
         Some(base)
     }
 
@@ -736,11 +726,10 @@ pub struct DamperInfo {
     pub stuck: bool,
     pub bar: Option<f64>,
     pub red: Option<f64>,
-    /// The opening that counts where it is: its firebox's or boiler's.
+    /// The opening that counts: its firebox's (the most closed damper).
     pub boiler_opening: Option<f64>,
     pub on: DamperOn,
-    /// It reads a pressure: a firebox damper with a pipe on its port, or one
-    /// on a boiler (which reads the boiler).
+    /// It has a pressure line: a pipe on its port.
     pub line: bool,
 }
 
@@ -749,8 +738,6 @@ pub struct DamperInfo {
 pub enum DamperOn {
     /// A firebox's side: its air door (0.6.1).
     Firebox,
-    /// A boiler: the placement before 0.6.1, still working.
-    Boiler,
-    /// Neither (a firebox or boiler that doesn't work, or nothing there).
+    /// Anything else: it does nothing.
     Nothing,
 }

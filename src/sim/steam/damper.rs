@@ -73,16 +73,6 @@ pub fn flap(h: f64) -> u8 {
     (h * 3.0).round().clamp(0.0, 3.0) as u8
 }
 
-/// A firebox's burn rate: the mean opening of the boilers it heats (1 when
-/// it heats nothing).
-pub fn burn_factor(openings: &[f64]) -> f64 {
-    if openings.is_empty() {
-        1.0
-    } else {
-        openings.iter().sum::<f64>() / openings.len() as f64
-    }
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -123,12 +113,5 @@ mod tests {
         }
         assert_eq!(s, SET_MAX);
         assert_eq!(format!("{:.1}", adjust(2.0, 0.3)), "2.3");
-    }
-
-    #[test]
-    fn burn_rate_is_the_mean_over_its_boilers() {
-        assert_eq!(burn_factor(&[]), 1.0);
-        assert_eq!(burn_factor(&[1.0, 0.0]), 0.5);
-        assert_eq!(burn_factor(&[0.0]), 0.0);
     }
 }

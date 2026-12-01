@@ -180,9 +180,9 @@ fn a_damper_and_bellows_on_a_four_block_firebox() {
     let full = w.shells[0].heat;
     assert!((full - 8.0 * COAL * 1.5).abs() < 1e-6);
     // A damper shut by redstone: heat and burn rate fall together.
-    let mut d = Spec::new(Kind::Damper).with_dir(Dir::West);
+    let mut d = Spec::new(Kind::Damper).with_dir(Dir::North);
     d.powered = true;
-    w.insert(p(-1, 2, 0), d, None);
+    w.insert(p(1, -1, -1), d, None);
     let mut half = false;
     for _ in 0..30 {
         spin(&mut w, &bs);

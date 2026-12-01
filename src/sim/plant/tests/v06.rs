@@ -370,17 +370,22 @@ fn redstone_shuts_an_air_door_with_no_line() {
 }
 
 #[test]
-fn a_damper_on_top_of_a_firebox_or_on_a_boiler_is_no_air_door() {
+fn a_damper_on_a_boiler_or_on_top_of_a_firebox_does_nothing() {
     let world = World::default();
     let mut w = Works::new();
     boiler(&mut w, ShellKind::IronBoiler);
     fireboxes(&mut w, 4);
-    // On the boiler's west face: the old placement, which still works.
-    let old = p(-1, 0, 0);
-    w.insert(old, Spec::new(Kind::Damper).with_dir(Dir::West), None);
+    let on_boiler = p(-1, 0, 0);
+    let mut s = Spec::new(Kind::Damper).with_dir(Dir::West);
+    s.powered = true;
+    w.insert(on_boiler, s, None);
     w.step(&world);
-    assert_eq!(w.damper_info(old).unwrap().on, info::DamperOn::Boiler);
+    assert_eq!(
+        w.damper_info(on_boiler).unwrap().on,
+        info::DamperOn::Nothing
+    );
     assert!(w.fireboxes[0].dampers.is_empty());
+    assert_eq!(w.fire(p(0, -1, 0)).unwrap().damper, 1.0);
 }
 
 #[test]

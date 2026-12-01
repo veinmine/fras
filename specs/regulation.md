@@ -163,7 +163,7 @@ engine's side of any clutch.
 
 - The damper is the **air door of a firebox**: it attaches to any of a firebox's four side faces, like the bellows
   (5.1), and throttles that firebox. A flap over an air grille, worked by a pressure diaphragm. Iron, so it rusts
-  unless painted. *(0.6.1; before, it sat on a boiler, see below.)*
+  unless painted. *(0.6.1; before, it sat on a boiler.)*
 - **Pressure line:** the diaphragm has a pipe port on its top face. A copper or iron pipe from there to a boiler's
   steam network (the boiler, a dome, a steam pipe; any part of the network) makes the damper read that network's
   pressure. The port is a pipe end that takes no flow, like a pressure gauge's stem. A valve in the line works:
@@ -172,9 +172,8 @@ engine's side of any clutch.
   wrench says why (section 6). Redstone still shuts it (4.2).
 - One damper per firebox counts. A multiblock firebox (boilers spec 4) is one firebox: with several dampers on its
   blocks, the most closed one counts.
-- **Placed on a boiler before 0.6.1:** it keeps working as it did (it reads that boiler's network and throttles every
-  firebox heating that boiler; with several, the most closed one counts), so no plant changes when the world loads.
-  The wrench says "Old placement: works, but belongs on the firebox". A new damper can't be placed on a boiler.
+- It can't be placed anywhere else. One left on a boiler from before 0.6.1 does nothing (no migration before 1.0);
+  the wrench says it isn't on a firebox.
 - Not a steam pipe part: nothing flows through it, and the port doesn't connect it to anything but its line.
 
 ### 4.2 Control
@@ -191,11 +190,9 @@ engine's side of any clutch.
 ### 4.3 Effect on fireboxes
 
 - A firebox's heat is multiplied by its damper's opening `h` (1 with no damper, or an open one with no line): the
-  hook reserved in spec 2, 13. A damper placed on a boiler before 0.6.1 multiplies the heat of every firebox
-  heating that boiler by its `h`; a firebox with both counts the more closed one.
+  hook reserved in spec 2, 13.
 - **Fuel burns slower when damped:** the firebox's burn timer runs at `h`. A half shut damper gives half the heat
-  and the coal lasts twice as long. (With an old boiler-mounted damper: the mean of `h` over the boilers it heats,
-  as before 0.6.1.)
+  and the coal lasts twice as long.
 - **Banked fire:** at `h` = 0 the fire holds but burns nothing; the mouth glows dim (light 7 instead of 13) and
   the roar drops to a murmur. It flares back as soon as the damper opens.
 
@@ -252,8 +249,8 @@ firebox roars louder and throws more sparks while blown.
   throttles (count), warnings ("not turning: throttle wide open", "emergency valve behind the governor",
   "hunting: speed swinging ±5 RPM" when the last 10 s swung more than half the band).
 - **Damper:** set pressure, the pressure its line reads, opening %, "banked", "shut by redstone"; "No pressure line:
-  connect a pipe from the port on top to the boiler's steam" when it has none (0.6.1); on a boiler, "Old placement:
-  works, but belongs on the firebox".
+  connect a pipe from the port on top to the boiler's steam" when it has none (0.6.1); "Not on a firebox" anywhere
+  else.
 - **Bellows:** speed and working range, boost %, load, "firebox not burning", "a second bellows does nothing",
   and while a damper throttles its fire "damper h% open: the fire has heat to spare, so the boost only saves fuel".
 - **Firebox** (added to spec 2, 11): heat now including boost and damper ("Coal: 1000 kW × 1.5 bellows × 40%

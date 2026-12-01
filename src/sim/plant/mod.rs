@@ -76,9 +76,6 @@ pub struct Shell {
     pub fireboxes: usize,
     pub boiled: f64,
     pub fed: f64,
-    /// Boilers: the dampers on it, and their opening (the most closed one).
-    pub dampers: Vec<Pos>,
-    pub opening: f64,
     /// Boilers: the temperature of the last feed, °C.
     pub feed_temp: f64,
     /// Leaking blocks: what they lost last step, mB/s.

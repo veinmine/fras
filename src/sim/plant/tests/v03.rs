@@ -77,7 +77,8 @@ fn an_idle_governed_engine_holds_near_its_target_and_saves_steam() {
     // A damper keeps the saved steam from climbing to the red line.
     let mut ds = Spec::new(Kind::Damper).with_dir(Dir::West);
     ds.set = 4.0;
-    w.insert(p(-1, 0, 0), ds, None);
+    w.insert(p(-1, -1, 0), ds, None);
+    damper_line(&mut w);
     let seen = run_governed(&mut w, &world, |_| 2.0, 200.0);
     let tail = &seen[seen.len() - 100..];
     let mean = tail.iter().sum::<f64>() / tail.len() as f64;
@@ -144,11 +145,14 @@ fn a_vent_behind_a_governor_is_throttled() {
     assert!(w.governor_info(GOV).unwrap().vent_behind);
 }
 
-/// A boiler with a damper on its west face at `set` bar.
+/// A boiler on four fireboxes' heat, its damper on the firebox's west face
+/// at `set` bar with a pressure line to a dome.
 fn dampered(w: &mut Works, set: f64) -> Pos {
     boiler(w, ShellKind::IronBoiler);
     fireboxes(w, 4);
-    let d = p(-1, 0, 0);
+    w.insert(p(0, 2, 0), Spec::new(Kind::Dome { iron: false }), None);
+    damper_line(w);
+    let d = p(-1, -1, 0);
     let mut s = Spec::new(Kind::Damper).with_dir(Dir::West);
     s.set = set;
     w.insert(d, s, None);
@@ -280,8 +284,8 @@ fn bellows_load_follows_the_burn_rate() {
     let fire = p(0, -1, 0);
     let b = p(-1, -1, 0);
     w.insert(b, Spec::new(Kind::Bellows).with_dir(Dir::East), None);
-    let d = p(-1, 1, 0);
-    let mut ds = Spec::new(Kind::Damper).with_dir(Dir::West);
+    let d = p(0, -1, -1);
+    let mut ds = Spec::new(Kind::Damper).with_dir(Dir::North);
     ds.powered = true;
     w.insert(d, ds, None);
     let load = |w: &Works| {
@@ -319,10 +323,11 @@ fn save_and_reload_keep_ball_settings_and_openings() {
     let mut w = Works::new();
     governed(&mut w, 2, 96.0, 3);
     run_governed(&mut w, &world, |_| 2.0, 20.0);
-    let d = p(-1, 1, 0);
+    let d = p(-1, -1, 0);
     let mut ds = Spec::new(Kind::Damper).with_dir(Dir::West);
     ds.set = 1.0;
     w.insert(d, ds, None);
+    damper_line(&mut w);
     for _ in 0..40 {
         w.step(&world);
     }

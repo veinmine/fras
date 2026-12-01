@@ -245,16 +245,6 @@ impl Works {
                 self.shells[si].domes.push(d);
             }
         }
-        // Dampers on working boilers (regulation spec 4.1).
-        for d in self.sorted_parts(|s| s.kind == Kind::Damper) {
-            let on = d.offset(self.parts[&d].spec.dir.opposite());
-            if let Some(&si) = self.shell_of.get(&on)
-                && self.shells[si].is_boiler()
-                && self.shells[si].works()
-            {
-                self.shells[si].dampers.push(d);
-            }
-        }
     }
 
     /// Firebox multiblocks (boilers spec 3): groups that form a box, which
@@ -351,8 +341,7 @@ impl Works {
             }
         }
         // Its air doors: dampers on a side face of any of its blocks
-        // (regulation spec 4.1, 0.6.1). A damper on a boiler is the old
-        // placement (build_shells).
+        // (regulation spec 4.1, 0.6.1).
         for d in self.sorted_parts(|s| s.kind == Kind::Damper) {
             let out = self.parts[&d].spec.dir;
             if out.axis() == crate::sim::geom::Axis::Y {
@@ -438,8 +427,6 @@ impl Works {
             fireboxes: 0,
             boiled: 0.0,
             fed: 0.0,
-            dampers: Vec::new(),
-            opening: 1.0,
             feed_temp: crate::sim::steam::AMBIENT,
             leaked: 0.0,
         });
@@ -1207,7 +1194,7 @@ impl Works {
             }
         }
         for (si, s) in self.shells.iter().enumerate() {
-            for d in s.domes.iter().chain(&s.dampers) {
+            for d in &s.domes {
                 if let Some(&it) = loose_item.get(d) {
                     dsu.union(it, si);
                 }

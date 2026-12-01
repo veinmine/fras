@@ -68,7 +68,7 @@ economy") and whether its chimney is open; on a boiler it says round or flat and
 | Block / item | What it does |
 | --- | --- |
 | Governor | A pipe part with a shaft socket: throttles the steam to every engine downstream to hold a target speed (8 to 192 RPM). Right-click for its screen: target and sensitivity (1 steady and droopy to 5 tight, which can hunt). |
-| Furnace damper | A firebox's air door, on its side, with a pipe from the port on its top to the boiler's steam: turns the fire down as pressure nears the set pressure (1 to 8 bar). Shut, the fire banks; redstone shuts it; with no pipe it stays open. (Since 0.6.1; dampers already on a boiler keep working.) |
+| Furnace damper | A firebox's air door, on its side, with a pipe from the port on its top to the boiler's steam: turns the fire down as pressure nears the set pressure (1 to 8 bar). Shut, the fire banks; redstone shuts it; with no pipe it stays open. |
 | Bellows | Against a firebox, turned at 16 to 128 RPM: up to 50% more heat from the same fuel. |
 | Heat exchanger | Exhaust in, hot water out (condensing), or hot water in, water out: 250 kW, 500 kW waterlogged. Up to 4 radiators add to it. |
 | Copper / iron radiator | On a heat exchanger: +125 / +75 kW. |
