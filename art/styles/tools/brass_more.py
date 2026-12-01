@@ -595,6 +595,101 @@ def blocks(E):
         "furnace_damper_0": "band", "furnace_damper_1": "band", "furnace_damper_2": "band",
         "furnace_damper_3": "band", "sight_glass": "brass",
     }
+    # The bellows (B1, smithy bellows): two teardrop boards meeting at the
+    # nozzle, hinged there, the leather between them, low on two sleepers;
+    # the crank on the shaft rocks the upper board through a short rod. Model
+    # space as art/bellows/pivots.json: nozzle north, shaft socket south.
+    # The upper board and the pleats are modelled flat; game/bellows_draw.rs
+    # turns them about the hinge line (y 4.5, z 3) by the board's rest opening
+    # (22.5 degrees) plus the stroke, the pleat k by k/5 of that. The lug pin
+    # sits 3 above and 9.4 behind the hinge on the flat board, the crank's
+    # centre at (8, 8, 14), the rod in the plane z 10.54.
+    def teardrop(y0, y1, tex, prefix, z0=2.2, z1=13.0, inset=0.0):
+        """A teardrop board outline in five slabs, narrow at the nozzle end."""
+        i = inset
+        za, zb, zc, zd = 5.0, 7.5, 10.5, z1 - 0.7
+        slabs = [(5.5, z0, 10.5, za), (3.5, za, 12.5, zb), (2.5, zb, 13.5, zc), (3.5, zc, 12.5, zd), (5, zd, 11, z1)]
+        return [E(f"{prefix}_{n}", (x0 + i, y0, za_), (x1 - i, y1, zb_), tex)
+                for n, (x0, za_, x1, zb_) in enumerate(slabs)]
+    hinge = (8, 4.5, 3)
+    static = [
+        E("sleeper_front", (2, 0, 3.5), (14, 1.5, 5.5), "trim"),
+        E("sleeper_rear", (2, 0, 10), (14, 1.5, 12), "trim"),
+        E("pedestal_foot", (4, 0, 13), (12, 1.5, 16), "trim"),
+        *teardrop(1.5, 3.5, "planks", "lower"),
+        E("lower_strap", (2.3, 1.3, 8.6), (13.7, 3.7, 9.4), "band"),
+        # The leather's fixed bottom fold, on the lower board.
+        E("bag_base", (3.6, 3.5, 3.6), (12.4, 4.6, 11.8), "leather"),
+        # The nose: the nozzle's block between the boards' front ends.
+        E("nose", (5, 1.5, 2.3), (11, 4.05, 3.7), "lagging"),
+        E("hinge_pin", (4.2, 4.1, 2.6), (11.8, 4.9, 3.4), "steel"),
+        E("knuckle_w", (4, 3.8, 2.3), (5, 5.2, 3.7), "brass"),
+        E("knuckle_e", (11, 3.8, 2.3), (12, 5.2, 3.7), "brass"),
+        E("nozzle_flange", (5.5, 1.5, 1.4), (10.5, 5.5, 2.2), "brass_rivets"),
+        E("nozzle_cone", (6.25, 2.25, 0.6), (9.75, 4.75, 1.4), "brass"),
+        E("nozzle_tip", (6.9, 2.75, 0), (9.1, 4.25, 0.6), "brass", north="iron_dark"),
+        E("pedestal", (5, 1.5, 14.6), (11, 10.5, 15.6), "band"),
+        E("pedestal_cap", (4.75, 10.5, 14.4), (11.25, 11.25, 15.8), "brass"),
+        E("brace_w", (4.5, 1.5, 13.2), (5.5, 6.5, 14.6), "trim"),
+        E("brace_e", (10.5, 1.5, 13.2), (11.5, 6.5, 14.6), "trim"),
+        E("bushing", (6.5, 6.5, 14.3), (9.5, 9.5, 14.6), "brass", skip=("south",)),
+        E("bearing", (5.75, 5.75, 15.6), (10.25, 10.25, 16), "iron_dark"),
+        E("bearing_45", (6, 6, 15.65), (10, 10, 15.95), "iron_dark", rot=("z", 45, (8, 8, 15.8))),
+        E("socket", (7, 7, 15.9), (9, 9, 16.05), "steel", skip=("north",)),
+    ]
+    b["bellows"] = static
+    board = teardrop(4.5, 6, "planks", "board", z0=3.0, z1=12.5) + [
+        E("strap_front", (3.3, 4.3, 5.6), (12.7, 6.25, 6.4), "band"),
+        E("strap_rear", (2.3, 4.3, 8.6), (13.7, 6.25, 9.4), "band"),
+        E("hinge_leaf", (5, 4.3, 2.5), (11, 5.3, 4), "iron_dark"),
+        E("knob_base", (7, 6, 6.8), (9, 6.6, 8.2), "iron_dark"),
+        E("knob", (7.4, 6.5, 7.1), (8.6, 7.6, 7.9), "brass"),
+        E("lug_w", (6.5, 6, 11.6), (7.5, 8.2, 13.2), "iron_dark"),
+        E("lug_e", (8.5, 6, 11.6), (9.5, 8.2, 13.2), "iron_dark"),
+        E("lug_pin", (6.2, 7.1, 12), (9.8, 7.9, 12.8), "brass"),
+    ]
+    b["bellows_board"] = board
+    # The leather, five pleats (1 at the bottom) fanning from the hinge: an
+    # accordion, the odd pleats tucked in, the even ones bulging out.
+    for k in range(1, 6):
+        y0, y1 = 2.9, 4.45
+        if k % 2:
+            pleat = [E("front", (4.5, y0, 3.6), (11.5, y1, 7), "leather"), E("rear", (3.4, y0, 7), (12.6, y1, 11.6), "leather")]
+        else:
+            pleat = [E("front", (3.9, y0, 3.5), (12.1, y1, 7), "leather"), E("rear", (2.7, y0, 7), (13.3, y1, 12.1), "leather")]
+        b[f"bellows_bag_{k}"] = pleat
+    crank = [
+        E("disc", (6.25, 6.25, 12.9), (9.75, 9.75, 14.1), "iron_dark"),
+        E("disc_45", (6.25, 6.25, 12.95), (9.75, 9.75, 14.05), "iron_dark", rot=("z", 45, (8, 8, 13.5))),
+        E("hub", (7, 7, 14), (9, 9, 15.3), "steel"),
+        E("pin", (7.6, 6.1, 10.1), (8.4, 6.9, 12.95), "brass"),
+    ]
+    b["bellows_crank"] = crank
+    # The rod, its eyes on the crank pin (y 6.5) and on the lug pin 4.37 above.
+    rod = [
+        E("eye_low", (7.3, 5.8, 10.1), (8.7, 7.2, 10.95), "iron_dark"),
+        E("shank", (7.6, 7, 10.15), (8.4, 10.3, 10.9), "steel"),
+        E("eye_high", (7.55, 10.17, 10.1), (8.45, 11.57, 10.95), "iron_dark"),
+    ]
+    b["bellows_rod"] = rod
+    # The item: at rest, the board at its 22.5 degree rest opening and the
+    # leather as a stepped wedge under it.
+    tilt = ("x", -22.5, hinge)
+    def tilted(es):
+        out = []
+        for e in es:
+            e = dict(e)
+            e["rotation"] = {"axis": tilt[0], "angle": tilt[1], "origin": list(tilt[2])}
+            out.append(e)
+        return out
+    wedge = [
+        E("bag_a", (3.8, 3.55, 3.65), (12.2, 5.1, 6.5), "leather"),
+        E("bag_b", (3.0, 3.55, 6.5), (13.0, 6.4, 9.5), "leather"),
+        E("bag_c", (3.2, 3.55, 9.5), (12.8, 7.5, 11.85), "leather"),
+    ]
+    b["bellows_assembled"] = static + tilted(board) + wedge + crank + rod
+    particle.update({n: "lagging" for n in ("bellows", "bellows_board", "bellows_crank", "bellows_rod", "bellows_assembled")})
+    particle.update({f"bellows_bag_{k}": "leather" for k in range(1, 6)})
     return b, particle
 
 

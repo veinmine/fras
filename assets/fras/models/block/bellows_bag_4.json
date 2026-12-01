@@ -1,73 +1,141 @@
 {
+  "parent": "minecraft:block/block",
   "textures": {
     "leather": "fras:block/brass/leather",
-    "particle": "fras:block/brass/lagging"
+    "particle": "fras:block/brass/leather"
   },
   "elements": [
     {
-      "name": "bag_pleat_4",
       "from": [
-        2.2,
-        7.1,
-        4
+        3.9,
+        2.9,
+        3.5
       ],
       "to": [
-        13.8,
-        8.3,
-        12
+        12.1,
+        4.45,
+        7
       ],
       "faces": {
         "north": {
           "uv": [
-            2.2,
-            7.7,
-            13.8,
-            8.9
+            3.9,
+            11.55,
+            12.1,
+            13.1
           ],
           "texture": "#leather"
         },
         "east": {
           "uv": [
-            4,
-            7.7,
-            12,
-            8.9
+            9,
+            11.55,
+            12.5,
+            13.1
           ],
           "texture": "#leather"
         },
         "south": {
           "uv": [
-            2.2,
-            7.7,
-            13.8,
-            8.9
+            3.9,
+            11.55,
+            12.1,
+            13.1
           ],
           "texture": "#leather"
         },
         "west": {
           "uv": [
-            4,
-            7.7,
-            12,
-            8.9
+            3.5,
+            11.55,
+            7,
+            13.1
           ],
           "texture": "#leather"
         },
         "up": {
           "uv": [
-            2.2,
-            4,
-            13.8,
-            12
+            3.9,
+            3.5,
+            12.1,
+            7
           ],
           "texture": "#leather"
         },
         "down": {
           "uv": [
-            2.2,
-            4,
-            13.8,
-            12
+            3.9,
+            9,
+            12.1,
+            12.5
+          ],
+          "texture": "#leather"
+        }
+      }
+    },
+    {
+      "from": [
+        2.7,
+        2.9,
+        7
+      ],
+      "to": [
+        13.3,
+        4.45,
+        12.1
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            2.7,
+            11.55,
+            13.3,
+            13.1
+          ],
+          "texture": "#leather"
+        },
+        "east": {
+          "uv": [
+            3.9,
+            11.55,
+            9,
+            13.1
+          ],
+          "texture": "#leather"
+        },
+        "south": {
+          "uv": [
+            2.7,
+            11.55,
+            13.3,
+            13.1
+          ],
+          "texture": "#leather"
+        },
+        "west": {
+          "uv": [
+            7,
+            11.55,
+            12.1,
+            13.1
+          ],
+          "texture": "#leather"
+        },
+        "up": {
+          "uv": [
+            2.7,
+            7,
+            13.3,
+            12.1
+          ],
+          "texture": "#leather"
+        },
+        "down": {
+          "uv": [
+            2.7,
+            3.9,
+            13.3,
+            9
           ],
           "texture": "#leather"
         }

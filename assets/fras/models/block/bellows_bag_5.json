@@ -1,73 +1,141 @@
 {
+  "parent": "minecraft:block/block",
   "textures": {
     "leather": "fras:block/brass/leather",
-    "particle": "fras:block/brass/lagging"
+    "particle": "fras:block/brass/leather"
   },
   "elements": [
     {
-      "name": "bag_pleat_5",
       "from": [
-        3,
-        8.3,
-        4.4
+        4.5,
+        2.9,
+        3.6
       ],
       "to": [
-        13,
-        9.5,
+        11.5,
+        4.45,
+        7
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            4.5,
+            11.55,
+            11.5,
+            13.1
+          ],
+          "texture": "#leather"
+        },
+        "east": {
+          "uv": [
+            9,
+            11.55,
+            12.4,
+            13.1
+          ],
+          "texture": "#leather"
+        },
+        "south": {
+          "uv": [
+            4.5,
+            11.55,
+            11.5,
+            13.1
+          ],
+          "texture": "#leather"
+        },
+        "west": {
+          "uv": [
+            3.6,
+            11.55,
+            7,
+            13.1
+          ],
+          "texture": "#leather"
+        },
+        "up": {
+          "uv": [
+            4.5,
+            3.6,
+            11.5,
+            7
+          ],
+          "texture": "#leather"
+        },
+        "down": {
+          "uv": [
+            4.5,
+            9,
+            11.5,
+            12.4
+          ],
+          "texture": "#leather"
+        }
+      }
+    },
+    {
+      "from": [
+        3.4,
+        2.9,
+        7
+      ],
+      "to": [
+        12.6,
+        4.45,
         11.6
       ],
       "faces": {
         "north": {
           "uv": [
-            3,
-            6.5,
-            13,
-            7.7
+            3.4,
+            11.55,
+            12.6,
+            13.1
           ],
           "texture": "#leather"
         },
         "east": {
           "uv": [
             4.4,
-            6.5,
-            11.6,
-            7.7
+            11.55,
+            9,
+            13.1
           ],
           "texture": "#leather"
         },
         "south": {
           "uv": [
-            3,
-            6.5,
-            13,
-            7.7
+            3.4,
+            11.55,
+            12.6,
+            13.1
           ],
           "texture": "#leather"
         },
         "west": {
           "uv": [
-            4.4,
-            6.5,
+            7,
+            11.55,
             11.6,
-            7.7
+            13.1
           ],
           "texture": "#leather"
         },
         "up": {
           "uv": [
-            3,
-            4.4,
-            13,
+            3.4,
+            7,
+            12.6,
             11.6
           ],
           "texture": "#leather"
         },
         "down": {
           "uv": [
-            3,
+            3.4,
             4.4,
-            13,
-            11.6
+            12.6,
+            9
           ],
           "texture": "#leather"
         }

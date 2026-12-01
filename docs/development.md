@@ -80,7 +80,7 @@ GitHub, which no mirror carries.
   model per step) and the grinder's gear are standalone models (`part/…`, registered in
   `standalone_models`, resolved in `client_setup` and after each reload) that the code places, turns to
   their axis (`orient`) and spins as before; the iron ones have a model per rust stage. Without a model
-  the old boxes are drawn. The bellows' moving parts are its own standalone models (`bellows_draw.rs`).
+  the old boxes are drawn. The bellows' moving parts are its own standalone models (`bellows_draw.rs`): since 0.6.1 the smithy bellows from `art/styles/tools/brass_more.py`, the upper board and pleats modelled flat and drawn turned by a 22.5° rest opening plus the stroke about a hinge at the nozzle (`art/bellows/pivots.json`; `art/bellows/models` is the proof of concept).
 - Gauges (`game/dial.rs`): the pressure gauge and tachometer are an upright dial. On the side of the block
   they read the face looks away from it (`facing`); on top of or under it, toward the player who placed
   it (`turn`, set at placement). The block model is the case and a stem into the block read (a riveted pad

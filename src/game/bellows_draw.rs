@@ -47,17 +47,21 @@ pub fn resolve(host: &dyn ClientHost) {
     *REFS.lock().unwrap_or_else(|e| e.into_inner()) = out.try_into().ok();
 }
 
-/// The hinge line (y, z), the board's pivot about X.
-const HINGE: [f32; 2] = [10.0, 3.0];
-/// The lug pin at rest, relative to the hinge (y, z).
-const LUG: [f32; 2] = [1.0, 9.4];
+/// The hinge line (y, z), the board's pivot about X, at the nozzle end.
+const HINGE: [f32; 2] = [4.5, 3.0];
+/// The lug pin on the board as modelled (flat), relative to the hinge (y, z).
+const LUG: [f32; 2] = [3.0, 9.4];
+/// The board's opening at rest, degrees: the board and pleats are modelled
+/// flat and drawn turned by this plus the stroke, so the closed bellows is a
+/// wedge opening toward the back (B1, smithy bellows).
+const REST: f32 = 22.5;
 /// The crank's centre (x, y, z) and pin radius.
 const CRANK: [f32; 3] = [8.0, 8.0, 14.0];
 const PIN_R: f32 = 1.5;
-/// The rod's plane (z), its length pin to pin and its lower eye at rest.
-const ROD_Z: f32 = 12.4;
-const ROD_LEN: f32 = 4.5;
-const ROD_EYE: [f32; 3] = [8.0, 6.5, 12.4];
+/// The rod's plane (z): the lug pin's at rest. Its lower eye at rest is on
+/// the crank pin; its length is the distance to the lug then (`rod_len`).
+const ROD_Z: f32 = 10.536;
+const ROD_EYE: [f32; 3] = [8.0, 6.5, ROD_Z];
 
 /// The crank pin at crank angle `phi` (degrees, toward +x first).
 fn crank_pin(phi: f32) -> [f32; 3] {
@@ -69,9 +73,10 @@ fn crank_pin(phi: f32) -> [f32; 3] {
     ]
 }
 
-/// The lug pin with the board open by `alpha` degrees (rear end up).
+/// The lug pin with the board open by `alpha` degrees past its rest (rear
+/// end up).
 fn lug_pin(alpha: f32) -> [f32; 3] {
-    let (s, c) = alpha.to_radians().sin_cos();
+    let (s, c) = (alpha + REST).to_radians().sin_cos();
     [
         8.0,
         HINGE[0] + LUG[0] * c + LUG[1] * s,
@@ -83,15 +88,21 @@ fn dist(a: [f32; 3], b: [f32; 3]) -> f32 {
     ((a[0] - b[0]).powi(2) + (a[1] - b[1]).powi(2) + (a[2] - b[2]).powi(2)).sqrt()
 }
 
+/// The rod's length pin to pin: closed board, crank pin at the bottom.
+fn rod_len() -> f32 {
+    dist(lug_pin(0.0), crank_pin(0.0))
+}
+
 /// How far the board is open (degrees) at crank angle `phi`: the angle at
 /// which the rod reaches from the crank pin to the lug (pivots.json).
 pub fn board_angle(phi: f32) -> f32 {
     let pin = crank_pin(phi);
+    let len = rod_len();
     // The lug draws away from the pin as the board opens: bisect.
     let (mut lo, mut hi) = (-10.0f32, 40.0f32);
     for _ in 0..30 {
         let mid = 0.5 * (lo + hi);
-        if dist(lug_pin(mid), pin) < ROD_LEN {
+        if dist(lug_pin(mid), pin) < len {
             lo = mid;
         } else {
             hi = mid;
@@ -142,15 +153,19 @@ pub fn submit(draw: &mut dyn BlockEntityDrawContext, pos: Pos, facing: Dir, rpm:
     draw.rotate_about([0.0, 0.0, 1.0], phi, px(CRANK));
     let _ = draw.terrain_model(crank, opts());
     draw.pop();
-    // The board, rear end up (a negative turn about +x).
+    // The board, rear end up (a negative turn about +x), from its rest.
     draw.push();
-    draw.rotate_about([1.0, 0.0, 0.0], -alpha, hinge);
+    draw.rotate_about([1.0, 0.0, 0.0], -(alpha + REST), hinge);
     let _ = draw.terrain_model(board, opts());
     draw.pop();
     // The pleats fan with it: pleat k (1 bottom) by k/5 of the board's angle.
     for (k, pleat) in bag.into_iter().enumerate() {
         draw.push();
-        draw.rotate_about([1.0, 0.0, 0.0], -alpha * (k + 1) as f32 / 5.0, hinge);
+        draw.rotate_about(
+            [1.0, 0.0, 0.0],
+            -(alpha + REST) * (k + 1) as f32 / 5.0,
+            hinge,
+        );
         let _ = draw.terrain_model(pleat, opts());
         draw.pop();
     }
@@ -179,10 +194,10 @@ mod tests {
     fn board_follows_the_table() {
         for (phi, open) in [
             (0.0, 0.0),
-            (90.0, 7.62),
-            (150.0, 16.85),
-            (180.0, 18.48),
-            (270.0, 7.62),
+            (90.0, 8.91),
+            (150.0, 18.15),
+            (180.0, 19.61),
+            (270.0, 8.91),
         ] {
             let a = board_angle(phi);
             assert!((a - open).abs() < 0.1, "{phi}: {a} vs {open}");

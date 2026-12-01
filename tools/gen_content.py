@@ -995,8 +995,9 @@ REGULATION_BLOCKS = {
             "properties": {"hardness": 2.0, "occludes": False},
             "state_properties": {"facing": DIR_ENUM},
             "default_state": {"facing": "north"},
-            # Base, frame and boards, the rear crossbar, the nozzle (art/bellows).
-            "shapes": north_boxes([[1, 0, 1, 15, 2, 16], [1, 2, 1.5, 15, 12, 16], [1, 12, 14, 15, 13.5, 16], [6, 4.5, 0, 10, 8.5, 1.5]]),
+            # Sleepers and lower board, the closed wedge of boards and leather,
+            # the crank's pedestal, the nozzle (art/styles brass_more.py).
+            "shapes": north_boxes([[2, 0, 2, 14, 4, 13], [2.5, 4, 3, 13.5, 9.5, 12.5], [4, 0, 13, 12, 11.25, 16], [5.5, 1.5, 0, 10.5, 5.5, 2.3]]),
         },
         "axe",
         "fras:block/brass/lagging",
