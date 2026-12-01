@@ -51,3 +51,40 @@ and not worth it for the look.
 dial's precision, the coloured zones tell normal / near / over at a glance, and the lamp is readable across
 a boiler room. **B (column)** suits the boiler water level better than either gauge, so it could replace the
 sight glass's look later. The flag (C) is charming but too coarse for regulation work.
+
+## Iteration 2: the big dial, upright, four levels of detail (in game)
+
+Built and running in fras-dev (`fras-styles`). The dial now stands upright and every variant shares one
+dial frame, so they swap by block state alone (`variant=1..4` on `fras:pressure_gauge` and
+`fras:tachometer`, default 2; old saves load as 2).
+
+![](screenshots/gauges_v2_lineup.png)
+
+| | V1 minimal | V2 zoned | V3 detailed | V4 half dial |
+|---|---|---|---|---|
+| Face | white, 5 bold ticks, red end zone only | cream, wide green / amber / red bands over the outer third | cream, narrow bands, major and minor ticks, dark hub | dark, 180° sweep, wide bright bands |
+| Needle | thick black blade | black with a cream tip | slim brass with a tail | long cream with a brass counterweight |
+| Case | plain, no bezel | brass octagonal bezel | riveted brass bezel, glass glint, stem flange | dark iron bezel |
+| Cubes (case + needle) | 6 + 2 | 14 + 3 | 21 + 3 | 14 + 3 |
+| At 3–5 blocks | clear | clearest: the tip sits over a colour | busiest; ticks compete with the needle | clear, needle very visible |
+| At ~10 blocks | position readable, zone not | zone readable at once | needle hard to find | zone and position both readable |
+
+The scale puts the red line at 80 % (the painted red zone begins there) so the zones are right on any boiler
+or machine; a part without a red line reads 0–8 bar or 0–128 RPM.
+
+Orientation: on the side of the block it reads, the dial looks away from it (its `facing`); on top of or
+under it, it looks toward the player who placed it (a new `turn` property). The stem reaches into the block
+read: a riveted pad on a pipe or vessel, a bearing over the tachometer's friction roller, which spins with
+the shaft (its axis synced from the server as `shaft`).
+
+Shots: `gauges_v2_pressure_high_near.png` and `_far.png` (boiler near its red line), `gauges_v2_speed_mid_near.png`
+(64 RPM), `gauges_v2_speed_fast_near.png` and `_far.png` (110 RPM).
+
+**Reads best:** V2 at play distance (the tip over a colour band says normal / near / over without reading the
+angle); V4 from ~10 blocks (the light needle on the dark face and the half sweep make the angle unambiguous).
+V1 is clean but the zone is invisible from afar; V3 is the prettiest close up and the hardest to read.
+Recommendation: V2, or V4 if the dark face fits the room.
+
+Known issues: the first two tachometers placed lagged one change behind once (showing the previous reading)
+before catching up; the roller sits under the dial and is hard to see from the front; no low-pressure shot
+(the boiler house sits at its red line).

@@ -41,6 +41,10 @@ HORIZONTAL = ["north", "south", "west", "east"]
 DIR_ENUM = {"type": "enum", "values": DIRS}
 
 WOOD = "minecraft:oak_planks"
+# The upright dial variants of the pressure gauge and tachometer (art/styles/gauges.md).
+DIAL_VARIANT = {"type": "enum", "values": ["1", "2", "3", "4"]}
+DIAL_HORIZ = {"type": "enum", "values": ["north", "south", "west", "east"]}
+DIAL_SHAPE = {"default": [[2 / 16, 2 / 16, 2 / 16, 14 / 16, 14 / 16, 14 / 16]]}
 IRON = "minecraft:iron_block"
 CHAIN = "minecraft:iron_chain"
 ANIMATED = "ENTITYBLOCK_ANIMATED"
@@ -167,10 +171,10 @@ BLOCKS = {
         {
             "template": "minecraft:stone",
             "properties": {"hardness": 1.0, "sounds": "minecraft:iron_block", "occludes": False, "requires_tool": False},
-            "state_properties": {"facing": DIR_ENUM},
-            "default_state": {"facing": "up"},
-            "shapes": tach_shapes(),
-            "collision_shapes": tach_shapes(),
+            "state_properties": {"facing": DIR_ENUM, "turn": DIAL_HORIZ, "variant": DIAL_VARIANT},
+            "default_state": {"facing": "up", "turn": "north", "variant": "2"},
+            "shapes": DIAL_SHAPE,
+            "collision_shapes": DIAL_SHAPE,
         },
         "pickaxe",
         "minecraft:block/iron_block",
@@ -289,13 +293,27 @@ def models():
     return m
 
 
+def dial_blockstate(name):
+    """The upright dial (game/dial.rs): it looks along `facing` when that is
+    horizontal, else along `turn`; the wall, top or bottom model by where the
+    block it reads lies, turned about Y to that direction."""
+    yrot = {"north": {}, "east": {"y": 90}, "south": {"y": 180}, "west": {"y": 270}}
+    v = {}
+    for f in DIRS:
+        for t in HORIZONTAL:
+            for n in ["1", "2", "3", "4"]:
+                form = "top" if f == "up" else "bottom" if f == "down" else "wall"
+                d = t if f in ("up", "down") else f
+                v[f"facing={f},turn={t},variant={n}"] = dict({"model": f"{NS}:block/{name}_v{n}_{form}"}, **yrot[d])
+    return {"variants": v}
+
+
 def blockstate(name):
     if name == "gearbox":
         rot = {"north": {}, "south": {"y": 180}, "east": {"y": 90}, "west": {"y": 270}, "up": {"x": 270}, "down": {"x": 90}}
         return {"variants": {f"facing={d}": dict({"model": f"{NS}:block/gearbox"}, **r) for d, r in rot.items()}}
     if name == "tachometer":
-        rot = {"up": {}, "down": {"x": 180}, "north": {"x": 90}, "south": {"x": 90, "y": 180}, "east": {"x": 90, "y": 90}, "west": {"x": 90, "y": 270}}
-        return {"variants": {f"facing={d}": dict({"model": f"{NS}:block/tachometer"}, **r) for d, r in rot.items()}}
+        return dial_blockstate(name)
     return {"variants": {"": {"model": f"{NS}:block/{name}"}}}
 
 
@@ -554,10 +572,10 @@ STEAM_BLOCKS = {
         {
             "template": "minecraft:stone",
             "properties": {"hardness": 1.0, "sounds": "minecraft:iron_block", "occludes": False},
-            "state_properties": {"facing": DIR_ENUM},
-            "default_state": {"facing": "up"},
-            "shapes": facing_boxes(GAUGE_UP),
-            "collision_shapes": facing_boxes(GAUGE_UP),
+            "state_properties": {"facing": DIR_ENUM, "turn": DIAL_HORIZ, "variant": DIAL_VARIANT},
+            "default_state": {"facing": "up", "turn": "north", "variant": "2"},
+            "shapes": DIAL_SHAPE,
+            "collision_shapes": DIAL_SHAPE,
         },
         "pickaxe",
         "minecraft:block/iron_block",
@@ -816,7 +834,9 @@ def steam_blockstate(name):
         return {"variants": {f"axis={a},damaged={b}": dict({"model": f"{NS}:block/{name}{'_damaged' if b == 'true' else ''}"}, **r) for a, r in AXIS_ROT.items() for b in ["false", "true"]}}
     if name in ("steam_release", "emergency_valve", "steam_cylinder"):
         return {"variants": {f"facing={d},damaged={b}": dict({"model": f"{NS}:block/{name}{'_damaged' if b == 'true' else ''}"}, **r) for d, r in END_ROD.items() for b in ["false", "true"]}}
-    if name in ("pump", "pressure_gauge"):
+    if name == "pressure_gauge":
+        return dial_blockstate(name)
+    if name == "pump":
         return {"variants": {f"facing={d}": dict({"model": f"{NS}:block/{name}"}, **r) for d, r in END_ROD.items()}}
     if name == "sight_glass":
         return {"variants": {f"facing={d}": dict({"model": f"{NS}:block/sight_glass"}, **r) for d, r in NORTH_Y.items()}}
@@ -1881,6 +1901,8 @@ def main():
         models[path] = model
     brass_look(models)
     models.update(art_models())
+    for name in ["pressure_gauge", "tachometer"]:
+        models[f"item/{name}"] = {"parent": f"{NS}:block/{name}_v2_top"}
     # The shaft line's iron parts drawn from standalone models rust with
     # their blocks: one model per stage (game/part_models.rs).
     for part in ["part/iron_shaft", "part/bearing_housing", "part/clutch_collar", "part/flywheel"] + [f"part/flyballs_{i}" for i in range(8)]:

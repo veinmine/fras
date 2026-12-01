@@ -932,6 +932,13 @@ fn tachometer_tick(host: &mut dyn ServerHost, event: &mut BlockEntityTickEvent<'
         .and_then(Dir::from_name)
         .unwrap_or(Dir::Up);
     let part = pos.offset(facing.opposite());
+    // The shaft's axis, for the friction roller drawn on it (0 for none).
+    let shaft = match server::property(&*host, level, part, "axis").as_deref() {
+        Some("x") => 1,
+        Some("y") => 2,
+        Some("z") => 3,
+        _ => 0,
+    };
     let reading = with_level(dim, |l| l.mech.reading(part));
     let (rpm, red, yellow) = reading.as_ref().map_or((0.0, 0.0, 0.0), |r| {
         (
@@ -956,9 +963,11 @@ fn tachometer_tick(host: &mut dyn ServerHost, event: &mut BlockEntityTickEvent<'
     let shown = blocks::get_f64(nbt, "needle").unwrap_or(-1.0);
     let changed = (shown - rpm).abs() > (0.5f64).max(rpm * 0.03)
         || blocks::get_f64(nbt, "red").unwrap_or(-1.0) != red
-        || blocks::get_f64(nbt, "yellow").unwrap_or(-1.0) != yellow;
+        || blocks::get_f64(nbt, "yellow").unwrap_or(-1.0) != yellow
+        || blocks::get_i32(nbt, "shaft").unwrap_or(-1) != shaft;
     if changed {
         let nbt = &mut event.entity.nbt;
+        blocks::put_i32(nbt, "shaft", shaft);
         blocks::put_f64(nbt, "needle", rpm);
         blocks::put_f64(nbt, "red", red);
         blocks::put_f64(nbt, "yellow", yellow);

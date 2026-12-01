@@ -69,7 +69,6 @@ pub fn needle(
 
 /// The tachometer's friction roller, pressed on the shaft it reads (the
 /// block behind `facing`) and turning with it. `shaft` is that shaft's axis.
-#[allow(dead_code)]
 pub fn roller(draw: &mut dyn BlockEntityDrawContext, pos: Pos, facing: Dir, shaft: Axis, rpm: f64) {
     if shaft == facing.axis() {
         return;

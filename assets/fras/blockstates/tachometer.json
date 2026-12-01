@@ -1,30 +1,364 @@
 {
   "variants": {
-    "facing=up": {
-      "model": "fras:block/tachometer"
+    "facing=down,turn=north,variant=1": {
+      "model": "fras:block/tachometer_v1_bottom"
     },
-    "facing=down": {
-      "model": "fras:block/tachometer",
-      "x": 180
+    "facing=down,turn=north,variant=2": {
+      "model": "fras:block/tachometer_v2_bottom"
     },
-    "facing=north": {
-      "model": "fras:block/tachometer",
-      "x": 90
+    "facing=down,turn=north,variant=3": {
+      "model": "fras:block/tachometer_v3_bottom"
     },
-    "facing=south": {
-      "model": "fras:block/tachometer",
-      "x": 90,
+    "facing=down,turn=north,variant=4": {
+      "model": "fras:block/tachometer_v4_bottom"
+    },
+    "facing=down,turn=south,variant=1": {
+      "model": "fras:block/tachometer_v1_bottom",
       "y": 180
     },
-    "facing=east": {
-      "model": "fras:block/tachometer",
-      "x": 90,
+    "facing=down,turn=south,variant=2": {
+      "model": "fras:block/tachometer_v2_bottom",
+      "y": 180
+    },
+    "facing=down,turn=south,variant=3": {
+      "model": "fras:block/tachometer_v3_bottom",
+      "y": 180
+    },
+    "facing=down,turn=south,variant=4": {
+      "model": "fras:block/tachometer_v4_bottom",
+      "y": 180
+    },
+    "facing=down,turn=west,variant=1": {
+      "model": "fras:block/tachometer_v1_bottom",
+      "y": 270
+    },
+    "facing=down,turn=west,variant=2": {
+      "model": "fras:block/tachometer_v2_bottom",
+      "y": 270
+    },
+    "facing=down,turn=west,variant=3": {
+      "model": "fras:block/tachometer_v3_bottom",
+      "y": 270
+    },
+    "facing=down,turn=west,variant=4": {
+      "model": "fras:block/tachometer_v4_bottom",
+      "y": 270
+    },
+    "facing=down,turn=east,variant=1": {
+      "model": "fras:block/tachometer_v1_bottom",
       "y": 90
     },
-    "facing=west": {
-      "model": "fras:block/tachometer",
-      "x": 90,
+    "facing=down,turn=east,variant=2": {
+      "model": "fras:block/tachometer_v2_bottom",
+      "y": 90
+    },
+    "facing=down,turn=east,variant=3": {
+      "model": "fras:block/tachometer_v3_bottom",
+      "y": 90
+    },
+    "facing=down,turn=east,variant=4": {
+      "model": "fras:block/tachometer_v4_bottom",
+      "y": 90
+    },
+    "facing=up,turn=north,variant=1": {
+      "model": "fras:block/tachometer_v1_top"
+    },
+    "facing=up,turn=north,variant=2": {
+      "model": "fras:block/tachometer_v2_top"
+    },
+    "facing=up,turn=north,variant=3": {
+      "model": "fras:block/tachometer_v3_top"
+    },
+    "facing=up,turn=north,variant=4": {
+      "model": "fras:block/tachometer_v4_top"
+    },
+    "facing=up,turn=south,variant=1": {
+      "model": "fras:block/tachometer_v1_top",
+      "y": 180
+    },
+    "facing=up,turn=south,variant=2": {
+      "model": "fras:block/tachometer_v2_top",
+      "y": 180
+    },
+    "facing=up,turn=south,variant=3": {
+      "model": "fras:block/tachometer_v3_top",
+      "y": 180
+    },
+    "facing=up,turn=south,variant=4": {
+      "model": "fras:block/tachometer_v4_top",
+      "y": 180
+    },
+    "facing=up,turn=west,variant=1": {
+      "model": "fras:block/tachometer_v1_top",
       "y": 270
+    },
+    "facing=up,turn=west,variant=2": {
+      "model": "fras:block/tachometer_v2_top",
+      "y": 270
+    },
+    "facing=up,turn=west,variant=3": {
+      "model": "fras:block/tachometer_v3_top",
+      "y": 270
+    },
+    "facing=up,turn=west,variant=4": {
+      "model": "fras:block/tachometer_v4_top",
+      "y": 270
+    },
+    "facing=up,turn=east,variant=1": {
+      "model": "fras:block/tachometer_v1_top",
+      "y": 90
+    },
+    "facing=up,turn=east,variant=2": {
+      "model": "fras:block/tachometer_v2_top",
+      "y": 90
+    },
+    "facing=up,turn=east,variant=3": {
+      "model": "fras:block/tachometer_v3_top",
+      "y": 90
+    },
+    "facing=up,turn=east,variant=4": {
+      "model": "fras:block/tachometer_v4_top",
+      "y": 90
+    },
+    "facing=north,turn=north,variant=1": {
+      "model": "fras:block/tachometer_v1_wall"
+    },
+    "facing=north,turn=north,variant=2": {
+      "model": "fras:block/tachometer_v2_wall"
+    },
+    "facing=north,turn=north,variant=3": {
+      "model": "fras:block/tachometer_v3_wall"
+    },
+    "facing=north,turn=north,variant=4": {
+      "model": "fras:block/tachometer_v4_wall"
+    },
+    "facing=north,turn=south,variant=1": {
+      "model": "fras:block/tachometer_v1_wall"
+    },
+    "facing=north,turn=south,variant=2": {
+      "model": "fras:block/tachometer_v2_wall"
+    },
+    "facing=north,turn=south,variant=3": {
+      "model": "fras:block/tachometer_v3_wall"
+    },
+    "facing=north,turn=south,variant=4": {
+      "model": "fras:block/tachometer_v4_wall"
+    },
+    "facing=north,turn=west,variant=1": {
+      "model": "fras:block/tachometer_v1_wall"
+    },
+    "facing=north,turn=west,variant=2": {
+      "model": "fras:block/tachometer_v2_wall"
+    },
+    "facing=north,turn=west,variant=3": {
+      "model": "fras:block/tachometer_v3_wall"
+    },
+    "facing=north,turn=west,variant=4": {
+      "model": "fras:block/tachometer_v4_wall"
+    },
+    "facing=north,turn=east,variant=1": {
+      "model": "fras:block/tachometer_v1_wall"
+    },
+    "facing=north,turn=east,variant=2": {
+      "model": "fras:block/tachometer_v2_wall"
+    },
+    "facing=north,turn=east,variant=3": {
+      "model": "fras:block/tachometer_v3_wall"
+    },
+    "facing=north,turn=east,variant=4": {
+      "model": "fras:block/tachometer_v4_wall"
+    },
+    "facing=south,turn=north,variant=1": {
+      "model": "fras:block/tachometer_v1_wall",
+      "y": 180
+    },
+    "facing=south,turn=north,variant=2": {
+      "model": "fras:block/tachometer_v2_wall",
+      "y": 180
+    },
+    "facing=south,turn=north,variant=3": {
+      "model": "fras:block/tachometer_v3_wall",
+      "y": 180
+    },
+    "facing=south,turn=north,variant=4": {
+      "model": "fras:block/tachometer_v4_wall",
+      "y": 180
+    },
+    "facing=south,turn=south,variant=1": {
+      "model": "fras:block/tachometer_v1_wall",
+      "y": 180
+    },
+    "facing=south,turn=south,variant=2": {
+      "model": "fras:block/tachometer_v2_wall",
+      "y": 180
+    },
+    "facing=south,turn=south,variant=3": {
+      "model": "fras:block/tachometer_v3_wall",
+      "y": 180
+    },
+    "facing=south,turn=south,variant=4": {
+      "model": "fras:block/tachometer_v4_wall",
+      "y": 180
+    },
+    "facing=south,turn=west,variant=1": {
+      "model": "fras:block/tachometer_v1_wall",
+      "y": 180
+    },
+    "facing=south,turn=west,variant=2": {
+      "model": "fras:block/tachometer_v2_wall",
+      "y": 180
+    },
+    "facing=south,turn=west,variant=3": {
+      "model": "fras:block/tachometer_v3_wall",
+      "y": 180
+    },
+    "facing=south,turn=west,variant=4": {
+      "model": "fras:block/tachometer_v4_wall",
+      "y": 180
+    },
+    "facing=south,turn=east,variant=1": {
+      "model": "fras:block/tachometer_v1_wall",
+      "y": 180
+    },
+    "facing=south,turn=east,variant=2": {
+      "model": "fras:block/tachometer_v2_wall",
+      "y": 180
+    },
+    "facing=south,turn=east,variant=3": {
+      "model": "fras:block/tachometer_v3_wall",
+      "y": 180
+    },
+    "facing=south,turn=east,variant=4": {
+      "model": "fras:block/tachometer_v4_wall",
+      "y": 180
+    },
+    "facing=west,turn=north,variant=1": {
+      "model": "fras:block/tachometer_v1_wall",
+      "y": 270
+    },
+    "facing=west,turn=north,variant=2": {
+      "model": "fras:block/tachometer_v2_wall",
+      "y": 270
+    },
+    "facing=west,turn=north,variant=3": {
+      "model": "fras:block/tachometer_v3_wall",
+      "y": 270
+    },
+    "facing=west,turn=north,variant=4": {
+      "model": "fras:block/tachometer_v4_wall",
+      "y": 270
+    },
+    "facing=west,turn=south,variant=1": {
+      "model": "fras:block/tachometer_v1_wall",
+      "y": 270
+    },
+    "facing=west,turn=south,variant=2": {
+      "model": "fras:block/tachometer_v2_wall",
+      "y": 270
+    },
+    "facing=west,turn=south,variant=3": {
+      "model": "fras:block/tachometer_v3_wall",
+      "y": 270
+    },
+    "facing=west,turn=south,variant=4": {
+      "model": "fras:block/tachometer_v4_wall",
+      "y": 270
+    },
+    "facing=west,turn=west,variant=1": {
+      "model": "fras:block/tachometer_v1_wall",
+      "y": 270
+    },
+    "facing=west,turn=west,variant=2": {
+      "model": "fras:block/tachometer_v2_wall",
+      "y": 270
+    },
+    "facing=west,turn=west,variant=3": {
+      "model": "fras:block/tachometer_v3_wall",
+      "y": 270
+    },
+    "facing=west,turn=west,variant=4": {
+      "model": "fras:block/tachometer_v4_wall",
+      "y": 270
+    },
+    "facing=west,turn=east,variant=1": {
+      "model": "fras:block/tachometer_v1_wall",
+      "y": 270
+    },
+    "facing=west,turn=east,variant=2": {
+      "model": "fras:block/tachometer_v2_wall",
+      "y": 270
+    },
+    "facing=west,turn=east,variant=3": {
+      "model": "fras:block/tachometer_v3_wall",
+      "y": 270
+    },
+    "facing=west,turn=east,variant=4": {
+      "model": "fras:block/tachometer_v4_wall",
+      "y": 270
+    },
+    "facing=east,turn=north,variant=1": {
+      "model": "fras:block/tachometer_v1_wall",
+      "y": 90
+    },
+    "facing=east,turn=north,variant=2": {
+      "model": "fras:block/tachometer_v2_wall",
+      "y": 90
+    },
+    "facing=east,turn=north,variant=3": {
+      "model": "fras:block/tachometer_v3_wall",
+      "y": 90
+    },
+    "facing=east,turn=north,variant=4": {
+      "model": "fras:block/tachometer_v4_wall",
+      "y": 90
+    },
+    "facing=east,turn=south,variant=1": {
+      "model": "fras:block/tachometer_v1_wall",
+      "y": 90
+    },
+    "facing=east,turn=south,variant=2": {
+      "model": "fras:block/tachometer_v2_wall",
+      "y": 90
+    },
+    "facing=east,turn=south,variant=3": {
+      "model": "fras:block/tachometer_v3_wall",
+      "y": 90
+    },
+    "facing=east,turn=south,variant=4": {
+      "model": "fras:block/tachometer_v4_wall",
+      "y": 90
+    },
+    "facing=east,turn=west,variant=1": {
+      "model": "fras:block/tachometer_v1_wall",
+      "y": 90
+    },
+    "facing=east,turn=west,variant=2": {
+      "model": "fras:block/tachometer_v2_wall",
+      "y": 90
+    },
+    "facing=east,turn=west,variant=3": {
+      "model": "fras:block/tachometer_v3_wall",
+      "y": 90
+    },
+    "facing=east,turn=west,variant=4": {
+      "model": "fras:block/tachometer_v4_wall",
+      "y": 90
+    },
+    "facing=east,turn=east,variant=1": {
+      "model": "fras:block/tachometer_v1_wall",
+      "y": 90
+    },
+    "facing=east,turn=east,variant=2": {
+      "model": "fras:block/tachometer_v2_wall",
+      "y": 90
+    },
+    "facing=east,turn=east,variant=3": {
+      "model": "fras:block/tachometer_v3_wall",
+      "y": 90
+    },
+    "facing=east,turn=east,variant=4": {
+      "model": "fras:block/tachometer_v4_wall",
+      "y": 90
     }
   }
 }
