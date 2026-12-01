@@ -70,7 +70,7 @@ property and the placement fluid is a water source, set `waterlogged=true`.
 | Governor | Its flyballs spin in the open: water would stop them (Marcin, W5). A governor in a waterlogged pipe run is a dry gap: water stops at it |
 | Water wheel | A waterlogged hub would spill a source into its own paddle ring, which cancels the push (0.1 found open water over the hub does that) |
 | Belts, elevators, machines | Water pushes item entities; underwater belts would fight it |
-| Damper | Sits on a boiler beside the firebox; nothing gained |
+| Damper | Sits on a firebox since 0.6.1 (regulation 4.1), which stays dry; nothing gained |
 | Creative blocks | Not needed |
 
 ### 2.4 Templates

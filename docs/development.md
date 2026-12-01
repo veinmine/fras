@@ -197,6 +197,7 @@ The spec is `specs/waterworks.md`; its exit criteria are in section 10.
 
 | Spec | 0.6 | Why |
 | --- | --- | --- |
+| Regulation 4.1 (0.6.1): the damper belongs on a firebox, with a pressure line | A damper placed on a boiler before 0.6.1 keeps working the old way (reads that boiler, throttles every firebox heating it); new ones can't go on a boiler | No migration code, as in 0.5 and 0.6: a loaded plant runs as before, and the wrench asks the player to move it. |
 | A bank's outlet buffer is held by its outlet block (3.2) | Held by its first block, which keys the bank, sized 100 mB per block | One key for the bank's state, routing and buffer. The buffer isn't saved per block, so nothing a player sees changes. |
 | A leaking block drips "its leak" from the bank's intake (3.2) | Each leaking block drips 10 mB/s of the bank's intake, shown at that block | One leak rate per rusted-through block, as for other parts. |
 | Placement fix: "the placement fluid is a water source" (2.2) | The event's fluid is a source and the block being replaced is water or a bubble column | The hook gives the fluid as a key; reading the block there needs no key lookup. |
