@@ -68,21 +68,6 @@ fn snap(v: f64) -> f64 {
     ((v / SET_STEP).round() * SET_STEP).clamp(SET_MIN, SET_MAX)
 }
 
-/// The flap's look, 0 (shut) to 3 (open).
-pub fn flap(h: f64) -> u8 {
-    (h * 3.0).round().clamp(0.0, 3.0) as u8
-}
-
-/// A firebox's burn rate: the mean opening of the boilers it heats (1 when
-/// it heats nothing).
-pub fn burn_factor(openings: &[f64]) -> f64 {
-    if openings.is_empty() {
-        1.0
-    } else {
-        openings.iter().sum::<f64>() / openings.len() as f64
-    }
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -107,7 +92,6 @@ mod tests {
         assert_eq!(default_set(None), DEFAULT_SET);
         assert_eq!(next_set(7.5), 8.0);
         assert_eq!(next_set(8.0), 1.0);
-        assert_eq!(flap(0.5), 2);
     }
 
     #[test]
@@ -123,12 +107,5 @@ mod tests {
         }
         assert_eq!(s, SET_MAX);
         assert_eq!(format!("{:.1}", adjust(2.0, 0.3)), "2.3");
-    }
-
-    #[test]
-    fn burn_rate_is_the_mean_over_its_boilers() {
-        assert_eq!(burn_factor(&[]), 1.0);
-        assert_eq!(burn_factor(&[1.0, 0.0]), 0.5);
-        assert_eq!(burn_factor(&[0.0]), 0.0);
     }
 }

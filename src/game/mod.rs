@@ -8,6 +8,7 @@ pub mod belts;
 pub mod blocks;
 pub mod boiler_house;
 pub mod creative;
+pub mod damper_draw;
 pub mod debug;
 pub mod dial;
 pub mod draw;

@@ -80,6 +80,14 @@ pub fn offers(
         Block::SteamRelease | Block::EmergencyValve => {
             (face == dir_prop(host, level, q, "facing", Dir::Down)).then_some(Some(Content::Steam))
         }
+        // A firebox damper's pressure port, on its top (regulation spec 4.1).
+        Block::FurnaceDamper => {
+            let out = dir_prop(host, level, q, "facing", Dir::North);
+            (face == Dir::Up
+                && out.axis() != Axis::Y
+                && block_at(host, level, q.offset(out.opposite())) == Some(Block::Firebox))
+            .then_some(Some(Content::Steam))
+        }
         Block::Pump => (face == dir_prop(host, level, q, "facing", Dir::North).opposite())
             .then_some(Some(Content::Water)),
         // Creative sources and the drain, on every face.
@@ -120,6 +128,16 @@ fn try_connect(
         return false;
     };
     if !agree(*content, theirs) {
+        return false;
+    }
+    // A boiler's side takes water or hot water: a steam or exhaust pipe
+    // passing it doesn't join it.
+    if content.is_some_and(|c| !c.is_liquid())
+        && matches!(
+            block_at(&*host, level, q),
+            Some(Block::CopperBoiler | Block::IronBoiler)
+        )
+    {
         return false;
     }
     *content = content.or(theirs);

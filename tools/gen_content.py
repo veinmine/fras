@@ -886,7 +886,6 @@ def steam_data():
 
 # ---- 0.3: regulation, cooling and rust ------------------------------------------------
 
-FLAP_ENUM = {"type": "enum", "values": ["0", "1", "2", "3"]}
 RUST_STAGES = ["clean", "spotty", "rusty", "leaking", "painted"]
 RUST_ENUM = {"type": "enum", "values": RUST_STAGES}
 # Rust spec 3: the iron parts, each with a pre-painted item.
@@ -981,10 +980,11 @@ REGULATION_BLOCKS = {
         {
             "template": IRON,
             "properties": {"hardness": 2.5, "occludes": False},
-            "state_properties": {"facing": DIR_ENUM, "flap": FLAP_ENUM, "powered": BOOL},
-            "default_state": {"facing": "north", "flap": "3", "powered": "false"},
-            "shapes": facing_boxes([[2, 0, 2, 14, 6, 14]]),
-            "collision_shapes": facing_boxes([[2, 0, 2, 14, 6, 14]]),
+            "state_properties": {"facing": DIR_ENUM, "powered": BOOL},
+            "default_state": {"facing": "north", "powered": "false"},
+            # The air door's frame and flap, the capsule over it and its port.
+            "shapes": facing_boxes([[2, 0, 2, 14, 3, 14], [5, 1.5, 12.5, 11, 9.5, 16]]),
+            "collision_shapes": facing_boxes([[2, 0, 2, 14, 3, 14], [5, 1.5, 12.5, 11, 9.5, 16]]),
         },
         "pickaxe",
         "minecraft:block/iron_block",
@@ -995,8 +995,9 @@ REGULATION_BLOCKS = {
             "properties": {"hardness": 2.0, "occludes": False},
             "state_properties": {"facing": DIR_ENUM},
             "default_state": {"facing": "north"},
-            # Base, frame and boards, the rear crossbar, the nozzle (art/bellows).
-            "shapes": north_boxes([[1, 0, 1, 15, 2, 16], [1, 2, 1.5, 15, 12, 16], [1, 12, 14, 15, 13.5, 16], [6, 4.5, 0, 10, 8.5, 1.5]]),
+            # Sleepers and lower board, the closed wedge of boards and leather,
+            # the crank's pedestal, the nozzle (art/styles brass_more.py).
+            "shapes": north_boxes([[2, 0, 2, 14, 4, 13], [2.5, 4, 3, 13.5, 9.5, 12.5], [4, 0, 13, 12, 11.25, 16], [5.5, 1.5, 0, 10.5, 5.5, 2.3]]),
         },
         "axe",
         "fras:block/brass/lagging",
@@ -1267,21 +1268,10 @@ def regulation_models():
             ],
             iron,
         )
-    # The damper, facing up: a riveted box on the boiler and a flap whose
-    # angle shows the opening (0 shut, 3 open).
-    for f in range(4):
-        flap = {"from": [3, 6, 7.5], "to": [13, 15, 8.5], "faces": {d: {"texture": "#flap"} for d in ["north", "south", "east", "west", "up", "down"]}}
-        if f < 3:
-            angle = [-45.0, -22.5, 0.0][f] if f > 0 else -45.0
-            flap = {"from": [3, 6, 7.5], "to": [13, 15, 8.5], "rotation": {"origin": [8, 6, 8], "axis": "x", "angle": angle},
-                    "faces": {d: {"texture": "#flap"} for d in ["north", "south", "east", "west", "up", "down"]}}
-        if f == 0:
-            flap = el([3, 6, 3], [13, 7, 13], "#flap")
-        m[f"block/furnace_damper_{f}"] = block_model(
-            {"box": iron, "flap": dark},
-            [el([2, 0, 2], [14, 6, 14], "#box"), flap],
-            iron,
-        )
+    # The damper's frame (the art model replaces it), its moving parts drawn
+    # by the block entity (damper_draw.rs) and an item model.
+    m["block/furnace_damper"] = block_model({"box": iron}, [el([2, 0, 2], [14, 1.5, 14], "#box")], iron)
+    m["block/furnace_damper_item"] = {"parent": f"{NS}:block/furnace_damper"}
     # Bellows, nozzle north, shaft socket south: the Blockbench model in
     # art/bellows. The block model is the frame; the moving parts are
     # standalone models the block entity draws (steam_draw.rs), the bag also
@@ -1318,7 +1308,7 @@ def regulation_models():
         )
     for name in ["governor", "heat_exchanger", "copper_radiator", "iron_radiator", "drain"]:
         m[f"item/{name}"] = {"parent": f"{NS}:block/{name}"}
-    m["item/furnace_damper"] = {"parent": f"{NS}:block/furnace_damper_3"}
+    m["item/furnace_damper"] = {"parent": f"{NS}:block/furnace_damper_item"}
     for name in ["rust_flakes", "red_oxide_pigment", "red_oxide_paint"]:
         m[f"item/{name}"] = {"parent": "minecraft:item/generated", "textures": {"layer0": f"{NS}:item/{name}"}}
     return m
@@ -1350,7 +1340,7 @@ def regulation_blockstate(name):
     if name == "governor":
         return {"variants": {f"axis={a},damaged={b}": dict({"model": f"{NS}:block/governor{dmg(b)}"}, **r) for a, r in AXIS_ROT.items() for b in ["false", "true"]}}
     if name == "furnace_damper":
-        return {"variants": {f"facing={d},flap={f}": dict({"model": f"{NS}:block/furnace_damper_{f}"}, **r) for d, r in END_ROD.items() for f in "0123"}}
+        return {"variants": {f"facing={d}": dict({"model": f"{NS}:block/furnace_damper"}, **r) for d, r in END_ROD.items()}}
     if name in ("heat_exchanger", "drain"):
         return {"variants": {f"facing={d},damaged={b}": dict({"model": f"{NS}:block/{name}{dmg(b)}"}, **r) for d, r in END_ROD.items() for b in ["false", "true"]}}
     if name == "bellows":
@@ -1909,7 +1899,7 @@ def main():
     }
     # The shaft line's iron parts drawn from standalone models rust with
     # their blocks: one model per stage (game/part_models.rs).
-    for part in ["part/iron_shaft", "part/bearing_housing", "part/clutch_collar", "part/flywheel"] + [f"part/flyballs_{i}" for i in range(8)]:
+    for part in ["part/iron_shaft", "part/bearing_housing", "part/clutch_collar", "part/flywheel", "part/damper_flap", "part/damper_arm"] + [f"part/flyballs_{i}" for i in range(8)]:
         for st in RUST_STAGES[1:]:
             models[f"{part}_rust_{st}"] = rusted_model(models[part], st, models)
     rust_everything(models, states)

@@ -171,7 +171,8 @@ reaches the cap at about 6.3 bar.
 
 ## 6. Regulation
 
-- **Damper** (regulation 4): unchanged in effect. With one firebox per boiler, "every firebox heating that
+- **Damper** (regulation 4): unchanged in effect. Since 0.6.1 it sits on the firebox itself and reads the boiler
+  through a pipe (regulation 4.1); a multiblock firebox counts its most closed damper. With one firebox per boiler, "every firebox heating that
   boiler" is one firebox; its burn timer runs at the damper's `h`.
 - **Bellows** (regulation 5): **one bellows per 2 firebox blocks** counts, each boosting its share of the firebox
   *(tune)*; a 1-block firebox takes one. Load per bellows unchanged. The boost formula is unchanged.

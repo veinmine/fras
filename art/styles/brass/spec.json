@@ -13167,7 +13167,7 @@
    "model": "models/part/gauge_needle.json"
   },
   {
-   "out": "furnace_damper_0",
+   "out": "furnace_damper",
    "parent": "minecraft:block/block",
    "particle": "band",
    "textures": {
@@ -13179,14 +13179,26 @@
      "res": "fras:block/brass/brass",
      "file": "textures/brass.png"
     },
-    "iron_dark": {
-     "res": "fras:block/brass/iron_dark",
-     "file": "textures/iron_dark.png"
+    "brass_rivets": {
+     "res": "fras:block/brass/brass_rivets",
+     "file": "textures/brass_rivets.png"
+    },
+    "damper_plate": {
+     "res": "fras:block/brass/damper_plate",
+     "file": "textures/damper_plate.png"
+    },
+    "grille": {
+     "res": "fras:block/brass/grille",
+     "file": "textures/grille.png"
+    },
+    "steel": {
+     "res": "fras:block/brass/steel",
+     "file": "textures/steel.png"
     }
    },
    "elements": [
     {
-     "name": "box",
+     "name": "bar_low",
      "from": [
       2,
       0,
@@ -13194,7 +13206,28 @@
      ],
      "to": [
       14,
-      5.25,
+      1.5,
+      3.5
+     ],
+     "faces": {
+      "north": "band",
+      "south": "band",
+      "east": "band",
+      "west": "band",
+      "up": "band",
+      "down": "band"
+     }
+    },
+    {
+     "name": "bar_high",
+     "from": [
+      2,
+      0,
+      12.5
+     ],
+     "to": [
+      14,
+      1.5,
       14
      ],
      "faces": {
@@ -13207,377 +13240,797 @@
      }
     },
     {
-     "name": "rim",
+     "name": "bar_w",
      "from": [
-      1.75,
-      5.25,
-      1.75
+      2,
+      0,
+      3.5
      ],
      "to": [
-      14.25,
-      6,
-      14.25
+      3.5,
+      1.5,
+      12.5
+     ],
+     "faces": {
+      "north": "band",
+      "south": "band",
+      "east": "band",
+      "west": "band",
+      "up": "band",
+      "down": "band"
+     }
+    },
+    {
+     "name": "bar_e",
+     "from": [
+      12.5,
+      0,
+      3.5
+     ],
+     "to": [
+      14,
+      1.5,
+      12.5
+     ],
+     "faces": {
+      "north": "band",
+      "south": "band",
+      "east": "band",
+      "west": "band",
+      "up": "band",
+      "down": "band"
+     }
+    },
+    {
+     "name": "grille",
+     "from": [
+      3.5,
+      0,
+      3.5
+     ],
+     "to": [
+      12.5,
+      0.5,
+      12.5
+     ],
+     "faces": {
+      "up": "grille"
+     }
+    },
+    {
+     "name": "pin",
+     "from": [
+      2.5,
+      1.6,
+      9.4
+     ],
+     "to": [
+      14,
+      2.8,
+      10.6
+     ],
+     "faces": {
+      "north": "steel",
+      "south": "steel",
+      "east": "steel",
+      "west": "steel",
+      "up": "steel",
+      "down": "steel"
+     }
+    },
+    {
+     "name": "knuckle_w",
+     "from": [
+      3,
+      1.4,
+      9.2
+     ],
+     "to": [
+      4.5,
+      3,
+      10.8
      ],
      "faces": {
       "north": "brass",
       "south": "brass",
       "east": "brass",
       "west": "brass",
-      "up": "brass"
+      "up": "brass",
+      "down": "brass"
      }
     },
     {
-     "name": "throat",
+     "name": "knuckle_e",
+     "from": [
+      11.5,
+      1.4,
+      9.2
+     ],
+     "to": [
+      13,
+      3,
+      10.8
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     }
+    },
+    {
+     "name": "bracket",
+     "from": [
+      6,
+      1.5,
+      13.2
+     ],
+     "to": [
+      10,
+      4,
+      14.2
+     ],
+     "faces": {
+      "north": "band",
+      "south": "band",
+      "east": "band",
+      "west": "band",
+      "up": "band",
+      "down": "band"
+     }
+    },
+    {
+     "name": "capsule",
+     "from": [
+      5.25,
+      4,
+      13
+     ],
+     "to": [
+      10.75,
+      9.5,
+      14.4
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     }
+    },
+    {
+     "name": "capsule_45",
+     "from": [
+      5.5,
+      4.25,
+      13.05
+     ],
+     "to": [
+      10.5,
+      9.25,
+      14.35
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     },
+     "rotation": {
+      "axis": "z",
+      "angle": 45,
+      "origin": [
+       8,
+       6.75,
+       13.7
+      ]
+     }
+    },
+    {
+     "name": "capsule_rim",
+     "from": [
+      4.9,
+      3.65,
+      13.55
+     ],
+     "to": [
+      11.1,
+      9.85,
+      13.85
+     ],
+     "faces": {
+      "north": "brass_rivets",
+      "south": "brass_rivets",
+      "east": "brass_rivets",
+      "west": "brass_rivets",
+      "up": "brass_rivets",
+      "down": "brass_rivets"
+     }
+    },
+    {
+     "name": "port",
+     "from": [
+      7,
+      7,
+      14.4
+     ],
+     "to": [
+      9,
+      9,
+      16
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     }
+    },
+    {
+     "name": "plate",
+     "from": [
+      13.6,
+      1.5,
+      6
+     ],
+     "to": [
+      13.9,
+      6,
+      10.2
+     ],
+     "faces": {
+      "north": "damper_plate",
+      "south": "damper_plate",
+      "east": "damper_plate",
+      "west": "damper_plate",
+      "up": "damper_plate",
+      "down": "damper_plate"
+     }
+    }
+   ],
+   "bbmodel": "bbmodel/furnace_damper.bbmodel",
+   "model": "models/block/furnace_damper.json"
+  },
+  {
+   "out": "part/damper_flap",
+   "parent": null,
+   "particle": "iron_dark",
+   "textures": {
+    "iron_dark": {
+     "res": "fras:block/brass/iron_dark",
+     "file": "textures/iron_dark.png"
+    }
+   },
+   "elements": [
+    {
+     "name": "flap",
      "from": [
       3.5,
-      5.5,
+      1.5,
+      2.8
+     ],
+     "to": [
+      12.5,
+      2.3,
+      10.4
+     ],
+     "faces": {
+      "north": "iron_dark",
+      "south": "iron_dark",
+      "east": "iron_dark",
+      "west": "iron_dark",
+      "up": "iron_dark",
+      "down": "iron_dark"
+     }
+    }
+   ],
+   "bbmodel": "bbmodel/part_damper_flap.bbmodel",
+   "model": "models/part/damper_flap.json"
+  },
+  {
+   "out": "part/damper_arm",
+   "parent": null,
+   "particle": "iron_dark",
+   "textures": {
+    "iron_dark": {
+     "res": "fras:block/brass/iron_dark",
+     "file": "textures/iron_dark.png"
+    }
+   },
+   "elements": [
+    {
+     "name": "arm",
+     "from": [
+      7.4,
+      2.35,
+      9.6
+     ],
+     "to": [
+      8.6,
+      4.9,
+      10.4
+     ],
+     "faces": {
+      "north": "iron_dark",
+      "south": "iron_dark",
+      "east": "iron_dark",
+      "west": "iron_dark",
+      "up": "iron_dark",
+      "down": "iron_dark"
+     }
+    }
+   ],
+   "bbmodel": "bbmodel/part_damper_arm.bbmodel",
+   "model": "models/part/damper_arm.json"
+  },
+  {
+   "out": "part/damper_pointer",
+   "parent": null,
+   "particle": "needle",
+   "textures": {
+    "needle": {
+     "res": "fras:block/brass/needle",
+     "file": "textures/needle.png"
+    }
+   },
+   "elements": [
+    {
+     "name": "pointer",
+     "from": [
+      13.9,
+      1.9,
+      7.0
+     ],
+     "to": [
+      14.2,
+      2.5,
+      10.3
+     ],
+     "faces": {
+      "north": "needle",
+      "south": "needle",
+      "east": "needle",
+      "west": "needle",
+      "up": "needle",
+      "down": "needle"
+     }
+    }
+   ],
+   "bbmodel": "bbmodel/part_damper_pointer.bbmodel",
+   "model": "models/part/damper_pointer.json"
+  },
+  {
+   "out": "furnace_damper_item",
+   "parent": "minecraft:block/block",
+   "particle": "band",
+   "textures": {
+    "band": {
+     "res": "fras:block/brass/trim_rivets",
+     "file": "textures/trim_rivets.png"
+    },
+    "brass": {
+     "res": "fras:block/brass/brass",
+     "file": "textures/brass.png"
+    },
+    "brass_rivets": {
+     "res": "fras:block/brass/brass_rivets",
+     "file": "textures/brass_rivets.png"
+    },
+    "damper_plate": {
+     "res": "fras:block/brass/damper_plate",
+     "file": "textures/damper_plate.png"
+    },
+    "grille": {
+     "res": "fras:block/brass/grille",
+     "file": "textures/grille.png"
+    },
+    "iron_dark": {
+     "res": "fras:block/brass/iron_dark",
+     "file": "textures/iron_dark.png"
+    },
+    "needle": {
+     "res": "fras:block/brass/needle",
+     "file": "textures/needle.png"
+    },
+    "steel": {
+     "res": "fras:block/brass/steel",
+     "file": "textures/steel.png"
+    }
+   },
+   "elements": [
+    {
+     "name": "bar_low",
+     "from": [
+      2,
+      0,
+      2
+     ],
+     "to": [
+      14,
+      1.5,
+      3.5
+     ],
+     "faces": {
+      "north": "band",
+      "south": "band",
+      "east": "band",
+      "west": "band",
+      "up": "band",
+      "down": "band"
+     }
+    },
+    {
+     "name": "bar_high",
+     "from": [
+      2,
+      0,
+      12.5
+     ],
+     "to": [
+      14,
+      1.5,
+      14
+     ],
+     "faces": {
+      "north": "band",
+      "south": "band",
+      "east": "band",
+      "west": "band",
+      "up": "band",
+      "down": "band"
+     }
+    },
+    {
+     "name": "bar_w",
+     "from": [
+      2,
+      0,
+      3.5
+     ],
+     "to": [
+      3.5,
+      1.5,
+      12.5
+     ],
+     "faces": {
+      "north": "band",
+      "south": "band",
+      "east": "band",
+      "west": "band",
+      "up": "band",
+      "down": "band"
+     }
+    },
+    {
+     "name": "bar_e",
+     "from": [
+      12.5,
+      0,
+      3.5
+     ],
+     "to": [
+      14,
+      1.5,
+      12.5
+     ],
+     "faces": {
+      "north": "band",
+      "south": "band",
+      "east": "band",
+      "west": "band",
+      "up": "band",
+      "down": "band"
+     }
+    },
+    {
+     "name": "grille",
+     "from": [
+      3.5,
+      0,
       3.5
      ],
      "to": [
       12.5,
-      6.05,
+      0.5,
       12.5
      ],
      "faces": {
-      "up": "iron_dark"
+      "up": "grille"
+     }
+    },
+    {
+     "name": "pin",
+     "from": [
+      2.5,
+      1.6,
+      9.4
+     ],
+     "to": [
+      14,
+      2.8,
+      10.6
+     ],
+     "faces": {
+      "north": "steel",
+      "south": "steel",
+      "east": "steel",
+      "west": "steel",
+      "up": "steel",
+      "down": "steel"
+     }
+    },
+    {
+     "name": "knuckle_w",
+     "from": [
+      3,
+      1.4,
+      9.2
+     ],
+     "to": [
+      4.5,
+      3,
+      10.8
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     }
+    },
+    {
+     "name": "knuckle_e",
+     "from": [
+      11.5,
+      1.4,
+      9.2
+     ],
+     "to": [
+      13,
+      3,
+      10.8
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     }
+    },
+    {
+     "name": "bracket",
+     "from": [
+      6,
+      1.5,
+      13.2
+     ],
+     "to": [
+      10,
+      4,
+      14.2
+     ],
+     "faces": {
+      "north": "band",
+      "south": "band",
+      "east": "band",
+      "west": "band",
+      "up": "band",
+      "down": "band"
+     }
+    },
+    {
+     "name": "capsule",
+     "from": [
+      5.25,
+      4,
+      13
+     ],
+     "to": [
+      10.75,
+      9.5,
+      14.4
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     }
+    },
+    {
+     "name": "capsule_45",
+     "from": [
+      5.5,
+      4.25,
+      13.05
+     ],
+     "to": [
+      10.5,
+      9.25,
+      14.35
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     },
+     "rotation": {
+      "axis": "z",
+      "angle": 45,
+      "origin": [
+       8,
+       6.75,
+       13.7
+      ]
+     }
+    },
+    {
+     "name": "capsule_rim",
+     "from": [
+      4.9,
+      3.65,
+      13.55
+     ],
+     "to": [
+      11.1,
+      9.85,
+      13.85
+     ],
+     "faces": {
+      "north": "brass_rivets",
+      "south": "brass_rivets",
+      "east": "brass_rivets",
+      "west": "brass_rivets",
+      "up": "brass_rivets",
+      "down": "brass_rivets"
+     }
+    },
+    {
+     "name": "port",
+     "from": [
+      7,
+      7,
+      14.4
+     ],
+     "to": [
+      9,
+      9,
+      16
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     }
+    },
+    {
+     "name": "plate",
+     "from": [
+      13.6,
+      1.5,
+      6
+     ],
+     "to": [
+      13.9,
+      6,
+      10.2
+     ],
+     "faces": {
+      "north": "damper_plate",
+      "south": "damper_plate",
+      "east": "damper_plate",
+      "west": "damper_plate",
+      "up": "damper_plate",
+      "down": "damper_plate"
      }
     },
     {
      "name": "flap",
      "from": [
-      3,
-      6,
-      3
+      3.5,
+      1.5,
+      2.8
      ],
      "to": [
-      13,
-      7,
+      12.5,
+      2.3,
+      10.4
+     ],
+     "faces": {
+      "north": "iron_dark",
+      "south": "iron_dark",
+      "east": "iron_dark",
+      "west": "iron_dark",
+      "up": "iron_dark",
+      "down": "iron_dark"
+     }
+    },
+    {
+     "name": "arm",
+     "from": [
+      7.4,
+      2.35,
+      9.6
+     ],
+     "to": [
+      8.6,
+      4.9,
+      10.4
+     ],
+     "faces": {
+      "north": "iron_dark",
+      "south": "iron_dark",
+      "east": "iron_dark",
+      "west": "iron_dark",
+      "up": "iron_dark",
+      "down": "iron_dark"
+     }
+    },
+    {
+     "name": "pointer",
+     "from": [
+      13.9,
+      1.9,
+      7.0
+     ],
+     "to": [
+      14.2,
+      2.5,
+      10.3
+     ],
+     "faces": {
+      "north": "needle",
+      "south": "needle",
+      "east": "needle",
+      "west": "needle",
+      "up": "needle",
+      "down": "needle"
+     }
+    },
+    {
+     "name": "rod",
+     "from": [
+      7.6,
+      4.4,
+      10.3
+     ],
+     "to": [
+      8.4,
+      5.0,
       13
      ],
      "faces": {
-      "north": "iron_dark",
-      "south": "iron_dark",
-      "east": "iron_dark",
-      "west": "iron_dark",
-      "up": "iron_dark",
-      "down": "iron_dark"
+      "north": "steel",
+      "south": "steel",
+      "east": "steel",
+      "west": "steel",
+      "up": "steel",
+      "down": "steel"
      }
     }
    ],
-   "bbmodel": "bbmodel/furnace_damper_0.bbmodel",
-   "model": "models/block/furnace_damper_0.json"
-  },
-  {
-   "out": "furnace_damper_1",
-   "parent": "minecraft:block/block",
-   "particle": "band",
-   "textures": {
-    "band": {
-     "res": "fras:block/brass/trim_rivets",
-     "file": "textures/trim_rivets.png"
-    },
-    "brass": {
-     "res": "fras:block/brass/brass",
-     "file": "textures/brass.png"
-    },
-    "iron_dark": {
-     "res": "fras:block/brass/iron_dark",
-     "file": "textures/iron_dark.png"
-    }
-   },
-   "elements": [
-    {
-     "name": "box",
-     "from": [
-      2,
-      0,
-      2
-     ],
-     "to": [
-      14,
-      5.25,
-      14
-     ],
-     "faces": {
-      "north": "band",
-      "south": "band",
-      "east": "band",
-      "west": "band",
-      "up": "band",
-      "down": "band"
-     }
-    },
-    {
-     "name": "rim",
-     "from": [
-      1.75,
-      5.25,
-      1.75
-     ],
-     "to": [
-      14.25,
-      6,
-      14.25
-     ],
-     "faces": {
-      "north": "brass",
-      "south": "brass",
-      "east": "brass",
-      "west": "brass",
-      "up": "brass"
-     }
-    },
-    {
-     "name": "throat",
-     "from": [
-      3.5,
-      5.5,
-      3.5
-     ],
-     "to": [
-      12.5,
-      6.05,
-      12.5
-     ],
-     "faces": {
-      "up": "iron_dark"
-     }
-    },
-    {
-     "name": "flap",
-     "from": [
-      3,
-      6,
-      7.5
-     ],
-     "to": [
-      13,
-      15,
-      8.5
-     ],
-     "faces": {
-      "north": "iron_dark",
-      "south": "iron_dark",
-      "east": "iron_dark",
-      "west": "iron_dark",
-      "up": "iron_dark",
-      "down": "iron_dark"
-     },
-     "rotation": {
-      "axis": "x",
-      "angle": -22.5,
-      "origin": [
-       8,
-       6,
-       8
-      ]
-     }
-    }
-   ],
-   "bbmodel": "bbmodel/furnace_damper_1.bbmodel",
-   "model": "models/block/furnace_damper_1.json"
-  },
-  {
-   "out": "furnace_damper_2",
-   "parent": "minecraft:block/block",
-   "particle": "band",
-   "textures": {
-    "band": {
-     "res": "fras:block/brass/trim_rivets",
-     "file": "textures/trim_rivets.png"
-    },
-    "brass": {
-     "res": "fras:block/brass/brass",
-     "file": "textures/brass.png"
-    },
-    "iron_dark": {
-     "res": "fras:block/brass/iron_dark",
-     "file": "textures/iron_dark.png"
-    }
-   },
-   "elements": [
-    {
-     "name": "box",
-     "from": [
-      2,
-      0,
-      2
-     ],
-     "to": [
-      14,
-      5.25,
-      14
-     ],
-     "faces": {
-      "north": "band",
-      "south": "band",
-      "east": "band",
-      "west": "band",
-      "up": "band",
-      "down": "band"
-     }
-    },
-    {
-     "name": "rim",
-     "from": [
-      1.75,
-      5.25,
-      1.75
-     ],
-     "to": [
-      14.25,
-      6,
-      14.25
-     ],
-     "faces": {
-      "north": "brass",
-      "south": "brass",
-      "east": "brass",
-      "west": "brass",
-      "up": "brass"
-     }
-    },
-    {
-     "name": "throat",
-     "from": [
-      3.5,
-      5.5,
-      3.5
-     ],
-     "to": [
-      12.5,
-      6.05,
-      12.5
-     ],
-     "faces": {
-      "up": "iron_dark"
-     }
-    },
-    {
-     "name": "flap",
-     "from": [
-      3,
-      6,
-      7.5
-     ],
-     "to": [
-      13,
-      15,
-      8.5
-     ],
-     "faces": {
-      "north": "iron_dark",
-      "south": "iron_dark",
-      "east": "iron_dark",
-      "west": "iron_dark",
-      "up": "iron_dark",
-      "down": "iron_dark"
-     }
-    }
-   ],
-   "bbmodel": "bbmodel/furnace_damper_2.bbmodel",
-   "model": "models/block/furnace_damper_2.json"
-  },
-  {
-   "out": "furnace_damper_3",
-   "parent": "minecraft:block/block",
-   "particle": "band",
-   "textures": {
-    "band": {
-     "res": "fras:block/brass/trim_rivets",
-     "file": "textures/trim_rivets.png"
-    },
-    "brass": {
-     "res": "fras:block/brass/brass",
-     "file": "textures/brass.png"
-    },
-    "iron_dark": {
-     "res": "fras:block/brass/iron_dark",
-     "file": "textures/iron_dark.png"
-    }
-   },
-   "elements": [
-    {
-     "name": "box",
-     "from": [
-      2,
-      0,
-      2
-     ],
-     "to": [
-      14,
-      5.25,
-      14
-     ],
-     "faces": {
-      "north": "band",
-      "south": "band",
-      "east": "band",
-      "west": "band",
-      "up": "band",
-      "down": "band"
-     }
-    },
-    {
-     "name": "rim",
-     "from": [
-      1.75,
-      5.25,
-      1.75
-     ],
-     "to": [
-      14.25,
-      6,
-      14.25
-     ],
-     "faces": {
-      "north": "brass",
-      "south": "brass",
-      "east": "brass",
-      "west": "brass",
-      "up": "brass"
-     }
-    },
-    {
-     "name": "throat",
-     "from": [
-      3.5,
-      5.5,
-      3.5
-     ],
-     "to": [
-      12.5,
-      6.05,
-      12.5
-     ],
-     "faces": {
-      "up": "iron_dark"
-     }
-    },
-    {
-     "name": "flap",
-     "from": [
-      3,
-      6,
-      7.5
-     ],
-     "to": [
-      13,
-      15,
-      8.5
-     ],
-     "faces": {
-      "north": "iron_dark",
-      "south": "iron_dark",
-      "east": "iron_dark",
-      "west": "iron_dark",
-      "up": "iron_dark",
-      "down": "iron_dark"
-     }
-    }
-   ],
-   "bbmodel": "bbmodel/furnace_damper_3.bbmodel",
-   "model": "models/block/furnace_damper_3.json"
+   "bbmodel": "bbmodel/furnace_damper_item.bbmodel",
+   "model": "models/block/furnace_damper_item.json"
   },
   {
    "out": "sight_glass",
@@ -13724,6 +14177,2568 @@
    ],
    "bbmodel": "bbmodel/sight_glass.bbmodel",
    "model": "models/block/sight_glass.json"
+  },
+  {
+   "out": "bellows",
+   "parent": "minecraft:block/block",
+   "particle": "lagging",
+   "textures": {
+    "band": {
+     "res": "fras:block/brass/trim_rivets",
+     "file": "textures/trim_rivets.png"
+    },
+    "brass": {
+     "res": "fras:block/brass/brass",
+     "file": "textures/brass.png"
+    },
+    "brass_rivets": {
+     "res": "fras:block/brass/brass_rivets",
+     "file": "textures/brass_rivets.png"
+    },
+    "iron_dark": {
+     "res": "fras:block/brass/iron_dark",
+     "file": "textures/iron_dark.png"
+    },
+    "lagging": {
+     "res": "fras:block/brass/lagging",
+     "file": "textures/lagging.png"
+    },
+    "leather": {
+     "res": "fras:block/brass/leather",
+     "file": "textures/leather.png"
+    },
+    "planks": {
+     "res": "fras:block/brass/planks",
+     "file": "textures/planks.png"
+    },
+    "steel": {
+     "res": "fras:block/brass/steel",
+     "file": "textures/steel.png"
+    },
+    "trim": {
+     "res": "fras:block/brass/trim",
+     "file": "textures/trim.png"
+    }
+   },
+   "elements": [
+    {
+     "name": "sleeper_front",
+     "from": [
+      2,
+      0,
+      3.5
+     ],
+     "to": [
+      14,
+      1.5,
+      5.5
+     ],
+     "faces": {
+      "north": "trim",
+      "south": "trim",
+      "east": "trim",
+      "west": "trim",
+      "up": "trim",
+      "down": "trim"
+     }
+    },
+    {
+     "name": "sleeper_rear",
+     "from": [
+      2,
+      0,
+      10
+     ],
+     "to": [
+      14,
+      1.5,
+      12
+     ],
+     "faces": {
+      "north": "trim",
+      "south": "trim",
+      "east": "trim",
+      "west": "trim",
+      "up": "trim",
+      "down": "trim"
+     }
+    },
+    {
+     "name": "pedestal_foot",
+     "from": [
+      4,
+      0,
+      13
+     ],
+     "to": [
+      12,
+      1.5,
+      16
+     ],
+     "faces": {
+      "north": "trim",
+      "south": "trim",
+      "east": "trim",
+      "west": "trim",
+      "up": "trim",
+      "down": "trim"
+     }
+    },
+    {
+     "name": "lower_0",
+     "from": [
+      5.5,
+      1.5,
+      2.2
+     ],
+     "to": [
+      10.5,
+      3.5,
+      5.0
+     ],
+     "faces": {
+      "north": "planks",
+      "south": "planks",
+      "east": "planks",
+      "west": "planks",
+      "up": "planks",
+      "down": "planks"
+     }
+    },
+    {
+     "name": "lower_1",
+     "from": [
+      3.5,
+      1.5,
+      5.0
+     ],
+     "to": [
+      12.5,
+      3.5,
+      7.5
+     ],
+     "faces": {
+      "north": "planks",
+      "south": "planks",
+      "east": "planks",
+      "west": "planks",
+      "up": "planks",
+      "down": "planks"
+     }
+    },
+    {
+     "name": "lower_2",
+     "from": [
+      2.5,
+      1.5,
+      7.5
+     ],
+     "to": [
+      13.5,
+      3.5,
+      10.5
+     ],
+     "faces": {
+      "north": "planks",
+      "south": "planks",
+      "east": "planks",
+      "west": "planks",
+      "up": "planks",
+      "down": "planks"
+     }
+    },
+    {
+     "name": "lower_3",
+     "from": [
+      3.5,
+      1.5,
+      10.5
+     ],
+     "to": [
+      12.5,
+      3.5,
+      12.3
+     ],
+     "faces": {
+      "north": "planks",
+      "south": "planks",
+      "east": "planks",
+      "west": "planks",
+      "up": "planks",
+      "down": "planks"
+     }
+    },
+    {
+     "name": "lower_4",
+     "from": [
+      5.0,
+      1.5,
+      12.3
+     ],
+     "to": [
+      11.0,
+      3.5,
+      13.0
+     ],
+     "faces": {
+      "north": "planks",
+      "south": "planks",
+      "east": "planks",
+      "west": "planks",
+      "up": "planks",
+      "down": "planks"
+     }
+    },
+    {
+     "name": "lower_strap",
+     "from": [
+      2.3,
+      1.3,
+      8.6
+     ],
+     "to": [
+      13.7,
+      3.7,
+      9.4
+     ],
+     "faces": {
+      "north": "band",
+      "south": "band",
+      "east": "band",
+      "west": "band",
+      "up": "band",
+      "down": "band"
+     }
+    },
+    {
+     "name": "bag_base",
+     "from": [
+      3.6,
+      3.5,
+      3.6
+     ],
+     "to": [
+      12.4,
+      4.6,
+      11.8
+     ],
+     "faces": {
+      "north": "leather",
+      "south": "leather",
+      "east": "leather",
+      "west": "leather",
+      "up": "leather",
+      "down": "leather"
+     }
+    },
+    {
+     "name": "nose",
+     "from": [
+      5,
+      1.5,
+      2.3
+     ],
+     "to": [
+      11,
+      4.05,
+      3.7
+     ],
+     "faces": {
+      "north": "lagging",
+      "south": "lagging",
+      "east": "lagging",
+      "west": "lagging",
+      "up": "lagging",
+      "down": "lagging"
+     }
+    },
+    {
+     "name": "hinge_pin",
+     "from": [
+      4.2,
+      4.1,
+      2.6
+     ],
+     "to": [
+      11.8,
+      4.9,
+      3.4
+     ],
+     "faces": {
+      "north": "steel",
+      "south": "steel",
+      "east": "steel",
+      "west": "steel",
+      "up": "steel",
+      "down": "steel"
+     }
+    },
+    {
+     "name": "knuckle_w",
+     "from": [
+      4,
+      3.8,
+      2.3
+     ],
+     "to": [
+      5,
+      5.2,
+      3.7
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     }
+    },
+    {
+     "name": "knuckle_e",
+     "from": [
+      11,
+      3.8,
+      2.3
+     ],
+     "to": [
+      12,
+      5.2,
+      3.7
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     }
+    },
+    {
+     "name": "nozzle_flange",
+     "from": [
+      5.5,
+      1.5,
+      1.4
+     ],
+     "to": [
+      10.5,
+      5.5,
+      2.2
+     ],
+     "faces": {
+      "north": "brass_rivets",
+      "south": "brass_rivets",
+      "east": "brass_rivets",
+      "west": "brass_rivets",
+      "up": "brass_rivets",
+      "down": "brass_rivets"
+     }
+    },
+    {
+     "name": "nozzle_cone",
+     "from": [
+      6.25,
+      2.25,
+      0.6
+     ],
+     "to": [
+      9.75,
+      4.75,
+      1.4
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     }
+    },
+    {
+     "name": "nozzle_tip",
+     "from": [
+      6.9,
+      2.75,
+      0
+     ],
+     "to": [
+      9.1,
+      4.25,
+      0.6
+     ],
+     "faces": {
+      "north": "iron_dark",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     }
+    },
+    {
+     "name": "pedestal",
+     "from": [
+      5,
+      1.5,
+      14.6
+     ],
+     "to": [
+      11,
+      10.5,
+      15.6
+     ],
+     "faces": {
+      "north": "band",
+      "south": "band",
+      "east": "band",
+      "west": "band",
+      "up": "band",
+      "down": "band"
+     }
+    },
+    {
+     "name": "pedestal_cap",
+     "from": [
+      4.75,
+      10.5,
+      14.4
+     ],
+     "to": [
+      11.25,
+      11.25,
+      15.8
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     }
+    },
+    {
+     "name": "brace_w",
+     "from": [
+      4.5,
+      1.5,
+      13.2
+     ],
+     "to": [
+      5.5,
+      6.5,
+      14.6
+     ],
+     "faces": {
+      "north": "trim",
+      "south": "trim",
+      "east": "trim",
+      "west": "trim",
+      "up": "trim",
+      "down": "trim"
+     }
+    },
+    {
+     "name": "brace_e",
+     "from": [
+      10.5,
+      1.5,
+      13.2
+     ],
+     "to": [
+      11.5,
+      6.5,
+      14.6
+     ],
+     "faces": {
+      "north": "trim",
+      "south": "trim",
+      "east": "trim",
+      "west": "trim",
+      "up": "trim",
+      "down": "trim"
+     }
+    },
+    {
+     "name": "bushing",
+     "from": [
+      6.5,
+      6.5,
+      14.3
+     ],
+     "to": [
+      9.5,
+      9.5,
+      14.6
+     ],
+     "faces": {
+      "north": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     }
+    },
+    {
+     "name": "bearing",
+     "from": [
+      5.75,
+      5.75,
+      15.6
+     ],
+     "to": [
+      10.25,
+      10.25,
+      16
+     ],
+     "faces": {
+      "north": "iron_dark",
+      "south": "iron_dark",
+      "east": "iron_dark",
+      "west": "iron_dark",
+      "up": "iron_dark",
+      "down": "iron_dark"
+     }
+    },
+    {
+     "name": "bearing_45",
+     "from": [
+      6,
+      6,
+      15.65
+     ],
+     "to": [
+      10,
+      10,
+      15.95
+     ],
+     "faces": {
+      "north": "iron_dark",
+      "south": "iron_dark",
+      "east": "iron_dark",
+      "west": "iron_dark",
+      "up": "iron_dark",
+      "down": "iron_dark"
+     },
+     "rotation": {
+      "axis": "z",
+      "angle": 45,
+      "origin": [
+       8,
+       8,
+       15.8
+      ]
+     }
+    },
+    {
+     "name": "socket",
+     "from": [
+      7,
+      7,
+      15.9
+     ],
+     "to": [
+      9,
+      9,
+      16.05
+     ],
+     "faces": {
+      "south": "steel",
+      "east": "steel",
+      "west": "steel",
+      "up": "steel",
+      "down": "steel"
+     }
+    }
+   ],
+   "bbmodel": "bbmodel/bellows.bbmodel",
+   "model": "models/block/bellows.json"
+  },
+  {
+   "out": "bellows_board",
+   "parent": "minecraft:block/block",
+   "particle": "lagging",
+   "textures": {
+    "band": {
+     "res": "fras:block/brass/trim_rivets",
+     "file": "textures/trim_rivets.png"
+    },
+    "brass": {
+     "res": "fras:block/brass/brass",
+     "file": "textures/brass.png"
+    },
+    "iron_dark": {
+     "res": "fras:block/brass/iron_dark",
+     "file": "textures/iron_dark.png"
+    },
+    "lagging": {
+     "res": "fras:block/brass/lagging",
+     "file": "textures/lagging.png"
+    },
+    "planks": {
+     "res": "fras:block/brass/planks",
+     "file": "textures/planks.png"
+    }
+   },
+   "elements": [
+    {
+     "name": "board_0",
+     "from": [
+      5.5,
+      4.5,
+      3.0
+     ],
+     "to": [
+      10.5,
+      6,
+      5.0
+     ],
+     "faces": {
+      "north": "planks",
+      "south": "planks",
+      "east": "planks",
+      "west": "planks",
+      "up": "planks",
+      "down": "planks"
+     }
+    },
+    {
+     "name": "board_1",
+     "from": [
+      3.5,
+      4.5,
+      5.0
+     ],
+     "to": [
+      12.5,
+      6,
+      7.5
+     ],
+     "faces": {
+      "north": "planks",
+      "south": "planks",
+      "east": "planks",
+      "west": "planks",
+      "up": "planks",
+      "down": "planks"
+     }
+    },
+    {
+     "name": "board_2",
+     "from": [
+      2.5,
+      4.5,
+      7.5
+     ],
+     "to": [
+      13.5,
+      6,
+      10.5
+     ],
+     "faces": {
+      "north": "planks",
+      "south": "planks",
+      "east": "planks",
+      "west": "planks",
+      "up": "planks",
+      "down": "planks"
+     }
+    },
+    {
+     "name": "board_3",
+     "from": [
+      3.5,
+      4.5,
+      10.5
+     ],
+     "to": [
+      12.5,
+      6,
+      11.8
+     ],
+     "faces": {
+      "north": "planks",
+      "south": "planks",
+      "east": "planks",
+      "west": "planks",
+      "up": "planks",
+      "down": "planks"
+     }
+    },
+    {
+     "name": "board_4",
+     "from": [
+      5.0,
+      4.5,
+      11.8
+     ],
+     "to": [
+      11.0,
+      6,
+      12.5
+     ],
+     "faces": {
+      "north": "planks",
+      "south": "planks",
+      "east": "planks",
+      "west": "planks",
+      "up": "planks",
+      "down": "planks"
+     }
+    },
+    {
+     "name": "strap_front",
+     "from": [
+      3.3,
+      4.3,
+      5.6
+     ],
+     "to": [
+      12.7,
+      6.25,
+      6.4
+     ],
+     "faces": {
+      "north": "band",
+      "south": "band",
+      "east": "band",
+      "west": "band",
+      "up": "band",
+      "down": "band"
+     }
+    },
+    {
+     "name": "strap_rear",
+     "from": [
+      2.3,
+      4.3,
+      8.6
+     ],
+     "to": [
+      13.7,
+      6.25,
+      9.4
+     ],
+     "faces": {
+      "north": "band",
+      "south": "band",
+      "east": "band",
+      "west": "band",
+      "up": "band",
+      "down": "band"
+     }
+    },
+    {
+     "name": "hinge_leaf",
+     "from": [
+      5,
+      4.3,
+      2.5
+     ],
+     "to": [
+      11,
+      5.3,
+      4
+     ],
+     "faces": {
+      "north": "iron_dark",
+      "south": "iron_dark",
+      "east": "iron_dark",
+      "west": "iron_dark",
+      "up": "iron_dark",
+      "down": "iron_dark"
+     }
+    },
+    {
+     "name": "knob_base",
+     "from": [
+      7,
+      6,
+      6.8
+     ],
+     "to": [
+      9,
+      6.6,
+      8.2
+     ],
+     "faces": {
+      "north": "iron_dark",
+      "south": "iron_dark",
+      "east": "iron_dark",
+      "west": "iron_dark",
+      "up": "iron_dark",
+      "down": "iron_dark"
+     }
+    },
+    {
+     "name": "knob",
+     "from": [
+      7.4,
+      6.5,
+      7.1
+     ],
+     "to": [
+      8.6,
+      7.6,
+      7.9
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     }
+    },
+    {
+     "name": "lug_w",
+     "from": [
+      6.5,
+      6,
+      11.6
+     ],
+     "to": [
+      7.5,
+      8.2,
+      13.2
+     ],
+     "faces": {
+      "north": "iron_dark",
+      "south": "iron_dark",
+      "east": "iron_dark",
+      "west": "iron_dark",
+      "up": "iron_dark",
+      "down": "iron_dark"
+     }
+    },
+    {
+     "name": "lug_e",
+     "from": [
+      8.5,
+      6,
+      11.6
+     ],
+     "to": [
+      9.5,
+      8.2,
+      13.2
+     ],
+     "faces": {
+      "north": "iron_dark",
+      "south": "iron_dark",
+      "east": "iron_dark",
+      "west": "iron_dark",
+      "up": "iron_dark",
+      "down": "iron_dark"
+     }
+    },
+    {
+     "name": "lug_pin",
+     "from": [
+      6.2,
+      7.1,
+      12
+     ],
+     "to": [
+      9.8,
+      7.9,
+      12.8
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     }
+    }
+   ],
+   "bbmodel": "bbmodel/bellows_board.bbmodel",
+   "model": "models/block/bellows_board.json"
+  },
+  {
+   "out": "bellows_bag_1",
+   "parent": "minecraft:block/block",
+   "particle": "leather",
+   "textures": {
+    "leather": {
+     "res": "fras:block/brass/leather",
+     "file": "textures/leather.png"
+    }
+   },
+   "elements": [
+    {
+     "name": "front",
+     "from": [
+      4.5,
+      2.9,
+      3.6
+     ],
+     "to": [
+      11.5,
+      4.45,
+      7
+     ],
+     "faces": {
+      "north": "leather",
+      "south": "leather",
+      "east": "leather",
+      "west": "leather",
+      "up": "leather",
+      "down": "leather"
+     }
+    },
+    {
+     "name": "rear",
+     "from": [
+      3.4,
+      2.9,
+      7
+     ],
+     "to": [
+      12.6,
+      4.45,
+      11.6
+     ],
+     "faces": {
+      "north": "leather",
+      "south": "leather",
+      "east": "leather",
+      "west": "leather",
+      "up": "leather",
+      "down": "leather"
+     }
+    }
+   ],
+   "bbmodel": "bbmodel/bellows_bag_1.bbmodel",
+   "model": "models/block/bellows_bag_1.json"
+  },
+  {
+   "out": "bellows_bag_2",
+   "parent": "minecraft:block/block",
+   "particle": "leather",
+   "textures": {
+    "leather": {
+     "res": "fras:block/brass/leather",
+     "file": "textures/leather.png"
+    }
+   },
+   "elements": [
+    {
+     "name": "front",
+     "from": [
+      3.9,
+      2.9,
+      3.5
+     ],
+     "to": [
+      12.1,
+      4.45,
+      7
+     ],
+     "faces": {
+      "north": "leather",
+      "south": "leather",
+      "east": "leather",
+      "west": "leather",
+      "up": "leather",
+      "down": "leather"
+     }
+    },
+    {
+     "name": "rear",
+     "from": [
+      2.7,
+      2.9,
+      7
+     ],
+     "to": [
+      13.3,
+      4.45,
+      12.1
+     ],
+     "faces": {
+      "north": "leather",
+      "south": "leather",
+      "east": "leather",
+      "west": "leather",
+      "up": "leather",
+      "down": "leather"
+     }
+    }
+   ],
+   "bbmodel": "bbmodel/bellows_bag_2.bbmodel",
+   "model": "models/block/bellows_bag_2.json"
+  },
+  {
+   "out": "bellows_bag_3",
+   "parent": "minecraft:block/block",
+   "particle": "leather",
+   "textures": {
+    "leather": {
+     "res": "fras:block/brass/leather",
+     "file": "textures/leather.png"
+    }
+   },
+   "elements": [
+    {
+     "name": "front",
+     "from": [
+      4.5,
+      2.9,
+      3.6
+     ],
+     "to": [
+      11.5,
+      4.45,
+      7
+     ],
+     "faces": {
+      "north": "leather",
+      "south": "leather",
+      "east": "leather",
+      "west": "leather",
+      "up": "leather",
+      "down": "leather"
+     }
+    },
+    {
+     "name": "rear",
+     "from": [
+      3.4,
+      2.9,
+      7
+     ],
+     "to": [
+      12.6,
+      4.45,
+      11.6
+     ],
+     "faces": {
+      "north": "leather",
+      "south": "leather",
+      "east": "leather",
+      "west": "leather",
+      "up": "leather",
+      "down": "leather"
+     }
+    }
+   ],
+   "bbmodel": "bbmodel/bellows_bag_3.bbmodel",
+   "model": "models/block/bellows_bag_3.json"
+  },
+  {
+   "out": "bellows_bag_4",
+   "parent": "minecraft:block/block",
+   "particle": "leather",
+   "textures": {
+    "leather": {
+     "res": "fras:block/brass/leather",
+     "file": "textures/leather.png"
+    }
+   },
+   "elements": [
+    {
+     "name": "front",
+     "from": [
+      3.9,
+      2.9,
+      3.5
+     ],
+     "to": [
+      12.1,
+      4.45,
+      7
+     ],
+     "faces": {
+      "north": "leather",
+      "south": "leather",
+      "east": "leather",
+      "west": "leather",
+      "up": "leather",
+      "down": "leather"
+     }
+    },
+    {
+     "name": "rear",
+     "from": [
+      2.7,
+      2.9,
+      7
+     ],
+     "to": [
+      13.3,
+      4.45,
+      12.1
+     ],
+     "faces": {
+      "north": "leather",
+      "south": "leather",
+      "east": "leather",
+      "west": "leather",
+      "up": "leather",
+      "down": "leather"
+     }
+    }
+   ],
+   "bbmodel": "bbmodel/bellows_bag_4.bbmodel",
+   "model": "models/block/bellows_bag_4.json"
+  },
+  {
+   "out": "bellows_bag_5",
+   "parent": "minecraft:block/block",
+   "particle": "leather",
+   "textures": {
+    "leather": {
+     "res": "fras:block/brass/leather",
+     "file": "textures/leather.png"
+    }
+   },
+   "elements": [
+    {
+     "name": "front",
+     "from": [
+      4.5,
+      2.9,
+      3.6
+     ],
+     "to": [
+      11.5,
+      4.45,
+      7
+     ],
+     "faces": {
+      "north": "leather",
+      "south": "leather",
+      "east": "leather",
+      "west": "leather",
+      "up": "leather",
+      "down": "leather"
+     }
+    },
+    {
+     "name": "rear",
+     "from": [
+      3.4,
+      2.9,
+      7
+     ],
+     "to": [
+      12.6,
+      4.45,
+      11.6
+     ],
+     "faces": {
+      "north": "leather",
+      "south": "leather",
+      "east": "leather",
+      "west": "leather",
+      "up": "leather",
+      "down": "leather"
+     }
+    }
+   ],
+   "bbmodel": "bbmodel/bellows_bag_5.bbmodel",
+   "model": "models/block/bellows_bag_5.json"
+  },
+  {
+   "out": "bellows_crank",
+   "parent": "minecraft:block/block",
+   "particle": "lagging",
+   "textures": {
+    "brass": {
+     "res": "fras:block/brass/brass",
+     "file": "textures/brass.png"
+    },
+    "iron_dark": {
+     "res": "fras:block/brass/iron_dark",
+     "file": "textures/iron_dark.png"
+    },
+    "lagging": {
+     "res": "fras:block/brass/lagging",
+     "file": "textures/lagging.png"
+    },
+    "steel": {
+     "res": "fras:block/brass/steel",
+     "file": "textures/steel.png"
+    }
+   },
+   "elements": [
+    {
+     "name": "disc",
+     "from": [
+      6.25,
+      6.25,
+      12.9
+     ],
+     "to": [
+      9.75,
+      9.75,
+      14.1
+     ],
+     "faces": {
+      "north": "iron_dark",
+      "south": "iron_dark",
+      "east": "iron_dark",
+      "west": "iron_dark",
+      "up": "iron_dark",
+      "down": "iron_dark"
+     }
+    },
+    {
+     "name": "disc_45",
+     "from": [
+      6.25,
+      6.25,
+      12.95
+     ],
+     "to": [
+      9.75,
+      9.75,
+      14.05
+     ],
+     "faces": {
+      "north": "iron_dark",
+      "south": "iron_dark",
+      "east": "iron_dark",
+      "west": "iron_dark",
+      "up": "iron_dark",
+      "down": "iron_dark"
+     },
+     "rotation": {
+      "axis": "z",
+      "angle": 45,
+      "origin": [
+       8,
+       8,
+       13.5
+      ]
+     }
+    },
+    {
+     "name": "hub",
+     "from": [
+      7,
+      7,
+      14
+     ],
+     "to": [
+      9,
+      9,
+      15.3
+     ],
+     "faces": {
+      "north": "steel",
+      "south": "steel",
+      "east": "steel",
+      "west": "steel",
+      "up": "steel",
+      "down": "steel"
+     }
+    },
+    {
+     "name": "pin",
+     "from": [
+      7.6,
+      6.1,
+      10.1
+     ],
+     "to": [
+      8.4,
+      6.9,
+      12.95
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     }
+    }
+   ],
+   "bbmodel": "bbmodel/bellows_crank.bbmodel",
+   "model": "models/block/bellows_crank.json"
+  },
+  {
+   "out": "bellows_rod",
+   "parent": "minecraft:block/block",
+   "particle": "lagging",
+   "textures": {
+    "iron_dark": {
+     "res": "fras:block/brass/iron_dark",
+     "file": "textures/iron_dark.png"
+    },
+    "lagging": {
+     "res": "fras:block/brass/lagging",
+     "file": "textures/lagging.png"
+    },
+    "steel": {
+     "res": "fras:block/brass/steel",
+     "file": "textures/steel.png"
+    }
+   },
+   "elements": [
+    {
+     "name": "eye_low",
+     "from": [
+      7.3,
+      5.8,
+      10.1
+     ],
+     "to": [
+      8.7,
+      7.2,
+      10.95
+     ],
+     "faces": {
+      "north": "iron_dark",
+      "south": "iron_dark",
+      "east": "iron_dark",
+      "west": "iron_dark",
+      "up": "iron_dark",
+      "down": "iron_dark"
+     }
+    },
+    {
+     "name": "shank",
+     "from": [
+      7.6,
+      7,
+      10.15
+     ],
+     "to": [
+      8.4,
+      10.3,
+      10.9
+     ],
+     "faces": {
+      "north": "steel",
+      "south": "steel",
+      "east": "steel",
+      "west": "steel",
+      "up": "steel",
+      "down": "steel"
+     }
+    },
+    {
+     "name": "eye_high",
+     "from": [
+      7.55,
+      10.17,
+      10.1
+     ],
+     "to": [
+      8.45,
+      11.57,
+      10.95
+     ],
+     "faces": {
+      "north": "iron_dark",
+      "south": "iron_dark",
+      "east": "iron_dark",
+      "west": "iron_dark",
+      "up": "iron_dark",
+      "down": "iron_dark"
+     }
+    }
+   ],
+   "bbmodel": "bbmodel/bellows_rod.bbmodel",
+   "model": "models/block/bellows_rod.json"
+  },
+  {
+   "out": "bellows_assembled",
+   "parent": "minecraft:block/block",
+   "particle": "lagging",
+   "textures": {
+    "band": {
+     "res": "fras:block/brass/trim_rivets",
+     "file": "textures/trim_rivets.png"
+    },
+    "brass": {
+     "res": "fras:block/brass/brass",
+     "file": "textures/brass.png"
+    },
+    "brass_rivets": {
+     "res": "fras:block/brass/brass_rivets",
+     "file": "textures/brass_rivets.png"
+    },
+    "iron_dark": {
+     "res": "fras:block/brass/iron_dark",
+     "file": "textures/iron_dark.png"
+    },
+    "lagging": {
+     "res": "fras:block/brass/lagging",
+     "file": "textures/lagging.png"
+    },
+    "leather": {
+     "res": "fras:block/brass/leather",
+     "file": "textures/leather.png"
+    },
+    "planks": {
+     "res": "fras:block/brass/planks",
+     "file": "textures/planks.png"
+    },
+    "steel": {
+     "res": "fras:block/brass/steel",
+     "file": "textures/steel.png"
+    },
+    "trim": {
+     "res": "fras:block/brass/trim",
+     "file": "textures/trim.png"
+    }
+   },
+   "elements": [
+    {
+     "name": "sleeper_front",
+     "from": [
+      2,
+      0,
+      3.5
+     ],
+     "to": [
+      14,
+      1.5,
+      5.5
+     ],
+     "faces": {
+      "north": "trim",
+      "south": "trim",
+      "east": "trim",
+      "west": "trim",
+      "up": "trim",
+      "down": "trim"
+     }
+    },
+    {
+     "name": "sleeper_rear",
+     "from": [
+      2,
+      0,
+      10
+     ],
+     "to": [
+      14,
+      1.5,
+      12
+     ],
+     "faces": {
+      "north": "trim",
+      "south": "trim",
+      "east": "trim",
+      "west": "trim",
+      "up": "trim",
+      "down": "trim"
+     }
+    },
+    {
+     "name": "pedestal_foot",
+     "from": [
+      4,
+      0,
+      13
+     ],
+     "to": [
+      12,
+      1.5,
+      16
+     ],
+     "faces": {
+      "north": "trim",
+      "south": "trim",
+      "east": "trim",
+      "west": "trim",
+      "up": "trim",
+      "down": "trim"
+     }
+    },
+    {
+     "name": "lower_0",
+     "from": [
+      5.5,
+      1.5,
+      2.2
+     ],
+     "to": [
+      10.5,
+      3.5,
+      5.0
+     ],
+     "faces": {
+      "north": "planks",
+      "south": "planks",
+      "east": "planks",
+      "west": "planks",
+      "up": "planks",
+      "down": "planks"
+     }
+    },
+    {
+     "name": "lower_1",
+     "from": [
+      3.5,
+      1.5,
+      5.0
+     ],
+     "to": [
+      12.5,
+      3.5,
+      7.5
+     ],
+     "faces": {
+      "north": "planks",
+      "south": "planks",
+      "east": "planks",
+      "west": "planks",
+      "up": "planks",
+      "down": "planks"
+     }
+    },
+    {
+     "name": "lower_2",
+     "from": [
+      2.5,
+      1.5,
+      7.5
+     ],
+     "to": [
+      13.5,
+      3.5,
+      10.5
+     ],
+     "faces": {
+      "north": "planks",
+      "south": "planks",
+      "east": "planks",
+      "west": "planks",
+      "up": "planks",
+      "down": "planks"
+     }
+    },
+    {
+     "name": "lower_3",
+     "from": [
+      3.5,
+      1.5,
+      10.5
+     ],
+     "to": [
+      12.5,
+      3.5,
+      12.3
+     ],
+     "faces": {
+      "north": "planks",
+      "south": "planks",
+      "east": "planks",
+      "west": "planks",
+      "up": "planks",
+      "down": "planks"
+     }
+    },
+    {
+     "name": "lower_4",
+     "from": [
+      5.0,
+      1.5,
+      12.3
+     ],
+     "to": [
+      11.0,
+      3.5,
+      13.0
+     ],
+     "faces": {
+      "north": "planks",
+      "south": "planks",
+      "east": "planks",
+      "west": "planks",
+      "up": "planks",
+      "down": "planks"
+     }
+    },
+    {
+     "name": "lower_strap",
+     "from": [
+      2.3,
+      1.3,
+      8.6
+     ],
+     "to": [
+      13.7,
+      3.7,
+      9.4
+     ],
+     "faces": {
+      "north": "band",
+      "south": "band",
+      "east": "band",
+      "west": "band",
+      "up": "band",
+      "down": "band"
+     }
+    },
+    {
+     "name": "bag_base",
+     "from": [
+      3.6,
+      3.5,
+      3.6
+     ],
+     "to": [
+      12.4,
+      4.6,
+      11.8
+     ],
+     "faces": {
+      "north": "leather",
+      "south": "leather",
+      "east": "leather",
+      "west": "leather",
+      "up": "leather",
+      "down": "leather"
+     }
+    },
+    {
+     "name": "nose",
+     "from": [
+      5,
+      1.5,
+      2.3
+     ],
+     "to": [
+      11,
+      4.05,
+      3.7
+     ],
+     "faces": {
+      "north": "lagging",
+      "south": "lagging",
+      "east": "lagging",
+      "west": "lagging",
+      "up": "lagging",
+      "down": "lagging"
+     }
+    },
+    {
+     "name": "hinge_pin",
+     "from": [
+      4.2,
+      4.1,
+      2.6
+     ],
+     "to": [
+      11.8,
+      4.9,
+      3.4
+     ],
+     "faces": {
+      "north": "steel",
+      "south": "steel",
+      "east": "steel",
+      "west": "steel",
+      "up": "steel",
+      "down": "steel"
+     }
+    },
+    {
+     "name": "knuckle_w",
+     "from": [
+      4,
+      3.8,
+      2.3
+     ],
+     "to": [
+      5,
+      5.2,
+      3.7
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     }
+    },
+    {
+     "name": "knuckle_e",
+     "from": [
+      11,
+      3.8,
+      2.3
+     ],
+     "to": [
+      12,
+      5.2,
+      3.7
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     }
+    },
+    {
+     "name": "nozzle_flange",
+     "from": [
+      5.5,
+      1.5,
+      1.4
+     ],
+     "to": [
+      10.5,
+      5.5,
+      2.2
+     ],
+     "faces": {
+      "north": "brass_rivets",
+      "south": "brass_rivets",
+      "east": "brass_rivets",
+      "west": "brass_rivets",
+      "up": "brass_rivets",
+      "down": "brass_rivets"
+     }
+    },
+    {
+     "name": "nozzle_cone",
+     "from": [
+      6.25,
+      2.25,
+      0.6
+     ],
+     "to": [
+      9.75,
+      4.75,
+      1.4
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     }
+    },
+    {
+     "name": "nozzle_tip",
+     "from": [
+      6.9,
+      2.75,
+      0
+     ],
+     "to": [
+      9.1,
+      4.25,
+      0.6
+     ],
+     "faces": {
+      "north": "iron_dark",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     }
+    },
+    {
+     "name": "pedestal",
+     "from": [
+      5,
+      1.5,
+      14.6
+     ],
+     "to": [
+      11,
+      10.5,
+      15.6
+     ],
+     "faces": {
+      "north": "band",
+      "south": "band",
+      "east": "band",
+      "west": "band",
+      "up": "band",
+      "down": "band"
+     }
+    },
+    {
+     "name": "pedestal_cap",
+     "from": [
+      4.75,
+      10.5,
+      14.4
+     ],
+     "to": [
+      11.25,
+      11.25,
+      15.8
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     }
+    },
+    {
+     "name": "brace_w",
+     "from": [
+      4.5,
+      1.5,
+      13.2
+     ],
+     "to": [
+      5.5,
+      6.5,
+      14.6
+     ],
+     "faces": {
+      "north": "trim",
+      "south": "trim",
+      "east": "trim",
+      "west": "trim",
+      "up": "trim",
+      "down": "trim"
+     }
+    },
+    {
+     "name": "brace_e",
+     "from": [
+      10.5,
+      1.5,
+      13.2
+     ],
+     "to": [
+      11.5,
+      6.5,
+      14.6
+     ],
+     "faces": {
+      "north": "trim",
+      "south": "trim",
+      "east": "trim",
+      "west": "trim",
+      "up": "trim",
+      "down": "trim"
+     }
+    },
+    {
+     "name": "bushing",
+     "from": [
+      6.5,
+      6.5,
+      14.3
+     ],
+     "to": [
+      9.5,
+      9.5,
+      14.6
+     ],
+     "faces": {
+      "north": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     }
+    },
+    {
+     "name": "bearing",
+     "from": [
+      5.75,
+      5.75,
+      15.6
+     ],
+     "to": [
+      10.25,
+      10.25,
+      16
+     ],
+     "faces": {
+      "north": "iron_dark",
+      "south": "iron_dark",
+      "east": "iron_dark",
+      "west": "iron_dark",
+      "up": "iron_dark",
+      "down": "iron_dark"
+     }
+    },
+    {
+     "name": "bearing_45",
+     "from": [
+      6,
+      6,
+      15.65
+     ],
+     "to": [
+      10,
+      10,
+      15.95
+     ],
+     "faces": {
+      "north": "iron_dark",
+      "south": "iron_dark",
+      "east": "iron_dark",
+      "west": "iron_dark",
+      "up": "iron_dark",
+      "down": "iron_dark"
+     },
+     "rotation": {
+      "axis": "z",
+      "angle": 45,
+      "origin": [
+       8,
+       8,
+       15.8
+      ]
+     }
+    },
+    {
+     "name": "socket",
+     "from": [
+      7,
+      7,
+      15.9
+     ],
+     "to": [
+      9,
+      9,
+      16.05
+     ],
+     "faces": {
+      "south": "steel",
+      "east": "steel",
+      "west": "steel",
+      "up": "steel",
+      "down": "steel"
+     }
+    },
+    {
+     "name": "board_0",
+     "from": [
+      5.5,
+      4.5,
+      3.0
+     ],
+     "to": [
+      10.5,
+      6,
+      5.0
+     ],
+     "faces": {
+      "north": "planks",
+      "south": "planks",
+      "east": "planks",
+      "west": "planks",
+      "up": "planks",
+      "down": "planks"
+     },
+     "rotation": {
+      "axis": "x",
+      "angle": -22.5,
+      "origin": [
+       8,
+       4.5,
+       3
+      ]
+     }
+    },
+    {
+     "name": "board_1",
+     "from": [
+      3.5,
+      4.5,
+      5.0
+     ],
+     "to": [
+      12.5,
+      6,
+      7.5
+     ],
+     "faces": {
+      "north": "planks",
+      "south": "planks",
+      "east": "planks",
+      "west": "planks",
+      "up": "planks",
+      "down": "planks"
+     },
+     "rotation": {
+      "axis": "x",
+      "angle": -22.5,
+      "origin": [
+       8,
+       4.5,
+       3
+      ]
+     }
+    },
+    {
+     "name": "board_2",
+     "from": [
+      2.5,
+      4.5,
+      7.5
+     ],
+     "to": [
+      13.5,
+      6,
+      10.5
+     ],
+     "faces": {
+      "north": "planks",
+      "south": "planks",
+      "east": "planks",
+      "west": "planks",
+      "up": "planks",
+      "down": "planks"
+     },
+     "rotation": {
+      "axis": "x",
+      "angle": -22.5,
+      "origin": [
+       8,
+       4.5,
+       3
+      ]
+     }
+    },
+    {
+     "name": "board_3",
+     "from": [
+      3.5,
+      4.5,
+      10.5
+     ],
+     "to": [
+      12.5,
+      6,
+      11.8
+     ],
+     "faces": {
+      "north": "planks",
+      "south": "planks",
+      "east": "planks",
+      "west": "planks",
+      "up": "planks",
+      "down": "planks"
+     },
+     "rotation": {
+      "axis": "x",
+      "angle": -22.5,
+      "origin": [
+       8,
+       4.5,
+       3
+      ]
+     }
+    },
+    {
+     "name": "board_4",
+     "from": [
+      5.0,
+      4.5,
+      11.8
+     ],
+     "to": [
+      11.0,
+      6,
+      12.5
+     ],
+     "faces": {
+      "north": "planks",
+      "south": "planks",
+      "east": "planks",
+      "west": "planks",
+      "up": "planks",
+      "down": "planks"
+     },
+     "rotation": {
+      "axis": "x",
+      "angle": -22.5,
+      "origin": [
+       8,
+       4.5,
+       3
+      ]
+     }
+    },
+    {
+     "name": "strap_front",
+     "from": [
+      3.3,
+      4.3,
+      5.6
+     ],
+     "to": [
+      12.7,
+      6.25,
+      6.4
+     ],
+     "faces": {
+      "north": "band",
+      "south": "band",
+      "east": "band",
+      "west": "band",
+      "up": "band",
+      "down": "band"
+     },
+     "rotation": {
+      "axis": "x",
+      "angle": -22.5,
+      "origin": [
+       8,
+       4.5,
+       3
+      ]
+     }
+    },
+    {
+     "name": "strap_rear",
+     "from": [
+      2.3,
+      4.3,
+      8.6
+     ],
+     "to": [
+      13.7,
+      6.25,
+      9.4
+     ],
+     "faces": {
+      "north": "band",
+      "south": "band",
+      "east": "band",
+      "west": "band",
+      "up": "band",
+      "down": "band"
+     },
+     "rotation": {
+      "axis": "x",
+      "angle": -22.5,
+      "origin": [
+       8,
+       4.5,
+       3
+      ]
+     }
+    },
+    {
+     "name": "hinge_leaf",
+     "from": [
+      5,
+      4.3,
+      2.5
+     ],
+     "to": [
+      11,
+      5.3,
+      4
+     ],
+     "faces": {
+      "north": "iron_dark",
+      "south": "iron_dark",
+      "east": "iron_dark",
+      "west": "iron_dark",
+      "up": "iron_dark",
+      "down": "iron_dark"
+     },
+     "rotation": {
+      "axis": "x",
+      "angle": -22.5,
+      "origin": [
+       8,
+       4.5,
+       3
+      ]
+     }
+    },
+    {
+     "name": "knob_base",
+     "from": [
+      7,
+      6,
+      6.8
+     ],
+     "to": [
+      9,
+      6.6,
+      8.2
+     ],
+     "faces": {
+      "north": "iron_dark",
+      "south": "iron_dark",
+      "east": "iron_dark",
+      "west": "iron_dark",
+      "up": "iron_dark",
+      "down": "iron_dark"
+     },
+     "rotation": {
+      "axis": "x",
+      "angle": -22.5,
+      "origin": [
+       8,
+       4.5,
+       3
+      ]
+     }
+    },
+    {
+     "name": "knob",
+     "from": [
+      7.4,
+      6.5,
+      7.1
+     ],
+     "to": [
+      8.6,
+      7.6,
+      7.9
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     },
+     "rotation": {
+      "axis": "x",
+      "angle": -22.5,
+      "origin": [
+       8,
+       4.5,
+       3
+      ]
+     }
+    },
+    {
+     "name": "lug_w",
+     "from": [
+      6.5,
+      6,
+      11.6
+     ],
+     "to": [
+      7.5,
+      8.2,
+      13.2
+     ],
+     "faces": {
+      "north": "iron_dark",
+      "south": "iron_dark",
+      "east": "iron_dark",
+      "west": "iron_dark",
+      "up": "iron_dark",
+      "down": "iron_dark"
+     },
+     "rotation": {
+      "axis": "x",
+      "angle": -22.5,
+      "origin": [
+       8,
+       4.5,
+       3
+      ]
+     }
+    },
+    {
+     "name": "lug_e",
+     "from": [
+      8.5,
+      6,
+      11.6
+     ],
+     "to": [
+      9.5,
+      8.2,
+      13.2
+     ],
+     "faces": {
+      "north": "iron_dark",
+      "south": "iron_dark",
+      "east": "iron_dark",
+      "west": "iron_dark",
+      "up": "iron_dark",
+      "down": "iron_dark"
+     },
+     "rotation": {
+      "axis": "x",
+      "angle": -22.5,
+      "origin": [
+       8,
+       4.5,
+       3
+      ]
+     }
+    },
+    {
+     "name": "lug_pin",
+     "from": [
+      6.2,
+      7.1,
+      12
+     ],
+     "to": [
+      9.8,
+      7.9,
+      12.8
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     },
+     "rotation": {
+      "axis": "x",
+      "angle": -22.5,
+      "origin": [
+       8,
+       4.5,
+       3
+      ]
+     }
+    },
+    {
+     "name": "bag_a",
+     "from": [
+      3.8,
+      3.55,
+      3.65
+     ],
+     "to": [
+      12.2,
+      5.1,
+      6.5
+     ],
+     "faces": {
+      "north": "leather",
+      "south": "leather",
+      "east": "leather",
+      "west": "leather",
+      "up": "leather",
+      "down": "leather"
+     }
+    },
+    {
+     "name": "bag_b",
+     "from": [
+      3.0,
+      3.55,
+      6.5
+     ],
+     "to": [
+      13.0,
+      6.4,
+      9.5
+     ],
+     "faces": {
+      "north": "leather",
+      "south": "leather",
+      "east": "leather",
+      "west": "leather",
+      "up": "leather",
+      "down": "leather"
+     }
+    },
+    {
+     "name": "bag_c",
+     "from": [
+      3.2,
+      3.55,
+      9.5
+     ],
+     "to": [
+      12.8,
+      7.5,
+      11.85
+     ],
+     "faces": {
+      "north": "leather",
+      "south": "leather",
+      "east": "leather",
+      "west": "leather",
+      "up": "leather",
+      "down": "leather"
+     }
+    },
+    {
+     "name": "disc",
+     "from": [
+      6.25,
+      6.25,
+      12.9
+     ],
+     "to": [
+      9.75,
+      9.75,
+      14.1
+     ],
+     "faces": {
+      "north": "iron_dark",
+      "south": "iron_dark",
+      "east": "iron_dark",
+      "west": "iron_dark",
+      "up": "iron_dark",
+      "down": "iron_dark"
+     }
+    },
+    {
+     "name": "disc_45",
+     "from": [
+      6.25,
+      6.25,
+      12.95
+     ],
+     "to": [
+      9.75,
+      9.75,
+      14.05
+     ],
+     "faces": {
+      "north": "iron_dark",
+      "south": "iron_dark",
+      "east": "iron_dark",
+      "west": "iron_dark",
+      "up": "iron_dark",
+      "down": "iron_dark"
+     },
+     "rotation": {
+      "axis": "z",
+      "angle": 45,
+      "origin": [
+       8,
+       8,
+       13.5
+      ]
+     }
+    },
+    {
+     "name": "hub",
+     "from": [
+      7,
+      7,
+      14
+     ],
+     "to": [
+      9,
+      9,
+      15.3
+     ],
+     "faces": {
+      "north": "steel",
+      "south": "steel",
+      "east": "steel",
+      "west": "steel",
+      "up": "steel",
+      "down": "steel"
+     }
+    },
+    {
+     "name": "pin",
+     "from": [
+      7.6,
+      6.1,
+      10.1
+     ],
+     "to": [
+      8.4,
+      6.9,
+      12.95
+     ],
+     "faces": {
+      "north": "brass",
+      "south": "brass",
+      "east": "brass",
+      "west": "brass",
+      "up": "brass",
+      "down": "brass"
+     }
+    },
+    {
+     "name": "eye_low",
+     "from": [
+      7.3,
+      5.8,
+      10.1
+     ],
+     "to": [
+      8.7,
+      7.2,
+      10.95
+     ],
+     "faces": {
+      "north": "iron_dark",
+      "south": "iron_dark",
+      "east": "iron_dark",
+      "west": "iron_dark",
+      "up": "iron_dark",
+      "down": "iron_dark"
+     }
+    },
+    {
+     "name": "shank",
+     "from": [
+      7.6,
+      7,
+      10.15
+     ],
+     "to": [
+      8.4,
+      10.3,
+      10.9
+     ],
+     "faces": {
+      "north": "steel",
+      "south": "steel",
+      "east": "steel",
+      "west": "steel",
+      "up": "steel",
+      "down": "steel"
+     }
+    },
+    {
+     "name": "eye_high",
+     "from": [
+      7.55,
+      10.17,
+      10.1
+     ],
+     "to": [
+      8.45,
+      11.57,
+      10.95
+     ],
+     "faces": {
+      "north": "iron_dark",
+      "south": "iron_dark",
+      "east": "iron_dark",
+      "west": "iron_dark",
+      "up": "iron_dark",
+      "down": "iron_dark"
+     }
+    }
+   ],
+   "bbmodel": "bbmodel/bellows_assembled.bbmodel",
+   "model": "models/block/bellows_assembled.json"
   },
   {
    "out": "conveyor_belt",

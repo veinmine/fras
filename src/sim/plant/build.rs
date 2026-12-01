@@ -245,16 +245,6 @@ impl Works {
                 self.shells[si].domes.push(d);
             }
         }
-        // Dampers on working boilers (regulation spec 4.1).
-        for d in self.sorted_parts(|s| s.kind == Kind::Damper) {
-            let on = d.offset(self.parts[&d].spec.dir.opposite());
-            if let Some(&si) = self.shell_of.get(&on)
-                && self.shells[si].is_boiler()
-                && self.shells[si].works()
-            {
-                self.shells[si].dampers.push(d);
-            }
-        }
     }
 
     /// Firebox multiblocks (boilers spec 3): groups that form a box, which
@@ -334,6 +324,8 @@ impl Works {
                 boiler: heats,
                 door,
                 bellows: Vec::new(),
+                dampers: Vec::new(),
+                opening: 1.0,
             });
         }
         // A firebox's bellows: one per two blocks counts, the first by
@@ -346,6 +338,20 @@ impl Works {
                     f.bellows.push(b);
                     self.bellows_of.insert(b, f.holder());
                 }
+            }
+        }
+        // Its air doors: dampers on a side face of any of its blocks
+        // (regulation spec 4.1, 0.6.1).
+        for d in self.sorted_parts(|s| s.kind == Kind::Damper) {
+            let out = self.parts[&d].spec.dir;
+            if out.axis() == crate::sim::geom::Axis::Y {
+                continue;
+            }
+            if let Some(&fi) = self.firebox_of.get(&d.offset(out.opposite())) {
+                let opening = self.parts[&d].saved.opening;
+                let f = &mut self.fireboxes[fi];
+                f.dampers.push(d);
+                f.opening = f.opening.min(opening);
             }
         }
         // Each block's door face, and whether it draws the door.
@@ -421,8 +427,6 @@ impl Works {
             fireboxes: 0,
             boiled: 0.0,
             fed: 0.0,
-            dampers: Vec::new(),
-            opening: 1.0,
             feed_temp: crate::sim::steam::AMBIENT,
             leaked: 0.0,
         });
@@ -480,6 +484,13 @@ impl Works {
     }
 
     // ---- Pipe networks -----------------------------------------------------------
+
+    /// A firebox damper's pressure line: the pipe on the port on its top,
+    /// joined to it (regulation spec 4.1, 0.6.1).
+    pub(crate) fn damper_line(&self, d: Pos) -> Option<Pos> {
+        let up = d.offset(Dir::Up);
+        (self.role(up, Dir::Down) == Some(Role::Pipe)).then_some(up)
+    }
 
     /// How the part at `pos` takes part in a pipe network through `face`.
     pub fn role(&self, pos: Pos, face: Dir) -> Option<Role> {
@@ -809,8 +820,14 @@ impl Works {
             }
         }
         for ni in 0..n {
+            // A boiler's feed on a steam or exhaust line (a pipe run up the
+            // boiler's side, as a damper's pressure line is) takes nothing
+            // from it and doesn't make the line inert.
             if let Some(c) = content[ni]
-                && self.nets[ni].ends.iter().any(|(e, _)| !e.accepts(c))
+                && self.nets[ni]
+                    .ends
+                    .iter()
+                    .any(|(e, _)| !e.accepts(c) && !(matches!(e, End::Feed(_)) && !c.is_liquid()))
             {
                 mixed[ni] = true;
             }
@@ -1183,9 +1200,23 @@ impl Works {
             }
         }
         for (si, s) in self.shells.iter().enumerate() {
-            for d in s.domes.iter().chain(&s.dampers) {
+            for d in &s.domes {
                 if let Some(&it) = loose_item.get(d) {
                     dsu.union(it, si);
+                }
+            }
+        }
+        // A firebox's dampers, and the network their pressure lines are on.
+        for f in &self.fireboxes {
+            let Some(&first) = loose_item.get(&f.holder()) else {
+                continue;
+            };
+            for d in &f.dampers {
+                if let Some(&it) = loose_item.get(d) {
+                    dsu.union(first, it);
+                }
+                if let Some(ni) = self.damper_line(*d).and_then(|q| self.net_of.get(&q)) {
+                    dsu.union(first, net_item(*ni));
                 }
             }
         }

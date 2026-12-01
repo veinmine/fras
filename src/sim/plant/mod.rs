@@ -76,9 +76,6 @@ pub struct Shell {
     pub fireboxes: usize,
     pub boiled: f64,
     pub fed: f64,
-    /// Boilers: the dampers on it, and their opening (the most closed one).
-    pub dampers: Vec<Pos>,
-    pub opening: f64,
     /// Boilers: the temperature of the last feed, °C.
     pub feed_temp: f64,
     /// Leaking blocks: what they lost last step, mB/s.
@@ -149,6 +146,10 @@ pub struct Firebox {
     pub door: Dir,
     /// The bellows that count: one per two blocks, the first by position.
     pub bellows: Vec<Pos>,
+    /// Its air doors (regulation spec 4.1, 0.6.1): the dampers on its side
+    /// faces, and their opening (the most closed one; 1 with none).
+    pub dampers: Vec<Pos>,
+    pub opening: f64,
 }
 
 impl Firebox {

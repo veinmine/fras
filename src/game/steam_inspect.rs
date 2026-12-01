@@ -435,12 +435,19 @@ pub fn lines(
             Block::FurnaceDamper => {
                 if let Some(d) = w.damper_info(pos) {
                     out.push(tr("fras.wrench.damper_set", vec![num(d.set)]));
-                    match d.bar {
-                        Some(bar) => out.push(tr(
+                    use crate::sim::plant::info::DamperOn;
+                    match (d.on, d.bar) {
+                        (DamperOn::Nothing, _) => {
+                            out.push(red(tr("fras.inspect.damper_alone", vec![])))
+                        }
+                        (DamperOn::Firebox, _) if !d.line => {
+                            out.push(red(tr("fras.inspect.damper_no_line", vec![])))
+                        }
+                        (_, Some(bar)) => out.push(tr(
                             "fras.inspect.damper",
                             vec![num(bar), num(d.opening * 100.0)],
                         )),
-                        None => out.push(red(tr("fras.inspect.damper_alone", vec![]))),
+                        (_, None) => out.push(red(tr("fras.inspect.damper_no_steam", vec![]))),
                     }
                     if d.stuck {
                         out.push(red(tr("fras.inspect.damper_stuck", vec![])));

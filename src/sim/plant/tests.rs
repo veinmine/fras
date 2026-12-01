@@ -64,6 +64,14 @@ fn old_heat(n: usize) -> f64 {
     n as f64 * COAL / (economy::fire_factor(1) * economy::economy(8, 1))
 }
 
+/// A damper's pressure line: from the port of a damper on the firebox's
+/// west face up the boiler's side to a dome at (0,2,0).
+fn damper_line(w: &mut Works) {
+    pipe(w, p(-1, 0, 0), &[Dir::Down, Dir::Up]);
+    pipe(w, p(-1, 1, 0), &[Dir::Down, Dir::Up]);
+    pipe(w, p(-1, 2, 0), &[Dir::Down, Dir::East]);
+}
+
 fn pipe(w: &mut Works, at: Pos, faces: &[Dir]) {
     w.insert(
         at,

@@ -80,6 +80,8 @@ pub struct Steam {
     pub burn_frac: HashMap<Pos, f64>,
     /// Grinders' cooled state as last told to the rotational network.
     pub cooled: HashMap<Pos, bool>,
+    /// Dampers: the opening last sent to clients, and where it last creaked.
+    pub flaps: HashMap<Pos, (f64, f64)>,
     // ---- 0.5 (boilers spec) ----
     /// Look for every firebox's chimney at the next tick.
     pub chimney_check: bool,
@@ -457,14 +459,25 @@ pub fn after_rot(host: &mut dyn ServerHost, level: LevelRef, dim: Dim, ticks: u6
 fn regulation_looks(host: &mut dyn ServerHost, level: LevelRef, dim: Dim) {
     let (flaps, cooled) = with_level(dim, |l| {
         let w = &l.steam.works;
-        let flaps: Vec<(Pos, u8)> = w
-            .parts_of(crate::sim::plant::Kind::Damper)
-            .into_iter()
-            .filter_map(|q| {
-                w.damper_info(q)
-                    .map(|d| (q, crate::sim::steam::damper::flap(d.opening)))
-            })
-            .collect();
+        // A damper's opening goes to clients when it has moved by more than
+        // 0.02 (they ease the flap between), and it creaks every fifth of
+        // its travel (regulation spec 4.5).
+        let mut flaps: Vec<(Pos, f64, bool)> = Vec::new();
+        for q in w.parts_of(crate::sim::plant::Kind::Damper) {
+            let Some(d) = w.damper_info(q) else {
+                continue;
+            };
+            let h = d.opening;
+            let (sent, creaked) = l.steam.flaps.get(&q).copied().unwrap_or((-1.0, h));
+            let ends = (h == 0.0 || h == 1.0) && sent != h;
+            if (h - sent).abs() > 0.02 || ends {
+                let creak = (h - creaked).abs() >= 0.2;
+                l.steam
+                    .flaps
+                    .insert(q, (h, if creak { h } else { creaked }));
+                flaps.push((q, h, creak && sent >= 0.0));
+            }
+        }
         let mut cooled = Vec::new();
         for q in w.parts_of(crate::sim::plant::Kind::Grinder) {
             let c = w.cooled(q);
@@ -477,10 +490,19 @@ fn regulation_looks(host: &mut dyn ServerHost, level: LevelRef, dim: Dim) {
         }
         (flaps, cooled)
     });
-    for (pos, f) in flaps {
-        let v = f.to_string();
-        if server::property(&*host, level, pos, "flap").as_deref() != Some(v.as_str()) {
-            set_property(host, level, pos, "flap", &v);
+    for (pos, h, creak) in flaps {
+        let mut f = Compound::new();
+        blocks::put_f64(&mut f, "opening", h);
+        server::merge(host, level, pos, f);
+        if creak {
+            sound_at(
+                host,
+                level,
+                center(pos),
+                "minecraft:block.iron_trapdoor.open",
+                0.25,
+                0.6,
+            );
         }
     }
     for (pos, c) in cooled {

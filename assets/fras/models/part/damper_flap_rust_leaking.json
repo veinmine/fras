@@ -1,0 +1,76 @@
+{
+  "textures": {
+    "iron_dark": "fras:block/rust_leaking",
+    "particle": "fras:block/rust_leaking"
+  },
+  "elements": [
+    {
+      "from": [
+        3.5,
+        1.5,
+        2.8
+      ],
+      "to": [
+        12.5,
+        2.3,
+        10.4
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            3.5,
+            13.7,
+            12.5,
+            14.5
+          ],
+          "texture": "#iron_dark"
+        },
+        "east": {
+          "uv": [
+            5.6,
+            13.7,
+            13.2,
+            14.5
+          ],
+          "texture": "#iron_dark"
+        },
+        "south": {
+          "uv": [
+            3.5,
+            13.7,
+            12.5,
+            14.5
+          ],
+          "texture": "#iron_dark"
+        },
+        "west": {
+          "uv": [
+            2.8,
+            13.7,
+            10.4,
+            14.5
+          ],
+          "texture": "#iron_dark"
+        },
+        "up": {
+          "uv": [
+            3.5,
+            2.8,
+            12.5,
+            10.4
+          ],
+          "texture": "#iron_dark"
+        },
+        "down": {
+          "uv": [
+            3.5,
+            5.6,
+            12.5,
+            13.2
+          ],
+          "texture": "#iron_dark"
+        }
+      }
+    }
+  ]
+}

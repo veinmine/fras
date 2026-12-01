@@ -39,6 +39,9 @@ pub const PARTS: &[(&str, bool)] = &[
     ("tachometer_housing_wall", false),
     ("tachometer_housing_top", false),
     ("tachometer_housing_bottom", false),
+    ("damper_flap", true),
+    ("damper_arm", true),
+    ("damper_pointer", false),
     ("flyballs_0", true),
     ("flyballs_1", true),
     ("flyballs_2", true),
@@ -130,6 +133,16 @@ pub fn draw(
         .is_ok();
     draw.pop();
     ok
+}
+
+/// Draw part `name` (rust `stage`, if it rusts) as it is, in the current
+/// pose (false without its model).
+pub fn draw_staged(draw: &mut dyn BlockEntityDrawContext, name: &str, stage: Option<&str>) -> bool {
+    let Some(model) = get(name, stage) else {
+        return false;
+    };
+    draw.terrain_model(model, TerrainModelOptions::default())
+        .is_ok()
 }
 
 /// Draw part `name` as it is, in the current pose (false without its model).

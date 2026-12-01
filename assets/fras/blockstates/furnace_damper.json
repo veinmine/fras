@@ -1,522 +1,132 @@
 {
   "variants": {
-    "facing=up,flap=0,rust=clean": {
-      "model": "fras:block/furnace_damper_0"
+    "facing=up,rust=clean": {
+      "model": "fras:block/furnace_damper"
     },
-    "facing=up,flap=0,rust=spotty": {
-      "model": "fras:block/furnace_damper_0_rust_spotty"
+    "facing=up,rust=spotty": {
+      "model": "fras:block/furnace_damper_rust_spotty"
     },
-    "facing=up,flap=0,rust=rusty": {
-      "model": "fras:block/furnace_damper_0_rust_rusty"
+    "facing=up,rust=rusty": {
+      "model": "fras:block/furnace_damper_rust_rusty"
     },
-    "facing=up,flap=0,rust=leaking": {
-      "model": "fras:block/furnace_damper_0_rust_leaking"
+    "facing=up,rust=leaking": {
+      "model": "fras:block/furnace_damper_rust_leaking"
     },
-    "facing=up,flap=0,rust=painted": {
-      "model": "fras:block/furnace_damper_0_rust_painted"
+    "facing=up,rust=painted": {
+      "model": "fras:block/furnace_damper_rust_painted"
     },
-    "facing=up,flap=1,rust=clean": {
-      "model": "fras:block/furnace_damper_1"
-    },
-    "facing=up,flap=1,rust=spotty": {
-      "model": "fras:block/furnace_damper_1_rust_spotty"
-    },
-    "facing=up,flap=1,rust=rusty": {
-      "model": "fras:block/furnace_damper_1_rust_rusty"
-    },
-    "facing=up,flap=1,rust=leaking": {
-      "model": "fras:block/furnace_damper_1_rust_leaking"
-    },
-    "facing=up,flap=1,rust=painted": {
-      "model": "fras:block/furnace_damper_1_rust_painted"
-    },
-    "facing=up,flap=2,rust=clean": {
-      "model": "fras:block/furnace_damper_2"
-    },
-    "facing=up,flap=2,rust=spotty": {
-      "model": "fras:block/furnace_damper_2_rust_spotty"
-    },
-    "facing=up,flap=2,rust=rusty": {
-      "model": "fras:block/furnace_damper_2_rust_rusty"
-    },
-    "facing=up,flap=2,rust=leaking": {
-      "model": "fras:block/furnace_damper_2_rust_leaking"
-    },
-    "facing=up,flap=2,rust=painted": {
-      "model": "fras:block/furnace_damper_2_rust_painted"
-    },
-    "facing=up,flap=3,rust=clean": {
-      "model": "fras:block/furnace_damper_3"
-    },
-    "facing=up,flap=3,rust=spotty": {
-      "model": "fras:block/furnace_damper_3_rust_spotty"
-    },
-    "facing=up,flap=3,rust=rusty": {
-      "model": "fras:block/furnace_damper_3_rust_rusty"
-    },
-    "facing=up,flap=3,rust=leaking": {
-      "model": "fras:block/furnace_damper_3_rust_leaking"
-    },
-    "facing=up,flap=3,rust=painted": {
-      "model": "fras:block/furnace_damper_3_rust_painted"
-    },
-    "facing=down,flap=0,rust=clean": {
-      "model": "fras:block/furnace_damper_0",
+    "facing=down,rust=clean": {
+      "model": "fras:block/furnace_damper",
       "x": 180
     },
-    "facing=down,flap=0,rust=spotty": {
-      "model": "fras:block/furnace_damper_0_rust_spotty",
+    "facing=down,rust=spotty": {
+      "model": "fras:block/furnace_damper_rust_spotty",
       "x": 180
     },
-    "facing=down,flap=0,rust=rusty": {
-      "model": "fras:block/furnace_damper_0_rust_rusty",
+    "facing=down,rust=rusty": {
+      "model": "fras:block/furnace_damper_rust_rusty",
       "x": 180
     },
-    "facing=down,flap=0,rust=leaking": {
-      "model": "fras:block/furnace_damper_0_rust_leaking",
+    "facing=down,rust=leaking": {
+      "model": "fras:block/furnace_damper_rust_leaking",
       "x": 180
     },
-    "facing=down,flap=0,rust=painted": {
-      "model": "fras:block/furnace_damper_0_rust_painted",
+    "facing=down,rust=painted": {
+      "model": "fras:block/furnace_damper_rust_painted",
       "x": 180
     },
-    "facing=down,flap=1,rust=clean": {
-      "model": "fras:block/furnace_damper_1",
-      "x": 180
-    },
-    "facing=down,flap=1,rust=spotty": {
-      "model": "fras:block/furnace_damper_1_rust_spotty",
-      "x": 180
-    },
-    "facing=down,flap=1,rust=rusty": {
-      "model": "fras:block/furnace_damper_1_rust_rusty",
-      "x": 180
-    },
-    "facing=down,flap=1,rust=leaking": {
-      "model": "fras:block/furnace_damper_1_rust_leaking",
-      "x": 180
-    },
-    "facing=down,flap=1,rust=painted": {
-      "model": "fras:block/furnace_damper_1_rust_painted",
-      "x": 180
-    },
-    "facing=down,flap=2,rust=clean": {
-      "model": "fras:block/furnace_damper_2",
-      "x": 180
-    },
-    "facing=down,flap=2,rust=spotty": {
-      "model": "fras:block/furnace_damper_2_rust_spotty",
-      "x": 180
-    },
-    "facing=down,flap=2,rust=rusty": {
-      "model": "fras:block/furnace_damper_2_rust_rusty",
-      "x": 180
-    },
-    "facing=down,flap=2,rust=leaking": {
-      "model": "fras:block/furnace_damper_2_rust_leaking",
-      "x": 180
-    },
-    "facing=down,flap=2,rust=painted": {
-      "model": "fras:block/furnace_damper_2_rust_painted",
-      "x": 180
-    },
-    "facing=down,flap=3,rust=clean": {
-      "model": "fras:block/furnace_damper_3",
-      "x": 180
-    },
-    "facing=down,flap=3,rust=spotty": {
-      "model": "fras:block/furnace_damper_3_rust_spotty",
-      "x": 180
-    },
-    "facing=down,flap=3,rust=rusty": {
-      "model": "fras:block/furnace_damper_3_rust_rusty",
-      "x": 180
-    },
-    "facing=down,flap=3,rust=leaking": {
-      "model": "fras:block/furnace_damper_3_rust_leaking",
-      "x": 180
-    },
-    "facing=down,flap=3,rust=painted": {
-      "model": "fras:block/furnace_damper_3_rust_painted",
-      "x": 180
-    },
-    "facing=north,flap=0,rust=clean": {
-      "model": "fras:block/furnace_damper_0",
+    "facing=north,rust=clean": {
+      "model": "fras:block/furnace_damper",
       "x": 90
     },
-    "facing=north,flap=0,rust=spotty": {
-      "model": "fras:block/furnace_damper_0_rust_spotty",
+    "facing=north,rust=spotty": {
+      "model": "fras:block/furnace_damper_rust_spotty",
       "x": 90
     },
-    "facing=north,flap=0,rust=rusty": {
-      "model": "fras:block/furnace_damper_0_rust_rusty",
+    "facing=north,rust=rusty": {
+      "model": "fras:block/furnace_damper_rust_rusty",
       "x": 90
     },
-    "facing=north,flap=0,rust=leaking": {
-      "model": "fras:block/furnace_damper_0_rust_leaking",
+    "facing=north,rust=leaking": {
+      "model": "fras:block/furnace_damper_rust_leaking",
       "x": 90
     },
-    "facing=north,flap=0,rust=painted": {
-      "model": "fras:block/furnace_damper_0_rust_painted",
+    "facing=north,rust=painted": {
+      "model": "fras:block/furnace_damper_rust_painted",
       "x": 90
     },
-    "facing=north,flap=1,rust=clean": {
-      "model": "fras:block/furnace_damper_1",
-      "x": 90
-    },
-    "facing=north,flap=1,rust=spotty": {
-      "model": "fras:block/furnace_damper_1_rust_spotty",
-      "x": 90
-    },
-    "facing=north,flap=1,rust=rusty": {
-      "model": "fras:block/furnace_damper_1_rust_rusty",
-      "x": 90
-    },
-    "facing=north,flap=1,rust=leaking": {
-      "model": "fras:block/furnace_damper_1_rust_leaking",
-      "x": 90
-    },
-    "facing=north,flap=1,rust=painted": {
-      "model": "fras:block/furnace_damper_1_rust_painted",
-      "x": 90
-    },
-    "facing=north,flap=2,rust=clean": {
-      "model": "fras:block/furnace_damper_2",
-      "x": 90
-    },
-    "facing=north,flap=2,rust=spotty": {
-      "model": "fras:block/furnace_damper_2_rust_spotty",
-      "x": 90
-    },
-    "facing=north,flap=2,rust=rusty": {
-      "model": "fras:block/furnace_damper_2_rust_rusty",
-      "x": 90
-    },
-    "facing=north,flap=2,rust=leaking": {
-      "model": "fras:block/furnace_damper_2_rust_leaking",
-      "x": 90
-    },
-    "facing=north,flap=2,rust=painted": {
-      "model": "fras:block/furnace_damper_2_rust_painted",
-      "x": 90
-    },
-    "facing=north,flap=3,rust=clean": {
-      "model": "fras:block/furnace_damper_3",
-      "x": 90
-    },
-    "facing=north,flap=3,rust=spotty": {
-      "model": "fras:block/furnace_damper_3_rust_spotty",
-      "x": 90
-    },
-    "facing=north,flap=3,rust=rusty": {
-      "model": "fras:block/furnace_damper_3_rust_rusty",
-      "x": 90
-    },
-    "facing=north,flap=3,rust=leaking": {
-      "model": "fras:block/furnace_damper_3_rust_leaking",
-      "x": 90
-    },
-    "facing=north,flap=3,rust=painted": {
-      "model": "fras:block/furnace_damper_3_rust_painted",
-      "x": 90
-    },
-    "facing=south,flap=0,rust=clean": {
-      "model": "fras:block/furnace_damper_0",
+    "facing=south,rust=clean": {
+      "model": "fras:block/furnace_damper",
       "x": 90,
       "y": 180
     },
-    "facing=south,flap=0,rust=spotty": {
-      "model": "fras:block/furnace_damper_0_rust_spotty",
+    "facing=south,rust=spotty": {
+      "model": "fras:block/furnace_damper_rust_spotty",
       "x": 90,
       "y": 180
     },
-    "facing=south,flap=0,rust=rusty": {
-      "model": "fras:block/furnace_damper_0_rust_rusty",
+    "facing=south,rust=rusty": {
+      "model": "fras:block/furnace_damper_rust_rusty",
       "x": 90,
       "y": 180
     },
-    "facing=south,flap=0,rust=leaking": {
-      "model": "fras:block/furnace_damper_0_rust_leaking",
+    "facing=south,rust=leaking": {
+      "model": "fras:block/furnace_damper_rust_leaking",
       "x": 90,
       "y": 180
     },
-    "facing=south,flap=0,rust=painted": {
-      "model": "fras:block/furnace_damper_0_rust_painted",
+    "facing=south,rust=painted": {
+      "model": "fras:block/furnace_damper_rust_painted",
       "x": 90,
       "y": 180
     },
-    "facing=south,flap=1,rust=clean": {
-      "model": "fras:block/furnace_damper_1",
-      "x": 90,
-      "y": 180
-    },
-    "facing=south,flap=1,rust=spotty": {
-      "model": "fras:block/furnace_damper_1_rust_spotty",
-      "x": 90,
-      "y": 180
-    },
-    "facing=south,flap=1,rust=rusty": {
-      "model": "fras:block/furnace_damper_1_rust_rusty",
-      "x": 90,
-      "y": 180
-    },
-    "facing=south,flap=1,rust=leaking": {
-      "model": "fras:block/furnace_damper_1_rust_leaking",
-      "x": 90,
-      "y": 180
-    },
-    "facing=south,flap=1,rust=painted": {
-      "model": "fras:block/furnace_damper_1_rust_painted",
-      "x": 90,
-      "y": 180
-    },
-    "facing=south,flap=2,rust=clean": {
-      "model": "fras:block/furnace_damper_2",
-      "x": 90,
-      "y": 180
-    },
-    "facing=south,flap=2,rust=spotty": {
-      "model": "fras:block/furnace_damper_2_rust_spotty",
-      "x": 90,
-      "y": 180
-    },
-    "facing=south,flap=2,rust=rusty": {
-      "model": "fras:block/furnace_damper_2_rust_rusty",
-      "x": 90,
-      "y": 180
-    },
-    "facing=south,flap=2,rust=leaking": {
-      "model": "fras:block/furnace_damper_2_rust_leaking",
-      "x": 90,
-      "y": 180
-    },
-    "facing=south,flap=2,rust=painted": {
-      "model": "fras:block/furnace_damper_2_rust_painted",
-      "x": 90,
-      "y": 180
-    },
-    "facing=south,flap=3,rust=clean": {
-      "model": "fras:block/furnace_damper_3",
-      "x": 90,
-      "y": 180
-    },
-    "facing=south,flap=3,rust=spotty": {
-      "model": "fras:block/furnace_damper_3_rust_spotty",
-      "x": 90,
-      "y": 180
-    },
-    "facing=south,flap=3,rust=rusty": {
-      "model": "fras:block/furnace_damper_3_rust_rusty",
-      "x": 90,
-      "y": 180
-    },
-    "facing=south,flap=3,rust=leaking": {
-      "model": "fras:block/furnace_damper_3_rust_leaking",
-      "x": 90,
-      "y": 180
-    },
-    "facing=south,flap=3,rust=painted": {
-      "model": "fras:block/furnace_damper_3_rust_painted",
-      "x": 90,
-      "y": 180
-    },
-    "facing=east,flap=0,rust=clean": {
-      "model": "fras:block/furnace_damper_0",
+    "facing=east,rust=clean": {
+      "model": "fras:block/furnace_damper",
       "x": 90,
       "y": 90
     },
-    "facing=east,flap=0,rust=spotty": {
-      "model": "fras:block/furnace_damper_0_rust_spotty",
+    "facing=east,rust=spotty": {
+      "model": "fras:block/furnace_damper_rust_spotty",
       "x": 90,
       "y": 90
     },
-    "facing=east,flap=0,rust=rusty": {
-      "model": "fras:block/furnace_damper_0_rust_rusty",
+    "facing=east,rust=rusty": {
+      "model": "fras:block/furnace_damper_rust_rusty",
       "x": 90,
       "y": 90
     },
-    "facing=east,flap=0,rust=leaking": {
-      "model": "fras:block/furnace_damper_0_rust_leaking",
+    "facing=east,rust=leaking": {
+      "model": "fras:block/furnace_damper_rust_leaking",
       "x": 90,
       "y": 90
     },
-    "facing=east,flap=0,rust=painted": {
-      "model": "fras:block/furnace_damper_0_rust_painted",
+    "facing=east,rust=painted": {
+      "model": "fras:block/furnace_damper_rust_painted",
       "x": 90,
       "y": 90
     },
-    "facing=east,flap=1,rust=clean": {
-      "model": "fras:block/furnace_damper_1",
-      "x": 90,
-      "y": 90
-    },
-    "facing=east,flap=1,rust=spotty": {
-      "model": "fras:block/furnace_damper_1_rust_spotty",
-      "x": 90,
-      "y": 90
-    },
-    "facing=east,flap=1,rust=rusty": {
-      "model": "fras:block/furnace_damper_1_rust_rusty",
-      "x": 90,
-      "y": 90
-    },
-    "facing=east,flap=1,rust=leaking": {
-      "model": "fras:block/furnace_damper_1_rust_leaking",
-      "x": 90,
-      "y": 90
-    },
-    "facing=east,flap=1,rust=painted": {
-      "model": "fras:block/furnace_damper_1_rust_painted",
-      "x": 90,
-      "y": 90
-    },
-    "facing=east,flap=2,rust=clean": {
-      "model": "fras:block/furnace_damper_2",
-      "x": 90,
-      "y": 90
-    },
-    "facing=east,flap=2,rust=spotty": {
-      "model": "fras:block/furnace_damper_2_rust_spotty",
-      "x": 90,
-      "y": 90
-    },
-    "facing=east,flap=2,rust=rusty": {
-      "model": "fras:block/furnace_damper_2_rust_rusty",
-      "x": 90,
-      "y": 90
-    },
-    "facing=east,flap=2,rust=leaking": {
-      "model": "fras:block/furnace_damper_2_rust_leaking",
-      "x": 90,
-      "y": 90
-    },
-    "facing=east,flap=2,rust=painted": {
-      "model": "fras:block/furnace_damper_2_rust_painted",
-      "x": 90,
-      "y": 90
-    },
-    "facing=east,flap=3,rust=clean": {
-      "model": "fras:block/furnace_damper_3",
-      "x": 90,
-      "y": 90
-    },
-    "facing=east,flap=3,rust=spotty": {
-      "model": "fras:block/furnace_damper_3_rust_spotty",
-      "x": 90,
-      "y": 90
-    },
-    "facing=east,flap=3,rust=rusty": {
-      "model": "fras:block/furnace_damper_3_rust_rusty",
-      "x": 90,
-      "y": 90
-    },
-    "facing=east,flap=3,rust=leaking": {
-      "model": "fras:block/furnace_damper_3_rust_leaking",
-      "x": 90,
-      "y": 90
-    },
-    "facing=east,flap=3,rust=painted": {
-      "model": "fras:block/furnace_damper_3_rust_painted",
-      "x": 90,
-      "y": 90
-    },
-    "facing=west,flap=0,rust=clean": {
-      "model": "fras:block/furnace_damper_0",
+    "facing=west,rust=clean": {
+      "model": "fras:block/furnace_damper",
       "x": 90,
       "y": 270
     },
-    "facing=west,flap=0,rust=spotty": {
-      "model": "fras:block/furnace_damper_0_rust_spotty",
+    "facing=west,rust=spotty": {
+      "model": "fras:block/furnace_damper_rust_spotty",
       "x": 90,
       "y": 270
     },
-    "facing=west,flap=0,rust=rusty": {
-      "model": "fras:block/furnace_damper_0_rust_rusty",
+    "facing=west,rust=rusty": {
+      "model": "fras:block/furnace_damper_rust_rusty",
       "x": 90,
       "y": 270
     },
-    "facing=west,flap=0,rust=leaking": {
-      "model": "fras:block/furnace_damper_0_rust_leaking",
+    "facing=west,rust=leaking": {
+      "model": "fras:block/furnace_damper_rust_leaking",
       "x": 90,
       "y": 270
     },
-    "facing=west,flap=0,rust=painted": {
-      "model": "fras:block/furnace_damper_0_rust_painted",
-      "x": 90,
-      "y": 270
-    },
-    "facing=west,flap=1,rust=clean": {
-      "model": "fras:block/furnace_damper_1",
-      "x": 90,
-      "y": 270
-    },
-    "facing=west,flap=1,rust=spotty": {
-      "model": "fras:block/furnace_damper_1_rust_spotty",
-      "x": 90,
-      "y": 270
-    },
-    "facing=west,flap=1,rust=rusty": {
-      "model": "fras:block/furnace_damper_1_rust_rusty",
-      "x": 90,
-      "y": 270
-    },
-    "facing=west,flap=1,rust=leaking": {
-      "model": "fras:block/furnace_damper_1_rust_leaking",
-      "x": 90,
-      "y": 270
-    },
-    "facing=west,flap=1,rust=painted": {
-      "model": "fras:block/furnace_damper_1_rust_painted",
-      "x": 90,
-      "y": 270
-    },
-    "facing=west,flap=2,rust=clean": {
-      "model": "fras:block/furnace_damper_2",
-      "x": 90,
-      "y": 270
-    },
-    "facing=west,flap=2,rust=spotty": {
-      "model": "fras:block/furnace_damper_2_rust_spotty",
-      "x": 90,
-      "y": 270
-    },
-    "facing=west,flap=2,rust=rusty": {
-      "model": "fras:block/furnace_damper_2_rust_rusty",
-      "x": 90,
-      "y": 270
-    },
-    "facing=west,flap=2,rust=leaking": {
-      "model": "fras:block/furnace_damper_2_rust_leaking",
-      "x": 90,
-      "y": 270
-    },
-    "facing=west,flap=2,rust=painted": {
-      "model": "fras:block/furnace_damper_2_rust_painted",
-      "x": 90,
-      "y": 270
-    },
-    "facing=west,flap=3,rust=clean": {
-      "model": "fras:block/furnace_damper_3",
-      "x": 90,
-      "y": 270
-    },
-    "facing=west,flap=3,rust=spotty": {
-      "model": "fras:block/furnace_damper_3_rust_spotty",
-      "x": 90,
-      "y": 270
-    },
-    "facing=west,flap=3,rust=rusty": {
-      "model": "fras:block/furnace_damper_3_rust_rusty",
-      "x": 90,
-      "y": 270
-    },
-    "facing=west,flap=3,rust=leaking": {
-      "model": "fras:block/furnace_damper_3_rust_leaking",
-      "x": 90,
-      "y": 270
-    },
-    "facing=west,flap=3,rust=painted": {
-      "model": "fras:block/furnace_damper_3_rust_painted",
+    "facing=west,rust=painted": {
+      "model": "fras:block/furnace_damper_rust_painted",
       "x": 90,
       "y": 270
     }

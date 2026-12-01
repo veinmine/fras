@@ -507,25 +507,36 @@ impl Works {
         )
     }
 
-    /// A damper: its opening (0 to 1), set pressure, boiler pressure and
-    /// whether it is attached to a formed boiler.
+    /// A damper: its opening (0 to 1), set pressure, the pressure it reads,
+    /// what it is on and whether it has a pressure line (regulation spec 4.1).
     pub fn damper_info(&self, pos: Pos) -> Option<DamperInfo> {
         let part = self.parts.get(&pos)?;
         if part.spec.kind != Kind::Damper {
             return None;
         }
-        let shell = self.shells.iter().find(|s| s.dampers.contains(&pos));
-        Some(DamperInfo {
+        let base = DamperInfo {
             opening: part.saved.opening,
             set: part.spec.set,
             powered: part.spec.powered,
             stuck: part.spec.leaking(),
-            bar: shell
-                .and_then(|s| s.pool)
-                .map(|i| self.steam[i].pool.pressure()),
-            red: shell.map(|s| s.rating()),
-            boiler_opening: shell.map(|s| s.opening),
-        })
+            bar: None,
+            red: None,
+            boiler_opening: None,
+            on: DamperOn::Nothing,
+            line: false,
+        };
+        if let Some(f) = self.fireboxes.iter().find(|f| f.dampers.contains(&pos)) {
+            let net = self.damper_line(pos).and_then(|q| self.steam_net_at(q));
+            return Some(DamperInfo {
+                bar: net.map(|i| self.steam[i].pool.pressure()),
+                red: net.map(|i| self.steam[i].red),
+                boiler_opening: Some(f.opening),
+                on: DamperOn::Firebox,
+                line: self.damper_line(pos).is_some(),
+                ..base
+            });
+        }
+        Some(base)
     }
 
     /// A firebox's heat last step (None when it never burned in a step).
@@ -715,5 +726,18 @@ pub struct DamperInfo {
     pub stuck: bool,
     pub bar: Option<f64>,
     pub red: Option<f64>,
+    /// The opening that counts: its firebox's (the most closed damper).
     pub boiler_opening: Option<f64>,
+    pub on: DamperOn,
+    /// It has a pressure line: a pipe on its port.
+    pub line: bool,
+}
+
+/// What a damper is on (regulation spec 4.1).
+#[derive(Copy, Clone, Debug, PartialEq, Eq)]
+pub enum DamperOn {
+    /// A firebox's side: its air door (0.6.1).
+    Firebox,
+    /// Anything else: it does nothing.
+    Nothing,
 }

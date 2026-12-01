@@ -11,7 +11,7 @@ iron boilers go up to 16 blocks. A firebox is now a box of firebox blocks that b
 boiler; a bigger boiler on a smaller fire gets more steam from each fuel item. Every firebox needs a
 chimney, or it smokes the room and gives half its heat. **Worlds from before 0.5 need their boiler houses
 rebuilt** (see [CHANGELOG.md](CHANGELOG.md)). **0.3 — Regulation and cooling**: a flyball governor holds an engine's speed, a furnace
-damper holds a boiler's pressure and bellows blow a firebox hotter; heat exchangers turn exhaust back into
+damper on the firebox holds its boiler's pressure and bellows blow a firebox hotter; heat exchangers turn exhaust back into
 hot feed water and cool the grinder; and iron rusts in water, rain and steam until it leaks, unless it is
 scraped and painted. **0.2 — Steam**: fire a boiler, pipe its steam to an engine and drive the shaft network of
 0.1 with it; pump water back in. Overfire it and it hisses, shakes and bursts unless an emergency valve
@@ -68,7 +68,7 @@ economy") and whether its chimney is open; on a boiler it says round or flat and
 | Block / item | What it does |
 | --- | --- |
 | Governor | A pipe part with a shaft socket: throttles the steam to every engine downstream to hold a target speed (8 to 192 RPM). Right-click for its screen: target and sensitivity (1 steady and droopy to 5 tight, which can hunt). |
-| Furnace damper | On a boiler: turns its fireboxes down as pressure nears the set pressure (the wrench sets 1 to 8 bar). Shut, the fire banks; redstone shuts it. |
+| Furnace damper | A firebox's air door, on its side, with a pipe from the port on its top to the boiler's steam: turns the fire down as pressure nears the set pressure (1 to 8 bar). Shut, the fire banks; redstone shuts it; with no pipe it stays open. |
 | Bellows | Against a firebox, turned at 16 to 128 RPM: up to 50% more heat from the same fuel. |
 | Heat exchanger | Exhaust in, hot water out (condensing), or hot water in, water out: 250 kW, 500 kW waterlogged. Up to 4 radiators add to it. |
 | Copper / iron radiator | On a heat exchanger: +125 / +75 kW. |

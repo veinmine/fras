@@ -277,6 +277,12 @@ pub fn submit(block: Block, host: &dyn ClientHost, event: &mut BlockEntitySubmit
             flyballs(draw, pos, socket, rpm, ball);
             draw.keep();
         }
+        Block::FurnaceDamper => {
+            // Every frame: the flap eases toward its opening (damper_draw.rs).
+            let f = facing(host, state, Dir::North);
+            let h = blocks::get_f64(nbt, "opening").unwrap_or(1.0);
+            super::damper_draw::submit(draw, pos, f, h);
+        }
         Block::Bellows => {
             // Every frame: the crank, board, bag and rod (bellows_draw.rs).
             let f = facing(host, state, Dir::North);

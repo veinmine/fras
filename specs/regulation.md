@@ -8,6 +8,9 @@ governor plugs into) and what 0.2 shipped (`docs/development.md`, "Where 0.2 dif
 together with `specs/cooling.md` and `specs/rust.md`, which cover the rest of 0.3. Where this spec is more
 precise than the design doc, this spec wins; section 13 lists what changes in the design doc.
 
+**Amended in 0.6.1** (2026-12-01, Marcin): the furnace damper moved from the boiler to the firebox, as its air
+door, and reads the boiler's pressure through a pipe (sections 4.1, 4.3, 4.5 and 6).
+
 **Not yet reviewed.** Written in one go without an interview, like the 0.2 specs. Section 14 lists the open
 questions with the assumption this spec makes for each.
 
@@ -158,11 +161,20 @@ engine's side of any clutch.
 
 ### 4.1 Block and placement
 
-- A flap with a pressure diaphragm that **attaches to any outer face of a boiler block**, like a gauge (spec 2,
-  10). It reads that boiler's steam network pressure (a sealed boiler's too) and scales the heat **every
-  firebox gives that boiler**. Iron, so it rusts unless painted.
-- One damper per boiler is enough. With several on one boiler, the most closed one counts.
-- Not a pipe part and not an end point; it doesn't connect to anything.
+- The damper is the **air door of a firebox**: it attaches to any of a firebox's four side faces, like the bellows
+  (5.1), and throttles that firebox. A flap over an air grille, worked by a pressure diaphragm. Iron, so it rusts
+  unless painted. *(0.6.1; before, it sat on a boiler.)*
+- **Pressure line:** the diaphragm has a pipe port on its top face. A copper or iron pipe from there to a boiler's
+  steam network (the boiler, a dome, a steam pipe; any part of the network) makes the damper read that network's
+  pressure. The port is a pipe end that takes no flow, like a pressure gauge's stem. A valve in the line works:
+  shut, the damper reads the line's own (closed off) pressure.
+- **No line, or a line to no steam:** the damper stays **open** (`h` = 1, the fire as if it had no damper) and the
+  wrench says why (section 6). Redstone still shuts it (4.2).
+- One damper per firebox counts. A multiblock firebox (boilers spec 4) is one firebox: with several dampers on its
+  blocks, the most closed one counts.
+- It can't be placed anywhere else. One left on a boiler from before 0.6.1 does nothing (no migration before 1.0);
+  the wrench says it isn't on a firebox.
+- Not a steam pipe part: nothing flows through it, and the port doesn't connect it to anything but its line.
 
 ### 4.2 Control
 
@@ -177,11 +189,10 @@ engine's side of any clutch.
 
 ### 4.3 Effect on fireboxes
 
-- A firebox's heat into a boiler is multiplied by that boiler's damper opening `h` (1 with no damper): the
+- A firebox's heat is multiplied by its damper's opening `h` (1 with no damper, or an open one with no line): the
   hook reserved in spec 2, 13.
-- **Fuel burns slower when damped:** the firebox's burn timer runs at the mean of `h` over the boilers it
-  heats. A firebox heating one boiler whose damper is half shut gives half the heat and its coal lasts twice
-  as long. A firebox heating nothing is not damped.
+- **Fuel burns slower when damped:** the firebox's burn timer runs at `h`. A half shut damper gives half the heat
+  and the coal lasts twice as long.
 - **Banked fire:** at `h` = 0 the fire holds but burns nothing; the mouth glows dim (light 7 instead of 13) and
   the roar drops to a murmur. It flares back as soon as the damper opens.
 
@@ -194,8 +205,11 @@ loop of `specs/cooling.md`): without a damper a firebox burns at full rate whate
 
 ### 4.5 Look and sound
 
-A hinged flap on a small riveted box, its angle following `h` (4 positions in the block state); a creak when it
-moves. The firebox's own glow and roar follow `h` (4.3).
+An upright air door on the firebox's face: a riveted frame round a grille, the flap hinged at its top and swinging
+out as it opens, its angle following `h` (drawn by the block entity, which gets `h` when it moves by more than
+0.02 and eases between, so the flap swings smoothly; 0.6.1). On one side the brass diaphragm capsule,
+its pipe port on top and a crank arm from its push rod onto the hinge pin; on the pin's other end a small cream
+plate reading OPEN and SHUT with a pointer. A creak when it moves. The firebox's own glow and roar follow `h` (4.3).
 
 ---
 
@@ -235,7 +249,9 @@ firebox roars louder and throws more sparks while blown.
 - **Governor:** target, sensitivity (band), speed at the socket, ball position, throttle %, which engines it
   throttles (count), warnings ("not turning: throttle wide open", "emergency valve behind the governor",
   "hunting: speed swinging ±5 RPM" when the last 10 s swung more than half the band).
-- **Damper:** set pressure, network pressure, opening %, "banked", "shut by redstone".
+- **Damper:** set pressure, the pressure its line reads, opening %, "banked", "shut by redstone"; "No pressure line:
+  connect a pipe from the port on top to the boiler's steam" when it has none (0.6.1); "Not on a firebox" anywhere
+  else.
 - **Bellows:** speed and working range, boost %, load, "firebox not burning", "a second bellows does nothing",
   and while a damper throttles its fire "damper h% open: the fire has heat to spare, so the boost only saves fuel".
 - **Firebox** (added to spec 2, 11): heat now including boost and damper ("Coal: 1000 kW × 1.5 bellows × 40%
@@ -396,7 +412,8 @@ fire: przytłumiony ogień. Bellows: Miech.
 - 3.4: the governor is a steam pipe part with a shaft socket, placed in the engine's steam line and driven from
   its shaft; it throttles everything downstream; settings are a target (8 to 192 RPM) and a sensitivity (1 to
   5); hunting comes from flyball lag; a governor that stops turning opens wide.
-- 4.2: the damper attaches to a boiler and scales every firebox heating it; it shuts on a redstone signal; a
+- 4.2: the damper attaches to a firebox (to a boiler before 0.6.1), reads the boiler through a pipe and scales that
+  firebox; it shuts on a redstone signal; a
   shut damper banks the fire (burns nothing); the bellows gives up to 50% more heat with burn time unchanged.
 
 ---
