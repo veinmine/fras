@@ -1,6 +1,6 @@
 # Fire, Rust and Steam
 
-A native [Horizon](https://github.com/horizon-rust/horizon) technology mod for Minecraft 26.3: shaft power
+A native [Horizon](https://gitlab.com/horizon-rust/horizon) technology mod for Minecraft 26.3: shaft power
 first, steam later. Mod id `fras`. Licence: GPL-3.0-or-later.
 
 **0.6 — Waterworks** (this version): pipes, pumps, valves, vents, radiators, gauges and the drivetrain's

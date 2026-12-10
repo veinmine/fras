@@ -2,7 +2,7 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-FRAS (Fire, Rust and Steam, mod id `fras`) is a native [Horizon](https://github.com/horizon-rust/horizon)
+FRAS (Fire, Rust and Steam, mod id `fras`) is a native [Horizon](https://gitlab.com/horizon-rust/horizon)
 technology mod for Minecraft 26.3, written in Rust: shaft power (0.1), steam (0.2), regulation and rust
 (0.3), the factory milestone 0.4 (belts, elevators, line machines), the boiler house 0.5 (round boilers,
 multiblock fireboxes, chimneys) and waterworks 0.6 (waterlogged parts, heat exchanger banks, the iron dome). `develop` is the working branch:
@@ -24,8 +24,9 @@ python3 tools/vanilla_recipes.py                     # refresh vanilla recipes f
 ```
 
 `Cargo.toml` depends on `horizon-mod-api` by path into `.horizon/sdk/` (gitignored), so nothing compiles
-until the SDK is fetched. While GitHub has the horizon-rust org flagged, prefix SDK fetches with
-`HORIZON_SDK_BASE=https://horizon-mirror.nikitagrimm.de` (CI sets the same at the top of `ci.yml`).
+until the SDK is fetched. Horizon's source, issues and merge requests are on GitLab (`gitlab.com/horizon-rust`,
+`glab`, not `gh`), but its SDK releases are still the GitHub ones. To fetch them through the mirror CI uses,
+prefix SDK fetches with `HORIZON_SDK_BASE=https://horizon-mirror.nikitagrimm.de` (set at the top of `ci.yml`).
 CI runs fmt, clippy with `-D warnings` and the tests, so all three must pass.
 
 ## Architecture
