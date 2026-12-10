@@ -47,6 +47,8 @@ jobs:
           echo "REPORT=$REPORT" >> "$GITHUB_ENV"
           mkdir -p "$REPORT"
           pinned=$(sed -n 's/^horizon = "\([0-9a-f]\{40\}\)"$/\1/p' horizon-mod.toml)
+          # Horizon's source moved to GitLab on 2026-12-10, but its SDK releases are still these
+          # GitHub ones (GitLab has none yet); move this and the SDK URLs below when they move.
           curl -sSfL -o "$REPORT/newest-sdk.json" \
             https://github.com/horizon-rust/horizon/releases/download/nightly/sdk.json
           read -r newest date rust < <(python3 -c '
@@ -54,7 +56,7 @@ jobs:
           d = json.load(open(sys.argv[1]))
           print(d["build"]["commit"], d["build"]["date"], d["toolchain"]["rust"])' "$REPORT/newest-sdk.json")
           # The build the registry's checker is on, for the report only.
-          registry=$(curl -sSfL https://raw.githubusercontent.com/horizon-rust/horizon-mods/main/.github/horizon-rev) || registry=unknown
+          registry=$(curl -sSfL https://gitlab.com/horizon-rust/horizon-mods/-/raw/main/.github/horizon-rev) || registry=unknown
           echo "pinned $pinned, newest $newest ($date, Rust $rust), registry $registry"
           {
             echo "pinned=$pinned"
@@ -88,7 +90,7 @@ jobs:
         run: |
           src="$RUNNER_TEMP/horizon"
           git init -q "$src"
-          git -C "$src" fetch -q --depth 1 https://github.com/horizon-rust/horizon "${{ steps.builds.outputs.newest }}"
+          git -C "$src" fetch -q --depth 1 https://gitlab.com/horizon-rust/horizon.git "${{ steps.builds.outputs.newest }}"
           git -C "$src" checkout -q FETCH_HEAD
           cargo install --locked --path "$src/crates/cargo-horizon-mod" --root ~/.horizon-tool
           rm -rf "$src"

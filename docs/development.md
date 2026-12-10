@@ -1,6 +1,6 @@
 # Building FRAS
 
-FRAS is a native [Horizon](https://github.com/horizon-rust/horizon) mod, packaged as one `.hmod`. It uses
+FRAS is a native [Horizon](https://gitlab.com/horizon-rust/horizon) mod, packaged as one `.hmod`. It uses
 the mod API's hooks only: **no mixins** so far. `[native]` in `horizon-mod.toml` pins the Horizon build
 (`f1bb66f`, Nightly of 22 Nov 2026) and the horizon-mixins commit; it stays so the launcher builds the mod
 natively and so a mixin can be added where no hook exists. Any mixin added later must be listed here with
@@ -24,13 +24,17 @@ fails first.
 CI (`.github/workflows/ci.yml`) runs `cargo fmt --check`, clippy with `-D warnings` and the tests against
 the pinned SDK. The Horizon watch is described in [watch.md](watch.md).
 
-SDK downloads come from GitHub's horizon-rust releases unless `HORIZON_SDK_BASE` names another base;
-`horizon-launcher`, `cargo horizon-mod` and CI all read it and check Horizon's release signature the same
-way wherever the files come from. While GitHub has the horizon-rust org flagged (since 2026-11-25), CI sets
-it to the mirror `https://horizon-mirror.nikitagrimm.de` (one line at the top of `ci.yml`, to delete once
-the org is back), and locally `HORIZON_SDK_BASE=https://horizon-mirror.nikitagrimm.de cargo horizon-mod …`
-does the same. The Horizon watch can't run meanwhile: it builds `cargo horizon-mod` from Horizon's source on
-GitHub, which no mirror carries.
+Horizon moved from GitHub to GitLab on 2026-12-10: its source, issues and merge requests are at
+[gitlab.com/horizon-rust/horizon](https://gitlab.com/horizon-rust/horizon) (use `glab` there, not `gh`). Its
+SDK releases have not moved: they are still the GitHub horizon-rust releases (`sdk-<build>`, the last Nightly
+there is 22 Nov 2026), which `cargo horizon-mod` itself still names, and GitLab has no releases yet. SDK
+downloads come from there unless `HORIZON_SDK_BASE` names another base; `horizon-launcher`,
+`cargo horizon-mod` and CI all read it and check Horizon's release signature the same way wherever the files
+come from. Since GitHub flagged the horizon-rust org (2026-11-25), CI sets it to the mirror
+`https://horizon-mirror.nikitagrimm.de` (one line at the top of `ci.yml`), and locally
+`HORIZON_SDK_BASE=https://horizon-mirror.nikitagrimm.de cargo horizon-mod …` does the same. The Horizon watch
+builds `cargo horizon-mod` from Horizon's source on GitLab and reads the newest Nightly from the GitHub
+releases, so it finds nothing new until Horizon publishes releases again; point it at their new home then.
 
 ## Layout
 
